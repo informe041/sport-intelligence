@@ -13,12 +13,13 @@ function scenarioRates(hist, point) {
 function freshMarkets(g) {
   const m = {};
   if (g.margin == null) return m;
+  const referenceTime = g.snapshot_at ? Date.parse(g.snapshot_at) : Date.now();
   for (const key of ["totals", "spreads", "h2h"]) {
     const q = g.market?.[key];
     if (
       q &&
-      Date.parse(q.published) <= Date.now() &&
-      Date.now() - Date.parse(q.published) <= 2 * 3600000
+      Date.parse(q.published) <= referenceTime &&
+      referenceTime - Date.parse(q.published) <= 2 * 3600000
     )
       m[key] = q;
   }
@@ -75,7 +76,7 @@ function marginPanel(g, q) {
 }
 function marketsPanel(g) {
   if (!g.hist || g.margin == null)
-    return `<section class="panel"><h2>Previa del encuentro</h2><p>${esc(g.summary)}</p><small>El análisis aparecerá automáticamente cuando haya una proyección vigente.</small></section>`;
+    return `<section class="panel"><h2>Previa del encuentro</h2><p>${esc(g.summary)}</p><small>Sin distribución histórica conservada o proyección disponible.</small></section>`;
   const m = freshMarkets(g),
     favorite = g.margin > 0 ? g.home : g.away;
   const range = g.distribution.total_range80.map((n) => numberES(n));
@@ -150,4 +151,59 @@ function rotation(g) {
         )}<details><summary>Suplentes con minutos registrados (${bench.length})</summary>${bench.map(row).join("")}</details></section>`;
     })
     .join("");
+}
+
+function resultDirection(first, second, actual) {
+  if (!Number.isFinite(first) || !Number.isFinite(second) || first === second)
+    return "Sin señal";
+  if (actual === 0) return "Empate";
+  return actual * (first - second) > 0 ? "Acertado" : "Fallado";
+}
+function resultRow(label, detail, status) {
+  const cls = status === "Acertado" || status === "Dentro del rango" ? "good" :
+    status === "Fallado" || status === "Fuera del rango" ? "bad" : "neutral";
+  return `<div class="result-row"><div><b>${esc(label)}</b><small>${esc(detail)}</small></div><strong class="${cls}">${esc(status)}</strong></div>`;
+}
+function resultPanel(g) {
+  const valid = Date.parse(g.snapshot_at) < Date.parse(g.tip);
+  const stamp = valid ? new Date(g.snapshot_at).toLocaleString("es-ES", {
+    timeZone: "America/New_York", day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"
+  }) + " ET" : "sin hora prepartido verificable";
+  const notice = `<small>Última ficha conservada antes del inicio: ${esc(stamp)}. No es una recomendación vigente.${g.archive_partial ? " Registro parcial." : ""}</small>`;
+  const r = g.result;
+  if (r?.status !== "final" || !Number.isFinite(r.home) || !Number.isFinite(r.away))
+    return `<section class="panel result-card"><h2>◷ Hora de inicio alcanzada</h2><p>Pronóstico cerrado. Resultado final pendiente de verificación.</p>${notice}</section>`;
+  const total = r.home + r.away, margin = r.home - r.away;
+  let rows = "";
+  if (valid && Number.isFinite(g.margin) && Number.isFinite(g.total)) {
+    const winner = margin > 0 ? g.home : margin < 0 ? g.away : "Empate";
+    const predicted = g.margin > 0 ? g.home : g.margin < 0 ? g.away : "Sin señal";
+    rows += resultRow("Ganador", predicted + " · Real: " + winner,
+      g.margin === 0 || margin === 0 ? "Sin señal" : g.margin * margin > 0 ? "Acertado" : "Fallado");
+    const range = g.distribution?.total_range80;
+    if (Array.isArray(range) && range.length === 2)
+      rows += resultRow("Rango de puntos (80%)", range.map(numberES).join("–") + " · Real: " + total,
+        total >= range[0] && total <= range[1] ? "Dentro del rango" : "Fuera del rango");
+    const m = freshMarkets(g);
+    if (g.hist?.total?.length) {
+      const line = m.totals?.point ?? g.total;
+      const [above,,below] = scenarioRates(g.hist.total, line);
+      const direction = above > below ? "Alta" : above < below ? "Baja" : "Sin señal";
+      rows += resultRow(m.totals ? "Alta / baja · línea histórica" : "Alta / baja · referencia SI",
+        direction + " de " + numberES(line) + " · Real: " + total,
+        resultDirection(above, below, total-line));
+    } else rows += resultRow("Alta / baja", "Distribución original no conservada", "No evaluable");
+    if (m.spreads && g.hist?.margin?.length) {
+      const [home,,away] = scenarioRates(g.hist.margin, -m.spreads.point);
+      rows += resultRow("Hándicap · línea histórica",
+        (home > away ? g.home : home < away ? g.away : "Sin señal") + " · Línea local " + signed(m.spreads.point),
+        resultDirection(home, away, margin+m.spreads.point));
+    } else rows += resultRow("Hándicap", "Sin línea de mercado verificable en la ficha", "No evaluable");
+  }
+  return `<section class="panel result-card"><h2>✓ Partido finalizado</h2>
+    <div class="result-score"><span>${esc(g.away)}</span><strong>${r.away} – ${r.home}</strong><span>${esc(g.home)}</span></div>
+    <p>Total real: <b>${total}</b>${valid && Number.isFinite(g.total) ? " · Proyección: " + numberES(g.total) + " · Error: " + numberES(Math.abs(total-g.total)) : ""}</p>
+    ${valid && Number.isFinite(g.margin) ? `<p>Margen local real: <b>${signed(margin)}</b> · Proyección: ${signed(g.margin)} · Error: ${numberES(Math.abs(margin-g.margin))}</p>` : ""}
+    ${rows || "<p>No hay un pronóstico anterior al inicio verificable para evaluar.</p>"}
+    ${notice}<small>Resultado: ${esc(r.source || "fuente registrada")} · La auditoría global usa la primera versión prepartido.</small></section>`;
 }

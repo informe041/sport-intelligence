@@ -1,0 +1,21 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const ctx = {esc:String, tile:(name, value)=>name+value, signed:String, pct:String};
+vm.runInNewContext(fs.readFileSync("site/research.js","utf8"),ctx);
+const g = {margin:-7.4,home:"Local",away:"Visita",total:219,
+  distribution:{total_range80:[195,244]},hist:{total:[[218,1],[219,1],[220,2]],margin:[[-8,1],[-7,2],[2,1]]}};
+assert.match(ctx.marketsPanel(g),/Más o menos de 219/);
+assert.match(ctx.marketsPanel(g),/25 % de las simulaciones, Visita gana por 8/);
+const now = new Date().toISOString();
+g.market={totals:{book:"Test",published:now,point:220.5},spreads:{book:"Test",published:now,point:7}};
+const live = ctx.marketsPanel(g);
+assert.match(live,/Más o menos de 220,5/);
+assert.match(live,/se le suman 7 puntos/);
+assert.match(live,/Empate tras el ajuste: 50 %/);
+assert.doesNotMatch(live,/<input|<select|<form/);
+g.market.totals.published="2020-01-01T00:00:00Z";
+assert.match(ctx.marketsPanel(g),/Más o menos de 219/);
+g.margin=7.4;
+g.market.spreads.point=-7;
+assert.match(ctx.marketsPanel(g),/se le restan 7 puntos/);

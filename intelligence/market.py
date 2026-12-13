@@ -33,7 +33,7 @@ def fetch(key):
 def request(now, path=QUOTA, get=fetch):
     key = os.getenv("ODDS_API_KEY")
     if not key:
-        return [], "Sin clave de The Odds API. Simulador local disponible."
+        return [], "Sin línea externa disponible. Se muestran referencias estadísticas del modelo."
     month = now.strftime("%Y-%m")
     state = read(path, {})
     if state.get("month") != month:

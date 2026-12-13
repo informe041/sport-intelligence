@@ -23852,6 +23852,6 @@
     "Actualización": "Fuente: 2026-12-13T07:47:17.107Z. Corte de liga: 2026-12-12. 363 finales y 0 inicios previos sin resultado en esta versión.",
     "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
     "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
-    "Mercado": "Sin clave de The Odds API. Simulador local disponible."
+    "Mercado": "Sin línea externa disponible. Se muestran referencias estadísticas del modelo."
   }
 }

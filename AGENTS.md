@@ -1,0 +1,3 @@
+# Sport Intelligence — instrucciones obligatorias
+
+Lee `CODEX.md` y `README.md` antes de editar. La referencia visual aprobada por el propietario es `design/diseno-aprobado.png`. No sustituirla por un dashboard oscuro genérico. Presupuesto operativo $0; no contratar servicios ni activar facturación. No modificar otros repositorios. No conectar ejecución de apuestas. Toda cifra de demostración debe llevar etiqueta visible. No inventar disponibilidad, líneas ni probabilidades. Ejecuta pruebas y documenta limitaciones antes de publicar. Prioriza el aspecto visual móvil y el motor NBA; Fútbol, NFL y MLB permanecen como módulos futuros.

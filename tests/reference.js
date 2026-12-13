@@ -19,3 +19,16 @@ assert.match(ctx.marketsPanel(g),/Más o menos de 219/);
 g.margin=7.4;
 g.market.spreads.point=-7;
 assert.match(ctx.marketsPanel(g),/se le restan 7 puntos/);
+
+assert.equal(ctx.resultDirection(0.6,0.4,2),"Acertado");
+assert.equal(ctx.resultDirection(0.6,0.4,-2),"Fallado");
+assert.equal(ctx.resultDirection(0.6,0.4,0),"Empate");
+assert.equal(ctx.resultDirection(0.5,0.5,2),"Sin señal");
+const historical={...g,margin:-7.4,tip:"2026-12-13T20:00:00Z",snapshot_at:"2026-12-13T19:00:00Z",market:{totals:{point:219,published:"2026-12-13T18:30:00Z"}},result:{status:"final",home:106,away:116,source:"Test"}};
+assert.equal(ctx.freshMarkets(historical).total,219);
+assert.match(ctx.resultPanel(historical),/Partido finalizado/);
+assert.match(ctx.resultPanel(historical),/Ganador/);
+assert.match(ctx.resultPanel(historical),/Acertado/);
+assert.match(ctx.resultPanel(historical),/No evaluable/);
+assert.match(ctx.resultPanel({...historical,result:undefined}),/pendiente de verificación/);
+assert.match(ctx.resultPanel({...historical,result:{status:"final",home:116,away:106}}),/Fallado/);

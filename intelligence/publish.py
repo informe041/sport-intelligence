@@ -417,6 +417,45 @@ def export(season, model, ledger, now):
     )
 
 
+
+def retain_journey(data, old, ledger, calendar, now):
+    """Keep published pregame snapshots unchanged after tipoff; attach verified finals separately."""
+    cutoff = (now.date() - timedelta(days=30)).isoformat()
+    archived = {}
+    for saved in (old or {}).get("games", []):
+        if saved["date"] < cutoff or datetime.fromisoformat(saved["tip"]) > now:
+            continue
+        observed = saved.get("snapshot_at") or (old or {}).get("updated")
+        if not observed or datetime.fromisoformat(observed) >= datetime.fromisoformat(saved["tip"]):
+            continue
+        archived[saved["id"]] = dict(saved, snapshot_at=observed)
+    # Recover limited recorded projections if a previous full card was already removed.
+    for gid, versions in ledger.items():
+        if gid in archived:
+            continue
+        valid = [v for v in versions if datetime.fromisoformat(v["observed"]) <
+                 datetime.fromisoformat(v["prediction"]["tip"]) <= now]
+        if not valid:
+            continue
+        entry = max(valid, key=lambda v: datetime.fromisoformat(v["observed"]))
+        p = entry["prediction"]
+        if p["tip"][:10] < cutoff:
+            continue
+        archived[gid] = dict(p, id=gid, date=p["tip"][:10], snapshot_at=entry["observed"],
+                             players=[], details=[], load={}, archive_partial=True,
+                             summary="Proyección prepartido recuperada del registro. No se conservó la ficha completa.")
+    for gid, c in archived.items():
+        g = calendar.get(gid)
+        if (g and g["status"] == "final" and g["tip"] == c["tip"]
+                and (g["home_name"], g["away_name"]) == (c["home"], c["away"])):
+            c["result"] = dict(home=g["h"], away=g["a"], status="final",
+                               source=data["origin"]["provider"], verified_at=now.isoformat())
+        # Never replace a verified final with an absent or delayed result.
+    current = {c["id"]: c for c in data["games"]}
+    current.update({gid: c for gid, c in archived.items() if gid not in current})
+    data["games"] = sorted(current.values(), key=lambda c: c["tip"])
+    return data
+
 def main():
     season = read(REPORT)
     version = season["source"]["version"]
@@ -428,7 +467,7 @@ def main():
     require(not old or old["origin"]["version"] <= version, "Regresión de versión")
     ledger = read(LEDGER, {})
     now = datetime.now(UTC)
-    data = export(season, model, ledger, now)
+    data = retain_journey(export(season, model, ledger, now), old, ledger, season["calendar"], now)
     store(LEDGER, ledger)
     store(PUBLIC, data)
     print(

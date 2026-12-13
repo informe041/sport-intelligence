@@ -1,9 +1,10 @@
-const CACHE = "sport-intel-v04-agenda";
+const CACHE = "sport-intel-v05";
 const SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./research.js",
   "./assets/approved.png",
   "./assets/logo.svg",
   "./assets/icon-192.png",

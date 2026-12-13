@@ -155,15 +155,19 @@ const nbaDay = new Intl.DateTimeFormat("sv-SE", {
   month: "2-digit",
   day: "2-digit",
 });
-let rollover;
+let rollover, visibleToday = nbaDay.format(Date.now());
 function upcoming(now) {
-  const current = data.games[selected]?.id;
+  const oldGame = data.games[selected];
+  const current = oldGame?.id;
+  const newDay = nbaDay.format(now);
+  const rolloverDay = newDay !== visibleToday && oldGame?.date === visibleToday;
+  visibleToday = newDay;
   data.games.sort((a, b) => Date.parse(a.tip) - Date.parse(b.tip));
   const index = data.games.findIndex((g) => g.id === current);
   if (index < 0) tab = 0;
   const todayIndex = data.games.findIndex((g) => g.date === nbaDay.format(now));
   const futureIndex = data.games.findIndex((g) => Date.parse(g.tip) > now);
-  selected = index >= 0 ? index : todayIndex >= 0 ? todayIndex : Math.max(0, futureIndex);
+  selected = rolloverDay && todayIndex >= 0 ? todayIndex : index >= 0 ? index : todayIndex >= 0 ? todayIndex : Math.max(0, futureIndex);
   clearTimeout(rollover);
   const next = Date.parse(data.games.find((g) => Date.parse(g.tip) > now)?.tip);
   if (Number.isFinite(next))

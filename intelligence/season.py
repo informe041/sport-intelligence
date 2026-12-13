@@ -350,9 +350,7 @@ def build(folder, source, now):
 def sync():
     old = read(REPORT)
     now = datetime.now(UTC)
-    cached = old and now - datetime.fromisoformat(old["generated"]) < timedelta(
-        hours=20
-    )
+    cached = old and now - datetime.fromisoformat(old["generated"]) < timedelta(hours=4)
     try:
         if not cached:
             with request(META) as response:

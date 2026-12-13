@@ -149,15 +149,45 @@ function details(g) {
       .join("")
   );
 }
+const nbaDay = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+let rollover;
+function upcoming(now) {
+  const current = data.games[selected]?.id;
+  data.games = data.games
+    .filter((g) => Date.parse(g.tip) > now)
+    .sort((a, b) => Date.parse(a.tip) - Date.parse(b.tip));
+  const index = data.games.findIndex((g) => g.id === current);
+  if (index < 0) tab = 0;
+  selected = Math.max(0, index);
+  clearTimeout(rollover);
+  const next = Date.parse(data.games[0]?.tip);
+  if (Number.isFinite(next))
+    rollover = setTimeout(draw, Math.min(next - now + 50, 2147483647));
+}
 function draw() {
+  const now = Date.now();
+  upcoming(now);
   const expired =
-    data.origin &&
-    Date.now() - Date.parse(data.origin.published) > 48 * 3600000;
-  $("status").textContent = data.through
-    ? `${stale || expired ? "Copia" : "Corte"} · ${data.through.slice(5).split("-").reverse().join("/")}`
-    : stale
-      ? "Sin conexión"
-      : "Cargando…";
+    data.origin && now - Date.parse(data.origin.published) > 48 * 3600000;
+  const today = nbaDay.format(now);
+  const date = data.games[selected]?.date;
+  const count = data.games.filter((g) => g.date === date).length;
+  $("status").textContent = stale
+    ? "Sin conexión"
+    : !data.origin
+      ? "Cargando…"
+      : !date
+        ? "Sin próximos"
+        : expired
+          ? "Datos antiguos"
+          : page !== "dashboard" || sport !== "NBA"
+            ? "NBA · ET"
+            : `${date === today ? "Hoy" : "Próximos"} · ${count} ${count === 1 ? "juego" : "juegos"}`;
   $("dashboard").hidden = page !== "dashboard";
   $("other").hidden = page === "dashboard";
   document.querySelectorAll("[data-page]").forEach((b) => {
@@ -168,7 +198,7 @@ function draw() {
     b.classList.toggle("active", b.dataset.sport === sport);
     b.setAttribute("aria-pressed", b.dataset.sport === sport);
   });
-  $("schedule").hidden = page !== "dashboard" || sport !== "NBA";
+  $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
     let a = data.audit || {};
     $("other").innerHTML =
@@ -193,7 +223,7 @@ function draw() {
   $("day").innerHTML = [...new Set(data.games.map((x) => x.date))]
     .map(
       (x) =>
-        `<option ${x === day ? "selected" : ""} value="${esc(x)}">${esc(x ? x.split("-").reverse().join("/") : "Sin fecha")}</option>`,
+        `<option ${x === day ? "selected" : ""} value="${esc(x)}">${esc(x ? x.slice(5).split("-").reverse().join("/") + " ET" : "Sin fecha")}</option>`,
     )
     .join("");
   $("fixture").innerHTML = data.games
@@ -209,8 +239,7 @@ function draw() {
       '<section class="panel empty">No hay partidos con horario futuro verificable.</section>';
     return;
   }
-  const started = Date.parse(g.tip) <= Date.now();
-  if (started || expired || stale)
+  if (expired || stale)
     g = {
       ...g,
       home_points: null,
@@ -219,9 +248,7 @@ function draw() {
       total: null,
       distribution: null,
       other_margins: null,
-      summary: started
-        ? "Hora de inicio alcanzada. Consulta Auditoría tras la actualización."
-        : "Copia sin actualizar. Sin señal.",
+      summary: "Copia sin actualizar. Sin señal.",
     };
   let d = g.distribution || {},
     m = g.market || {},
@@ -243,7 +270,7 @@ function draw() {
         af.pf != null && hf.pf != null && af.pa != null && hf.pa != null
           ? af.pf - af.pa - (hf.pf - hf.pa)
           : null;
-    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>Análisis estadístico</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${"Sin calibrar"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Sin señal disponible.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>${g.margin == null ? "Previa" : "Análisis prepartido"}</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${"Sin calibrar"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
   }
   if (tab === 1)
     content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
@@ -308,6 +335,7 @@ $("sources").onclick = () => {
   draw();
 };
 async function load() {
+  if ($("refresh").disabled) return;
   $("refresh").disabled = true;
   try {
     let r = await fetch("data.json", { cache: "no-store" });
@@ -344,14 +372,7 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) load();
 });
 setInterval(() => {
-  if (
-    !document.hidden &&
-    page === "dashboard" &&
-    sport === "NBA" &&
-    data.games[selected] &&
-    Date.parse(data.games[selected].tip) <= Date.now()
-  )
-    draw();
-}, 60000);
+  if (!document.hidden) load();
+}, 15 * 60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});

@@ -2,7 +2,7 @@
 
 [Aplicación](https://informe041.github.io/sport-intelligence/) · [Informe de la primera entrega](INFORME-v04.md) · [Actualizaciones](https://github.com/informe041/sport-intelligence/actions/workflows/update.yml)
 
-Análisis experimental NBA en español. La interfaz aprobada está en `site/`. Los prototipos de la raíz y el ZIP son históricos. No se usan para Pages. La tarjeta muestra primero al visitante. El margen es local menos visitante. El marcador se redondea a enteros y los cálculos conservan decimales. «Corte» es la última fecha de resultados de temporada regular importada. En Fuentes se muestran versión, publicación, hora de proceso y antigüedad.
+Análisis experimental NBA en español. La interfaz aprobada está en `site/`. Los prototipos de la raíz y el ZIP son históricos. No se usan para Pages. La tarjeta muestra primero al visitante. El margen es local menos visitante. El marcador se redondea a enteros y los cálculos conservan decimales. Partidos muestra las próximas siete jornadas disponibles en hora del Este de EE. UU. Los juegos desaparecen al inicio. La previa compara los datos disponibles y la proyección se calcula a menos de 36 horas si no quedan partidos anteriores pendientes. El corte de resultados figura en Fuentes. En Fuentes se muestran versión, publicación, hora de proceso y antigüedad.
 
 ## Reproducir con Python 3.12 y Node
 

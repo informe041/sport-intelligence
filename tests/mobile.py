@@ -1,5 +1,8 @@
 """Ejecutar desde la raíz con Playwright y Chromium instalado."""
+
+import json
 import re
+from datetime import datetime
 
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -48,6 +51,8 @@ def run():
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.route(re.compile("^https:"), lambda route: route.abort())
+        snapshot = json.loads(Path("site/data.json").read_text())
+        page.clock.set_fixed_time(datetime.fromisoformat(snapshot["updated"]))
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         page.evaluate("navigator.serviceWorker.ready.then(()=>true)")
         for width, height in [
@@ -81,6 +86,25 @@ def run():
                 page.locator(f'.sports [data-sport="{sport}"]').click()
                 verify(page)
             print(width, "OK")
+        # At tip-off all simultaneous starts must disappear, even after a reload.
+        games = snapshot["games"]
+        for instant in [games[0]["tip"], games[-1]["tip"]]:
+            t = datetime.fromisoformat(instant)
+            page.clock.set_fixed_time(t)
+            page.evaluate("draw()")
+            future = [g for g in games if datetime.fromisoformat(g["tip"]) > t]
+            for _ in range(2):
+                assert page.evaluate("data.games.map(g=>g.id)") == [
+                    g["id"] for g in future
+                ]
+                if future:
+                    assert page.input_value("#day") == future[0]["date"]
+                    assert page.input_value("#fixture") == "0"
+                else:
+                    assert not page.is_visible("#schedule")
+                    assert not page.is_visible(".hero")
+                page.evaluate("load()")
+        print("Rollover OK")
         assert not errors, errors
         browser.close()
     server.shutdown()

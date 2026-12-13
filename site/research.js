@@ -1,14 +1,4 @@
 "use strict";
-
-// Inputs are held in memory per fixture; no submission to a server.
-const scenarios = new Map();
-function memory(id) {
-  if (!scenarios.has(id)) scenarios.set(id, {});
-  return scenarios.get(id);
-}
-function inputField(key, title, value) {
-  return `<label>${esc(title)}<input type="text" inputmode="decimal" autocomplete="off" maxlength="8" data-input="${key}" value="${esc(value || "")}" placeholder="Sin introducir"></label>`;
-}
 function scenarioRates(hist, point) {
   let wins = 0,
     push = 0,
@@ -25,109 +15,91 @@ function freshMarkets(g) {
   if (g.margin == null) return m;
   for (const key of ["totals", "spreads", "h2h"]) {
     const q = g.market?.[key];
-    if (q && Date.now() - Date.parse(q.published) <= 2 * 3600000) m[key] = q;
+    if (
+      q &&
+      Date.parse(q.published) <= Date.now() &&
+      Date.now() - Date.parse(q.published) <= 2 * 3600000
+    )
+      m[key] = q;
   }
   m.total = m.totals?.point;
   m.home_spread = m.spreads?.point;
   return m;
 }
-function results(g, key) {
-  const total = key === "total",
-    v = memory(g.id);
-  const raw = v[key]?.trim(),
-    quote = freshMarkets(g)[total ? "totals" : "spreads"];
-  const line = raw ? Number(raw.replace(",", ".")) : quote?.point;
-  if (line == null) return "<p>Introduce una línea para simularla.</p>";
-  if (
-    (raw && !/^[+-]?\d+(?:[.,]\d+)?$/.test(raw)) ||
-    !Number.isFinite(line) ||
-    !Number.isInteger(2 * line) ||
-    (total && line <= 0)
-  )
-    return "<p>Usa puntos enteros o medios puntos.</p>";
-  const [a, push, b] = scenarioRates(
-    g.hist[total ? "total" : "margin"],
-    total ? line : -line,
-  );
-  const names = total ? ["Alta", "Baja"] : [code(g.home), code(g.away)];
-  const diff = total ? g.total - line : g.margin + line;
-  const odds = v[key + "Price"]?.trim();
-  const price = odds
-    ? Number(odds.replace(",", "."))
-    : raw
-      ? null
-      : quote?.prices[0];
-  let ev = "";
-  if (price != null)
-    ev =
-      Number.isFinite(price) && price > 1
-        ? `<p>Cuota ${esc(names[0])}: ${price} · Valor simulado por 100 unidades: ${signed(Number((100 * (a * (price - 1) - b)).toFixed(1)))}. El empate devuelve la unidad.</p>`
-        : "<p>La cuota decimal debe superar 1.</p>";
-  return `<p><b>${raw ? "Escenario manual sin verificar" : "Referencia observada"} · ${total ? line : signed(line)}</b> · Diferencia: ${signed(Number(diff.toFixed(1)))} pts</p><div class="tiles">${tile(names[0], pct((100 * a).toFixed(1)))}${tile(names[1], pct((100 * b).toFixed(1)))}</div><p>Empate con la línea: ${(100 * push).toFixed(1)}%.</p>${ev}`;
+function numberES(n) {
+  return n.toLocaleString("es-ES", { maximumFractionDigits: 1 });
+}
+function percentES(p) {
+  return numberES(100 * p) + " %";
+}
+function quoteSource(q) {
+  const time = new Date(q.published).toLocaleString("es-ES", {
+    timeZone: "America/New_York",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return `<small>The Odds API · ${esc(q.book)} · ${esc(time)} ET</small>`;
+}
+function totalPanel(g, q) {
+  const line = q?.point ?? g.total;
+  const [above, equal, below] = scenarioRates(g.hist.total, line);
+  const label = numberES(line);
+  return `<section class="panel"><h2>Más o menos de ${label} puntos</h2>
+  <p>${q ? "Línea de mercado para la suma de ambos equipos." : "La referencia es el total que proyecta Sport Intelligence. No hay una línea de mercado vigente."}</p>
+  <div class="tiles">${tile("Más de " + label, percentES(above), "Alta")}${tile("Menos de " + label, percentES(below), "Baja")}</div>
+  ${Number.isInteger(line) ? `<p>Exactamente ${label} puntos: ${percentES(equal)}.</p>` : ""}
+  ${q ? quoteSource(q) : ""}</section>`;
+}
+function marginPanel(g, q) {
+  if (!q) {
+    const favorite = g.margin > 0 ? g.home : g.away;
+    const threshold = Math.floor(Math.abs(g.margin)) + 1;
+    const [home, , away] = scenarioRates(
+      g.hist.margin,
+      Math.sign(g.margin) * (threshold - 0.5),
+    );
+    return `<section class="panel"><h2>¿Por cuánto podría ganar?</h2>
+      <p>En el ${percentES(g.margin > 0 ? home : away)} de las simulaciones, ${esc(favorite)} gana por ${threshold} puntos o más.</p>
+      <small>El hándicap suma o resta puntos a un equipo para comparar el resultado. Sin hándicap de mercado vigente.</small></section>`;
+  }
+  const [home, tie, away] = scenarioRates(g.hist.margin, -q.point);
+  const adjustment =
+    q.point === 0
+      ? "No se ajusta el marcador"
+      : `A ${g.home} se le ${q.point > 0 ? "suman" : "restan"} ${numberES(Math.abs(q.point))} puntos`;
+  return `<section class="panel"><h2>Hándicap de mercado</h2><p>${esc(adjustment)} solo para esta comparación. Así quedaría la ventaja después del ajuste.</p>
+    <div class="tiles">${tile(g.home, percentES(home), "Por delante")}${tile(g.away, percentES(away), "Por delante")}</div>
+    ${Number.isInteger(q.point) ? `<p>Empate tras el ajuste: ${percentES(tie)}.</p>` : ""}${quoteSource(q)}</section>`;
 }
 function marketsPanel(g) {
   if (!g.hist || g.margin == null)
-    return '<section class="panel"><h2>Líneas de referencia</h2><p>Sin proyección vigente. Se habilita el simulador cuando hay suficientes datos previos y faltan menos de 36 horas.</p></section>';
-  const v = memory(g.id),
-    m = freshMarkets(g);
-  const quotes = ["totals", "spreads", "h2h"]
-    .filter((k) => m[k])
-    .map((k) => {
-      const q = m[k],
-        name =
-          k === "totals"
-            ? "Alta"
-            : k === "spreads"
-              ? "Hándicap local"
-              : "Victoria local";
-      return `<p>${name} ${q.point == null ? "" : signed(q.point)} · ${esc(q.book)} · ${esc(q.published)}<br>Cuotas ${q.prices.join(" / ")} · Probabilidad sin margen del primer lado: ${pct(q.fair)} · ${q.books} fuentes.${q.first ? `<br>Primera observación en la misma casa: ${q.first.point ?? ""} · ${q.first.prices.join(" / ")} · ${esc(q.first.observed)}` : ""}</p>`;
-    })
-    .join("");
-  return (
-    `<section class="panel"><h2>Líneas de referencia</h2><div class="tiles">${tile("Total proyectado", g.total)}${tile("Margen local", signed(g.margin), g.home)}</div>${quotes || "<p>Sin línea automática vigente. Puedes introducir la que quieras contrastar.</p>"}<small>Simulación experimental · partido completo con prórroga. Los valores manuales solo se conservan en esta pestaña del navegador.</small></section>` +
-    ["total", "spread"]
-      .map(
-        (k) =>
-          `<section class="panel"><h2>${k === "total" ? "Alta y baja" : "Hándicap · " + esc(g.home)}</h2><div class="inputs">${inputField(k, k === "total" ? "Línea total" : "Hándicap local", v[k])}${inputField(k + "Price", k === "total" ? "Cuota alta (opcional)" : "Cuota local (opcional)", v[k + "Price"])}</div>${k === "spread" ? '<button class="sign" type="button" id="invert">Cambiar signo + / −</button>' : ""}<div aria-live="polite" id="${k}Result">${results(g, k)}</div></section>`,
-      )
-      .join("") +
-    '<section class="panel"><small>Se aplican pares históricos de errores al marcador previsto, redondeando a puntos enteros y excluyendo marcadores empatados. No hay ejecución de apuestas. Probabilidades sin calibrar.</small></section>'
-  );
-}
-function playerScenario(p, state) {
-  const group = p.split[state];
-  if (!group)
-    return "Disponibilidad sin confirmar. Elige un escenario para consultar el historial.";
-  const label = state === "played" ? "Con minutos" : "Sin jugar (DNP)";
-  if (!group.n)
-    return label + " · Sin muestra registrada. No se estima un ajuste.";
-  return (
-    label +
-    " · " +
-    group.n +
-    " partidos. Diferencial medio del equipo: " +
-    signed(group.margin) +
-    " puntos. No se modifica la proyección."
-  );
+    return `<section class="panel"><h2>Previa del encuentro</h2><p>${esc(g.summary)}</p><small>El análisis aparecerá automáticamente cuando haya una proyección vigente.</small></section>`;
+  const m = freshMarkets(g),
+    favorite = g.margin > 0 ? g.home : g.away;
+  const range = g.distribution.total_range80.map((n) => numberES(n));
+  return `<section class="panel"><h2>Proyección del partido</h2>
+    <div class="tiles">${tile("Puntos en total", numberES(g.total), "Ambos equipos")}${tile("Ventaja prevista", numberES(Math.abs(g.margin)) + " pts", favorite)}</div>
+    <p>${esc(favorite)} parte con ventaja. El 80 % central de las simulaciones suma entre ${range[0]} y ${range[1]} puntos.</p></section>
+    ${totalPanel(g, m.totals)}${marginPanel(g, m.spreads)}
+    ${m.h2h ? `<section class="panel"><h2>Referencia de victoria</h2><p>Probabilidad de mercado sin margen para ${esc(g.home)}: ${numberES(m.h2h.fair)} %.</p>${quoteSource(m.h2h)}</section>` : ""}
+    <section class="panel"><small>Estimaciones experimentales sin calibrar. El marcador se redondea a enteros. La ventaja y el total se calculan con decimales.</small></section>`;
 }
 function playersPanel(g) {
   return g.players
-    .map((p) => {
-      const key = "p" + p.nba_id,
-        state = memory(g.id)[key];
-      return `<section class="panel"><h2>${esc(p.name)}</h2><p>${p.minutes} min por aparición · ${p.starts} titularidades en la muestra de los últimos 10 partidos.</p><label>Escenario hipotético<select data-scenario="${p.nba_id}">${[
-        ["", "Sin confirmar"],
-        ["played", "Juega"],
-        ["dnp", "No juega"],
-      ]
-        .map(
-          ([k, l]) =>
-            `<option value="${k}" ${state === k ? "selected" : ""}>${l}</option>`,
-        )
-        .join(
-          "",
-        )}</select></label><p id="${key}" aria-live="polite">${playerScenario(p, state)}</p><small>Temporada regular · ${p.split.played.n} partidos con minutos y ${p.split.dnp.n} DNP explícitos. Sin atribuir causalidad ni inferir lesiones.</small></section>`;
-    })
+    .map(
+      (p) => `<section class="panel"><h2>${esc(p.name)}</h2>
+    <p>${numberES(p.minutes)} min por aparición · ${p.starts} titularidades en los últimos 10 partidos.</p>
+    <p>Diferencial medio del equipo en la temporada</p>
+    ${["played", "dnp"]
+      .map((k) => {
+        const r = p.split[k];
+        return `<p>${k === "played" ? "Con minutos" : "Sin jugar (DNP)"} · ${r.n ? signed(r.margin) + " puntos en " + r.n + " partidos" : "sin muestra registrada"}</p>`;
+      })
+      .join("")}
+    <small>Estos antecedentes no confirman su participación hoy ni el efecto de una ausencia.</small></section>`,
+    )
     .join("");
 }
 function evidence(g) {
@@ -148,36 +120,6 @@ function validationPanel(a) {
       "",
     )}<h2>Frecuencia de victoria del favorito</h2>${v.bins.map((b) => `<p>${b.low}–${b.low + 10}% · media estimada ${b.expected}%<br><progress aria-label="Aciertos" max="${b.n}" value="${b.wins}"></progress> ${b.wins}/${b.n} · ${((100 * b.wins) / b.n).toFixed(1)}%</p>`).join("")}<small>Muestras pequeñas. La simulación principal sigue sin calibrar. Los ajustes alternativos no cambian el marcador.</small></section>`;
 }
-document.addEventListener("input", (e) => {
-  const el = e.target,
-    g = data.games[selected];
-  if (!g) return;
-  if (el.dataset.input) {
-    const k = el.dataset.input;
-    memory(g.id)[k] = el.value;
-    const key = k.replace("Price", "");
-    $(key + "Result").innerHTML = results(g, key);
-  }
-  if (el.dataset.scenario) {
-    const id = el.dataset.scenario;
-    memory(g.id)["p" + id] = el.value;
-    $("p" + id).textContent = playerScenario(
-      g.players.find((p) => String(p.nba_id) === id),
-      el.value,
-    );
-  }
-});
-document.addEventListener("click", (e) => {
-  if (e.target.id === "invert") {
-    const field = document.querySelector('[data-input="spread"]');
-    field.value = field.value.startsWith("-")
-      ? field.value.slice(1)
-      : "-" + field.value.replace(/^\+/, "");
-    field.dispatchEvent(new Event("input", { bubbles: true }));
-    field.focus();
-  }
-});
-
 function marketAudit(a) {
   const lines = ["totals", "spreads"]
     .map((key) => {
@@ -189,7 +131,7 @@ function marketAudit(a) {
       return `<p>${key === "totals" ? "Alta / baja" : "Hándicap"} · ${scored.length ? scored.filter((r) => r.hit).length + "/" + scored.length + " aciertos" : "sin muestra"} · ${pushes} empates.</p>`;
     })
     .join("");
-  return `<section class="panel"><h2>Simulación de líneas</h2>${lines}<small>Primera referencia automática válida antes del partido. Se excluyen pruebas manuales y se separan empates.</small></section>`;
+  return `<section class="panel"><h2>Simulación de líneas</h2>${lines}<small>Primera referencia automática válida antes del partido. Los empates se cuentan aparte.</small></section>`;
 }
 
 function rotation(g) {

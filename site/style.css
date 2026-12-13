@@ -1154,7 +1154,3 @@ h2 em {
   transform: scaleX(-1);
   filter: hue-rotate(120deg);
 }
-.inputs {display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.inputs label,.panel label{font-size:12px;font-weight:650;min-width:0}
-.inputs input,.panel select,.sign{width:100%;max-width:100%;margin:5px 0;min-height:42px;border:1px solid var(--border);border-radius:10px;background:#f2f6ff;color:inherit;padding:6px;font-size:16px}
-.sign{font-size:12px;font-weight:700;color:var(--blue)}

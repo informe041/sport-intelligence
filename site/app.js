@@ -158,14 +158,14 @@ const nbaDay = new Intl.DateTimeFormat("sv-SE", {
 let rollover;
 function upcoming(now) {
   const current = data.games[selected]?.id;
-  data.games = data.games
-    .filter((g) => Date.parse(g.tip) > now)
-    .sort((a, b) => Date.parse(a.tip) - Date.parse(b.tip));
+  data.games.sort((a, b) => Date.parse(a.tip) - Date.parse(b.tip));
   const index = data.games.findIndex((g) => g.id === current);
   if (index < 0) tab = 0;
-  selected = Math.max(0, index);
+  const todayIndex = data.games.findIndex((g) => g.date === nbaDay.format(now));
+  const futureIndex = data.games.findIndex((g) => Date.parse(g.tip) > now);
+  selected = index >= 0 ? index : todayIndex >= 0 ? todayIndex : Math.max(0, futureIndex);
   clearTimeout(rollover);
-  const next = Date.parse(data.games[0]?.tip);
+  const next = Date.parse(data.games.find((g) => Date.parse(g.tip) > now)?.tip);
   if (Number.isFinite(next))
     rollover = setTimeout(draw, Math.min(next - now + 50, 2147483647));
 }
@@ -182,12 +182,12 @@ function draw() {
     : !data.origin
       ? "Cargando…"
       : !date
-        ? "Sin próximos"
+        ? "Sin partidos"
         : expired
           ? "Datos antiguos"
           : page !== "dashboard" || sport !== "NBA"
             ? "NBA · ET"
-            : `${date === today ? "Hoy" : "Próximos"} · ${count} ${count === 1 ? "juego" : "juegos"}`;
+            : `${date === today ? "Hoy" : date < today ? "Historial" : "Próximos"} · ${count} ${count === 1 ? "juego" : "juegos"}`;
   $("dashboard").hidden = page !== "dashboard";
   $("other").hidden = page === "dashboard";
   document.querySelectorAll("[data-page]").forEach((b) => {
@@ -229,17 +229,19 @@ function draw() {
   $("fixture").innerHTML = data.games
     .map((x, i) =>
       x.date === day
-        ? `<option value="${i}" ${selected === i ? "selected" : ""}>${esc(code(x.away))} · ${esc(code(x.home))}</option>`
+        ? `<option value="${i}" ${selected === i ? "selected" : ""}>${esc(code(x.away))} · ${esc(code(x.home))}${x.result?.status === "final" ? " ✓" : Date.parse(x.tip) <= now ? " ◷" : ""}</option>`
         : "",
     )
     .join("");
   let g = data.games[selected];
   if (!g) {
     $("game").innerHTML =
-      '<section class="panel empty">No hay partidos con horario futuro verificable.</section>';
+      '<section class="panel empty">No hay partidos disponibles en el registro.</section>';
     return;
   }
-  if (expired || stale)
+  const archived = Date.parse(g.tip) <= now;
+  if (archived) g = { ...g, snapshot_at: g.snapshot_at || data.updated };
+  if ((expired || stale) && !archived)
     g = {
       ...g,
       home_points: null,
@@ -282,7 +284,7 @@ function draw() {
   if (tab === 2) content += playersPanel(g) + rotation(g);
   if (tab === 3) content = marketsPanel(g);
   $("game").innerHTML =
-    hero +
+    hero + (archived ? resultPanel(g) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
     content;
 }
@@ -341,10 +343,12 @@ async function load() {
       !x.games.length
     )
       throw Error("invalid");
-    const first = x.games.findIndex((g) => Date.parse(g.tip) > Date.now());
+    const firstToday = x.games.findIndex((g) => g.date === nbaDay.format(Date.now()));
+    const firstFuture = x.games.findIndex((g) => Date.parse(g.tip) > Date.now());
+    const first = firstToday >= 0 ? firstToday : firstFuture;
     const previous = data.games[selected]?.id;
     const same = x.games.findIndex(
-      (g) => g.id === previous && Date.parse(g.tip) > Date.now(),
+      (g) => g.id === previous,
     );
     selected = same >= 0 ? same : Math.max(0, first);
     data = x;

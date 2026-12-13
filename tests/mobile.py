@@ -66,6 +66,22 @@ def run():
             for index in range(4):
                 page.locator(f'[data-tab="{index}"]').click()
                 verify(page)
+                if index == 1 and snapshot["games"][0].get("evidence"):
+                    assert "Confianza limitada" in page.inner_text("#game")
+                if index == 2 and page.locator("[data-scenario]").count():
+                    page.locator("[data-scenario]").first.select_option("dnp")
+                    assert "Sin jugar" in page.inner_text("#game")
+                if index == 3 and snapshot["games"][0].get("hist"):
+                    page.fill('[data-input="total"]', "220,5")
+                    page.fill('[data-input="totalPrice"]', "1,90")
+                    assert "Valor simulado" in page.inner_text("#totalResult")
+                    page.fill('[data-input="spread"]', "4")
+                    page.click("#invert")
+                    assert page.input_value('[data-input="spread"]') == "-4"
+                    assert "Empate" in page.inner_text("#spreadResult")
+                    page.fill('[data-input="total"]', "2.15")
+                    assert "medios puntos" in page.inner_text("#totalResult")
+                    verify(page)
                 if not index and width != 320:
                     page.evaluate(
                         "Promise.all([...document.images].map(im=>im.decode().catch(()=>{})))"

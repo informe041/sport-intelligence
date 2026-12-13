@@ -133,7 +133,7 @@ function performance(a) {
         )}<small>Simulación retrospectiva sin calibrar. Solo partidos con al menos 10 previos por equipo. Se omiten empates de pronóstico del acierto.</small></section>`;
     })
     .join("");
-  return `<section class="panel"><h2>Auditoría · primera versión prepartido</h2><div class="tiles">${tile("Evaluados", a.n || 0)}${tile("Ganador", pct(a.winner_accuracy))}${tile("MAE total", fmt(a.total_mae))}${tile("MAE margen", fmt(a.margin_mae))}${tile("Brier local", fmt(a.brier))}${tile("Residuos", fmt(a.residual_n))}</div>${(a.history || []).map((r) => `<p>${esc(r.tip.slice(0, 10))} · ${r.teams.map(code).map(esc).join(" – ")} · ${r.versions} versiones<br>Proyección ${r.projected.join(" – ")} · Final ${r.actual.join(" – ")}</p>`).join("")}<p>Sin ejecución de apuestas. Las pruebas históricas se muestran aparte.</p></section>${blocks}<section class="panel"><h2>NBA · por porcentaje de victorias</h2><small>Corte ${esc(data.through)} · sin desempates oficiales</small>${(data.standings || []).map((t, i) => `<p>${i + 1}. ${esc(t.name)} · ${t.wins}–${t.n - t.wins} · ${signed(t.diff)} pts</p>`).join("")}</section>`;
+  return `<section class="panel"><h2>Auditoría · primera versión prepartido</h2><div class="tiles">${tile("Evaluados", a.n || 0)}${tile("Ganador", pct(a.winner_accuracy))}${tile("MAE total", fmt(a.total_mae))}${tile("MAE margen", fmt(a.margin_mae))}${tile("Brier local", fmt(a.brier))}${tile("Residuos", fmt(a.residual_n))}</div>${(a.history || []).map((r) => `<p>${esc(r.tip.slice(0, 10))} · ${r.teams.map(code).map(esc).join(" – ")} · ${r.versions} versiones<br>Proyección ${r.projected.join(" – ")} · Final ${r.actual.join(" – ")}</p>`).join("")}<p>Sin ejecución de apuestas. Las pruebas históricas se muestran aparte.</p></section>${marketAudit(a)}${validationPanel(a)}${blocks}<section class="panel"><h2>NBA · por porcentaje de victorias</h2><small>Corte ${esc(data.through)} · sin desempates oficiales</small>${(data.standings || []).map((t, i) => `<p>${i + 1}. ${esc(t.name)} · ${t.wins}–${t.n - t.wins} · ${signed(t.diff)} pts</p>`).join("")}</section>`;
 }
 function details(g) {
   const m = g.other_margins;
@@ -251,7 +251,7 @@ function draw() {
       summary: "Copia sin actualizar. Sin señal.",
     };
   let d = g.distribution || {},
-    m = g.market || {},
+    m = freshMarkets(g),
     a = d.away_win,
     h = d.home_win,
     lead =
@@ -270,25 +270,17 @@ function draw() {
         af.pf != null && hf.pf != null && af.pa != null && hf.pa != null
           ? af.pf - af.pa - (hf.pf - hf.pa)
           : null;
-    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>${g.margin == null ? "Previa" : "Análisis prepartido"}</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${"Sin calibrar"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>${g.margin == null ? "Previa" : "Análisis prepartido"}</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${g.margin != null && g.evidence ? g.evidence.agree + "/" + g.evidence.models + " coinciden" : "Sin calibrar"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
   }
   if (tab === 1)
     content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
-  if (tab === 1) content += details(g);
+  if (tab === 1) content += evidence(g) + details(g);
   if (tab === 1 && g.home_points != null)
     content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
   if (tab === 2)
     content = `<section class="panel"><h2>Jugadores y disponibilidad</h2>${people(g)}<p class="warning">${data.demo ? "Perfiles ilustrativos; no indican disponibilidad real." : "Promedios de apariciones con minutos registrados en los últimos 10 partidos. Mínimo 5. No se confirma la disponibilidad ni el quinteto."}</p></section>`;
-  if (tab === 2)
-    content += g.players
-      .map((p) => {
-        const a = p.split.played,
-          b = p.split.dnp;
-        return `<section class="panel"><h2>${esc(p.name)} · diferencial del equipo</h2><p>Con minutos: ${signed(a.margin)} pts (${a.n} PJ). Sin jugar, DNP registrado: ${signed(b.margin)} (${b.n} PJ).</p><small>Últimos 10 del equipo. Se excluyen registros sin minutos verificables ni DNP. Comparación descriptiva sin ajuste por rival. No estima el efecto causal de una baja.</small></section>`;
-      })
-      .join("");
-  if (tab === 3)
-    content = `<section class="panel"><h2>Líneas de referencia</h2><div class="tiles">${tile("Alta", pct(d.over), "Sobre línea")}${tile("Baja", pct(d.under), "Bajo línea")}${tile("Hándicap local", signed(m.home_spread))}${tile("Margen local", signed(g.margin), "Proyectado")}</div><p>Sin línea de mercado verificada. No hay simulación de alta, baja o hándicap. ${data.demo ? "Datos ficticios." : "Probabilidades experimentales, no calibradas."}</p></section>`;
+  if (tab === 2) content += playersPanel(g) + rotation(g);
+  if (tab === 3) content = marketsPanel(g);
   $("game").innerHTML =
     hero +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
@@ -369,10 +361,12 @@ $("refresh").onclick = load;
 draw();
 load();
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) load();
+  if (!document.hidden && !document.activeElement.matches("input,select"))
+    load();
 });
 setInterval(() => {
-  if (!document.hidden) load();
+  if (!document.hidden && !document.activeElement.matches("input,select"))
+    load();
 }, 15 * 60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});

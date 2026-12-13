@@ -5,16 +5,17 @@ from statistics import mean
 
 from .feed import ROOT, UTC, read, store
 from .history import simulate
+from . import market, validation
 from .replay import efficiency, run
 from .season import CACHE, REPORT, require
 from pathlib import Path
 
 PUBLIC = Path("site/data.json")
 LEDGER = Path("state/ledger.json")
-MODEL = "ridge-24-25-v04"
+MODEL = "ridge-24-25-v05"
 
 
-def leaders(events, team):
+def leaders(events, team, season_games):
     """Only compare recorded DNPs and recorded appearances. Missing minutes stay unknown."""
     by_player = {}
     for g in events:
@@ -29,7 +30,7 @@ def leaders(events, team):
     pid = max(pool, key=lambda k: mean(p["pts"] for p in by_player[k]))
     lines = by_player[pid]
     splits = {"played": [], "dnp": []}
-    for g in events:
+    for g in season_games:
         side = "home" if team == g["home"] else "away"
         p = g["players"][side].get(pid)
         if not p:
@@ -45,6 +46,9 @@ def leaders(events, team):
     }
     return dict(
         split=comparison,
+        minutes=round(mean(p["minutes"] for p in lines), 1),
+        starts=sum(bool(p["position"]) for p in lines),
+        team=team,
         nba_id=pid,
         name=lines[-1]["name"],
         description=f"{mean(p['pts'] for p in lines):.1f} PTS · {mean(p['ast'] for p in lines):.1f} AST",
@@ -118,7 +122,25 @@ def card(gid, g, season, model, now):
         card[side + "_record"] = (
             f"{info['season']['wins']} - {info['season']['n'] - info['season']['wins']}"
         )
-        p = leaders(past[-10:], team)
+        latest = past[-1]
+        last_side = "home" if latest["home"] == team else "away"
+        roster = latest["players"][last_side]
+        card[side + "_rotation"] = dict(
+            date=latest["date"],
+            players=[
+                dict(
+                    name=r["name"],
+                    pos=r["position"],
+                    minutes=round(r["minutes"], 1) if r["minutes"] else None,
+                )
+                for r in sorted(
+                    roster.values(),
+                    key=lambda r: (not r["position"], -(r["minutes"] or 0)),
+                )
+                if r["position"] or r["minutes"]
+            ],
+        )
+        p = leaders(past[-10:], team, past)
         if p:
             card["players"].append(
                 dict(p, description=card[side].split()[-1] + " · " + p["description"])
@@ -226,6 +248,9 @@ def freeze(ledger, cards, now, source):
                 "away_form",
             )
         }
+        for key in ("market", "challengers", "evidence"):
+            if key in c:
+                row[key] = c[key]
         row.update(
             model=MODEL, version=source["version"], published=source["published"]
         )
@@ -258,6 +283,8 @@ def audit(ledger, calendar):
                 teams=[p["away"], p["home"]],
                 projected=[p["away_points"], p["home_points"]],
                 actual=[g["a"], g["h"]],
+                markets=market.outcomes(versions, g),
+                agreement=p.get("evidence", {}).get("agree"),
                 hit=m * p["margin"] > 0,
                 total=abs(g["h"] + g["a"] - p["total"]),
                 margin=abs(m - p["margin"]),
@@ -290,6 +317,68 @@ def export(season, model, ledger, now):
     days = sorted(set(g["date"] for _, g in upcoming))[:7]
     cards = [card(i, g, season, model, now) for i, g in upcoming if g["date"] in days]
     require(cards, "Sin próximos partidos")
+    config = read(validation.PARAMS)
+    events, market_status = (
+        market.request(now)
+        if any("margin" in c for c in cards)
+        else ([], "Sin proyecciones disponibles.")
+    )
+    for c in cards:
+        c["load"] = {}
+        for side in ("home", "away"):
+            key = calendar[c["id"]][side]
+            before = datetime.fromisoformat(c["tip"]).date()
+            dates = [
+                datetime.fromisoformat(x["date"]).date()
+                for x in calendar.values()
+                if key in (x["home"], x["away"])
+            ]
+            if key in season.get("extra", {}):
+                dates.append(datetime.fromisoformat(season["extra"][key]).date())
+            c["load"][side] = sum(0 <= (before - d).days < 4 for d in dates)
+        if "margin" not in c:
+            continue
+        c["hist"] = market.histogram(c, model["errors"])
+        other = c["other_margins"]
+        rest = [c[k + "_form"]["league_rest"] for k in ("home", "away")]
+        c["challengers"] = {
+            k: round(v * 100, 1)
+            for k, v in validation.compare(
+                config, c["margin"], other["elo_difference"], rest
+            ).items()
+        }
+        votes = [x for x in other.values() if x]
+        c["evidence"] = dict(
+            agree=1 + sum(x * c["margin"] > 0 for x in votes),
+            models=len(votes) + 1,
+            availability="unverified",
+            status="limited",
+        )
+        quote = market.reference(c, events, now)
+        if quote:
+            for kind in ("totals", "spreads", "h2h"):
+                if kind not in quote:
+                    continue
+                q = quote[kind]
+                for entry in ledger.get(c["id"], []):
+                    earlier = entry["prediction"]
+                    prior = earlier.get("market", {}).get(kind)
+                    if (
+                        earlier["tip"] == c["tip"]
+                        and prior
+                        and prior["book"] == q["book"]
+                    ):
+                        q["first"] = dict(
+                            point=prior["point"],
+                            prices=prior["prices"],
+                            observed=prior["observed"],
+                        )
+                        break
+            c["market"] = quote
+    if events:
+        now = max(now, datetime.now(UTC))
+        cards = [c for c in cards if datetime.fromisoformat(c["tip"]) > now]
+        require(cards, "Sin encuentros antes del inicio")
     freeze(ledger, cards, now, source)
     pending = sum(
         g["status"] != "final" and datetime.fromisoformat(g["tip"]) <= now
@@ -297,6 +386,7 @@ def export(season, model, ledger, now):
     )
     info = audit(ledger, calendar)
     info.update(
+        validation=validation.monitor(season, model, config),
         residual_n=len(model["errors"]),
         backtest=model["scores"],
         current=model["current"],
@@ -322,7 +412,7 @@ def export(season, model, ledger, now):
             "Actualización": f"Fuente: {source['published']}. Corte de liga: {season['through']}. {season['finals']} finales y {pending} inicios previos sin resultado en esta versión.",
             "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
             "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
-            "Mercado": "Sin línea autorizada. No se calculan altas, bajas ni hándicap.",
+            "Mercado": market_status,
         },
     )
 

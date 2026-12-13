@@ -1,0 +1,192 @@
+"""Optional reference prices; never expose provider URLs with credentials."""
+
+from collections import Counter
+from datetime import datetime, timedelta
+from math import isfinite
+from pathlib import Path
+import json, os
+from urllib.parse import urlencode
+from urllib.request import build_opener, HTTPRedirectHandler
+from .feed import read, store
+
+QUOTA = Path("state/odds-usage.json")
+ENDPOINT = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds/"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def fetch(key):
+    params = urlencode(
+        dict(
+            apiKey=key, regions="us", markets="totals,spreads,h2h", oddsFormat="decimal"
+        )
+    )
+    with build_opener(NoRedirect()).open(
+        ENDPOINT + "?" + params, timeout=18
+    ) as response:
+        return json.load(response), int(response.headers["x-requests-remaining"])
+
+
+def request(now, path=QUOTA, get=fetch):
+    key = os.getenv("ODDS_API_KEY")
+    if not key:
+        return [], "Sin clave de The Odds API. Simulador local disponible."
+    month = now.strftime("%Y-%m")
+    state = read(path, {})
+    if state.get("month") != month:
+        state = dict(month=month, spent=0, remaining=500)
+    if state.get("day") != str(now.date()):
+        state.update(day=str(now.date()), calls=0)
+    if state["calls"] >= 3 or state["spent"] + 3 > 279 or state["remaining"] < 3:
+        return [], "Límite de consultas. Sin precios nuevos."
+    state["calls"] += 1
+    state["spent"] += 3
+    state["remaining"] -= 3
+    store(path, state)
+    try:
+        events, left = get(key)
+        if not isinstance(events, list):
+            raise ValueError()
+        state["remaining"] = min(left, state["remaining"])
+        store(path, state)
+        return events, "The Odds API · US · partido completo · cuotas decimales."
+    except Exception as exc:
+        # HTTP exception strings may contain the secret query parameter.
+        return (
+            [],
+            f"The Odds API · error {getattr(exc, 'code', 'de conexión o formato')}. Sin líneas nuevas.",
+        )
+
+
+def histogram(card, errors):
+    """Paired out-of-sample errors. Exclude rounded ties for final-score markets."""
+    totals, spreads = Counter(), Counter()
+    for x, y in errors:
+        h, a = round(card["home_points"] + x), round(card["away_points"] + y)
+        if h != a and min(h, a) > 0:
+            totals[h + a] += 1
+            spreads[h - a] += 1
+    return dict(total=sorted(totals.items()), margin=sorted(spreads.items()))
+
+
+def settle(hist, point):
+    n = sum(count for _, count in hist)
+    return [
+        round(100 * sum(c for v, c in hist if (v > point) - (v < point) == sign) / n, 2)
+        for sign in (1, 0, -1)
+    ]
+
+
+def reference(card, events, now):
+    def norm(team):
+        return team.replace("Los Angeles Clippers", "LA Clippers").casefold()
+
+    quotes = []
+    for event in events:
+        try:
+            if event["sport_key"] != "basketball_nba":
+                continue
+            tip = datetime.fromisoformat(event["commence_time"])
+            if tip <= now or abs(tip - datetime.fromisoformat(card["tip"])) > timedelta(
+                minutes=15
+            ):
+                continue
+            h, a = event["home_team"], event["away_team"]
+            if (norm(h), norm(a)) != (norm(card["home"]), norm(card["away"])):
+                continue
+            for book in event["bookmakers"]:
+                markets = {m["key"]: m for m in book["markets"]}
+                for kind in ("totals", "spreads", "h2h"):
+                    if kind not in markets:
+                        continue
+                    market = markets[kind]
+                    stamp = datetime.fromisoformat(
+                        market.get("last_update") or book.get("last_update")
+                    )
+                    if not timedelta(0) <= now - stamp <= timedelta(hours=2):
+                        continue
+                    pair = {o["name"]: o for o in market["outcomes"]}
+                    names = ("Over", "Under") if kind == "totals" else (h, a)
+                    if set(pair) != set(names):
+                        continue
+                    first, second = [pair[k] for k in names]
+                    prices = [float(o["price"]) for o in (first, second)]
+                    if not all(isfinite(p) and p > 1 for p in prices):
+                        continue
+                    point = None
+                    if kind != "h2h":
+                        point = float(first["point"])
+                        if not isfinite(point) or not (point * 2).is_integer():
+                            continue
+                        if kind == "totals" and point <= 0:
+                            continue
+                        if float(second["point"]) != (
+                            point if kind == "totals" else -point
+                        ):
+                            continue
+                    quotes.append(
+                        dict(
+                            kind=kind,
+                            book=book["title"],
+                            point=point,
+                            prices=prices,
+                            published=stamp.isoformat(),
+                            observed=now.isoformat(),
+                            fair=round(100 * prices[1] / sum(prices), 2),
+                        )
+                    )
+        except (KeyError, ValueError, AttributeError, TypeError):
+            continue
+    result = {}
+    for kind in ("totals", "spreads", "h2h"):
+        options = sorted(
+            [q for q in quotes if q["kind"] == kind],
+            key=lambda q: (q["point"] or 0, q["book"]),
+        )
+        if not options:
+            continue
+        # Pick an actual quoted line, never interpolate prices between books.
+        choice = options[(len(options) - 1) // 2]
+        choice["books"] = len(options)
+        if kind != "h2h":
+            total = kind == "totals"
+            result["total" if total else "home_spread"] = choice["point"]
+            choice["simulation"] = settle(
+                card["hist"]["total" if total else "margin"],
+                choice["point"] if total else -choice["point"],
+            )
+        result[kind] = choice
+    return result
+
+
+def outcomes(versions, game):
+    results = {}
+    for kind in ("totals", "spreads"):
+        for row in versions:
+            p = row["prediction"]
+            q = p.get("market", {}).get(kind)
+            if (
+                not q
+                or p["tip"] != game["tip"]
+                or datetime.fromisoformat(row["observed"])
+                >= datetime.fromisoformat(game["tip"])
+            ):
+                continue
+            diff = (
+                game["h"] + game["a"] - q["point"]
+                if kind == "totals"
+                else game["h"] - game["a"] + q["point"]
+            )
+            first, push, second = q["simulation"]
+            results[kind] = dict(
+                point=q["point"],
+                actual="push" if diff == 0 else "first" if diff > 0 else "second",
+                hit=None
+                if diff == 0 or first == second
+                else diff * (first - second) > 0,
+            )
+            break
+    return results

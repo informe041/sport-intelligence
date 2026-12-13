@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - run: node --check site/app.js && node --check site/sw.js
+      - run: node --check site/research.js && node --check site/app.js && node --check site/sw.js
       - uses: actions/cache/restore@v4
         if: github.event_name != 'push'
         with:
@@ -35,7 +35,12 @@ jobs:
       - name: Consultar la versión gratuita y validar la temporada
         id: ingest
         if: github.event_name != 'push'
-        run: python -m intelligence.season && python -m intelligence.publish
+        run: python -m intelligence.season
+      - name: Calcular proyecciones y referencias opcionales
+        if: github.event_name != 'push'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m intelligence.publish
       - uses: actions/cache/save@v4
         if: always() && steps.ingest.outcome != 'skipped' && hashFiles('.intelligence/cache/kaggle.json') != ''
         with:
@@ -47,7 +52,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -- site/data.json state/ledger.json
+          git add -- site/data.json state/ledger.json state/odds-usage.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar corte NBA e historial prepartido"
             git push origin HEAD:main

@@ -158,7 +158,16 @@ class PublicData(unittest.TestCase):
             self.assertLess(
                 datetime.fromisoformat(d["updated"]), datetime.fromisoformat(g["tip"])
             )
-            self.assertNotIn("market", g)
+            if "market" in g:
+                self.assertIn("distribution", g)
+                for kind in ("totals", "spreads", "h2h"):
+                    q = g["market"].get(kind)
+                    if q:
+                        self.assertLess(
+                            datetime.fromisoformat(q["observed"]),
+                            datetime.fromisoformat(g["tip"]),
+                        )
+                        self.assertEqual(len(q["prices"]), 2)
             self.assertGreater(g["home_advanced"]["defense"], 0)
             if "margin" not in g:
                 self.assertNotIn("distribution", g)

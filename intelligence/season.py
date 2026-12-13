@@ -351,6 +351,10 @@ def sync():
     old = read(REPORT)
     now = datetime.now(UTC)
     cached = old and now - datetime.fromisoformat(old["generated"]) < timedelta(hours=4)
+    usage = read(CACHE / "kaggle.json", {})
+    if old and usage.get("day") == str(now.date()) and usage.get("count", 0) >= 12:
+        print("Límite diario. Se conserva la última versión de Kaggle.")
+        cached = True
     try:
         if not cached:
             with request(META) as response:

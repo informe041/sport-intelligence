@@ -1,6 +1,9 @@
 """Ejecutar desde la raíz con Playwright y Chromium instalado."""
+import re
+
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from shutil import which
 from threading import Thread
 
@@ -34,38 +37,54 @@ def verify(page):
 
 
 def run():
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory='site'))
+    Path(".intelligence").mkdir(exist_ok=True)
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory="site")
+    )
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=which('chromium'))
+        browser = pw.chromium.launch(executable_path=which("chromium"))
         page = browser.new_page(is_mobile=True, has_touch=True)
         errors = []
-        page.on('pageerror', lambda error: errors.append(str(error)))
-        page.route('https://**', lambda route: route.abort())
-        page.goto(f'http://127.0.0.1:{server.server_port}/')
-        page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
-        for width, height in [(375,812), (390,844), (393,852), (430,932), (320,640)]:
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.route(re.compile("^https:"), lambda route: route.abort())
+        page.goto(f"http://127.0.0.1:{server.server_port}/")
+        page.evaluate("navigator.serviceWorker.ready.then(()=>true)")
+        for width, height in [
+            (375, 812),
+            (390, 844),
+            (393, 852),
+            (430, 932),
+            (320, 640),
+        ]:
             page.set_viewport_size(dict(width=width, height=height))
             for index in range(4):
                 page.locator(f'[data-tab="{index}"]').click()
                 verify(page)
                 if not index and width != 320:
-                    page.screenshot(path=f'design/capturas/{width}.png', full_page=True)
-            page.select_option('#fixture', '1')
-            assert 'Celtics' in page.inner_text('.matchup')
-            verify(page)
-            page.select_option('#day', index=1)
-            assert 'Knicks' in page.inner_text('.matchup')
-            verify(page)
-            page.select_option('#day', index=0)
-            for sport in ('Fútbol', 'NFL', 'MLB', 'NBA'):
+                    page.evaluate(
+                        "Promise.all([...document.images].map(im=>im.decode().catch(()=>{})))"
+                    )
+                    page.screenshot(path=f".intelligence/{width}.png", full_page=True)
+            for day in range(page.locator("#day option").count()):
+                page.select_option("#day", index=day)
+                for index in range(page.locator("#fixture option").count()):
+                    page.select_option("#fixture", index=index)
+                    verify(page)
+                    assert "DEMO" not in page.inner_text("#status")
+                    assert "—" not in page.inner_text(".compare")
+            page.select_option("#day", index=0)
+            for view in ("audit", "sources", "dashboard"):
+                page.locator(f'[data-page="{view}"]').click()
+                verify(page)
+            for sport in ("Fútbol", "NFL", "MLB", "NBA"):
                 page.locator(f'.sports [data-sport="{sport}"]').click()
                 verify(page)
-            print(width, 'OK')
+            print(width, "OK")
         assert not errors, errors
         browser.close()
     server.shutdown()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     run()

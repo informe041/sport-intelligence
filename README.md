@@ -10,7 +10,9 @@ Desde la carpeta raíz, con Python 3.12 o superior, ejecuta `python -m http.serv
 
 Desde la raíz ejecuta `python -m unittest discover -s tests -v`, `node --check site/app.js` y `node --check site/sw.js`. Para simular la ruta de Pages, sirve la raíz local y abre /site/. El directorio publicable es únicamente `site/`. Los HTML de la raíz son prototipos independientes.
 
-En Chromium se comprobó la carga del service worker y las cuatro pestañas sin desbordamiento horizontal en 320, 360, 375, 390, 414 y 430 px con imágenes externas bloqueadas. La interfaz importada conserva el SVG recreado y los estilos del ZIP. Difiere de la captura aprobada en la cabecera, el selector de encuentros, el fondo de la tarjeta y la navegación inferior. Revisar visualmente antes de publicar. Las imágenes externas dependen de terceros y sus condiciones de uso.
+Ejecuta `python tests/mobile.py` con Playwright para Python y Chromium instalados. Prueba anchos de 320, 375, 390, 393 y 430 px, las cuatro pestañas, los deportes, los cambios de jornada y los partidos. Se verifican los límites de los elementos, el solapamiento de controles y la carga del service worker. Las capturas en `design/capturas/` se generan con imágenes externas bloqueadas.
+
+La referencia es [el diseño aprobado](design/diseno-aprobado.png). La interfaz usa regiones de una copia local idéntica en `site/assets/approved.png` para la marca, iconos, escudos de GSW y CLE y retratos de Curry y Mitchell. No cambiar el tamaño del archivo sin revisar las coordenadas CSS. El resto de escudos depende del proveedor externo. La iluminación se recrea con CSS. Se añaden fecha, partido, etiqueta de demo y navegación. Las fechas de la demo son fijas y ficticias. Faltan la validación en Safari de iPhone y la verificación de derechos de los recursos de terceros.
 
 ## 3. Publicación manual gratuita
 

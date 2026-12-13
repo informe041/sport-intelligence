@@ -422,7 +422,9 @@ def retain_journey(data, old, ledger, calendar, now):
     """Keep published pregame snapshots unchanged after tipoff; attach verified finals separately."""
     cutoff = (now.date() - timedelta(days=30)).isoformat()
     archived = {}
-    for saved in (old or {}).get("games", []):
+    seed = read(Path("state/archive-seed-2026-12-13.json"), {})
+    # The dated rescue file already includes a verified pre-tip snapshot timestamp.
+    for saved in seed.get("games", []) + (old or {}).get("games", []):
         if saved["date"] < cutoff or datetime.fromisoformat(saved["tip"]) > now:
             continue
         observed = saved.get("snapshot_at") or (old or {}).get("updated")

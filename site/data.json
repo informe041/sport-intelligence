@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-13T13:26:02.771726+00:00",
+  "updated": "2026-12-13T13:28:25.871496+00:00",
   "through": "2026-12-12",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -13,25 +13,25 @@
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/LeagueSchedule26_27.csv?datasetVersionNumber=575",
         "sha256": "7193ffcb26b38ac8afa4ed4dba2aa718a875ce289dda4b977131045e302ace4c",
         "size": 174570,
-        "observed": "2026-12-13T13:20:47.471662+00:00"
+        "observed": "2026-12-13T13:10:41.957071+00:00"
       },
       "Games": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/Games.csv?datasetVersionNumber=575",
         "sha256": "c4c54b44c47693e044b9a0e7d09656e321e8e8089e419b962ead1f6b23d1bfb8",
         "size": 11314087,
-        "observed": "2026-12-13T13:20:53.065124+00:00"
+        "observed": "2026-12-13T13:10:47.052011+00:00"
       },
       "TeamStatistics": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/TeamStatistics.csv?datasetVersionNumber=575",
         "sha256": "0262d8307029f782fb3ba8ef954f9e296ab584713679a4ea371e6ea40bc2326f",
         "size": 36245390,
-        "observed": "2026-12-13T13:20:58.867411+00:00"
+        "observed": "2026-12-13T13:10:52.165138+00:00"
       },
       "PlayerStatistics": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/PlayerStatistics.csv?datasetVersionNumber=575",
         "sha256": "064970cbbc895cfb91d3a4963dd3fee649b988028ce96b1f9738e1bdb076d895",
         "size": 392504852,
-        "observed": "2026-12-13T13:21:17.636415+00:00"
+        "observed": "2026-12-13T13:10:58.638073+00:00"
       }
     },
     "license": "CC0: Public Domain"

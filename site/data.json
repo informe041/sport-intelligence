@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-13T07:25:59.336243+00:00",
+  "updated": "2026-12-13T13:09:23.142123+00:00",
   "through": "2026-12-10",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -13,25 +13,25 @@
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/LeagueSchedule26_27.csv?datasetVersionNumber=574",
         "sha256": "7193ffcb26b38ac8afa4ed4dba2aa718a875ce289dda4b977131045e302ace4c",
         "size": 174570,
-        "observed": "2026-12-13T07:25:24.530094+00:00"
+        "observed": "2026-12-13T07:14:43.034588+00:00"
       },
       "Games": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/Games.csv?datasetVersionNumber=574",
         "sha256": "38fb76a4fc4131c3e412f4fe37288c9e245c104b67655f587c5e777cafe6974d",
         "size": 11312224,
-        "observed": "2026-12-13T07:25:29.801499+00:00"
+        "observed": "2026-12-13T07:14:48.559517+00:00"
       },
       "TeamStatistics": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/TeamStatistics.csv?datasetVersionNumber=574",
         "sha256": "49a409d6818db8b249cb93aae2fddb2feaa6a54b96521cf3053d80c3651612f4",
         "size": 36241329,
-        "observed": "2026-12-13T07:25:35.273952+00:00"
+        "observed": "2026-12-13T07:14:54.846004+00:00"
       },
       "PlayerStatistics": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/PlayerStatistics.csv?datasetVersionNumber=574",
         "sha256": "3ce73a8f89fed09617c7883fb0584a900b8a9cbedc5a122c8544d35519c89868",
         "size": 392459242,
-        "observed": "2026-12-13T07:25:47.065405+00:00"
+        "observed": "2026-12-13T07:15:07.841274+00:00"
       }
     },
     "license": "CC0: Public Domain"
@@ -249,7 +249,7 @@
         "efficiency": -4.3,
         "elo_difference": -102.0
       },
-      "summary": "Barclays Center · Últimos 10: Celtics 5-5, Nets 5-5. Descanso previsto: 1 y 2 días. Sin ajuste por lesiones. Probabilidades sin calibrar."
+      "summary": "Barclays Center · Últimos 10: Celtics 5-5, Nets 5-5. Descanso previsto: 1 y 2 días. Nets · +5.1 puntos en ataque por 100 posesiones. Celtics · 13.8 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar."
     },
     {
       "id": "22600350",
@@ -462,7 +462,7 @@
         "efficiency": -1.9,
         "elo_difference": 6.0
       },
-      "summary": "Paycom Center · Últimos 10: Raptors 5-5, Thunder 3-7. Descanso previsto: 2 y 2 días. Discrepan: Elo. Probabilidades sin calibrar."
+      "summary": "Paycom Center · Últimos 10: Raptors 5-5, Thunder 3-7. Descanso previsto: 2 y 2 días. Raptors · +2.8 puntos en ataque por 100 posesiones. Raptors · 1.0 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar."
     },
     {
       "id": "22600351",
@@ -675,7 +675,7 @@
         "efficiency": -2.5,
         "elo_difference": -86.4
       },
-      "summary": "Gainbridge Fieldhouse · Últimos 10: Pistons 6-4, Pacers 4-6. Descanso previsto: 2 y 2 días. Sin ajuste por lesiones. Probabilidades sin calibrar."
+      "summary": "Gainbridge Fieldhouse · Últimos 10: Pistons 6-4, Pacers 4-6. Descanso previsto: 2 y 2 días. Pacers · +2.3 puntos en ataque por 100 posesiones. Pistons · 7.4 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar."
     },
     {
       "id": "22600352",
@@ -888,7 +888,7 @@
         "efficiency": -3.8,
         "elo_difference": -133.1
       },
-      "summary": "United Center · Últimos 10: Rockets 8-2, Bulls 6-4. Descanso previsto: 2 y 2 días. Sin ajuste por lesiones. Probabilidades sin calibrar."
+      "summary": "United Center · Últimos 10: Rockets 8-2, Bulls 6-4. Descanso previsto: 2 y 2 días. Rockets · +6.6 puntos en ataque por 100 posesiones. Rockets · 1.1 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar."
     },
     {
       "id": "22600353",
@@ -1101,7 +1101,7 @@
         "efficiency": 8.0,
         "elo_difference": 199.6
       },
-      "summary": "Frost Bank Center · Últimos 10: Clippers 1-9, Spurs 8-2. Descanso previsto: 2 y 1 días. Sin ajuste por lesiones. Probabilidades sin calibrar."
+      "summary": "Frost Bank Center · Últimos 10: Clippers 1-9, Spurs 8-2. Descanso previsto: 2 y 1 días. Spurs · +10.5 puntos en ataque por 100 posesiones. Spurs · 5.7 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar."
     },
     {
       "id": "22600354",
@@ -1314,7 +1314,7 @@
         "efficiency": -2.9,
         "elo_difference": -31.1
       },
-      "summary": "Golden 1 Center · Últimos 10: Pelicans 2-8, Kings 2-8. Descanso previsto: 2 y 2 días. Sin ajuste por lesiones. Probabilidades sin calibrar."
+      "summary": "Golden 1 Center · Últimos 10: Pelicans 2-8, Kings 2-8. Descanso previsto: 2 y 2 días. Pelicans · +3.8 puntos en ataque por 100 posesiones. Pelicans · 2.0 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar."
     },
     {
       "id": "22600355",
@@ -1503,7 +1503,7 @@
         "three": 37.5
       },
       "away_record": "10 - 13",
-      "summary": "Spectrum Center · Últimos 10: Raptors 5-5, Hornets 1-9. Descanso previsto: 0 y 1 días. Sin señal: faltan partidos previos."
+      "summary": "Spectrum Center · Últimos 10: Raptors 5-5, Hornets 1-9. Descanso previsto: 0 y 1 días. Raptors · +5.6 puntos en ataque por 100 posesiones. Raptors · 1.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600356",
@@ -1692,7 +1692,7 @@
         "three": 37.38
       },
       "away_record": "8 - 15",
-      "summary": "Little Caesars Arena · Últimos 10: Nets 5-5, Pistons 6-4. Descanso previsto: 0 y 0 días. Sin señal: faltan partidos previos."
+      "summary": "Little Caesars Arena · Últimos 10: Nets 5-5, Pistons 6-4. Descanso previsto: 0 y 0 días. Nets · +2.9 puntos en ataque por 100 posesiones. Pistons · 12.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600357",
@@ -1881,7 +1881,7 @@
         "three": 31.99
       },
       "away_record": "18 - 7",
-      "summary": "Kia Center · Últimos 10: 76ers 6-4, Magic 6-4. Descanso previsto: 1 y 1 días. Sin señal: faltan partidos previos."
+      "summary": "Kia Center · Últimos 10: 76ers 6-4, Magic 6-4. Descanso previsto: 1 y 1 días. Magic · +0.7 puntos en ataque por 100 posesiones. Magic · 3.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600358",
@@ -2070,7 +2070,7 @@
         "three": 38.92
       },
       "away_record": "9 - 15",
-      "summary": "TD Garden · Últimos 10: Wizards 5-5, Celtics 5-5. Descanso previsto: 1 y 0 días. Sin señal: faltan partidos previos."
+      "summary": "TD Garden · Últimos 10: Wizards 5-5, Celtics 5-5. Descanso previsto: 1 y 0 días. Wizards · +2.4 puntos en ataque por 100 posesiones. Celtics · 11.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600359",
@@ -2259,7 +2259,7 @@
         "three": 37.5
       },
       "away_record": "15 - 8",
-      "summary": "United Center · Últimos 10: Heat 8-2, Bulls 6-4. Descanso previsto: 1 y 0 días. Sin señal: faltan partidos previos."
+      "summary": "United Center · Últimos 10: Heat 8-2, Bulls 6-4. Descanso previsto: 1 y 0 días. Heat · +4.0 puntos en ataque por 100 posesiones. Heat · 1.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600360",
@@ -2448,7 +2448,7 @@
         "three": 37.75
       },
       "away_record": "5 - 20",
-      "summary": "American Airlines Center · Últimos 10: Bucks 4-6, Mavericks 6-4. Descanso previsto: 1 y 3 días. Sin señal: faltan partidos previos."
+      "summary": "American Airlines Center · Últimos 10: Bucks 4-6, Mavericks 6-4. Descanso previsto: 1 y 3 días. Bucks · +2.0 puntos en ataque por 100 posesiones. Mavericks · 7.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600361",
@@ -2637,7 +2637,7 @@
         "three": 32.78
       },
       "away_record": "13 - 10",
-      "summary": "FedExForum · Últimos 10: Warriors 5-5, Grizzlies 5-5. Descanso previsto: 1 y 1 días. Sin señal: faltan partidos previos."
+      "summary": "FedExForum · Últimos 10: Warriors 5-5, Grizzlies 5-5. Descanso previsto: 1 y 1 días. Grizzlies · +0.4 puntos en ataque por 100 posesiones. Grizzlies · 6.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600362",
@@ -2826,7 +2826,7 @@
         "three": 37.63
       },
       "away_record": "13 - 11",
-      "summary": "Toyota Center · Últimos 10: Knicks 5-5, Rockets 8-2. Descanso previsto: 1 y 0 días. Sin señal: faltan partidos previos."
+      "summary": "Toyota Center · Últimos 10: Knicks 5-5, Rockets 8-2. Descanso previsto: 1 y 0 días. Rockets · +9.7 puntos en ataque por 100 posesiones. Knicks · 0.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600363",
@@ -3015,7 +3015,7 @@
         "three": 31.95
       },
       "away_record": "14 - 9",
-      "summary": "Mortgage Matchup Center · Últimos 10: Hawks 7-3, Suns 4-6. Descanso previsto: 1 y 1 días. Sin señal: faltan partidos previos."
+      "summary": "Mortgage Matchup Center · Últimos 10: Hawks 7-3, Suns 4-6. Descanso previsto: 1 y 1 días. Suns · +2.9 puntos en ataque por 100 posesiones. Hawks · 8.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600364",
@@ -3204,7 +3204,7 @@
         "three": 40.61
       },
       "away_record": "18 - 7",
-      "summary": "Delta Center · Últimos 10: Timberwolves 7-3, Jazz 5-5. Descanso previsto: 1 y 1 días. Sin señal: faltan partidos previos."
+      "summary": "Delta Center · Últimos 10: Timberwolves 7-3, Jazz 5-5. Descanso previsto: 1 y 1 días. Timberwolves · +3.1 puntos en ataque por 100 posesiones. Timberwolves · 2.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600365",
@@ -3393,7 +3393,7 @@
         "three": 34.43
       },
       "away_record": "7 - 18",
-      "summary": "Crypto.com Arena · Últimos 10: Pelicans 2-8, Lakers 6-4. Descanso previsto: 0 y 3 días. Sin señal: faltan partidos previos."
+      "summary": "Crypto.com Arena · Últimos 10: Pelicans 2-8, Lakers 6-4. Descanso previsto: 0 y 3 días. Lakers · +1.0 puntos en ataque por 100 posesiones. Lakers · 5.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600366",
@@ -3582,7 +3582,7 @@
         "three": 35.41
       },
       "away_record": "20 - 5",
-      "summary": "Rocket Arena · Últimos 10: Spurs 8-2, Cavaliers 3-7. Descanso previsto: 1 y 2 días. Sin señal: faltan partidos previos."
+      "summary": "Rocket Arena · Últimos 10: Spurs 8-2, Cavaliers 3-7. Descanso previsto: 1 y 2 días. Spurs · +7.0 puntos en ataque por 100 posesiones. Spurs · 11.6 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     },
     {
       "id": "22600367",
@@ -3771,7 +3771,6055 @@
         "three": 33.74
       },
       "away_record": "12 - 10",
-      "summary": "Moda Center · Últimos 10: Nuggets 5-5, Blazers 6-4. Descanso previsto: 2 y 2 días. Sin señal: faltan partidos previos."
+      "summary": "Moda Center · Últimos 10: Nuggets 5-5, Blazers 6-4. Descanso previsto: 2 y 2 días. Nuggets · +3.7 puntos en ataque por 100 posesiones. Blazers · 8.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600368",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:00:00-05:00",
+      "venue": "TD Garden",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -1.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "203076",
+          "name": "Anthony Davis",
+          "description": "Wizards · 25.6 PTS · 3.1 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 5.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628369",
+          "name": "Jayson Tatum",
+          "description": "Celtics · 26.0 PTS · 6.1 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Boston Celtics",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 112.6,
+              "pa": 105.2,
+              "diff": 7.4
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 106.4,
+              "pa": 101.9,
+              "diff": 4.5
+            },
+            {
+              "n": 20,
+              "wins": 13,
+              "pf": 109.6,
+              "pa": 100.9,
+              "diff": 8.7
+            }
+          ],
+          "ratings": {
+            "off": 108.35,
+            "defense": 103.77,
+            "net": 4.58,
+            "pace": 98.2,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.26,
+            "tov": 13.1,
+            "orb": 29.0,
+            "ts": 54.91,
+            "three": 33.96
+          },
+          "venue": {
+            "n": 9,
+            "wins": 7,
+            "pf": 114.11,
+            "pa": 103.78,
+            "diff": 10.33
+          },
+          "opposition": 0.4809,
+          "trend": 5.8
+        },
+        {
+          "team": "Washington Wizards",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 107.2,
+              "pa": 114.6,
+              "diff": -7.4
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 108.9,
+              "pa": 112.9,
+              "diff": -4.0
+            },
+            {
+              "n": 20,
+              "wins": 7,
+              "pf": 109.05,
+              "pa": 116.15,
+              "diff": -7.1
+            }
+          ],
+          "ratings": {
+            "off": 110.71,
+            "defense": 114.78,
+            "net": -4.07,
+            "pace": 98.37,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.16,
+            "tov": 11.35,
+            "orb": 21.16,
+            "ts": 57.59,
+            "three": 38.92
+          },
+          "venue": {
+            "n": 13,
+            "wins": 5,
+            "pf": 107.69,
+            "pa": 113.77,
+            "diff": -6.08
+          },
+          "opposition": 0.4798,
+          "trend": -6.8
+        }
+      ],
+      "home": "Boston Celtics",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 106.4,
+        "pa": 101.9,
+        "diff": 4.5,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 108.35,
+        "defense": 103.77,
+        "net": 4.58,
+        "pace": 98.2,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.26,
+        "tov": 13.1,
+        "orb": 29.0,
+        "ts": 54.91,
+        "three": 33.96
+      },
+      "home_record": "16 - 8",
+      "away": "Washington Wizards",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 108.9,
+        "pa": 112.9,
+        "diff": -4.0,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 110.71,
+        "defense": 114.78,
+        "net": -4.07,
+        "pace": 98.37,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.16,
+        "tov": 11.35,
+        "orb": 21.16,
+        "ts": 57.59,
+        "three": 38.92
+      },
+      "away_record": "9 - 15",
+      "summary": "TD Garden · Últimos 10: Wizards 5-5, Celtics 5-5. Descanso previsto: 1 y 1 días. Wizards · +2.4 puntos en ataque por 100 posesiones. Celtics · 11.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600369",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:00:00-05:00",
+      "venue": "Spectrum Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 7,
+              "margin": -5.4
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1627742",
+          "name": "Brandon Ingram",
+          "description": "Clippers · 18.3 PTS · 5.1 AST",
+          "status": "7 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629632",
+          "name": "Coby White",
+          "description": "Hornets · 21.8 PTS · 4.4 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Charlotte Hornets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 108.8,
+              "pa": 111.4,
+              "diff": -2.6
+            },
+            {
+              "n": 10,
+              "wins": 1,
+              "pf": 107.6,
+              "pa": 112.3,
+              "diff": -4.7
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 103.4,
+              "pa": 110.35,
+              "diff": -6.95
+            }
+          ],
+          "ratings": {
+            "off": 112.33,
+            "defense": 117.24,
+            "net": -4.91,
+            "pace": 94.8,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 50.8,
+            "tov": 12.78,
+            "orb": 34.82,
+            "ts": 55.13,
+            "three": 33.79
+          },
+          "venue": {
+            "n": 12,
+            "wins": 4,
+            "pf": 104.58,
+            "pa": 113.67,
+            "diff": -9.08
+          },
+          "opposition": 0.5101,
+          "trend": 4.2
+        },
+        {
+          "team": "LA Clippers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 109.2,
+              "pa": 111,
+              "diff": -1.8
+            },
+            {
+              "n": 10,
+              "wins": 1,
+              "pf": 106.3,
+              "pa": 112.5,
+              "diff": -6.2
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 108.95,
+              "pa": 116.3,
+              "diff": -7.35
+            }
+          ],
+          "ratings": {
+            "off": 107.02,
+            "defense": 113.26,
+            "net": -6.24,
+            "pace": 99.33,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.88,
+            "tov": 13.86,
+            "orb": 24.72,
+            "ts": 56.24,
+            "three": 35.23
+          },
+          "venue": {
+            "n": 12,
+            "wins": 1,
+            "pf": 105.42,
+            "pa": 115.5,
+            "diff": -10.08
+          },
+          "opposition": 0.5449,
+          "trend": 8.8
+        }
+      ],
+      "home": "Charlotte Hornets",
+      "home_form": {
+        "n": 10,
+        "wins": 1,
+        "pf": 107.6,
+        "pa": 112.3,
+        "diff": -4.7,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.33,
+        "defense": 117.24,
+        "net": -4.91,
+        "pace": 94.8,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 50.8,
+        "tov": 12.78,
+        "orb": 34.82,
+        "ts": 55.13,
+        "three": 33.79
+      },
+      "home_record": "5 - 17",
+      "away": "LA Clippers",
+      "away_form": {
+        "n": 10,
+        "wins": 1,
+        "pf": 106.3,
+        "pa": 112.5,
+        "diff": -6.2,
+        "rest": 2,
+        "league_rest": 2,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 107.02,
+        "defense": 113.26,
+        "net": -6.24,
+        "pace": 99.33,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.88,
+        "tov": 13.86,
+        "orb": 24.72,
+        "ts": 56.24,
+        "three": 35.23
+      },
+      "away_record": "5 - 18",
+      "summary": "Spectrum Center · Últimos 10: Clippers 1-9, Hornets 1-9. Descanso previsto: 2 y 1 días. Hornets · +5.3 puntos en ataque por 100 posesiones. Clippers · 4.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600370",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:00:00-05:00",
+      "venue": "Little Caesars Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -1.3
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1626164",
+          "name": "Devin Booker",
+          "description": "Suns · 24.7 PTS · 5.1 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630198",
+          "name": "Isaiah Joe",
+          "description": "Pistons · 17.1 PTS · 3.1 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Detroit Pistons",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 104.6,
+              "pa": 101.2,
+              "diff": 3.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 106.1,
+              "pa": 101.1,
+              "diff": 5.0
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 109.95,
+              "pa": 105.5,
+              "diff": 4.45
+            }
+          ],
+          "ratings": {
+            "off": 110.58,
+            "defense": 105.37,
+            "net": 5.21,
+            "pace": 95.95,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.92,
+            "tov": 12.27,
+            "orb": 22.55,
+            "ts": 57.05,
+            "three": 36.1
+          },
+          "venue": {
+            "n": 11,
+            "wins": 6,
+            "pf": 108.18,
+            "pa": 105.64,
+            "diff": 2.55
+          },
+          "opposition": 0.5283,
+          "trend": -3.2
+        },
+        {
+          "team": "Phoenix Suns",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 105.8,
+              "pa": 112.2,
+              "diff": -6.4
+            },
+            {
+              "n": 10,
+              "wins": 4,
+              "pf": 110.4,
+              "pa": 111.7,
+              "diff": -1.3
+            },
+            {
+              "n": 20,
+              "wins": 9,
+              "pf": 112.25,
+              "pa": 112.95,
+              "diff": -0.7
+            }
+          ],
+          "ratings": {
+            "off": 112.04,
+            "defense": 113.36,
+            "net": -1.32,
+            "pace": 97.52,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.49,
+            "tov": 12.11,
+            "orb": 28.04,
+            "ts": 56.76,
+            "three": 34.72
+          },
+          "venue": {
+            "n": 10,
+            "wins": 4,
+            "pf": 110.8,
+            "pa": 114.6,
+            "diff": -3.8
+          },
+          "opposition": 0.488,
+          "trend": -10.2
+        }
+      ],
+      "home": "Detroit Pistons",
+      "home_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 106.1,
+        "pa": 101.1,
+        "diff": 5.0,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 110.58,
+        "defense": 105.37,
+        "net": 5.21,
+        "pace": 95.95,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.92,
+        "tov": 12.27,
+        "orb": 22.55,
+        "ts": 57.05,
+        "three": 36.1
+      },
+      "home_record": "15 - 8",
+      "away": "Phoenix Suns",
+      "away_form": {
+        "n": 10,
+        "wins": 4,
+        "pf": 110.4,
+        "pa": 111.7,
+        "diff": -1.3,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 112.04,
+        "defense": 113.36,
+        "net": -1.32,
+        "pace": 97.52,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.49,
+        "tov": 12.11,
+        "orb": 28.04,
+        "ts": 56.76,
+        "three": 34.72
+      },
+      "away_record": "10 - 13",
+      "summary": "Little Caesars Arena · Últimos 10: Suns 4-6, Pistons 6-4. Descanso previsto: 1 y 1 días. Suns · +1.5 puntos en ataque por 100 posesiones. Pistons · 8.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600371",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:00:00-05:00",
+      "venue": "Gainbridge Fieldhouse",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642865",
+          "name": "Yaxel Lendeborg",
+          "description": "Warriors · 17.8 PTS · 4.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1627783",
+          "name": "Pascal Siakam",
+          "description": "Pacers · 21.9 PTS · 3.0 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Indiana Pacers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 120.2,
+              "pa": 110,
+              "diff": 10.2
+            },
+            {
+              "n": 10,
+              "wins": 4,
+              "pf": 114.2,
+              "pa": 114.1,
+              "diff": 0.1
+            },
+            {
+              "n": 20,
+              "wins": 7,
+              "pf": 112.25,
+              "pa": 114.2,
+              "diff": -1.95
+            }
+          ],
+          "ratings": {
+            "off": 112.85,
+            "defense": 112.76,
+            "net": 0.1,
+            "pace": 101.19,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.94,
+            "tov": 11.11,
+            "orb": 25.11,
+            "ts": 57.54,
+            "three": 35.69
+          },
+          "venue": {
+            "n": 11,
+            "wins": 4,
+            "pf": 107.64,
+            "pa": 110.91,
+            "diff": -3.27
+          },
+          "opposition": 0.5218,
+          "trend": 20.2
+        },
+        {
+          "team": "Golden State Warriors",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 114.2,
+              "pa": 113.8,
+              "diff": 0.4
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 107.4,
+              "pa": 112.3,
+              "diff": -4.9
+            },
+            {
+              "n": 20,
+              "wins": 13,
+              "pf": 112.8,
+              "pa": 110.75,
+              "diff": 2.05
+            }
+          ],
+          "ratings": {
+            "off": 107.54,
+            "defense": 112.45,
+            "net": -4.91,
+            "pace": 99.87,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.41,
+            "tov": 14.62,
+            "orb": 31.95,
+            "ts": 54.75,
+            "three": 32.78
+          },
+          "venue": {
+            "n": 11,
+            "wins": 3,
+            "pf": 106.64,
+            "pa": 119.64,
+            "diff": -13.0
+          },
+          "opposition": 0.5107,
+          "trend": 10.6
+        }
+      ],
+      "home": "Indiana Pacers",
+      "home_form": {
+        "n": 10,
+        "wins": 4,
+        "pf": 114.2,
+        "pa": 114.1,
+        "diff": 0.1,
+        "rest": 2,
+        "league_rest": 2,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.85,
+        "defense": 112.76,
+        "net": 0.1,
+        "pace": 101.19,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.94,
+        "tov": 11.11,
+        "orb": 25.11,
+        "ts": 57.54,
+        "three": 35.69
+      },
+      "home_record": "9 - 15",
+      "away": "Golden State Warriors",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 107.4,
+        "pa": 112.3,
+        "diff": -4.9,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 107.54,
+        "defense": 112.45,
+        "net": -4.91,
+        "pace": 99.87,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.41,
+        "tov": 14.62,
+        "orb": 31.95,
+        "ts": 54.75,
+        "three": 32.78
+      },
+      "away_record": "13 - 10",
+      "summary": "Gainbridge Fieldhouse · Últimos 10: Warriors 5-5, Pacers 4-6. Descanso previsto: 1 y 2 días. Pacers · +5.3 puntos en ataque por 100 posesiones. Warriors · 0.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600372",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:00:00-05:00",
+      "venue": "Kia Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -8.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628378",
+          "name": "Donovan Mitchell",
+          "description": "Cavaliers · 27.8 PTS · 4.6 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 1.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630532",
+          "name": "Franz Wagner",
+          "description": "Magic · 25.7 PTS · 7.2 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Orlando Magic",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 109.4,
+              "pa": 99.8,
+              "diff": 9.6
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 107.3,
+              "pa": 105.6,
+              "diff": 1.7
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 107.75,
+              "pa": 108.1,
+              "diff": -0.35
+            }
+          ],
+          "ratings": {
+            "off": 112.81,
+            "defense": 111.02,
+            "net": 1.79,
+            "pace": 95.12,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.97,
+            "tov": 13.65,
+            "orb": 29.71,
+            "ts": 58.1,
+            "three": 39.67
+          },
+          "venue": {
+            "n": 8,
+            "wins": 1,
+            "pf": 102.38,
+            "pa": 111,
+            "diff": -8.62
+          },
+          "opposition": 0.4797,
+          "trend": 15.8
+        },
+        {
+          "team": "Cleveland Cavaliers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 107.2,
+              "pa": 121.8,
+              "diff": -14.6
+            },
+            {
+              "n": 10,
+              "wins": 3,
+              "pf": 112.1,
+              "pa": 121,
+              "diff": -8.9
+            },
+            {
+              "n": 20,
+              "wins": 7,
+              "pf": 114.35,
+              "pa": 118.05,
+              "diff": -3.7
+            }
+          ],
+          "ratings": {
+            "off": 110.43,
+            "defense": 119.2,
+            "net": -8.77,
+            "pace": 101.51,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.22,
+            "tov": 13.24,
+            "orb": 29.18,
+            "ts": 55.92,
+            "three": 33.42
+          },
+          "venue": {
+            "n": 11,
+            "wins": 3,
+            "pf": 112,
+            "pa": 119.36,
+            "diff": -7.36
+          },
+          "opposition": 0.5054,
+          "trend": -11.4
+        }
+      ],
+      "home": "Orlando Magic",
+      "home_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 107.3,
+        "pa": 105.6,
+        "diff": 1.7,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.81,
+        "defense": 111.02,
+        "net": 1.79,
+        "pace": 95.12,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.97,
+        "tov": 13.65,
+        "orb": 29.71,
+        "ts": 58.1,
+        "three": 39.67
+      },
+      "home_record": "11 - 11",
+      "away": "Cleveland Cavaliers",
+      "away_form": {
+        "n": 10,
+        "wins": 3,
+        "pf": 112.1,
+        "pa": 121,
+        "diff": -8.9,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "away_advanced": {
+        "off": 110.43,
+        "defense": 119.2,
+        "net": -8.77,
+        "pace": 101.51,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.22,
+        "tov": 13.24,
+        "orb": 29.18,
+        "ts": 55.92,
+        "three": 33.42
+      },
+      "away_record": "10 - 14",
+      "summary": "Kia Center · Últimos 10: Cavaliers 3-7, Magic 6-4. Descanso previsto: 0 y 1 días. Magic · +2.4 puntos en ataque por 100 posesiones. Magic · 8.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600373",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:30:00-05:00",
+      "venue": "Barclays Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 1.5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642843",
+          "name": "Cooper Flagg",
+          "description": "Mavericks · 26.6 PTS · 7.8 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "203944",
+          "name": "Julius Randle",
+          "description": "Nets · 24.4 PTS · 4.4 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Brooklyn Nets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 115.4,
+              "pa": 108.6,
+              "diff": 6.8
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 111.5,
+              "pa": 115.6,
+              "diff": -4.1
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 111.35,
+              "pa": 115.85,
+              "diff": -4.5
+            }
+          ],
+          "ratings": {
+            "off": 113.43,
+            "defense": 117.6,
+            "net": -4.17,
+            "pace": 97.29,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 56.35,
+            "tov": 15.47,
+            "orb": 27.46,
+            "ts": 60.04,
+            "three": 37.38
+          },
+          "venue": {
+            "n": 9,
+            "wins": 2,
+            "pf": 109.22,
+            "pa": 118.89,
+            "diff": -9.67
+          },
+          "opposition": 0.4539,
+          "trend": 21.8
+        },
+        {
+          "team": "Dallas Mavericks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 112.2,
+              "pa": 112.4,
+              "diff": -0.2
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 111.7,
+              "pa": 110.2,
+              "diff": 1.5
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.75,
+              "pa": 111,
+              "diff": 1.75
+            }
+          ],
+          "ratings": {
+            "off": 111.66,
+            "defense": 110.16,
+            "net": 1.5,
+            "pace": 100.03,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.31,
+            "tov": 12.48,
+            "orb": 27.27,
+            "ts": 57.29,
+            "three": 33.98
+          },
+          "venue": {
+            "n": 10,
+            "wins": 5,
+            "pf": 110.9,
+            "pa": 116.9,
+            "diff": -6.0
+          },
+          "opposition": 0.534,
+          "trend": -3.4
+        }
+      ],
+      "home": "Brooklyn Nets",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 111.5,
+        "pa": 115.6,
+        "diff": -4.1,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 113.43,
+        "defense": 117.6,
+        "net": -4.17,
+        "pace": 97.29,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 56.35,
+        "tov": 15.47,
+        "orb": 27.46,
+        "ts": 60.04,
+        "three": 37.38
+      },
+      "home_record": "8 - 15",
+      "away": "Dallas Mavericks",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 111.7,
+        "pa": 110.2,
+        "diff": 1.5,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 111.66,
+        "defense": 110.16,
+        "net": 1.5,
+        "pace": 100.03,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.31,
+        "tov": 12.48,
+        "orb": 27.27,
+        "ts": 57.29,
+        "three": 33.98
+      },
+      "away_record": "13 - 10",
+      "summary": "Barclays Center · Últimos 10: Mavericks 6-4, Nets 5-5. Descanso previsto: 1 y 1 días. Nets · +1.8 puntos en ataque por 100 posesiones. Mavericks · 7.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600374",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T19:30:00-05:00",
+      "venue": "Scotiabank Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": 11.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641705",
+          "name": "Victor Wembanyama",
+          "description": "Spurs · 37.5 PTS · 2.5 AST",
+          "status": "8 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": 4.8
+            },
+            "dnp": {
+              "n": 1,
+              "margin": -11
+            }
+          },
+          "nba_id": "1630567",
+          "name": "Scottie Barnes",
+          "description": "Raptors · 34.4 PTS · 6.4 AST",
+          "status": "8 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Toronto Raptors",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 117.6,
+              "pa": 114.8,
+              "diff": 2.8
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 112.9,
+              "pa": 110.6,
+              "diff": 2.3
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 113.35,
+              "pa": 113.05,
+              "diff": 0.3
+            }
+          ],
+          "ratings": {
+            "off": 117.91,
+            "defense": 115.5,
+            "net": 2.4,
+            "pace": 95.75,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.47,
+            "tov": 10.44,
+            "orb": 29.18,
+            "ts": 58.26,
+            "three": 37.5
+          },
+          "venue": {
+            "n": 12,
+            "wins": 5,
+            "pf": 112.67,
+            "pa": 107.17,
+            "diff": 5.5
+          },
+          "opposition": 0.4978,
+          "trend": 1.0
+        },
+        {
+          "team": "San Antonio Spurs",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 121.8,
+              "pa": 111.8,
+              "diff": 10.0
+            },
+            {
+              "n": 10,
+              "wins": 8,
+              "pf": 118,
+              "pa": 108.1,
+              "diff": 9.9
+            },
+            {
+              "n": 20,
+              "wins": 17,
+              "pf": 117.65,
+              "pa": 105.95,
+              "diff": 11.7
+            }
+          ],
+          "ratings": {
+            "off": 117.47,
+            "defense": 107.61,
+            "net": 9.86,
+            "pace": 100.45,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.42,
+            "tov": 11.29,
+            "orb": 24.66,
+            "ts": 59.62,
+            "three": 35.41
+          },
+          "venue": {
+            "n": 12,
+            "wins": 10,
+            "pf": 120.08,
+            "pa": 109.5,
+            "diff": 10.58
+          },
+          "opposition": 0.4568,
+          "trend": 0.2
+        }
+      ],
+      "home": "Toronto Raptors",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 112.9,
+        "pa": 110.6,
+        "diff": 2.3,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 117.91,
+        "defense": 115.5,
+        "net": 2.4,
+        "pace": 95.75,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.47,
+        "tov": 10.44,
+        "orb": 29.18,
+        "ts": 58.26,
+        "three": 37.5
+      },
+      "home_record": "10 - 13",
+      "away": "San Antonio Spurs",
+      "away_form": {
+        "n": 10,
+        "wins": 8,
+        "pf": 118,
+        "pa": 108.1,
+        "diff": 9.9,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "away_advanced": {
+        "off": 117.47,
+        "defense": 107.61,
+        "net": 9.86,
+        "pace": 100.45,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.42,
+        "tov": 11.29,
+        "orb": 24.66,
+        "ts": 59.62,
+        "three": 35.41
+      },
+      "away_record": "20 - 5",
+      "summary": "Scotiabank Arena · Últimos 10: Spurs 8-2, Raptors 5-5. Descanso previsto: 0 y 1 días. Raptors · +0.4 puntos en ataque por 100 posesiones. Spurs · 7.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600375",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:00:00-05:00",
+      "venue": "United Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641718",
+          "name": "Keyonte George",
+          "description": "Jazz · 21.5 PTS · 6.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641824",
+          "name": "Matas Buzelis",
+          "description": "Bulls · 17.6 PTS · 2.2 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Chicago Bulls",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 106.4,
+              "pa": 111.8,
+              "diff": -5.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 113.7,
+              "pa": 112.8,
+              "diff": 0.9
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 114.15,
+              "pa": 119.05,
+              "diff": -4.9
+            }
+          ],
+          "ratings": {
+            "off": 114.44,
+            "defense": 113.53,
+            "net": 0.91,
+            "pace": 98.33,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.27,
+            "tov": 12.41,
+            "orb": 26.48,
+            "ts": 58.79,
+            "three": 39.18
+          },
+          "venue": {
+            "n": 12,
+            "wins": 4,
+            "pf": 116.58,
+            "pa": 120,
+            "diff": -3.42
+          },
+          "opposition": 0.5002,
+          "trend": -12.6
+        },
+        {
+          "team": "Utah Jazz",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 118.2,
+              "pa": 112.2,
+              "diff": 6.0
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 111.6,
+              "pa": 111.4,
+              "diff": 0.2
+            },
+            {
+              "n": 20,
+              "wins": 6,
+              "pf": 109.25,
+              "pa": 113.6,
+              "diff": -4.35
+            }
+          ],
+          "ratings": {
+            "off": 109.93,
+            "defense": 109.73,
+            "net": 0.2,
+            "pace": 101.52,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.96,
+            "tov": 15.9,
+            "orb": 26.42,
+            "ts": 59.27,
+            "three": 35.26
+          },
+          "venue": {
+            "n": 12,
+            "wins": 4,
+            "pf": 109.08,
+            "pa": 114.5,
+            "diff": -5.42
+          },
+          "opposition": 0.5873,
+          "trend": 11.6
+        }
+      ],
+      "home": "Chicago Bulls",
+      "home_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 113.7,
+        "pa": 112.8,
+        "diff": 0.9,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 114.44,
+        "defense": 113.53,
+        "net": 0.91,
+        "pace": 98.33,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.27,
+        "tov": 12.41,
+        "orb": 26.48,
+        "ts": 58.79,
+        "three": 39.18
+      },
+      "home_record": "9 - 14",
+      "away": "Utah Jazz",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 111.6,
+        "pa": 111.4,
+        "diff": 0.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 109.93,
+        "defense": 109.73,
+        "net": 0.2,
+        "pace": 101.52,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.96,
+        "tov": 15.9,
+        "orb": 26.42,
+        "ts": 59.27,
+        "three": 35.26
+      },
+      "away_record": "7 - 18",
+      "summary": "United Center · Últimos 10: Jazz 5-5, Bulls 6-4. Descanso previsto: 1 y 1 días. Bulls · +4.5 puntos en ataque por 100 posesiones. Jazz · 3.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600376",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:00:00-05:00",
+      "venue": "FedExForum",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 7,
+              "margin": 11.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "203507",
+          "name": "Giannis Antetokounmpo",
+          "description": "Heat · 26.7 PTS · 4.6 AST",
+          "status": "7 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 2.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642907",
+          "name": "Cedric Coward",
+          "description": "Grizzlies · 17.2 PTS · 3.0 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Memphis Grizzlies",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 94.8,
+              "pa": 100,
+              "diff": -5.2
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 104.1,
+              "pa": 101.9,
+              "diff": 2.2
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 113.9,
+              "pa": 109.05,
+              "diff": 4.85
+            }
+          ],
+          "ratings": {
+            "off": 107.92,
+            "defense": 105.64,
+            "net": 2.28,
+            "pace": 96.46,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.15,
+            "tov": 13.13,
+            "orb": 29.79,
+            "ts": 54.64,
+            "three": 31.62
+          },
+          "venue": {
+            "n": 11,
+            "wins": 5,
+            "pf": 115.18,
+            "pa": 110.73,
+            "diff": 4.45
+          },
+          "opposition": 0.4625,
+          "trend": -14.8
+        },
+        {
+          "team": "Miami Heat",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 120.6,
+              "pa": 113.4,
+              "diff": 7.2
+            },
+            {
+              "n": 10,
+              "wins": 8,
+              "pf": 120.3,
+              "pa": 113.6,
+              "diff": 6.7
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 120.95,
+              "pa": 116,
+              "diff": 4.95
+            }
+          ],
+          "ratings": {
+            "off": 118.41,
+            "defense": 111.81,
+            "net": 6.59,
+            "pace": 100.97,
+            "pace_n": 9,
+            "n": 10,
+            "efg": 57.31,
+            "tov": 12.41,
+            "orb": 26.19,
+            "ts": 60.86,
+            "three": 37.5
+          },
+          "venue": {
+            "n": 11,
+            "wins": 6,
+            "pf": 113.45,
+            "pa": 117.82,
+            "diff": -4.36
+          },
+          "opposition": 0.4829,
+          "trend": 1.0
+        }
+      ],
+      "home": "Memphis Grizzlies",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 104.1,
+        "pa": 101.9,
+        "diff": 2.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 107.92,
+        "defense": 105.64,
+        "net": 2.28,
+        "pace": 96.46,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.15,
+        "tov": 13.13,
+        "orb": 29.79,
+        "ts": 54.64,
+        "three": 31.62
+      },
+      "home_record": "16 - 9",
+      "away": "Miami Heat",
+      "away_form": {
+        "n": 10,
+        "wins": 8,
+        "pf": 120.3,
+        "pa": 113.6,
+        "diff": 6.7,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 118.41,
+        "defense": 111.81,
+        "net": 6.59,
+        "pace": 100.97,
+        "pace_n": 9,
+        "n": 10,
+        "efg": 57.31,
+        "tov": 12.41,
+        "orb": 26.19,
+        "ts": 60.86,
+        "three": 37.5
+      },
+      "away_record": "15 - 8",
+      "summary": "FedExForum · Últimos 10: Heat 8-2, Grizzlies 5-5. Descanso previsto: 1 y 1 días. Heat · +10.5 puntos en ataque por 100 posesiones. Grizzlies · 6.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600377",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:00:00-05:00",
+      "venue": "Smoothie King Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -0.6
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628973",
+          "name": "Jalen Brunson",
+          "description": "Knicks · 23.8 PTS · 6.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": -3.2
+            },
+            "dnp": {
+              "n": 1,
+              "margin": -23
+            }
+          },
+          "nba_id": "1629627",
+          "name": "Zion Williamson",
+          "description": "Pelicans · 26.0 PTS · 4.0 AST",
+          "status": "8 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "New Orleans Pelicans",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 116,
+              "pa": 117.4,
+              "diff": -1.4
+            },
+            {
+              "n": 10,
+              "wins": 2,
+              "pf": 112.4,
+              "pa": 117.6,
+              "diff": -5.2
+            },
+            {
+              "n": 20,
+              "wins": 6,
+              "pf": 113.2,
+              "pa": 120.55,
+              "diff": -7.35
+            }
+          ],
+          "ratings": {
+            "off": 109.05,
+            "defense": 114.09,
+            "net": -5.04,
+            "pace": 100.97,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 49.78,
+            "tov": 12.05,
+            "orb": 28.84,
+            "ts": 54.63,
+            "three": 34.43
+          },
+          "venue": {
+            "n": 14,
+            "wins": 4,
+            "pf": 114.86,
+            "pa": 118.93,
+            "diff": -4.07
+          },
+          "opposition": 0.4812,
+          "trend": 7.6
+        },
+        {
+          "team": "New York Knicks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 110.8,
+              "pa": 117.4,
+              "diff": -6.6
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 109.2,
+              "pa": 109.8,
+              "diff": -0.6
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 110.8,
+              "pa": 106.55,
+              "diff": 4.25
+            }
+          ],
+          "ratings": {
+            "off": 111.38,
+            "defense": 111.99,
+            "net": -0.61,
+            "pace": 98.05,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.89,
+            "tov": 11.41,
+            "orb": 21.72,
+            "ts": 57.63,
+            "three": 37.63
+          },
+          "venue": {
+            "n": 11,
+            "wins": 6,
+            "pf": 109.18,
+            "pa": 107.64,
+            "diff": 1.55
+          },
+          "opposition": 0.4691,
+          "trend": -12.0
+        }
+      ],
+      "home": "New Orleans Pelicans",
+      "home_form": {
+        "n": 10,
+        "wins": 2,
+        "pf": 112.4,
+        "pa": 117.6,
+        "diff": -5.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 109.05,
+        "defense": 114.09,
+        "net": -5.04,
+        "pace": 100.97,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 49.78,
+        "tov": 12.05,
+        "orb": 28.84,
+        "ts": 54.63,
+        "three": 34.43
+      },
+      "home_record": "7 - 18",
+      "away": "New York Knicks",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 109.2,
+        "pa": 109.8,
+        "diff": -0.6,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 111.38,
+        "defense": 111.99,
+        "net": -0.61,
+        "pace": 98.05,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.89,
+        "tov": 11.41,
+        "orb": 21.72,
+        "ts": 57.63,
+        "three": 37.63
+      },
+      "away_record": "13 - 11",
+      "summary": "Smoothie King Center · Últimos 10: Knicks 5-5, Pelicans 2-8. Descanso previsto: 1 y 1 días. Knicks · +2.3 puntos en ataque por 100 posesiones. Knicks · 2.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600378",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:00:00-05:00",
+      "venue": "Paycom Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -10.8
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1643411",
+          "name": "Darius Acuff Jr.",
+          "description": "Kings · 24.6 PTS · 6.7 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -0.4
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628983",
+          "name": "Shai Gilgeous-Alexander",
+          "description": "Thunder · 31.9 PTS · 6.7 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Oklahoma City Thunder",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 113.4,
+              "pa": 112,
+              "diff": 1.4
+            },
+            {
+              "n": 10,
+              "wins": 3,
+              "pf": 114.4,
+              "pa": 115.8,
+              "diff": -1.4
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 113.45,
+              "pa": 112.7,
+              "diff": 0.75
+            }
+          ],
+          "ratings": {
+            "off": 115.13,
+            "defense": 116.54,
+            "net": -1.41,
+            "pace": 99.37,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.69,
+            "tov": 9.51,
+            "orb": 28.08,
+            "ts": 56.16,
+            "three": 38.28
+          },
+          "venue": {
+            "n": 10,
+            "wins": 6,
+            "pf": 113.5,
+            "pa": 107.6,
+            "diff": 5.9
+          },
+          "opposition": 0.4799,
+          "trend": 5.6
+        },
+        {
+          "team": "Sacramento Kings",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 103,
+              "pa": 113.2,
+              "diff": -10.2
+            },
+            {
+              "n": 10,
+              "wins": 2,
+              "pf": 104,
+              "pa": 114.8,
+              "diff": -10.8
+            },
+            {
+              "n": 20,
+              "wins": 3,
+              "pf": 105.65,
+              "pa": 117.6,
+              "diff": -11.95
+            }
+          ],
+          "ratings": {
+            "off": 105.2,
+            "defense": 116.12,
+            "net": -10.92,
+            "pace": 98.86,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 49.89,
+            "tov": 13.11,
+            "orb": 28.85,
+            "ts": 53.39,
+            "three": 32.34
+          },
+          "venue": {
+            "n": 9,
+            "wins": 1,
+            "pf": 106.22,
+            "pa": 120.56,
+            "diff": -14.33
+          },
+          "opposition": 0.5875,
+          "trend": 1.2
+        }
+      ],
+      "home": "Oklahoma City Thunder",
+      "home_form": {
+        "n": 10,
+        "wins": 3,
+        "pf": 114.4,
+        "pa": 115.8,
+        "diff": -1.4,
+        "rest": 2,
+        "league_rest": 2,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 115.13,
+        "defense": 116.54,
+        "net": -1.41,
+        "pace": 99.37,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.69,
+        "tov": 9.51,
+        "orb": 28.08,
+        "ts": 56.16,
+        "three": 38.28
+      },
+      "home_record": "12 - 12",
+      "away": "Sacramento Kings",
+      "away_form": {
+        "n": 10,
+        "wins": 2,
+        "pf": 104,
+        "pa": 114.8,
+        "diff": -10.8,
+        "rest": 2,
+        "league_rest": 2,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 105.2,
+        "defense": 116.12,
+        "net": -10.92,
+        "pace": 98.86,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 49.89,
+        "tov": 13.11,
+        "orb": 28.85,
+        "ts": 53.39,
+        "three": 32.34
+      },
+      "away_record": "3 - 20",
+      "summary": "Paycom Center · Últimos 10: Kings 2-8, Thunder 3-7. Descanso previsto: 2 y 2 días. Thunder · +9.9 puntos en ataque por 100 posesiones. Kings · 0.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600379",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:30:00-05:00",
+      "venue": "Toyota Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -5.6
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629639",
+          "name": "Tyler Herro",
+          "description": "Bucks · 25.8 PTS · 5.6 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 8.5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630578",
+          "name": "Alperen Sengun",
+          "description": "Rockets · 22.4 PTS · 7.0 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Houston Rockets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 5,
+              "pf": 121.6,
+              "pa": 107,
+              "diff": 14.6
+            },
+            {
+              "n": 10,
+              "wins": 8,
+              "pf": 119.3,
+              "pa": 110.8,
+              "diff": 8.5
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 118.35,
+              "pa": 108.95,
+              "diff": 9.4
+            }
+          ],
+          "ratings": {
+            "off": 121.05,
+            "defense": 112.43,
+            "net": 8.62,
+            "pace": 98.55,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 59.01,
+            "tov": 12.53,
+            "orb": 30.67,
+            "ts": 61.92,
+            "three": 39.51
+          },
+          "venue": {
+            "n": 14,
+            "wins": 13,
+            "pf": 117.57,
+            "pa": 106,
+            "diff": 11.57
+          },
+          "opposition": 0.509,
+          "trend": 12.2
+        },
+        {
+          "team": "Milwaukee Bucks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 118.6,
+              "pa": 121,
+              "diff": -2.4
+            },
+            {
+              "n": 10,
+              "wins": 4,
+              "pf": 114.7,
+              "pa": 118.9,
+              "diff": -4.2
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 109.8,
+              "pa": 119.05,
+              "diff": -9.25
+            }
+          ],
+          "ratings": {
+            "off": 113.71,
+            "defense": 117.87,
+            "net": -4.16,
+            "pace": 100.87,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.27,
+            "tov": 12.59,
+            "orb": 26.85,
+            "ts": 58.15,
+            "three": 37.75
+          },
+          "venue": {
+            "n": 11,
+            "wins": 1,
+            "pf": 109.09,
+            "pa": 120.82,
+            "diff": -11.73
+          },
+          "opposition": 0.5579,
+          "trend": 3.6
+        }
+      ],
+      "home": "Houston Rockets",
+      "home_form": {
+        "n": 10,
+        "wins": 8,
+        "pf": 119.3,
+        "pa": 110.8,
+        "diff": 8.5,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 121.05,
+        "defense": 112.43,
+        "net": 8.62,
+        "pace": 98.55,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 59.01,
+        "tov": 12.53,
+        "orb": 30.67,
+        "ts": 61.92,
+        "three": 39.51
+      },
+      "home_record": "19 - 5",
+      "away": "Milwaukee Bucks",
+      "away_form": {
+        "n": 10,
+        "wins": 4,
+        "pf": 114.7,
+        "pa": 118.9,
+        "diff": -4.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 113.71,
+        "defense": 117.87,
+        "net": -4.16,
+        "pace": 100.87,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.27,
+        "tov": 12.59,
+        "orb": 26.85,
+        "ts": 58.15,
+        "three": 37.75
+      },
+      "away_record": "5 - 20",
+      "summary": "Toyota Center · Últimos 10: Bucks 4-6, Rockets 8-2. Descanso previsto: 1 y 1 días. Rockets · +7.3 puntos en ataque por 100 posesiones. Rockets · 5.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600380",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T21:30:00-05:00",
+      "venue": "Target Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 2.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629029",
+          "name": "Luka Doncic",
+          "description": "Lakers · 31.7 PTS · 8.0 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 6.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630183",
+          "name": "Jaden McDaniels",
+          "description": "Timberwolves · 18.0 PTS · 4.0 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Minnesota Timberwolves",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 112.8,
+              "pa": 107.4,
+              "diff": 5.4
+            },
+            {
+              "n": 10,
+              "wins": 7,
+              "pf": 113.1,
+              "pa": 107,
+              "diff": 6.1
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 113.95,
+              "pa": 106.1,
+              "diff": 7.85
+            }
+          ],
+          "ratings": {
+            "off": 113.04,
+            "defense": 106.94,
+            "net": 6.1,
+            "pace": 100.05,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 56.57,
+            "tov": 13.56,
+            "orb": 27.16,
+            "ts": 59.14,
+            "three": 40.61
+          },
+          "venue": {
+            "n": 14,
+            "wins": 10,
+            "pf": 113.93,
+            "pa": 104.21,
+            "diff": 9.71
+          },
+          "opposition": 0.4534,
+          "trend": -1.4
+        },
+        {
+          "team": "Los Angeles Lakers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 114.6,
+              "pa": 112.2,
+              "diff": 2.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 109.9,
+              "pa": 108.1,
+              "diff": 1.8
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 115.25,
+              "pa": 110.4,
+              "diff": 4.85
+            }
+          ],
+          "ratings": {
+            "off": 110.03,
+            "defense": 108.23,
+            "net": 1.8,
+            "pace": 98.85,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.08,
+            "tov": 12.85,
+            "orb": 29.33,
+            "ts": 55.89,
+            "three": 32.43
+          },
+          "venue": {
+            "n": 13,
+            "wins": 10,
+            "pf": 115,
+            "pa": 110,
+            "diff": 5
+          },
+          "opposition": 0.4341,
+          "trend": 1.2
+        }
+      ],
+      "home": "Minnesota Timberwolves",
+      "home_form": {
+        "n": 10,
+        "wins": 7,
+        "pf": 113.1,
+        "pa": 107,
+        "diff": 6.1,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 113.04,
+        "defense": 106.94,
+        "net": 6.1,
+        "pace": 100.05,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 56.57,
+        "tov": 13.56,
+        "orb": 27.16,
+        "ts": 59.14,
+        "three": 40.61
+      },
+      "home_record": "18 - 7",
+      "away": "Los Angeles Lakers",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 109.9,
+        "pa": 108.1,
+        "diff": 1.8,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 110.03,
+        "defense": 108.23,
+        "net": 1.8,
+        "pace": 98.85,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.08,
+        "tov": 12.85,
+        "orb": 29.33,
+        "ts": 55.89,
+        "three": 32.43
+      },
+      "away_record": "18 - 6",
+      "summary": "Target Center · Últimos 10: Lakers 6-4, Timberwolves 7-3. Descanso previsto: 1 y 1 días. Timberwolves · +3.0 puntos en ataque por 100 posesiones. Timberwolves · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600381",
+      "date": "2026-12-17",
+      "tip": "2026-12-17T19:00:00-05:00",
+      "venue": "Gainbridge Fieldhouse",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -0.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630166",
+          "name": "Deni Avdija",
+          "description": "Blazers · 23.8 PTS · 5.8 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1627783",
+          "name": "Pascal Siakam",
+          "description": "Pacers · 21.9 PTS · 3.0 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Indiana Pacers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 120.2,
+              "pa": 110,
+              "diff": 10.2
+            },
+            {
+              "n": 10,
+              "wins": 4,
+              "pf": 114.2,
+              "pa": 114.1,
+              "diff": 0.1
+            },
+            {
+              "n": 20,
+              "wins": 7,
+              "pf": 112.25,
+              "pa": 114.2,
+              "diff": -1.95
+            }
+          ],
+          "ratings": {
+            "off": 112.85,
+            "defense": 112.76,
+            "net": 0.1,
+            "pace": 101.19,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.94,
+            "tov": 11.11,
+            "orb": 25.11,
+            "ts": 57.54,
+            "three": 35.69
+          },
+          "venue": {
+            "n": 11,
+            "wins": 4,
+            "pf": 107.64,
+            "pa": 110.91,
+            "diff": -3.27
+          },
+          "opposition": 0.5218,
+          "trend": 20.2
+        },
+        {
+          "team": "Portland Trail Blazers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 103.4,
+              "pa": 112.4,
+              "diff": -9.0
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 109.7,
+              "pa": 108.9,
+              "diff": 0.8
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.2,
+              "pa": 109.35,
+              "diff": 2.85
+            }
+          ],
+          "ratings": {
+            "off": 109.02,
+            "defense": 108.23,
+            "net": 0.8,
+            "pace": 100.62,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 50.28,
+            "tov": 12.97,
+            "orb": 32.48,
+            "ts": 54.16,
+            "three": 31.7
+          },
+          "venue": {
+            "n": 13,
+            "wins": 8,
+            "pf": 116.15,
+            "pa": 112.46,
+            "diff": 3.69
+          },
+          "opposition": 0.527,
+          "trend": -19.6
+        }
+      ],
+      "home": "Indiana Pacers",
+      "home_form": {
+        "n": 10,
+        "wins": 4,
+        "pf": 114.2,
+        "pa": 114.1,
+        "diff": 0.1,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "home_advanced": {
+        "off": 112.85,
+        "defense": 112.76,
+        "net": 0.1,
+        "pace": 101.19,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.94,
+        "tov": 11.11,
+        "orb": 25.11,
+        "ts": 57.54,
+        "three": 35.69
+      },
+      "home_record": "9 - 15",
+      "away": "Portland Trail Blazers",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 109.7,
+        "pa": 108.9,
+        "diff": 0.8,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 109.02,
+        "defense": 108.23,
+        "net": 0.8,
+        "pace": 100.62,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 50.28,
+        "tov": 12.97,
+        "orb": 32.48,
+        "ts": 54.16,
+        "three": 31.7
+      },
+      "away_record": "15 - 9",
+      "summary": "Gainbridge Fieldhouse · Últimos 10: Blazers 6-4, Pacers 4-6. Descanso previsto: 1 y 0 días. Pacers · +3.8 puntos en ataque por 100 posesiones. Blazers · 4.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600382",
+      "date": "2026-12-17",
+      "tip": "2026-12-17T19:00:00-05:00",
+      "venue": "Xfinity Mobile Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 1.5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642843",
+          "name": "Cooper Flagg",
+          "description": "Mavericks · 26.6 PTS · 7.8 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": 0.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "2544",
+          "name": "LeBron James",
+          "description": "76ers · 21.5 PTS · 6.0 AST",
+          "status": "8 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Philadelphia 76ers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 101.2,
+              "pa": 109.6,
+              "diff": -8.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 109.2,
+              "pa": 111.2,
+              "diff": -2.0
+            },
+            {
+              "n": 20,
+              "wins": 14,
+              "pf": 112.45,
+              "pa": 112.2,
+              "diff": 0.25
+            }
+          ],
+          "ratings": {
+            "off": 112.09,
+            "defense": 114.15,
+            "net": -2.05,
+            "pace": 97.42,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.08,
+            "tov": 10.06,
+            "orb": 22.84,
+            "ts": 56.57,
+            "three": 31.99
+          },
+          "venue": {
+            "n": 14,
+            "wins": 10,
+            "pf": 113,
+            "pa": 111.29,
+            "diff": 1.71
+          },
+          "opposition": 0.4888,
+          "trend": -12.8
+        },
+        {
+          "team": "Dallas Mavericks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 112.2,
+              "pa": 112.4,
+              "diff": -0.2
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 111.7,
+              "pa": 110.2,
+              "diff": 1.5
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.75,
+              "pa": 111,
+              "diff": 1.75
+            }
+          ],
+          "ratings": {
+            "off": 111.66,
+            "defense": 110.16,
+            "net": 1.5,
+            "pace": 100.03,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.31,
+            "tov": 12.48,
+            "orb": 27.27,
+            "ts": 57.29,
+            "three": 33.98
+          },
+          "venue": {
+            "n": 10,
+            "wins": 5,
+            "pf": 110.9,
+            "pa": 116.9,
+            "diff": -6.0
+          },
+          "opposition": 0.534,
+          "trend": -3.4
+        }
+      ],
+      "home": "Philadelphia 76ers",
+      "home_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 109.2,
+        "pa": 111.2,
+        "diff": -2.0,
+        "rest": 2,
+        "league_rest": 2,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.09,
+        "defense": 114.15,
+        "net": -2.05,
+        "pace": 97.42,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.08,
+        "tov": 10.06,
+        "orb": 22.84,
+        "ts": 56.57,
+        "three": 31.99
+      },
+      "home_record": "18 - 7",
+      "away": "Dallas Mavericks",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 111.7,
+        "pa": 110.2,
+        "diff": 1.5,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "away_advanced": {
+        "off": 111.66,
+        "defense": 110.16,
+        "net": 1.5,
+        "pace": 100.03,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.31,
+        "tov": 12.48,
+        "orb": 27.27,
+        "ts": 57.29,
+        "three": 33.98
+      },
+      "away_record": "13 - 10",
+      "summary": "Xfinity Mobile Arena · Últimos 10: Mavericks 6-4, 76ers 6-4. Descanso previsto: 0 y 2 días. 76ers · +0.4 puntos en ataque por 100 posesiones. Mavericks · 4.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600383",
+      "date": "2026-12-17",
+      "tip": "2026-12-17T21:00:00-05:00",
+      "venue": "Ball Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 4.3
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630552",
+          "name": "Jalen Johnson",
+          "description": "Hawks · 21.0 PTS · 5.3 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -3.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1627750",
+          "name": "Jamal Murray",
+          "description": "Nuggets · 25.0 PTS · 4.4 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Denver Nuggets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 107.8,
+              "pa": 118.6,
+              "diff": -10.8
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 114.9,
+              "pa": 119,
+              "diff": -4.1
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 114.5,
+              "pa": 115.85,
+              "diff": -1.35
+            }
+          ],
+          "ratings": {
+            "off": 112.75,
+            "defense": 116.77,
+            "net": -4.02,
+            "pace": 100.86,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.7,
+            "tov": 11.76,
+            "orb": 23.49,
+            "ts": 58.46,
+            "three": 33.74
+          },
+          "venue": {
+            "n": 9,
+            "wins": 5,
+            "pf": 116.89,
+            "pa": 117.78,
+            "diff": -0.89
+          },
+          "opposition": 0.4927,
+          "trend": -13.4
+        },
+        {
+          "team": "Atlanta Hawks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 111,
+              "pa": 109.8,
+              "diff": 1.2
+            },
+            {
+              "n": 10,
+              "wins": 7,
+              "pf": 109,
+              "pa": 104.7,
+              "diff": 4.3
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.6,
+              "pa": 111.95,
+              "diff": 0.65
+            }
+          ],
+          "ratings": {
+            "off": 109.14,
+            "defense": 104.83,
+            "net": 4.31,
+            "pace": 99.87,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.75,
+            "tov": 12.87,
+            "orb": 28.95,
+            "ts": 55.54,
+            "three": 31.95
+          },
+          "venue": {
+            "n": 12,
+            "wins": 8,
+            "pf": 113.58,
+            "pa": 108.17,
+            "diff": 5.42
+          },
+          "opposition": 0.4989,
+          "trend": -6.2
+        }
+      ],
+      "home": "Denver Nuggets",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 114.9,
+        "pa": 119,
+        "diff": -4.1,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.75,
+        "defense": 116.77,
+        "net": -4.02,
+        "pace": 100.86,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.7,
+        "tov": 11.76,
+        "orb": 23.49,
+        "ts": 58.46,
+        "three": 33.74
+      },
+      "home_record": "12 - 10",
+      "away": "Atlanta Hawks",
+      "away_form": {
+        "n": 10,
+        "wins": 7,
+        "pf": 109,
+        "pa": 104.7,
+        "diff": 4.3,
+        "rest": 2,
+        "league_rest": 2,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 109.14,
+        "defense": 104.83,
+        "net": 4.31,
+        "pace": 99.87,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.75,
+        "tov": 12.87,
+        "orb": 28.95,
+        "ts": 55.54,
+        "three": 31.95
+      },
+      "away_record": "14 - 9",
+      "summary": "Ball Arena · Últimos 10: Hawks 7-3, Nuggets 5-5. Descanso previsto: 2 y 1 días. Nuggets · +3.6 puntos en ataque por 100 posesiones. Hawks · 11.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600384",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T19:00:00-05:00",
+      "venue": "Spectrum Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -0.4
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628983",
+          "name": "Shai Gilgeous-Alexander",
+          "description": "Thunder · 31.9 PTS · 6.7 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629632",
+          "name": "Coby White",
+          "description": "Hornets · 21.8 PTS · 4.4 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Charlotte Hornets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 108.8,
+              "pa": 111.4,
+              "diff": -2.6
+            },
+            {
+              "n": 10,
+              "wins": 1,
+              "pf": 107.6,
+              "pa": 112.3,
+              "diff": -4.7
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 103.4,
+              "pa": 110.35,
+              "diff": -6.95
+            }
+          ],
+          "ratings": {
+            "off": 112.33,
+            "defense": 117.24,
+            "net": -4.91,
+            "pace": 94.8,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 50.8,
+            "tov": 12.78,
+            "orb": 34.82,
+            "ts": 55.13,
+            "three": 33.79
+          },
+          "venue": {
+            "n": 12,
+            "wins": 4,
+            "pf": 104.58,
+            "pa": 113.67,
+            "diff": -9.08
+          },
+          "opposition": 0.5101,
+          "trend": 4.2
+        },
+        {
+          "team": "Oklahoma City Thunder",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 113.4,
+              "pa": 112,
+              "diff": 1.4
+            },
+            {
+              "n": 10,
+              "wins": 3,
+              "pf": 114.4,
+              "pa": 115.8,
+              "diff": -1.4
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 113.45,
+              "pa": 112.7,
+              "diff": 0.75
+            }
+          ],
+          "ratings": {
+            "off": 115.13,
+            "defense": 116.54,
+            "net": -1.41,
+            "pace": 99.37,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.69,
+            "tov": 9.51,
+            "orb": 28.08,
+            "ts": 56.16,
+            "three": 38.28
+          },
+          "venue": {
+            "n": 14,
+            "wins": 6,
+            "pf": 112.79,
+            "pa": 112.93,
+            "diff": -0.14
+          },
+          "opposition": 0.4799,
+          "trend": 5.6
+        }
+      ],
+      "home": "Charlotte Hornets",
+      "home_form": {
+        "n": 10,
+        "wins": 1,
+        "pf": 107.6,
+        "pa": 112.3,
+        "diff": -4.7,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.33,
+        "defense": 117.24,
+        "net": -4.91,
+        "pace": 94.8,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 50.8,
+        "tov": 12.78,
+        "orb": 34.82,
+        "ts": 55.13,
+        "three": 33.79
+      },
+      "home_record": "5 - 17",
+      "away": "Oklahoma City Thunder",
+      "away_form": {
+        "n": 10,
+        "wins": 3,
+        "pf": 114.4,
+        "pa": 115.8,
+        "diff": -1.4,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 115.13,
+        "defense": 116.54,
+        "net": -1.41,
+        "pace": 99.37,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.69,
+        "tov": 9.51,
+        "orb": 28.08,
+        "ts": 56.16,
+        "three": 38.28
+      },
+      "away_record": "12 - 12",
+      "summary": "Spectrum Center · Últimos 10: Thunder 3-7, Hornets 1-9. Descanso previsto: 1 y 1 días. Thunder · +2.8 puntos en ataque por 100 posesiones. Thunder · 0.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600386",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T19:00:00-05:00",
+      "venue": "Capital One Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -0.6
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628973",
+          "name": "Jalen Brunson",
+          "description": "Knicks · 23.8 PTS · 6.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -1.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "203076",
+          "name": "Anthony Davis",
+          "description": "Wizards · 25.6 PTS · 3.1 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Washington Wizards",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 107.2,
+              "pa": 114.6,
+              "diff": -7.4
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 108.9,
+              "pa": 112.9,
+              "diff": -4.0
+            },
+            {
+              "n": 20,
+              "wins": 7,
+              "pf": 109.05,
+              "pa": 116.15,
+              "diff": -7.1
+            }
+          ],
+          "ratings": {
+            "off": 110.71,
+            "defense": 114.78,
+            "net": -4.07,
+            "pace": 98.37,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.16,
+            "tov": 11.35,
+            "orb": 21.16,
+            "ts": 57.59,
+            "three": 38.92
+          },
+          "venue": {
+            "n": 11,
+            "wins": 4,
+            "pf": 112.55,
+            "pa": 118.36,
+            "diff": -5.82
+          },
+          "opposition": 0.4798,
+          "trend": -6.8
+        },
+        {
+          "team": "New York Knicks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 110.8,
+              "pa": 117.4,
+              "diff": -6.6
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 109.2,
+              "pa": 109.8,
+              "diff": -0.6
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 110.8,
+              "pa": 106.55,
+              "diff": 4.25
+            }
+          ],
+          "ratings": {
+            "off": 111.38,
+            "defense": 111.99,
+            "net": -0.61,
+            "pace": 98.05,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.89,
+            "tov": 11.41,
+            "orb": 21.72,
+            "ts": 57.63,
+            "three": 37.63
+          },
+          "venue": {
+            "n": 11,
+            "wins": 6,
+            "pf": 109.18,
+            "pa": 107.64,
+            "diff": 1.55
+          },
+          "opposition": 0.4691,
+          "trend": -12.0
+        }
+      ],
+      "home": "Washington Wizards",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 108.9,
+        "pa": 112.9,
+        "diff": -4.0,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 110.71,
+        "defense": 114.78,
+        "net": -4.07,
+        "pace": 98.37,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.16,
+        "tov": 11.35,
+        "orb": 21.16,
+        "ts": 57.59,
+        "three": 38.92
+      },
+      "home_record": "9 - 15",
+      "away": "New York Knicks",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 109.2,
+        "pa": 109.8,
+        "diff": -0.6,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 111.38,
+        "defense": 111.99,
+        "net": -0.61,
+        "pace": 98.05,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.89,
+        "tov": 11.41,
+        "orb": 21.72,
+        "ts": 57.63,
+        "three": 37.63
+      },
+      "away_record": "13 - 11",
+      "summary": "Capital One Arena · Últimos 10: Knicks 5-5, Wizards 5-5. Descanso previsto: 1 y 1 días. Knicks · +0.7 puntos en ataque por 100 posesiones. Knicks · 2.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600390",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T19:00:00-05:00",
+      "venue": "Scotiabank Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642865",
+          "name": "Yaxel Lendeborg",
+          "description": "Warriors · 17.8 PTS · 4.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": 4.8
+            },
+            "dnp": {
+              "n": 1,
+              "margin": -11
+            }
+          },
+          "nba_id": "1630567",
+          "name": "Scottie Barnes",
+          "description": "Raptors · 34.4 PTS · 6.4 AST",
+          "status": "8 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Toronto Raptors",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 117.6,
+              "pa": 114.8,
+              "diff": 2.8
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 112.9,
+              "pa": 110.6,
+              "diff": 2.3
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 113.35,
+              "pa": 113.05,
+              "diff": 0.3
+            }
+          ],
+          "ratings": {
+            "off": 117.91,
+            "defense": 115.5,
+            "net": 2.4,
+            "pace": 95.75,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.47,
+            "tov": 10.44,
+            "orb": 29.18,
+            "ts": 58.26,
+            "three": 37.5
+          },
+          "venue": {
+            "n": 12,
+            "wins": 5,
+            "pf": 112.67,
+            "pa": 107.17,
+            "diff": 5.5
+          },
+          "opposition": 0.4978,
+          "trend": 1.0
+        },
+        {
+          "team": "Golden State Warriors",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 114.2,
+              "pa": 113.8,
+              "diff": 0.4
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 107.4,
+              "pa": 112.3,
+              "diff": -4.9
+            },
+            {
+              "n": 20,
+              "wins": 13,
+              "pf": 112.8,
+              "pa": 110.75,
+              "diff": 2.05
+            }
+          ],
+          "ratings": {
+            "off": 107.54,
+            "defense": 112.45,
+            "net": -4.91,
+            "pace": 99.87,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.41,
+            "tov": 14.62,
+            "orb": 31.95,
+            "ts": 54.75,
+            "three": 32.78
+          },
+          "venue": {
+            "n": 11,
+            "wins": 3,
+            "pf": 106.64,
+            "pa": 119.64,
+            "diff": -13.0
+          },
+          "opposition": 0.5107,
+          "trend": 10.6
+        }
+      ],
+      "home": "Toronto Raptors",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 112.9,
+        "pa": 110.6,
+        "diff": 2.3,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 117.91,
+        "defense": 115.5,
+        "net": 2.4,
+        "pace": 95.75,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.47,
+        "tov": 10.44,
+        "orb": 29.18,
+        "ts": 58.26,
+        "three": 37.5
+      },
+      "home_record": "10 - 13",
+      "away": "Golden State Warriors",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 107.4,
+        "pa": 112.3,
+        "diff": -4.9,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 107.54,
+        "defense": 112.45,
+        "net": -4.91,
+        "pace": 99.87,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.41,
+        "tov": 14.62,
+        "orb": 31.95,
+        "ts": 54.75,
+        "three": 32.78
+      },
+      "away_record": "13 - 10",
+      "summary": "Scotiabank Arena · Últimos 10: Warriors 5-5, Raptors 5-5. Descanso previsto: 1 y 1 días. Raptors · +10.4 puntos en ataque por 100 posesiones. Warriors · 3.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600387",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T19:30:00-05:00",
+      "venue": "TD Garden",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641718",
+          "name": "Keyonte George",
+          "description": "Jazz · 21.5 PTS · 6.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 5.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628369",
+          "name": "Jayson Tatum",
+          "description": "Celtics · 26.0 PTS · 6.1 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Boston Celtics",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 112.6,
+              "pa": 105.2,
+              "diff": 7.4
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 106.4,
+              "pa": 101.9,
+              "diff": 4.5
+            },
+            {
+              "n": 20,
+              "wins": 13,
+              "pf": 109.6,
+              "pa": 100.9,
+              "diff": 8.7
+            }
+          ],
+          "ratings": {
+            "off": 108.35,
+            "defense": 103.77,
+            "net": 4.58,
+            "pace": 98.2,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.26,
+            "tov": 13.1,
+            "orb": 29.0,
+            "ts": 54.91,
+            "three": 33.96
+          },
+          "venue": {
+            "n": 9,
+            "wins": 7,
+            "pf": 114.11,
+            "pa": 103.78,
+            "diff": 10.33
+          },
+          "opposition": 0.4809,
+          "trend": 5.8
+        },
+        {
+          "team": "Utah Jazz",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 118.2,
+              "pa": 112.2,
+              "diff": 6.0
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 111.6,
+              "pa": 111.4,
+              "diff": 0.2
+            },
+            {
+              "n": 20,
+              "wins": 6,
+              "pf": 109.25,
+              "pa": 113.6,
+              "diff": -4.35
+            }
+          ],
+          "ratings": {
+            "off": 109.93,
+            "defense": 109.73,
+            "net": 0.2,
+            "pace": 101.52,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.96,
+            "tov": 15.9,
+            "orb": 26.42,
+            "ts": 59.27,
+            "three": 35.26
+          },
+          "venue": {
+            "n": 12,
+            "wins": 4,
+            "pf": 109.08,
+            "pa": 114.5,
+            "diff": -5.42
+          },
+          "opposition": 0.5873,
+          "trend": 11.6
+        }
+      ],
+      "home": "Boston Celtics",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 106.4,
+        "pa": 101.9,
+        "diff": 4.5,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 108.35,
+        "defense": 103.77,
+        "net": 4.58,
+        "pace": 98.2,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.26,
+        "tov": 13.1,
+        "orb": 29.0,
+        "ts": 54.91,
+        "three": 33.96
+      },
+      "home_record": "16 - 8",
+      "away": "Utah Jazz",
+      "away_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 111.6,
+        "pa": 111.4,
+        "diff": 0.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 109.93,
+        "defense": 109.73,
+        "net": 0.2,
+        "pace": 101.52,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.96,
+        "tov": 15.9,
+        "orb": 26.42,
+        "ts": 59.27,
+        "three": 35.26
+      },
+      "away_record": "7 - 18",
+      "summary": "TD Garden · Últimos 10: Jazz 5-5, Celtics 5-5. Descanso previsto: 1 y 1 días. Jazz · +1.6 puntos en ataque por 100 posesiones. Celtics · 6.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600388",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T19:30:00-05:00",
+      "venue": "Barclays Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 1.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630532",
+          "name": "Franz Wagner",
+          "description": "Magic · 25.7 PTS · 7.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "203944",
+          "name": "Julius Randle",
+          "description": "Nets · 24.4 PTS · 4.4 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Brooklyn Nets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 115.4,
+              "pa": 108.6,
+              "diff": 6.8
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 111.5,
+              "pa": 115.6,
+              "diff": -4.1
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 111.35,
+              "pa": 115.85,
+              "diff": -4.5
+            }
+          ],
+          "ratings": {
+            "off": 113.43,
+            "defense": 117.6,
+            "net": -4.17,
+            "pace": 97.29,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 56.35,
+            "tov": 15.47,
+            "orb": 27.46,
+            "ts": 60.04,
+            "three": 37.38
+          },
+          "venue": {
+            "n": 9,
+            "wins": 2,
+            "pf": 109.22,
+            "pa": 118.89,
+            "diff": -9.67
+          },
+          "opposition": 0.4539,
+          "trend": 21.8
+        },
+        {
+          "team": "Orlando Magic",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 109.4,
+              "pa": 99.8,
+              "diff": 9.6
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 107.3,
+              "pa": 105.6,
+              "diff": 1.7
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 107.75,
+              "pa": 108.1,
+              "diff": -0.35
+            }
+          ],
+          "ratings": {
+            "off": 112.81,
+            "defense": 111.02,
+            "net": 1.79,
+            "pace": 95.12,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.97,
+            "tov": 13.65,
+            "orb": 29.71,
+            "ts": 58.1,
+            "three": 39.67
+          },
+          "venue": {
+            "n": 14,
+            "wins": 10,
+            "pf": 111,
+            "pa": 108.64,
+            "diff": 2.36
+          },
+          "opposition": 0.4797,
+          "trend": 15.8
+        }
+      ],
+      "home": "Brooklyn Nets",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 111.5,
+        "pa": 115.6,
+        "diff": -4.1,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 113.43,
+        "defense": 117.6,
+        "net": -4.17,
+        "pace": 97.29,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 56.35,
+        "tov": 15.47,
+        "orb": 27.46,
+        "ts": 60.04,
+        "three": 37.38
+      },
+      "home_record": "8 - 15",
+      "away": "Orlando Magic",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 107.3,
+        "pa": 105.6,
+        "diff": 1.7,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 112.81,
+        "defense": 111.02,
+        "net": 1.79,
+        "pace": 95.12,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.97,
+        "tov": 13.65,
+        "orb": 29.71,
+        "ts": 58.1,
+        "three": 39.67
+      },
+      "away_record": "11 - 11",
+      "summary": "Barclays Center · Últimos 10: Magic 6-4, Nets 5-5. Descanso previsto: 1 y 1 días. Nets · +0.6 puntos en ataque por 100 posesiones. Magic · 6.6 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600389",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T19:30:00-05:00",
+      "venue": "Little Caesars Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -8.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1628378",
+          "name": "Donovan Mitchell",
+          "description": "Cavaliers · 27.8 PTS · 4.6 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630198",
+          "name": "Isaiah Joe",
+          "description": "Pistons · 17.1 PTS · 3.1 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Detroit Pistons",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 104.6,
+              "pa": 101.2,
+              "diff": 3.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 106.1,
+              "pa": 101.1,
+              "diff": 5.0
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 109.95,
+              "pa": 105.5,
+              "diff": 4.45
+            }
+          ],
+          "ratings": {
+            "off": 110.58,
+            "defense": 105.37,
+            "net": 5.21,
+            "pace": 95.95,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.92,
+            "tov": 12.27,
+            "orb": 22.55,
+            "ts": 57.05,
+            "three": 36.1
+          },
+          "venue": {
+            "n": 11,
+            "wins": 6,
+            "pf": 108.18,
+            "pa": 105.64,
+            "diff": 2.55
+          },
+          "opposition": 0.5283,
+          "trend": -3.2
+        },
+        {
+          "team": "Cleveland Cavaliers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 107.2,
+              "pa": 121.8,
+              "diff": -14.6
+            },
+            {
+              "n": 10,
+              "wins": 3,
+              "pf": 112.1,
+              "pa": 121,
+              "diff": -8.9
+            },
+            {
+              "n": 20,
+              "wins": 7,
+              "pf": 114.35,
+              "pa": 118.05,
+              "diff": -3.7
+            }
+          ],
+          "ratings": {
+            "off": 110.43,
+            "defense": 119.2,
+            "net": -8.77,
+            "pace": 101.51,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.22,
+            "tov": 13.24,
+            "orb": 29.18,
+            "ts": 55.92,
+            "three": 33.42
+          },
+          "venue": {
+            "n": 11,
+            "wins": 3,
+            "pf": 112,
+            "pa": 119.36,
+            "diff": -7.36
+          },
+          "opposition": 0.5054,
+          "trend": -11.4
+        }
+      ],
+      "home": "Detroit Pistons",
+      "home_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 106.1,
+        "pa": 101.1,
+        "diff": 5.0,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 110.58,
+        "defense": 105.37,
+        "net": 5.21,
+        "pace": 95.95,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.92,
+        "tov": 12.27,
+        "orb": 22.55,
+        "ts": 57.05,
+        "three": 36.1
+      },
+      "home_record": "15 - 8",
+      "away": "Cleveland Cavaliers",
+      "away_form": {
+        "n": 10,
+        "wins": 3,
+        "pf": 112.1,
+        "pa": 121,
+        "diff": -8.9,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 110.43,
+        "defense": 119.2,
+        "net": -8.77,
+        "pace": 101.51,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.22,
+        "tov": 13.24,
+        "orb": 29.18,
+        "ts": 55.92,
+        "three": 33.42
+      },
+      "away_record": "10 - 14",
+      "summary": "Little Caesars Arena · Últimos 10: Cavaliers 3-7, Pistons 6-4. Descanso previsto: 1 y 1 días. Pistons · +0.1 puntos en ataque por 100 posesiones. Pistons · 13.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600385",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T20:00:00-05:00",
+      "venue": "Kaseya Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 7,
+              "margin": -5.4
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1627742",
+          "name": "Brandon Ingram",
+          "description": "Clippers · 18.3 PTS · 5.1 AST",
+          "status": "7 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 7,
+              "margin": 11.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "203507",
+          "name": "Giannis Antetokounmpo",
+          "description": "Heat · 26.7 PTS · 4.6 AST",
+          "status": "7 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Miami Heat",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 120.6,
+              "pa": 113.4,
+              "diff": 7.2
+            },
+            {
+              "n": 10,
+              "wins": 8,
+              "pf": 120.3,
+              "pa": 113.6,
+              "diff": 6.7
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 120.95,
+              "pa": 116,
+              "diff": 4.95
+            }
+          ],
+          "ratings": {
+            "off": 118.41,
+            "defense": 111.81,
+            "net": 6.59,
+            "pace": 100.97,
+            "pace_n": 9,
+            "n": 10,
+            "efg": 57.31,
+            "tov": 12.41,
+            "orb": 26.19,
+            "ts": 60.86,
+            "three": 37.5
+          },
+          "venue": {
+            "n": 12,
+            "wins": 9,
+            "pf": 124.83,
+            "pa": 116.5,
+            "diff": 8.33
+          },
+          "opposition": 0.4829,
+          "trend": 1.0
+        },
+        {
+          "team": "LA Clippers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 109.2,
+              "pa": 111,
+              "diff": -1.8
+            },
+            {
+              "n": 10,
+              "wins": 1,
+              "pf": 106.3,
+              "pa": 112.5,
+              "diff": -6.2
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 108.95,
+              "pa": 116.3,
+              "diff": -7.35
+            }
+          ],
+          "ratings": {
+            "off": 107.02,
+            "defense": 113.26,
+            "net": -6.24,
+            "pace": 99.33,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.88,
+            "tov": 13.86,
+            "orb": 24.72,
+            "ts": 56.24,
+            "three": 35.23
+          },
+          "venue": {
+            "n": 12,
+            "wins": 1,
+            "pf": 105.42,
+            "pa": 115.5,
+            "diff": -10.08
+          },
+          "opposition": 0.5449,
+          "trend": 8.8
+        }
+      ],
+      "home": "Miami Heat",
+      "home_form": {
+        "n": 10,
+        "wins": 8,
+        "pf": 120.3,
+        "pa": 113.6,
+        "diff": 6.7,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 118.41,
+        "defense": 111.81,
+        "net": 6.59,
+        "pace": 100.97,
+        "pace_n": 9,
+        "n": 10,
+        "efg": 57.31,
+        "tov": 12.41,
+        "orb": 26.19,
+        "ts": 60.86,
+        "three": 37.5
+      },
+      "home_record": "15 - 8",
+      "away": "LA Clippers",
+      "away_form": {
+        "n": 10,
+        "wins": 1,
+        "pf": 106.3,
+        "pa": 112.5,
+        "diff": -6.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 107.02,
+        "defense": 113.26,
+        "net": -6.24,
+        "pace": 99.33,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.88,
+        "tov": 13.86,
+        "orb": 24.72,
+        "ts": 56.24,
+        "three": 35.23
+      },
+      "away_record": "5 - 18",
+      "summary": "Kaseya Center · Últimos 10: Clippers 1-9, Heat 8-2. Descanso previsto: 1 y 1 días. Heat · +11.4 puntos en ataque por 100 posesiones. Heat · 1.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600391",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T20:00:00-05:00",
+      "venue": "FedExForum",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 8.5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630578",
+          "name": "Alperen Sengun",
+          "description": "Rockets · 22.4 PTS · 7.0 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 2.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642907",
+          "name": "Cedric Coward",
+          "description": "Grizzlies · 17.2 PTS · 3.0 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Memphis Grizzlies",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 94.8,
+              "pa": 100,
+              "diff": -5.2
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 104.1,
+              "pa": 101.9,
+              "diff": 2.2
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 113.9,
+              "pa": 109.05,
+              "diff": 4.85
+            }
+          ],
+          "ratings": {
+            "off": 107.92,
+            "defense": 105.64,
+            "net": 2.28,
+            "pace": 96.46,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.15,
+            "tov": 13.13,
+            "orb": 29.79,
+            "ts": 54.64,
+            "three": 31.62
+          },
+          "venue": {
+            "n": 11,
+            "wins": 5,
+            "pf": 115.18,
+            "pa": 110.73,
+            "diff": 4.45
+          },
+          "opposition": 0.4625,
+          "trend": -14.8
+        },
+        {
+          "team": "Houston Rockets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 5,
+              "pf": 121.6,
+              "pa": 107,
+              "diff": 14.6
+            },
+            {
+              "n": 10,
+              "wins": 8,
+              "pf": 119.3,
+              "pa": 110.8,
+              "diff": 8.5
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 118.35,
+              "pa": 108.95,
+              "diff": 9.4
+            }
+          ],
+          "ratings": {
+            "off": 121.05,
+            "defense": 112.43,
+            "net": 8.62,
+            "pace": 98.55,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 59.01,
+            "tov": 12.53,
+            "orb": 30.67,
+            "ts": 61.92,
+            "three": 39.51
+          },
+          "venue": {
+            "n": 10,
+            "wins": 6,
+            "pf": 120.4,
+            "pa": 113.9,
+            "diff": 6.5
+          },
+          "opposition": 0.509,
+          "trend": 12.2
+        }
+      ],
+      "home": "Memphis Grizzlies",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 104.1,
+        "pa": 101.9,
+        "diff": 2.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 107.92,
+        "defense": 105.64,
+        "net": 2.28,
+        "pace": 96.46,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.15,
+        "tov": 13.13,
+        "orb": 29.79,
+        "ts": 54.64,
+        "three": 31.62
+      },
+      "home_record": "16 - 9",
+      "away": "Houston Rockets",
+      "away_form": {
+        "n": 10,
+        "wins": 8,
+        "pf": 119.3,
+        "pa": 110.8,
+        "diff": 8.5,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 121.05,
+        "defense": 112.43,
+        "net": 8.62,
+        "pace": 98.55,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 59.01,
+        "tov": 12.53,
+        "orb": 30.67,
+        "ts": 61.92,
+        "three": 39.51
+      },
+      "away_record": "19 - 5",
+      "summary": "FedExForum · Últimos 10: Rockets 8-2, Grizzlies 5-5. Descanso previsto: 1 y 1 días. Rockets · +13.1 puntos en ataque por 100 posesiones. Grizzlies · 6.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600392",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T20:00:00-05:00",
+      "venue": "Fiserv Forum",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -1.3
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1626164",
+          "name": "Devin Booker",
+          "description": "Suns · 24.7 PTS · 5.1 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -5.6
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629639",
+          "name": "Tyler Herro",
+          "description": "Bucks · 25.8 PTS · 5.6 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Milwaukee Bucks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 118.6,
+              "pa": 121,
+              "diff": -2.4
+            },
+            {
+              "n": 10,
+              "wins": 4,
+              "pf": 114.7,
+              "pa": 118.9,
+              "diff": -4.2
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 109.8,
+              "pa": 119.05,
+              "diff": -9.25
+            }
+          ],
+          "ratings": {
+            "off": 113.71,
+            "defense": 117.87,
+            "net": -4.16,
+            "pace": 100.87,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.27,
+            "tov": 12.59,
+            "orb": 26.85,
+            "ts": 58.15,
+            "three": 37.75
+          },
+          "venue": {
+            "n": 14,
+            "wins": 4,
+            "pf": 111.64,
+            "pa": 119.5,
+            "diff": -7.86
+          },
+          "opposition": 0.5579,
+          "trend": 3.6
+        },
+        {
+          "team": "Phoenix Suns",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 105.8,
+              "pa": 112.2,
+              "diff": -6.4
+            },
+            {
+              "n": 10,
+              "wins": 4,
+              "pf": 110.4,
+              "pa": 111.7,
+              "diff": -1.3
+            },
+            {
+              "n": 20,
+              "wins": 9,
+              "pf": 112.25,
+              "pa": 112.95,
+              "diff": -0.7
+            }
+          ],
+          "ratings": {
+            "off": 112.04,
+            "defense": 113.36,
+            "net": -1.32,
+            "pace": 97.52,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.49,
+            "tov": 12.11,
+            "orb": 28.04,
+            "ts": 56.76,
+            "three": 34.72
+          },
+          "venue": {
+            "n": 10,
+            "wins": 4,
+            "pf": 110.8,
+            "pa": 114.6,
+            "diff": -3.8
+          },
+          "opposition": 0.488,
+          "trend": -10.2
+        }
+      ],
+      "home": "Milwaukee Bucks",
+      "home_form": {
+        "n": 10,
+        "wins": 4,
+        "pf": 114.7,
+        "pa": 118.9,
+        "diff": -4.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 113.71,
+        "defense": 117.87,
+        "net": -4.16,
+        "pace": 100.87,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.27,
+        "tov": 12.59,
+        "orb": 26.85,
+        "ts": 58.15,
+        "three": 37.75
+      },
+      "home_record": "5 - 20",
+      "away": "Phoenix Suns",
+      "away_form": {
+        "n": 10,
+        "wins": 4,
+        "pf": 110.4,
+        "pa": 111.7,
+        "diff": -1.3,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 112.04,
+        "defense": 113.36,
+        "net": -1.32,
+        "pace": 97.52,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.49,
+        "tov": 12.11,
+        "orb": 28.04,
+        "ts": 56.76,
+        "three": 34.72
+      },
+      "away_record": "10 - 13",
+      "summary": "Fiserv Forum · Últimos 10: Suns 4-6, Bucks 4-6. Descanso previsto: 1 y 1 días. Bucks · +1.7 puntos en ataque por 100 posesiones. Suns · 4.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600393",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T20:00:00-05:00",
+      "venue": "Target Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 2.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629029",
+          "name": "Luka Doncic",
+          "description": "Lakers · 31.7 PTS · 8.0 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 6.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630183",
+          "name": "Jaden McDaniels",
+          "description": "Timberwolves · 18.0 PTS · 4.0 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Minnesota Timberwolves",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 112.8,
+              "pa": 107.4,
+              "diff": 5.4
+            },
+            {
+              "n": 10,
+              "wins": 7,
+              "pf": 113.1,
+              "pa": 107,
+              "diff": 6.1
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 113.95,
+              "pa": 106.1,
+              "diff": 7.85
+            }
+          ],
+          "ratings": {
+            "off": 113.04,
+            "defense": 106.94,
+            "net": 6.1,
+            "pace": 100.05,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 56.57,
+            "tov": 13.56,
+            "orb": 27.16,
+            "ts": 59.14,
+            "three": 40.61
+          },
+          "venue": {
+            "n": 14,
+            "wins": 10,
+            "pf": 113.93,
+            "pa": 104.21,
+            "diff": 9.71
+          },
+          "opposition": 0.4534,
+          "trend": -1.4
+        },
+        {
+          "team": "Los Angeles Lakers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 114.6,
+              "pa": 112.2,
+              "diff": 2.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 109.9,
+              "pa": 108.1,
+              "diff": 1.8
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 115.25,
+              "pa": 110.4,
+              "diff": 4.85
+            }
+          ],
+          "ratings": {
+            "off": 110.03,
+            "defense": 108.23,
+            "net": 1.8,
+            "pace": 98.85,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.08,
+            "tov": 12.85,
+            "orb": 29.33,
+            "ts": 55.89,
+            "three": 32.43
+          },
+          "venue": {
+            "n": 13,
+            "wins": 10,
+            "pf": 115,
+            "pa": 110,
+            "diff": 5
+          },
+          "opposition": 0.4341,
+          "trend": 1.2
+        }
+      ],
+      "home": "Minnesota Timberwolves",
+      "home_form": {
+        "n": 10,
+        "wins": 7,
+        "pf": 113.1,
+        "pa": 107,
+        "diff": 6.1,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 113.04,
+        "defense": 106.94,
+        "net": 6.1,
+        "pace": 100.05,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 56.57,
+        "tov": 13.56,
+        "orb": 27.16,
+        "ts": 59.14,
+        "three": 40.61
+      },
+      "home_record": "18 - 7",
+      "away": "Los Angeles Lakers",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 109.9,
+        "pa": 108.1,
+        "diff": 1.8,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 110.03,
+        "defense": 108.23,
+        "net": 1.8,
+        "pace": 98.85,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.08,
+        "tov": 12.85,
+        "orb": 29.33,
+        "ts": 55.89,
+        "three": 32.43
+      },
+      "away_record": "18 - 6",
+      "summary": "Target Center · Últimos 10: Lakers 6-4, Timberwolves 7-3. Descanso previsto: 1 y 1 días. Timberwolves · +3.0 puntos en ataque por 100 posesiones. Timberwolves · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600394",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T20:00:00-05:00",
+      "venue": "Smoothie King Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -10.8
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1643411",
+          "name": "Darius Acuff Jr.",
+          "description": "Kings · 24.6 PTS · 6.7 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": -3.2
+            },
+            "dnp": {
+              "n": 1,
+              "margin": -23
+            }
+          },
+          "nba_id": "1629627",
+          "name": "Zion Williamson",
+          "description": "Pelicans · 26.0 PTS · 4.0 AST",
+          "status": "8 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "New Orleans Pelicans",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 116,
+              "pa": 117.4,
+              "diff": -1.4
+            },
+            {
+              "n": 10,
+              "wins": 2,
+              "pf": 112.4,
+              "pa": 117.6,
+              "diff": -5.2
+            },
+            {
+              "n": 20,
+              "wins": 6,
+              "pf": 113.2,
+              "pa": 120.55,
+              "diff": -7.35
+            }
+          ],
+          "ratings": {
+            "off": 109.05,
+            "defense": 114.09,
+            "net": -5.04,
+            "pace": 100.97,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 49.78,
+            "tov": 12.05,
+            "orb": 28.84,
+            "ts": 54.63,
+            "three": 34.43
+          },
+          "venue": {
+            "n": 14,
+            "wins": 4,
+            "pf": 114.86,
+            "pa": 118.93,
+            "diff": -4.07
+          },
+          "opposition": 0.4812,
+          "trend": 7.6
+        },
+        {
+          "team": "Sacramento Kings",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 103,
+              "pa": 113.2,
+              "diff": -10.2
+            },
+            {
+              "n": 10,
+              "wins": 2,
+              "pf": 104,
+              "pa": 114.8,
+              "diff": -10.8
+            },
+            {
+              "n": 20,
+              "wins": 3,
+              "pf": 105.65,
+              "pa": 117.6,
+              "diff": -11.95
+            }
+          ],
+          "ratings": {
+            "off": 105.2,
+            "defense": 116.12,
+            "net": -10.92,
+            "pace": 98.86,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 49.89,
+            "tov": 13.11,
+            "orb": 28.85,
+            "ts": 53.39,
+            "three": 32.34
+          },
+          "venue": {
+            "n": 9,
+            "wins": 1,
+            "pf": 106.22,
+            "pa": 120.56,
+            "diff": -14.33
+          },
+          "opposition": 0.5875,
+          "trend": 1.2
+        }
+      ],
+      "home": "New Orleans Pelicans",
+      "home_form": {
+        "n": 10,
+        "wins": 2,
+        "pf": 112.4,
+        "pa": 117.6,
+        "diff": -5.2,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 109.05,
+        "defense": 114.09,
+        "net": -5.04,
+        "pace": 100.97,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 49.78,
+        "tov": 12.05,
+        "orb": 28.84,
+        "ts": 54.63,
+        "three": 34.43
+      },
+      "home_record": "7 - 18",
+      "away": "Sacramento Kings",
+      "away_form": {
+        "n": 10,
+        "wins": 2,
+        "pf": 104,
+        "pa": 114.8,
+        "diff": -10.8,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 105.2,
+        "defense": 116.12,
+        "net": -10.92,
+        "pace": 98.86,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 49.89,
+        "tov": 13.11,
+        "orb": 28.85,
+        "ts": 53.39,
+        "three": 32.34
+      },
+      "away_record": "3 - 20",
+      "summary": "Smoothie King Center · Últimos 10: Kings 2-8, Pelicans 2-8. Descanso previsto: 1 y 1 días. Pelicans · +3.8 puntos en ataque por 100 posesiones. Pelicans · 2.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600395",
+      "date": "2026-12-18",
+      "tip": "2026-12-18T20:00:00-05:00",
+      "venue": "Frost Bank Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641824",
+          "name": "Matas Buzelis",
+          "description": "Bulls · 17.6 PTS · 2.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 8,
+              "margin": 11.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641705",
+          "name": "Victor Wembanyama",
+          "description": "Spurs · 37.5 PTS · 2.5 AST",
+          "status": "8 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "San Antonio Spurs",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 121.8,
+              "pa": 111.8,
+              "diff": 10.0
+            },
+            {
+              "n": 10,
+              "wins": 8,
+              "pf": 118,
+              "pa": 108.1,
+              "diff": 9.9
+            },
+            {
+              "n": 20,
+              "wins": 17,
+              "pf": 117.65,
+              "pa": 105.95,
+              "diff": 11.7
+            }
+          ],
+          "ratings": {
+            "off": 117.47,
+            "defense": 107.61,
+            "net": 9.86,
+            "pace": 100.45,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.42,
+            "tov": 11.29,
+            "orb": 24.66,
+            "ts": 59.62,
+            "three": 35.41
+          },
+          "venue": {
+            "n": 13,
+            "wins": 10,
+            "pf": 115,
+            "pa": 104.23,
+            "diff": 10.77
+          },
+          "opposition": 0.4568,
+          "trend": 0.2
+        },
+        {
+          "team": "Chicago Bulls",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 106.4,
+              "pa": 111.8,
+              "diff": -5.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 113.7,
+              "pa": 112.8,
+              "diff": 0.9
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 114.15,
+              "pa": 119.05,
+              "diff": -4.9
+            }
+          ],
+          "ratings": {
+            "off": 114.44,
+            "defense": 113.53,
+            "net": 0.91,
+            "pace": 98.33,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.27,
+            "tov": 12.41,
+            "orb": 26.48,
+            "ts": 58.79,
+            "three": 39.18
+          },
+          "venue": {
+            "n": 11,
+            "wins": 5,
+            "pf": 111.64,
+            "pa": 120.45,
+            "diff": -8.82
+          },
+          "opposition": 0.5002,
+          "trend": -12.6
+        }
+      ],
+      "home": "San Antonio Spurs",
+      "home_form": {
+        "n": 10,
+        "wins": 8,
+        "pf": 118,
+        "pa": 108.1,
+        "diff": 9.9,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 117.47,
+        "defense": 107.61,
+        "net": 9.86,
+        "pace": 100.45,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.42,
+        "tov": 11.29,
+        "orb": 24.66,
+        "ts": 59.62,
+        "three": 35.41
+      },
+      "home_record": "20 - 5",
+      "away": "Chicago Bulls",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 113.7,
+        "pa": 112.8,
+        "diff": 0.9,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 114.44,
+        "defense": 113.53,
+        "net": 0.91,
+        "pace": 98.33,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.27,
+        "tov": 12.41,
+        "orb": 26.48,
+        "ts": 58.79,
+        "three": 39.18
+      },
+      "away_record": "9 - 14",
+      "summary": "Frost Bank Center · Últimos 10: Bulls 6-4, Spurs 8-2. Descanso previsto: 1 y 1 días. Spurs · +3.0 puntos en ataque por 100 posesiones. Spurs · 5.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600396",
+      "date": "2026-12-19",
+      "tip": "2026-12-19T18:00:00-05:00",
+      "venue": "Spectrum Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -0.2
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630166",
+          "name": "Deni Avdija",
+          "description": "Blazers · 23.8 PTS · 5.8 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": -4.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629632",
+          "name": "Coby White",
+          "description": "Hornets · 21.8 PTS · 4.4 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Charlotte Hornets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 108.8,
+              "pa": 111.4,
+              "diff": -2.6
+            },
+            {
+              "n": 10,
+              "wins": 1,
+              "pf": 107.6,
+              "pa": 112.3,
+              "diff": -4.7
+            },
+            {
+              "n": 20,
+              "wins": 4,
+              "pf": 103.4,
+              "pa": 110.35,
+              "diff": -6.95
+            }
+          ],
+          "ratings": {
+            "off": 112.33,
+            "defense": 117.24,
+            "net": -4.91,
+            "pace": 94.8,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 50.8,
+            "tov": 12.78,
+            "orb": 34.82,
+            "ts": 55.13,
+            "three": 33.79
+          },
+          "venue": {
+            "n": 12,
+            "wins": 4,
+            "pf": 104.58,
+            "pa": 113.67,
+            "diff": -9.08
+          },
+          "opposition": 0.5101,
+          "trend": 4.2
+        },
+        {
+          "team": "Portland Trail Blazers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 103.4,
+              "pa": 112.4,
+              "diff": -9.0
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 109.7,
+              "pa": 108.9,
+              "diff": 0.8
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.2,
+              "pa": 109.35,
+              "diff": 2.85
+            }
+          ],
+          "ratings": {
+            "off": 109.02,
+            "defense": 108.23,
+            "net": 0.8,
+            "pace": 100.62,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 50.28,
+            "tov": 12.97,
+            "orb": 32.48,
+            "ts": 54.16,
+            "three": 31.7
+          },
+          "venue": {
+            "n": 13,
+            "wins": 8,
+            "pf": 116.15,
+            "pa": 112.46,
+            "diff": 3.69
+          },
+          "opposition": 0.527,
+          "trend": -19.6
+        }
+      ],
+      "home": "Charlotte Hornets",
+      "home_form": {
+        "n": 10,
+        "wins": 1,
+        "pf": 107.6,
+        "pa": 112.3,
+        "diff": -4.7,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "home_advanced": {
+        "off": 112.33,
+        "defense": 117.24,
+        "net": -4.91,
+        "pace": 94.8,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 50.8,
+        "tov": 12.78,
+        "orb": 34.82,
+        "ts": 55.13,
+        "three": 33.79
+      },
+      "home_record": "5 - 17",
+      "away": "Portland Trail Blazers",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 109.7,
+        "pa": 108.9,
+        "diff": 0.8,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "away_advanced": {
+        "off": 109.02,
+        "defense": 108.23,
+        "net": 0.8,
+        "pace": 100.62,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 50.28,
+        "tov": 12.97,
+        "orb": 32.48,
+        "ts": 54.16,
+        "three": 31.7
+      },
+      "away_record": "15 - 9",
+      "summary": "Spectrum Center · Últimos 10: Blazers 6-4, Hornets 1-9. Descanso previsto: 1 y 0 días. Hornets · +3.3 puntos en ataque por 100 posesiones. Blazers · 9.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600397",
+      "date": "2026-12-19",
+      "tip": "2026-12-19T19:00:00-05:00",
+      "venue": "State Farm Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 1.7
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630532",
+          "name": "Franz Wagner",
+          "description": "Magic · 25.7 PTS · 7.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 4.3
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1630552",
+          "name": "Jalen Johnson",
+          "description": "Hawks · 21.0 PTS · 5.3 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Atlanta Hawks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 111,
+              "pa": 109.8,
+              "diff": 1.2
+            },
+            {
+              "n": 10,
+              "wins": 7,
+              "pf": 109,
+              "pa": 104.7,
+              "diff": 4.3
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.6,
+              "pa": 111.95,
+              "diff": 0.65
+            }
+          ],
+          "ratings": {
+            "off": 109.14,
+            "defense": 104.83,
+            "net": 4.31,
+            "pace": 99.87,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 51.75,
+            "tov": 12.87,
+            "orb": 28.95,
+            "ts": 55.54,
+            "three": 31.95
+          },
+          "venue": {
+            "n": 11,
+            "wins": 6,
+            "pf": 114.82,
+            "pa": 115.27,
+            "diff": -0.45
+          },
+          "opposition": 0.4989,
+          "trend": -6.2
+        },
+        {
+          "team": "Orlando Magic",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 4,
+              "pf": 109.4,
+              "pa": 99.8,
+              "diff": 9.6
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 107.3,
+              "pa": 105.6,
+              "diff": 1.7
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 107.75,
+              "pa": 108.1,
+              "diff": -0.35
+            }
+          ],
+          "ratings": {
+            "off": 112.81,
+            "defense": 111.02,
+            "net": 1.79,
+            "pace": 95.12,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 54.97,
+            "tov": 13.65,
+            "orb": 29.71,
+            "ts": 58.1,
+            "three": 39.67
+          },
+          "venue": {
+            "n": 14,
+            "wins": 10,
+            "pf": 111,
+            "pa": 108.64,
+            "diff": 2.36
+          },
+          "opposition": 0.4797,
+          "trend": 15.8
+        }
+      ],
+      "home": "Atlanta Hawks",
+      "home_form": {
+        "n": 10,
+        "wins": 7,
+        "pf": 109,
+        "pa": 104.7,
+        "diff": 4.3,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 109.14,
+        "defense": 104.83,
+        "net": 4.31,
+        "pace": 99.87,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 51.75,
+        "tov": 12.87,
+        "orb": 28.95,
+        "ts": 55.54,
+        "three": 31.95
+      },
+      "home_record": "14 - 9",
+      "away": "Orlando Magic",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 107.3,
+        "pa": 105.6,
+        "diff": 1.7,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "away_advanced": {
+        "off": 112.81,
+        "defense": 111.02,
+        "net": 1.79,
+        "pace": 95.12,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 54.97,
+        "tov": 13.65,
+        "orb": 29.71,
+        "ts": 58.1,
+        "three": 39.67
+      },
+      "away_record": "11 - 11",
+      "summary": "State Farm Arena · Últimos 10: Magic 6-4, Hawks 7-3. Descanso previsto: 0 y 1 días. Magic · +3.7 puntos en ataque por 100 posesiones. Hawks · 6.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600398",
+      "date": "2026-12-19",
+      "tip": "2026-12-19T20:00:00-05:00",
+      "venue": "American Airlines Center",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 0.9
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1641824",
+          "name": "Matas Buzelis",
+          "description": "Bulls · 17.6 PTS · 2.2 AST",
+          "status": "10 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 10,
+              "margin": 1.5
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1642843",
+          "name": "Cooper Flagg",
+          "description": "Mavericks · 26.6 PTS · 7.8 AST",
+          "status": "10 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Dallas Mavericks",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 2,
+              "pf": 112.2,
+              "pa": 112.4,
+              "diff": -0.2
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 111.7,
+              "pa": 110.2,
+              "diff": 1.5
+            },
+            {
+              "n": 20,
+              "wins": 12,
+              "pf": 112.75,
+              "pa": 111,
+              "diff": 1.75
+            }
+          ],
+          "ratings": {
+            "off": 111.66,
+            "defense": 110.16,
+            "net": 1.5,
+            "pace": 100.03,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.31,
+            "tov": 12.48,
+            "orb": 27.27,
+            "ts": 57.29,
+            "three": 33.98
+          },
+          "venue": {
+            "n": 13,
+            "wins": 8,
+            "pf": 114.08,
+            "pa": 108.15,
+            "diff": 5.92
+          },
+          "opposition": 0.534,
+          "trend": -3.4
+        },
+        {
+          "team": "Chicago Bulls",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 106.4,
+              "pa": 111.8,
+              "diff": -5.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 113.7,
+              "pa": 112.8,
+              "diff": 0.9
+            },
+            {
+              "n": 20,
+              "wins": 8,
+              "pf": 114.15,
+              "pa": 119.05,
+              "diff": -4.9
+            }
+          ],
+          "ratings": {
+            "off": 114.44,
+            "defense": 113.53,
+            "net": 0.91,
+            "pace": 98.33,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 55.27,
+            "tov": 12.41,
+            "orb": 26.48,
+            "ts": 58.79,
+            "three": 39.18
+          },
+          "venue": {
+            "n": 11,
+            "wins": 5,
+            "pf": 111.64,
+            "pa": 120.45,
+            "diff": -8.82
+          },
+          "opposition": 0.5002,
+          "trend": -12.6
+        }
+      ],
+      "home": "Dallas Mavericks",
+      "home_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 111.7,
+        "pa": 110.2,
+        "diff": 1.5,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 111.66,
+        "defense": 110.16,
+        "net": 1.5,
+        "pace": 100.03,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.31,
+        "tov": 12.48,
+        "orb": 27.27,
+        "ts": 57.29,
+        "three": 33.98
+      },
+      "home_record": "13 - 10",
+      "away": "Chicago Bulls",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 113.7,
+        "pa": 112.8,
+        "diff": 0.9,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "away_advanced": {
+        "off": 114.44,
+        "defense": 113.53,
+        "net": 0.91,
+        "pace": 98.33,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 55.27,
+        "tov": 12.41,
+        "orb": 26.48,
+        "ts": 58.79,
+        "three": 39.18
+      },
+      "away_record": "9 - 14",
+      "summary": "American Airlines Center · Últimos 10: Bulls 6-4, Mavericks 6-4. Descanso previsto: 0 y 1 días. Bulls · +2.8 puntos en ataque por 100 posesiones. Mavericks · 3.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
+    },
+    {
+      "id": "22600399",
+      "date": "2026-12-19",
+      "tip": "2026-12-19T21:00:00-05:00",
+      "venue": "Ball Arena",
+      "players": [
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": 2.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1629029",
+          "name": "Luka Doncic",
+          "description": "Lakers · 31.7 PTS · 8.0 AST",
+          "status": "9 PJ · sin confirmar"
+        },
+        {
+          "split": {
+            "played": {
+              "n": 9,
+              "margin": -3.1
+            },
+            "dnp": {
+              "n": 0,
+              "margin": null
+            }
+          },
+          "nba_id": "1627750",
+          "name": "Jamal Murray",
+          "description": "Nuggets · 25.0 PTS · 4.4 AST",
+          "status": "9 PJ · sin confirmar"
+        }
+      ],
+      "details": [
+        {
+          "team": "Denver Nuggets",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 1,
+              "pf": 107.8,
+              "pa": 118.6,
+              "diff": -10.8
+            },
+            {
+              "n": 10,
+              "wins": 5,
+              "pf": 114.9,
+              "pa": 119,
+              "diff": -4.1
+            },
+            {
+              "n": 20,
+              "wins": 11,
+              "pf": 114.5,
+              "pa": 115.85,
+              "diff": -1.35
+            }
+          ],
+          "ratings": {
+            "off": 112.75,
+            "defense": 116.77,
+            "net": -4.02,
+            "pace": 100.86,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 53.7,
+            "tov": 11.76,
+            "orb": 23.49,
+            "ts": 58.46,
+            "three": 33.74
+          },
+          "venue": {
+            "n": 9,
+            "wins": 5,
+            "pf": 116.89,
+            "pa": 117.78,
+            "diff": -0.89
+          },
+          "opposition": 0.4927,
+          "trend": -13.4
+        },
+        {
+          "team": "Los Angeles Lakers",
+          "windows": [
+            {
+              "n": 5,
+              "wins": 3,
+              "pf": 114.6,
+              "pa": 112.2,
+              "diff": 2.4
+            },
+            {
+              "n": 10,
+              "wins": 6,
+              "pf": 109.9,
+              "pa": 108.1,
+              "diff": 1.8
+            },
+            {
+              "n": 20,
+              "wins": 15,
+              "pf": 115.25,
+              "pa": 110.4,
+              "diff": 4.85
+            }
+          ],
+          "ratings": {
+            "off": 110.03,
+            "defense": 108.23,
+            "net": 1.8,
+            "pace": 98.85,
+            "pace_n": 10,
+            "n": 10,
+            "efg": 52.08,
+            "tov": 12.85,
+            "orb": 29.33,
+            "ts": 55.89,
+            "three": 32.43
+          },
+          "venue": {
+            "n": 13,
+            "wins": 10,
+            "pf": 115,
+            "pa": 110,
+            "diff": 5
+          },
+          "opposition": 0.4341,
+          "trend": 1.2
+        }
+      ],
+      "home": "Denver Nuggets",
+      "home_form": {
+        "n": 10,
+        "wins": 5,
+        "pf": 114.9,
+        "pa": 119,
+        "diff": -4.1,
+        "rest": 1,
+        "league_rest": 1,
+        "back_to_back": false
+      },
+      "home_advanced": {
+        "off": 112.75,
+        "defense": 116.77,
+        "net": -4.02,
+        "pace": 100.86,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 53.7,
+        "tov": 11.76,
+        "orb": 23.49,
+        "ts": 58.46,
+        "three": 33.74
+      },
+      "home_record": "12 - 10",
+      "away": "Los Angeles Lakers",
+      "away_form": {
+        "n": 10,
+        "wins": 6,
+        "pf": 109.9,
+        "pa": 108.1,
+        "diff": 1.8,
+        "rest": 0,
+        "league_rest": 0,
+        "back_to_back": true
+      },
+      "away_advanced": {
+        "off": 110.03,
+        "defense": 108.23,
+        "net": 1.8,
+        "pace": 98.85,
+        "pace_n": 10,
+        "n": 10,
+        "efg": 52.08,
+        "tov": 12.85,
+        "orb": 29.33,
+        "ts": 55.89,
+        "three": 32.43
+      },
+      "away_record": "18 - 6",
+      "summary": "Ball Arena · Últimos 10: Lakers 6-4, Nuggets 5-5. Descanso previsto: 0 y 1 días. Nuggets · +2.7 puntos en ataque por 100 posesiones. Lakers · 8.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos."
     }
   ],
   "audit": {

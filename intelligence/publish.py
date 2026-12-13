@@ -167,6 +167,19 @@ def card(gid, g, season, model, now):
         f"{g['venue'] or 'Sede por confirmar'} · Últimos 10: {form(away)}, {form(home)}. "
         f"Descanso previsto: {card['away_form']['rest']} y {card['home_form']['rest']} días. "
     )
+    # Use only observed rates. Later fixtures can have an intervening game.
+    attack = away["ratings"]["10"]["off"] - home["ratings"]["10"]["off"]
+    defense = away["ratings"]["10"]["defense"] - home["ratings"]["10"]["defense"]
+    if attack:
+        leader = away if attack > 0 else home
+        card["summary"] += (
+            f"{leader['name'].split()[-1]} · +{abs(attack):.1f} puntos en ataque por 100 posesiones. "
+        )
+    if defense:
+        leader = away if defense < 0 else home
+        card["summary"] += (
+            f"{leader['name'].split()[-1]} · {abs(defense):.1f} puntos menos permitidos por 100 posesiones. "
+        )
     if "margin" in card:
         opponents = [
             label
@@ -185,9 +198,9 @@ def card(gid, g, season, model, now):
         card["summary"] += "Probabilidades sin calibrar."
     else:
         card["summary"] += (
-            "Sin señal: faltan partidos previos."
+            "Proyección pendiente de resultados previos."
             if blocked
-            else "Sin señal: fuera de ventana o datos antiguos."
+            else "Proyección en las 36 h previas si hay datos recientes."
         )
     return card
 
@@ -274,7 +287,7 @@ def export(season, model, ledger, now):
         ),
         key=lambda item: item[1]["tip"],
     )
-    days = sorted(set(g["date"] for _, g in upcoming))[:3]
+    days = sorted(set(g["date"] for _, g in upcoming))[:7]
     cards = [card(i, g, season, model, now) for i, g in upcoming if g["date"] in days]
     require(cards, "Sin próximos partidos")
     freeze(ledger, cards, now, source)

@@ -1,32 +1,34 @@
-# Sport Intelligence V0.3 — inicio gratuito
+# Sport Intelligence V0.4
 
-Interfaz web responsive basada en el diseño aprobado de `design/diseno-aprobado.png`. El logo SI está recreado en SVG. NBA disponible como demo; otros deportes son marcadores de futura expansión. El motor básico anterior se conserva, con acceso a lesiones desactivado por defecto. No se prometen aciertos ni rentabilidad y no se ejecutan apuestas. La demostración es ficticia.
+[Aplicación](https://informe041.github.io/sport-intelligence/) · [Informe de la primera entrega](INFORME-v04.md) · [Actualizaciones](https://github.com/informe041/sport-intelligence/actions/workflows/update.yml)
 
-## 1. Probar localmente (sin claves)
+Análisis experimental NBA en español. La interfaz aprobada está en `site/`. Los prototipos de la raíz y el ZIP son históricos. No se usan para Pages. La tarjeta muestra primero al visitante. El margen es local menos visitante. El marcador se redondea a enteros y los cálculos conservan decimales. «Corte» es la última fecha de resultados de temporada regular importada. En Fuentes se muestran versión, publicación, hora de proceso y antigüedad.
 
-Desde la carpeta raíz, con Python 3.12 o superior, ejecuta `python -m http.server 8000 --directory site` y abre `http://localhost:8000`. En Windows puede ser `py -m http.server 8000 --directory site`. El HTML de demostración independiente también puede abrirse en un navegador compatible. Sin conexión, las imágenes externas podrían no cargar; aparece el logo SI como alternativa. No se han comprobado licencias para publicación comercial.
+## Reproducir con Python 3.12 y Node
 
-## 2. Verificar la integración
+```sh
+python -m unittest discover -s tests -v
+node --check site/app.js
+node --check site/sw.js
+python -m http.server 8000 --directory site
+```
 
-Desde la raíz ejecuta `python -m unittest discover -s tests -v`, `node --check site/app.js` y `node --check site/sw.js`. Para simular la ruta de Pages, sirve la raíz local y abre /site/. El directorio publicable es únicamente `site/`. Los HTML de la raíz son prototipos independientes.
+Para la prueba móvil opcional, usar Chromium y Playwright para Python y ejecutar `python tests/mobile.py`. Los resultados locales se guardan en `.intelligence/` y no se publican.
 
-Ejecuta `python tests/mobile.py` con Playwright para Python y Chromium instalados. Prueba anchos de 320, 375, 390, 393 y 430 px, las cuatro pestañas, los deportes, los cambios de jornada y los partidos. Se verifican los límites de los elementos, el solapamiento de controles y la carga del service worker. Las capturas en `design/capturas/` se generan con imágenes externas bloqueadas.
+## Actualizar con datos gratuitos
 
-La referencia es [el diseño aprobado](design/diseno-aprobado.png). La interfaz usa regiones de una copia local idéntica en `site/assets/approved.png` para la marca, iconos, escudos de GSW y CLE y retratos de Curry y Mitchell. No cambiar el tamaño del archivo sin revisar las coordenadas CSS. El resto de escudos depende del proveedor externo. La iluminación se recrea con CSS. Se añaden fecha, partido, etiqueta de demo y navegación. Las fechas de la demo son fijas y ficticias. Faltan la validación en Safari de iPhone y la verificación de derechos de los recursos de terceros.
+```sh
+python -m intelligence.season
+python -m intelligence.publish
+python -m unittest discover -s tests -v
+```
 
-## 3. Publicación manual gratuita
+Ejecutar el segundo comando solo si el primero tiene éxito. La primera carga descarga aproximadamente 440 MB de CSV sin claves. Se necesitan unos 600 MB libres por versión. El segundo comando crea el JSON local y añade observaciones al historial. No sube archivos a GitHub. Los modelos se entrenan por versión al exportar. Para repetir el ensayo moderno con los CSV locales ejecutar `python -m intelligence.replay`. La importación se limita a 2026–27 y las dos temporadas previas de entrenamiento y prueba. La adaptación a otra temporada requiere cambiar archivos e identificadores y verificar formatos.
 
-1. Tras revisar los cambios, fusionar la rama en main y mantener público el repositorio.
-2. En Settings → Pages → Build and deployment elegir GitHub Actions como Source.
-3. En Actions → Publicar demo en GitHub Pages → Run workflow elegir main.
-4. Comprobar el enlace del trabajo deploy y la navegación en Safari de iPhone. URL prevista https://informe041.github.io/sport-intelligence/
+Los ensayos opcionales `python -m intelligence.history` y `python -m intelligence.feed` usan FiveThirtyEight y TheSportsDB, respectivamente. No alimentan la aplicación. El antiguo `update.py` se conserva por compatibilidad con las pruebas originales. No ejecutarlo para producir V0.4.
 
-Solo se usa un runner estándar de GitHub en un repositorio público. El flujo manual sustituye la programación del ZIP y bloquea la publicación si hay data.json o ledger.json en site. No requiere claves ni ejecuta update.py. La ausencia de data.json es esperada y activa la demo. No activar proveedores hasta verificar licencias, gratuidad y límites persistentes de cuota. BALLDONTLIE_API_KEY y ODDS_API_KEY son variables del motor opcional, nunca del cliente. Mantener ENABLE_INJURIES desactivado.
+## Operación
 
-## 4. Instalar en iPhone
+GitHub Pages usa GitHub Actions. El flujo solo funciona en main y en repositorio público. Al integrar código publica la instantánea comprobada. Las ejecuciones manuales y las programadas a las 12:17, 18:17 y 23:17 UTC actualizan datos, registran versiones en `state/ledger.json`, verifican la exportación, guardan los cambios de datos en main y despliegan únicamente `site/`. El token efímero de Actions necesita escritura de contenido para esas dos rutas. No se requiere ningún secreto de proveedor. Se puede pausar desde Actions → Sport Intelligence · NBA y Pages → Disable workflow.
 
-Abre la URL de Pages en Safari > Compartir > Añadir a pantalla de inicio. Manifest, iconos y service worker de interfaz incluidos. La caché no almacena datos JSON de pronóstico; cuando no se dispone de datos se indica demo o copia anterior. No se ha probado el despliegue ni la instalación en un iPhone real.
-
-## Alcance y pruebas
-
-Motor de referencia: medias de puntos anotados/recibidos en 10/30 juegos previos y ajuste por localía cuando hay muestra. Distribución empírica de residuos cronológicos con mínimo 100 ejemplos. No calibrado. Aún faltan ajuste de lesiones, ritmo, calidad de rival, modelos adicionales, fuente avanzada y auditoría ATS/alta-baja. La primera proyección prepartido queda registrada; conserva revisiones y evalúa aciertos de ganador y error total. No usar porcentajes de demo como datos reales. Tres pruebas unitarias aprobadas y sintaxis JavaScript/Python verificada. Sin backtest con datos reales. Ver `CODEX.md` para el plan completo.
+La caché de Actions guarda únicamente la instantánea reducida, el modelo y consumo. Puede caducar. El historial y el último JSON publicado se conservan en Git aunque se pierda la caché. Si falla una descarga o la validación, se detiene el despliegue y se conserva la publicación previa. El navegador calcula la antigüedad de la fuente y retira las proyecciones tras 48 h o al llegar la hora prevista. No hay promesa de disponibilidad en tiempo real. No se ejecutan apuestas.

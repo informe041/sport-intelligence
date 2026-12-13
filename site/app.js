@@ -64,97 +64,7 @@ const code = (n) =>
     ["GSW", "CLE"].includes(code(n))
       ? `<i class="art crest ${code(n)}"></i>`
       : `<img src="https://a.espncdn.com/i/teamlogos/nba/500/${{ GSW: "gs", NYK: "ny", NOP: "no", SAS: "sa", UTA: "utah", WAS: "wsh" }[code(n)] || code(n).toLowerCase()}.png" alt="${esc(code(n))}" onerror="this.onerror=null;this.src='assets/logo.svg'">`;
-const examples = [
-  {
-    away: "Golden State Warriors",
-    home: "Cleveland Cavaliers",
-    away_points: 118,
-    home_points: 110,
-    margin: -8,
-    total: 228,
-    market: { total: 229.5, home_spread: 2.5 },
-    distribution: {
-      away_win: 72,
-      home_win: 28,
-      over: 46,
-      under: 54,
-      total_range80: [207, 249],
-    },
-    away_form: { pf: 118.6, pa: 112.4, wins: 7, rest: 1 },
-    home_form: { pf: 114.2, pa: 116.8, wins: 4, rest: 1 },
-    away_advanced: { off: 118.6, def: 112.4, pace: 101.8 },
-    home_advanced: { off: 114.2, def: 116.8, pace: 99.6 },
-    summary:
-      "Golden State muestra una ventaja en eficiencia ofensiva y un cruce favorable en el perímetro. Cleveland necesitaría controlar el ritmo. Las bajas no se han verificado.",
-    players: [
-      {
-        name: "S. Curry",
-        nba_id: 201939,
-        description: "GSW · perfil de ejemplo",
-        status: "No evaluado",
-      },
-      {
-        name: "D. Mitchell",
-        nba_id: 1628378,
-        description: "CLE · perfil de ejemplo",
-        status: "No evaluado",
-      },
-    ],
-  },
-  {
-    away: "Brooklyn Nets",
-    home: "Boston Celtics",
-    away_points: 108,
-    home_points: 118,
-    margin: 10,
-    total: 226,
-    market: { total: 229.5, home_spread: -7.5 },
-    distribution: {
-      away_win: 29,
-      home_win: 71,
-      over: 43,
-      under: 57,
-      total_range80: [204, 248],
-    },
-    away_form: { pf: 108, pa: 117, wins: 3 },
-    home_form: { pf: 119, pa: 109, wins: 7 },
-    summary:
-      "Boston presenta un diferencial reciente superior en esta muestra ficticia.",
-  },
-  {
-    away: "New York Knicks",
-    home: "Miami Heat",
-    away_points: 113,
-    home_points: 109,
-    margin: -4,
-    total: 222,
-    market: { total: 225.5, home_spread: 2.5 },
-    distribution: {
-      away_win: 59,
-      home_win: 41,
-      over: 44,
-      under: 56,
-      total_range80: [200, 244],
-    },
-    away_form: { pf: 116, pa: 111, wins: 6 },
-    home_form: { pf: 110, pa: 114, wins: 4 },
-    summary: "Nueva York presenta ventaja ofensiva en esta muestra ficticia.",
-  },
-];
-examples[0].date = examples[1].date = "2026-12-13";
-examples[2].date = "2026-12-14";
-const demo = {
-  demo: true,
-  games: examples,
-  sources: {
-    Calendario: "Demostración sin conexión a proveedor",
-    Lesiones: "No verificadas",
-    Mercado: "Líneas ficticias",
-    Avanzadas: "Datos de ejemplo",
-  },
-  audit: { n: 0 },
-};
-let data = demo,
+let data = { games: [], sources: {} },
   selected = 0,
   tab = 0,
   page = "dashboard",
@@ -162,10 +72,6 @@ let data = demo,
   stale = false;
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
-  if (data.demo && [201939, 1628378].includes(p.nba_id)) {
-    const curry = p.nba_id === 201939;
-    return `<div class="player"><i class="art portrait ${curry ? "curry" : "mitchell"}"></i><div><b>${esc(p.name)} <span>${curry ? "GSW" : "CLE"}</span></b><small>${curry ? "28.4 PTS · 5.1 AST" : "27.1 PTS · 4.2 AST"}</small><small>${curry ? "En forma" : "A seguir"}</small></div></div>`;
-  }
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
 }
 function compare(g) {
@@ -177,7 +83,7 @@ function compare(g) {
     av && hv
       ? [
           ["Ofensiva", av.off, hv.off, 1],
-          ["Defensiva", av.def, hv.def, -1],
+          ["Defensiva", av.defense, hv.defense, -1],
           ["Ritmo", av.pace, hv.pace, 0],
         ]
       : [
@@ -196,19 +102,62 @@ function tile(n, v, sub = "") {
   return `<div class="tile"><small>${esc(n)}</small><strong>${v}</strong><small>${esc(sub)}</small></div>`;
 }
 function people(g) {
-  let p = data.demo
-    ? g.players || []
-    : g.injuries
-      ? [...(g.injuries.away || []), ...(g.injuries.home || [])]
-      : [];
+  const p = g.players || [];
   return p.length
     ? `<div class="players">${p.map(player).join("")}</div>`
     : "<small>Sin jugadores verificados. La falta de reportes no confirma disponibilidad.</small>";
 }
+function performance(a) {
+  const labels = {
+    efficiency: "Eficiencia",
+    recent: "Forma",
+    ridge: "Regresión",
+    elo: "Elo",
+  };
+  const blocks = [
+    [a.backtest, "2025–26"],
+    [a.current, "2026–27"],
+  ]
+    .map(([models, year]) => {
+      if (!models) return "";
+      return `<section class="panel"><h2>Prueba histórica · ${year}</h2>${Object.entries(
+        labels,
+      )
+        .map(([k, label]) => {
+          const m = models[k],
+            rate = (m.accuracy * 100).toFixed(1);
+          return `<p>${label} · ${rate}% (${m.n} partidos)<br><progress aria-label="${label}" value="${rate}" max="100"></progress> ${m.total_error != null ? "<br>MAE margen / total: " + m.margin_error + " / " + m.total_error : ""}</p>`;
+        })
+        .join(
+          "",
+        )}<small>Simulación retrospectiva sin calibrar. Solo partidos con al menos 10 previos por equipo. Se omiten empates de pronóstico del acierto.</small></section>`;
+    })
+    .join("");
+  return `<section class="panel"><h2>Auditoría · primera versión prepartido</h2><div class="tiles">${tile("Evaluados", a.n || 0)}${tile("Ganador", pct(a.winner_accuracy))}${tile("MAE total", fmt(a.total_mae))}${tile("MAE margen", fmt(a.margin_mae))}${tile("Brier local", fmt(a.brier))}${tile("Residuos", fmt(a.residual_n))}</div>${(a.history || []).map((r) => `<p>${esc(r.tip.slice(0, 10))} · ${r.teams.map(code).map(esc).join(" – ")} · ${r.versions} versiones<br>Proyección ${r.projected.join(" – ")} · Final ${r.actual.join(" – ")}</p>`).join("")}<p>Sin ejecución de apuestas. Las pruebas históricas se muestran aparte.</p></section>${blocks}<section class="panel"><h2>NBA · por porcentaje de victorias</h2><small>Corte ${esc(data.through)} · sin desempates oficiales</small>${(data.standings || []).map((t, i) => `<p>${i + 1}. ${esc(t.name)} · ${t.wins}–${t.n - t.wins} · ${signed(t.diff)} pts</p>`).join("")}</section>`;
+}
+function details(g) {
+  const m = g.other_margins;
+  return (
+    (m
+      ? `<section class="panel"><h2>Contraste de modelos</h2><p>Margen local en puntos · Regresión ${signed(g.margin)} · Eficiencia ${signed(m.efficiency)} · Forma ${signed(m.recent)}.</p><p>Diferencia Elo local: ${signed(m.elo_difference)} unidades. Intervalo del margen al 80%: ${g.distribution.margin_range80.join(" a ")}.</p></section>`
+      : "") +
+    g.details
+      .map((x) => {
+        const r = x.ratings;
+        return `<section class="panel"><h2>${esc(x.team)}</h2>${x.windows.map((w) => `<p>Últimos ${w.n} · ${w.wins}–${w.n - w.wins} · ${w.pf} a favor / ${w.pa} en contra</p>`).join("")}<p>Últimos diez · Net ${signed(r.net)} · eFG ${pct(r.efg)} · TS ${pct(r.ts)} · triples ${pct(r.three)} · pérdidas ${pct(r.tov)} · rebote ofensivo ${pct(r.orb)}. Ritmo estimado con ${r.pace_n} partidos.</p><p>En esta condición de localía: ${x.venue.wins}–${x.venue.n - x.venue.wins}. Cambio de diferencial entre bloques de 5: ${signed(x.trend)}. Victorias de rivales de temporada: ${(x.opposition * 100).toFixed(1)}%.</p></section>`;
+      })
+      .join("")
+  );
+}
 function draw() {
-  $("status").textContent = data.demo
-    ? "DEMO · DATOS FICTICIOS"
-    : `${stale ? "COPIA SIN CONEXIÓN · " : ""}${data.updated ? new Date(data.updated).toLocaleString("es", { timeZone: "America/New_York" }) : "Fecha no disponible"} ET`;
+  const expired =
+    data.origin &&
+    Date.now() - Date.parse(data.origin.published) > 48 * 3600000;
+  $("status").textContent = data.through
+    ? `${stale || expired ? "Copia" : "Corte"} · ${data.through.slice(5).split("-").reverse().join("/")}`
+    : stale
+      ? "Sin conexión"
+      : "Cargando…";
   $("dashboard").hidden = page !== "dashboard";
   $("other").hidden = page === "dashboard";
   document.querySelectorAll("[data-page]").forEach((b) => {
@@ -224,8 +173,8 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? `<section class="panel"><h2>Auditoría · laboratorio gratuito</h2><div class="tiles">${tile("Partidos evaluados", fmt(a.n || 0))}${tile("Ganador acertado", pct(a.winner_accuracy))}${tile("Error medio del total", fmt(a.total_mae), "Puntos")}${tile("Muestra de residuos", fmt(a.residual_n))}</div><p class="warning">Sin rentabilidad demostrada. No se ejecutan apuestas. Las predicciones de demostración no se contabilizan.</p></section>`
-        : `<section class="panel"><h2>Fuentes y calidad de datos</h2>${Object.entries(
+        ? performance(a)
+        : `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )
             .map(([k, v]) => `<p><b>${esc(k)}</b><br>${esc(v)}</p>`)
@@ -260,6 +209,20 @@ function draw() {
       '<section class="panel empty">No hay partidos con horario futuro verificable.</section>';
     return;
   }
+  const started = Date.parse(g.tip) <= Date.now();
+  if (started || expired || stale)
+    g = {
+      ...g,
+      home_points: null,
+      away_points: null,
+      margin: null,
+      total: null,
+      distribution: null,
+      other_margins: null,
+      summary: started
+        ? "Hora de inicio alcanzada. Consulta Auditoría tras la actualización."
+        : "Copia sin actualizar. Sin señal.",
+    };
   let d = g.distribution || {},
     m = g.market || {},
     a = d.away_win,
@@ -271,7 +234,7 @@ function draw() {
           ? g.home
           : g.away,
     p = lead == null ? null : lead === g.home ? h : a;
-  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${g === examples[0] ? "(14 - 10)" : "Visitante"}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${g === examples[0] ? "(10 - 15)" : "Local"}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points)}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points)}</${lead === g.home ? "em" : "span"}></div></div><div><small>Ganador proyectado</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. victoria</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p)}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${fmt(g.total)}</strong></span><span>Línea O/U: <strong>${fmt(m.total)}</strong></span><span>Margen local <b>${signed(g.margin)}</b></span></div></section>`;
+  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>Ganador proyectado</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. estimada</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${fmt(g.total)}</strong></span><span>Línea O/U: <strong>${fmt(m.total)}</strong></span><span>Margen local <b>${signed(g.margin)}</b></span></div></section>`;
   let content = "";
   if (tab === 0) {
     let af = g.away_form || {},
@@ -280,14 +243,25 @@ function draw() {
         af.pf != null && hf.pf != null && af.pa != null && hf.pa != null
           ? af.pf - af.pa - (hf.pf - hf.pa)
           : null;
-    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>Análisis estadístico</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">✓ Ventaja ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${data.demo ? "Datos ficticios" : "Modelo experimental"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Sin muestra suficiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>Análisis estadístico</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${"Sin calibrar"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Sin señal disponible.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
   }
   if (tab === 1)
-    content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Ratings avanzados y ajuste por calidad del rival pendientes."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
+    content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
+  if (tab === 1) content += details(g);
+  if (tab === 1 && g.home_points != null)
+    content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
   if (tab === 2)
-    content = `<section class="panel"><h2>Jugadores y disponibilidad</h2>${people(g)}<p class="warning">${data.demo ? "Perfiles ilustrativos; no indican disponibilidad real." : "El reporte no confirma titulares ni cuantifica impacto."}</p></section>`;
+    content = `<section class="panel"><h2>Jugadores y disponibilidad</h2>${people(g)}<p class="warning">${data.demo ? "Perfiles ilustrativos; no indican disponibilidad real." : "Promedios de apariciones con minutos registrados en los últimos 10 partidos. Mínimo 5. No se confirma la disponibilidad ni el quinteto."}</p></section>`;
+  if (tab === 2)
+    content += g.players
+      .map((p) => {
+        const a = p.split.played,
+          b = p.split.dnp;
+        return `<section class="panel"><h2>${esc(p.name)} · diferencial del equipo</h2><p>Con minutos: ${signed(a.margin)} pts (${a.n} PJ). Sin jugar, DNP registrado: ${signed(b.margin)} (${b.n} PJ).</p><small>Últimos 10 del equipo. Se excluyen registros sin minutos verificables ni DNP. Comparación descriptiva sin ajuste por rival. No estima el efecto causal de una baja.</small></section>`;
+      })
+      .join("");
   if (tab === 3)
-    content = `<section class="panel"><h2>Líneas de referencia</h2><div class="tiles">${tile("Alta", pct(d.over), "Sobre línea")}${tile("Baja", pct(d.under), "Bajo línea")}${tile("Hándicap local", signed(m.home_spread))}${tile("Margen local", signed(g.margin), "Proyectado")}</div><p>Mediana de líneas, no cuota ejecutable. ${data.demo ? "Datos ficticios." : "Probabilidades experimentales, no calibradas."}</p></section>`;
+    content = `<section class="panel"><h2>Líneas de referencia</h2><div class="tiles">${tile("Alta", pct(d.over), "Sobre línea")}${tile("Baja", pct(d.under), "Bajo línea")}${tile("Hándicap local", signed(m.home_spread))}${tile("Margen local", signed(g.margin), "Proyectado")}</div><p>Sin línea de mercado verificada. No hay simulación de alta, baja o hándicap. ${data.demo ? "Datos ficticios." : "Probabilidades experimentales, no calibradas."}</p></section>`;
   $("game").innerHTML =
     hero +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
@@ -339,7 +313,20 @@ async function load() {
     let r = await fetch("data.json", { cache: "no-store" });
     if (!r.ok) throw Error("no data");
     let x = await r.json();
-    if (!Array.isArray(x.games)) throw Error("invalid");
+    if (
+      x.schema !== 4 ||
+      x.demo !== false ||
+      !x.origin ||
+      !Array.isArray(x.games) ||
+      !x.games.length
+    )
+      throw Error("invalid");
+    const first = x.games.findIndex((g) => Date.parse(g.tip) > Date.now());
+    const previous = data.games[selected]?.id;
+    const same = x.games.findIndex(
+      (g) => g.id === previous && Date.parse(g.tip) > Date.now(),
+    );
+    selected = same >= 0 ? same : Math.max(0, first);
     data = x;
     stale = false;
     selected = Math.min(selected, Math.max(0, data.games.length - 1));
@@ -353,5 +340,18 @@ async function load() {
 $("refresh").onclick = load;
 draw();
 load();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) load();
+});
+setInterval(() => {
+  if (
+    !document.hidden &&
+    page === "dashboard" &&
+    sport === "NBA" &&
+    data.games[selected] &&
+    Date.parse(data.games[selected].tip) <= Date.now()
+  )
+    draw();
+}, 60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});

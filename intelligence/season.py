@@ -299,10 +299,12 @@ def build(folder, source, now):
     for g in games:
         event = calendar[g["id"]]
         event["players"] = {}
+        event["boxscores"] = {}
         for side, other in [("home", "away"), ("away", "home")]:
             key = g["id"], g[side]
             pairs[g[side]].append((boxes[key], boxes[g["id"], g[other]]))
             event["players"][side] = people[key]
+            event["boxscores"][side] = boxes[key]
     # Cup final is excluded from standings, but matters for days of rest.
     extra = {}
     with (folder / "Games.csv").open(newline="") as stream:

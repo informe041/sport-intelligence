@@ -31,7 +31,7 @@ def profiles(events, team):
                 played.append(margin)
                 if e in recent:
                     samples.append(p)
-                    series.append(dict(date=e['date'], **{k:round(p[k],1) for k in ('pts','reb','ast','threes','minutes') if finite(p.get(k))}))
+                    series.append(dict(date=e['date'], **{k:round(p[k],1) for k in FIELDS if finite(p.get(k))}))
             elif p.get("dnp"):
                 dnp.append(margin)
         values={}

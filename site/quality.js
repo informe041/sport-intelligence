@@ -313,3 +313,66 @@ function siPlayerTable(g){
 function siLeaders(g){
  return '<section class="si-section"><h3>Líderes recientes</h3><small>Ordenados por promedio observado; no probabilidad de liderar el próximo juego.</small>'+["pts","reb","ast","threes","pra"].map(k=>'<details class="si-group" '+(k==="pts"?"open":"")+'><summary>'+esc(centerLabels[k])+'</summary>'+["away","home"].flatMap(s=>(g[s+"_profiles"]||[]).map(p=>({p,s,v:p.values?.[k]?.mean}))).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v).slice(0,6).map(({p,s,v})=>'<div class="si-player-row">'+centerPortrait({id:p.nba_id})+'<span><b>'+esc(p.name)+'</b><small>'+esc(code(g[s]))+'</small></span><strong>'+numberES(v)+'</strong></div>').join("")+'</details>').join("")+'</section>';
 }
+
+/* Structured league explorer: search, compare, ranks and individual drill-down. */
+const siStatGroups=[
+ ["Principal",["pts","reb","ast","stl","blk","threes","minutes"]],
+ ["Conjunto",["pra","pr","pa","ra","stocks"]],
+ ["Tiro",["fg_pct","three_pct","ft_pct","ts_pct","fga","tpa","fta"]],
+ ["Avanzado y otros",["dd","td","tov"]]
+];
+const siTeamGroups=[["Ofensa",["pf","off","efg","ts","three","tov","orb"]],["Defensa",["pa","defense"]],["Métricas avanzadas",["diff","net","pace","win"]]];
+const siStatLabels={...centerLabels,ts_pct:"TS% · tiro verdadero",dd:"Dobles-dobles (%)",td:"Triples-dobles (%)"};
+function siValue(n,k=""){return Number.isFinite(n)?numberES(n)+(/_pct$/.test(k)||["dd","td","win","efg","ts","three","tov_pct","orb"].includes(k)?"%":""):"—";}
+function siTeamMetric(t,k){if(!t)return null;if(k==="win")return t.n>0?100*t.wins/t.n:null;if(["pf","pa","diff"].includes(k))return t[k];return t.ratings_stale?null:t.ratings?.[k];}
+function siStatRows(p,k,window,limited){return centerMetric(p,k,window,limited);}
+function siExplorer(data,state){
+ const d=centerData(data),mode=state.mode==="teams"?"teams":"players",view=state.view||"search",window=d.limited?(state.window==="5"?"5":"10"):state.window||"season";
+ const metric=mode==="players"?(p,k)=>siStatRows(p,k,window,d.limited):siTeamMetric;
+ const list=mode==="players"?d.players:d.teams,groups=mode==="players"?siStatGroups:siTeamGroups,labels=mode==="players"?siStatLabels:centerTeamLabels;
+ const key=p=>String(mode==="players"?p.id:p.name);
+ const query=String(state.query||"").toLowerCase().trim();
+ const opts=(entries,v)=>entries.map(([k,label])=>'<option value="'+esc(k)+'" '+(String(v)===String(k)?"selected":"")+'>'+esc(label)+'</option>').join("");
+ const selector=(id,entries,v,aria)=>'<select id="'+id+'" aria-label="'+aria+'">'+opts(entries,v)+'</select>';
+ const tab=(k,label,active,attr)=>'<button data-'+attr+'="'+k+'" class="'+(active===k?"active":"")+'" aria-pressed="'+(active===k)+'">'+label+'</button>';
+ const top='<section class="si-explorer"><div class="si-explorer-title"><b>Estadísticas NBA</b><small>'+esc(d.scope)+' · '+esc(d.through)+'</small></div><div class="si-filters">'+tab("players","Jugadores",mode,"center-mode")+tab("teams","Equipos",mode,"center-mode")+'</div><div class="si-explorer-controls"><div class="si-season-label">2026–27 · Temporada regular</div>'+(mode==="players"?selector("center-window",d.limited?[["5","Últimas 5 apariciones"],["10","Últimas 10 apariciones"]]:[["season","Promedio por juego · temporada"],["5","Últimas 5 apariciones"],["10","Últimas 10 apariciones"]],window,"Período estadístico"):"")+'</div><div class="si-filters si-explorer-nav">'+tab("search","Buscar",view,"center-view")+tab("compare","Comparar",view,"center-view")+tab("rank","Clasificaciones",view,"center-view")+'</div>';
+ const portrait=p=>mode==="players"?centerPortrait(p):logo(p.name);
+ const desc=p=>mode==="players"?code(p.team)+" · "+p.n+" PJ":p.wins+"V – "+(p.n-p.wins)+"D";
+ const row=(p,cols,index=null)=>'<button class="si-explorer-row" data-center-profile="'+esc(key(p))+'">'+(index===null?"":'<small class="si-rank-index">'+index+'</small>')+portrait(p)+'<span class="si-explorer-name"><b>'+esc(p.name)+'</b><small>'+esc(desc(p))+'</small></span>'+cols.map(k=>'<span class="si-explorer-num"><b>'+siValue(metric(p,k),k)+'</b><small>'+esc(({pts:"PTS",reb:"REB",ast:"AST",pf:"PF",pa:"PC",diff:"DIF"})[k]||labels[k]||k)+'</small></span>').join("")+'</button>';
+ const group=(name,body,open=false)=>'<details class="si-group" '+(open?"open":"")+'><summary>'+esc(name)+'</summary>'+body+'</details>';
+ const selected=list.find(p=>key(p)===String(state.profile||""));
+ if(selected){
+  const profileTab=state.profileTab||"overview",cols=mode==="players"?["pts","reb","ast","stl","blk","minutes"]:["pf","pa","diff","win","off","defense"];
+  const series=selected.series||[],statTable=(ks)=>'<div class="si-profile-table"><div class="si-stat-head"><small>Indicador</small><small>Todos</small><small>Local</small><small>Visita</small></div>'+ks.map(k=>{
+   const split=(side)=>window==="season"&&selected.splits?selected.splits[side]?.[k]?.mean:null;
+   return '<div class="si-stat-line"><b>'+esc(labels[k]||k)+'</b><strong>'+siValue(metric(selected,k),k)+'</strong><span>'+siValue(split("home"),k)+'</span><span>'+siValue(split("away"),k)+'</span></div>';
+  }).join("")+'</div>';
+  const chart=k=>{
+   const values=series.filter(r=>Number.isFinite(r[k])).slice(-10),max=Math.max(1,...values.map(r=>r[k]));
+   return values.length?'<h3>'+esc(labels[k]||k)+' · últimos '+values.length+'</h3><div class="si-chart">'+values.map(r=>'<div><b>'+siValue(r[k],k)+'</b><i style="height:'+Math.max(2,70*r[k]/max)+'px"></i><small>'+esc(r.date.slice(8))+'</small></div>').join("")+'</div>':"";
+  };
+  let body="";
+  if(profileTab==="overview")body='<div class="si-profile-grid">'+cols.map(k=>'<div><strong>'+siValue(metric(selected,k),k)+'</strong><small>'+esc(labels[k]||k)+'</small></div>').join("")+'</div>'+(mode==="players"?chart("pts")+chart("reb")+chart("ast"):"");
+  else if(profileTab==="games")body=series.length?'<div class="si-game-log"><div class="si-stat-head"><small>Rival · fecha</small><small>PTS</small><small>REB</small><small>AST</small></div>'+series.slice().reverse().map(r=>'<div class="si-stat-line"><b>'+esc(code(r.opponent||""))+' · '+esc(r.date.slice(5))+'</b><span>'+siValue(r.pts)+'</span><span>'+siValue(r.reb)+'</span><span>'+siValue(r.ast)+'</span></div>').join("")+'</div>':'<p class="si-footnote">Sin registro individual por partido publicado.</p>';
+  else body=groups.filter(([name])=>profileTab==="stats"||name==="Tiro"&&profileTab==="shooting"||name==="Avanzado y otros"&&profileTab==="advanced"||name==="Métricas avanzadas"&&profileTab==="advanced").map(([name,ks])=>group(name,statTable(ks),true)).join("");
+  return top+'<button class="si-back" data-center-back="1">‹ Atrás</button><div class="si-profile-banner">'+portrait(selected)+'<div><b>'+esc(selected.name)+'</b><small>'+esc(desc(selected))+'</small></div></div><div class="si-filters">'+[["overview","General"],["stats","Estadísticas"],...(mode==="players"?[["shooting","Tiro"],["advanced","Avanzado"],["games","Juegos"]]:[["advanced","Avanzado"]])].map(([k,v])=>tab(k,v,profileTab,"center-profile-tab")).join("")+'</div>'+body+'<small class="si-footnote">Promedios del corte seleccionado. Local/visita solo se presenta cuando el proveedor de SI ha generado esa desagregación.</small></section>';
+ }
+ if(view==="compare"){
+  const choices=list.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[key(p),p.name]);
+  const a=list.find(p=>key(p)===state.compareA),b=list.find(p=>key(p)===state.compareB);
+  const comparison=a&&b?'<div class="si-versus-profile"><div>'+portrait(a)+'<b>'+esc(a.name)+'</b></div><small>VS</small><div>'+portrait(b)+'<b>'+esc(b.name)+'</b></div></div>'+groups.map(([name,ks])=>group(name,ks.map(k=>{
+   const x=metric(a,k),y=metric(b,k),den=Math.max(1,Math.abs(x||0),Math.abs(y||0));
+   return '<div class="si-compare-stat"><div><b>'+siValue(x,k)+'</b><small>'+esc(labels[k]||k)+'</small><b>'+siValue(y,k)+'</b></div><div class="si-compare-bars"><span><i style="width:'+(Number.isFinite(x)?100*Math.abs(x)/den:0)+'%"></i></span><span><i style="width:'+(Number.isFinite(y)?100*Math.abs(y)/den:0)+'%"></i></span></div></div>';
+  }).join(""),true)).join(""):'<p class="si-footnote">Selecciona dos '+(mode==="players"?"jugadores":"equipos")+' para comparar sus estadísticas.</p>';
+  return top+'<div class="si-compare-selects">'+selector("center-compare-a",[["","Seleccionar"],...choices],state.compareA,"Primera selección")+selector("center-compare-b",[["","Seleccionar"],...choices],state.compareB,"Segunda selección")+'</div>'+comparison+'</section>';
+ }
+ if(view==="rank"){
+  const ranks=groups.map(([name,ks],i)=>group(name,ks.map(k=>{
+   const ordered=list.filter(p=>Number.isFinite(metric(p,k))&&(mode==="teams"||p.n>=5)).sort((a,b)=>mode==="teams"&&["pa","defense","tov"].includes(k)?metric(a,k)-metric(b,k):metric(b,k)-metric(a,k)).slice(0,10);
+   return group(labels[k]||k,ordered.map((p,i)=>row(p,[k],i+1)).join("")||'<small class="si-footnote">Sin datos suficientes.</small>',false);
+  }).join(""),i===0)).join("");
+  return top+ranks+'<small class="si-footnote">Top 10 por indicador. Jugadores: mínimo cinco apariciones registradas; no equivale a criterios oficiales NBA.</small></section>';
+ }
+ const sorted=list.filter(p=>!query||p.name.toLowerCase().includes(query)||desc(p).toLowerCase().includes(query)).sort((a,b)=>mode==="players"?(metric(b,state.metric||"pts")??-1)-(metric(a,state.metric||"pts")??-1):a.name.localeCompare(b.name));
+ return top+'<input class="si-search" id="center-query" type="search" placeholder="Buscar '+(mode==="players"?"jugador":"equipo")+'…" value="'+esc(state.query||"")+'">'+(mode==="players"?'<label class="si-sort">Ordenar por '+selector("center-metric",Object.entries(siStatLabels),state.metric||"pts","Ordenar por indicador")+'</label><div class="si-results-count">'+sorted.length+' jugadores</div>'+sorted.map(p=>row(p,["pts","reb","ast"])).join(""):'<div class="si-team-grid">'+sorted.map(p=>'<button data-center-profile="'+esc(key(p))+'">'+portrait(p)+'<span><b>'+esc(p.name)+'</b><small>'+esc(desc(p))+'</small></span></button>').join("")+'</div>')+(sorted.length?"":'<p class="si-footnote">No se encontraron coincidencias.</p>')+'</section>';
+}

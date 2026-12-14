@@ -267,7 +267,7 @@ def players(folder, boxes):
                 pts=int(r["points"]),
                 ast=int(r["assists"]),
                 reb=int(r["reboundsTotal"]),
-                threes=int(r["threePointersMade"]) if r.get("threePointersMade", "").isdigit() else None,
+                **{k:int(r[col]) if str(r.get(col,"")).isdigit() else None for k,col in {"threes":"threePointersMade","fgm":"fieldGoalsMade","fga":"fieldGoalsAttempted","tpa":"threePointersAttempted","ftm":"freeThrowsMade","fta":"freeThrowsAttempted","stl":"steals","blk":"blocks","tov":"turnovers"}.items()},
             ),
         )
     require(people.keys() == boxes.keys(), "Faltan plantillas")
@@ -385,6 +385,7 @@ def sync():
                         ),
                         "Se perdieron resultados",
                     )
+                report["player_schema"]=2
                 store(REPORT, report)
                 old = report
     except (ValueError, KeyError, TypeError, OSError, csv.Error, AttributeError) as exc:

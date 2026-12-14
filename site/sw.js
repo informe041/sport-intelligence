@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v09-audit";
+const CACHE = "sport-intel-v10-memory";
 const SHELL = [
   "./",
   "./index.html",

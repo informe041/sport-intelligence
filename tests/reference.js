@@ -66,3 +66,7 @@ assert.match(audit,/Rango del margen local/);
 assert.match(audit,/Desviación por equipo/);
 assert.match(audit,/4\/4 direcciones acertadas/);
 assert.match(audit,/Prórroga 1/);
+
+const mem={games:{old:{id:"old",tip:"2026-12-13T22:00:00Z",home:"Spurs",away:"Clippers",result:{status:"final",home:111,away:106,verified_at:"2026-12-14T04:00:00Z"}},future:{id:"future",tip:"2026-12-15T22:00:00Z",home:"Spurs",away:"Clippers",result:{status:"final",home:115,away:101,verified_at:"2026-12-16T04:00:00Z"}}}};
+assert.equal(ctx.memoryGames(mem,"Spurs","2026-12-15T00:00:00Z",Date.parse("2026-12-14T05:00:00Z")).length,1);
+assert.equal(ctx.memoryGames(mem,"Spurs","2026-12-14T00:00:00Z",Date.parse("2026-12-14T05:00:00Z")).length,0);

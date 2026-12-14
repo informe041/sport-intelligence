@@ -73,7 +73,8 @@ let data = { games: [], sources: {} },
   contextData = {games:{}, sources:{}},
   serverContext = {games:{}, sources:{}},
   manualContext = {games:{}},
-  manualStatus = null;
+  manualStatus = null,
+  memoryData = null;
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -211,7 +212,7 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
+        ? memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
         : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )
@@ -286,7 +287,7 @@ function draw() {
   if (tab === 1)
     content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
   if (tab === 0) content = contextPanel(g) + content;
-  if (tab === 1) content += evidence(g) + details(g);
+  if (tab === 1) content += memoryPanel(g,memoryData,now,data.through) + evidence(g) + details(g);
   if (tab === 1 && g.home_points != null)
     content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
   if (tab === 2)
@@ -350,8 +351,9 @@ async function load(manual=false) {
       if (c.schema === 1 && c.games && typeof c.games === "object") serverContext = c;
       contextData = mergeSlate(serverContext,manualContext);
     }).catch(()=>{});
+    const mr = fetch("memory.json",{cache:"no-store"}).then(async r=>{if(r.ok){const m=await r.json();if(m.schema===1&&m.games)memoryData=m;}}).catch(()=>{});
     let r = await fetch("data.json", { cache: "no-store" });
-    await cr;
+    await Promise.all([cr,mr]);
     if (!r.ok) throw Error("no data");
     let x = await r.json();
     if (

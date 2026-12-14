@@ -403,3 +403,58 @@ function gameFlowPanel(d) {
   if(!d || !Array.isArray(d.periods)||!d.periods.length)return "";
   return '<details><summary>Marcador por períodos · datos del partido</summary>'+d.periods.map(p=>'<p>'+esc(p.period<=4?"Cuarto "+p.period:"Prórroga "+(p.period-4))+' · '+esc(p.away)+' – '+esc(p.home)+'</p>').join("")+'<small>Visitante – local. Datos posteriores al inicio; no modifican el pronóstico original. <a href="https://ballexclusives.com/data/" target="_blank" rel="noopener noreferrer">Ball Exclusives</a>.</small></details>';
 }
+
+function memoryGames(memory,club,tip,now=Date.now()){
+  const before=Math.min(Date.parse(tip),now);
+  return Object.values(memory.games||{}).filter(r=>!r.conflict && r.result?.status==="final" &&
+    (r.away===club||r.home===club) && Date.parse(r.tip)<before &&
+    Date.parse(r.result.verified_at)<before).sort((a,b)=>Date.parse(b.tip)-Date.parse(a.tip));
+}
+function memoryStats(rows,club,cutoff){
+  const sample=rows.filter(r=>r.box?.teams && Date.parse(r.box.observed)<cutoff);
+  const aggregate=sample.reduce((a,r)=>{
+    const b=r.box.teams[r.home===club?"home":"away"];
+    for(const k of ["fgm","fga","threes","tpa","ftm","fta","orb","drb","tov"])a[k]=(a[k]||0)+b[k];
+    return a;
+  },{});
+  const rate=(a,b)=>b?numberES(100*a/b)+"%":"—";
+  return {n:sample.length,fg:rate(aggregate.fgm,aggregate.fga),three:rate(aggregate.threes,aggregate.tpa),ft:rate(aggregate.ftm,aggregate.fta),
+    attempts:sample.length?numberES(aggregate.fga/sample.length):"—",reb:sample.length?numberES((aggregate.orb+aggregate.drb)/sample.length):"—"};
+}
+function memoryPanel(g,memory,now=Date.now(),through=null){
+  if(!memory?.games)return "";
+  const cutoff=Math.min(Date.parse(g.tip),now);
+  let html='<section class="panel"><h2>Memoria deportiva SI</h2><small>Registro propio desde el 13/12/2026. No sustituye la proyección base ni duplica su historial.</small>';
+  for(const side of ["away","home"]){
+    const club=g[side],rows=memoryGames(memory,club,g.tip,now);
+    html+='<h2>'+esc(club)+'</h2>';
+    if(!rows.length){html+='<p>Aún sin partidos previos registrados por SI para esta fecha.</p>';continue;}
+    for(const n of [5,10,20]){
+      const group=rows.slice(0,n);
+      if(n>5&&rows.length<=n-5)continue;
+      const points=group.map(r=>{const home=r.home===club;return [r.result[home?"home":"away"],r.result[home?"away":"home"]];});
+      const wins=points.filter(([a,b])=>a>b).length, avg=i=>numberES(points.reduce((s,p)=>s+p[i],0)/points.length);
+      const stat=memoryStats(group,club,cutoff);
+      html+='<p><b>Últimos '+group.length+' de '+n+' partidos:</b> '+wins+'V – '+(group.length-wins)+'D · '+avg(0)+' anotados / '+avg(1)+' recibidos por juego.</p>';
+      if(stat.n)html+='<p>Estadísticas de '+stat.n+' partidos: TC '+stat.fg+' · 3P '+stat.three+' · TL '+stat.ft+' · Tiros intentados '+stat.attempts+' · Rebotes '+stat.reb+'.</p>';
+    }
+    const latest=rows[0], opp=latest.home===club?latest.away:latest.home;
+    html+='<p>Último registrado: '+esc(latest.date)+' vs '+esc(opp)+' · '+latest.result[latest.home===club?"home":"away"]+' – '+latest.result[latest.home===club?"away":"home"]+'.</p>';
+    if(through && rows.some(r=>r.date>through))html+='<p class="warning">Hay resultados propios posteriores al corte del modelo base ('+esc(through)+'). Se muestran como contexto, no se ha recalculado la probabilidad.</p>';
+  }
+  const actual=memory.games[g.id];
+  if(actual&&!actual.conflict&&actual.box&&actual.tip===g.tip&&actual.home===g.home&&actual.away===g.away){
+    html+='<details><summary>Estadísticas reales del encuentro</summary>';
+    for(const side of ["away","home"]){
+      const b=actual.box.teams[side],rate=(a,b)=>b?numberES(100*a/b)+"%":"—";
+      html+='<h2>'+esc(g[side])+'</h2><p>Tiros de campo '+b.fgm+'/'+b.fga+' ('+rate(b.fgm,b.fga)+') · Triples '+b.threes+'/'+b.tpa+' ('+rate(b.threes,b.tpa)+') · Libres '+b.ftm+'/'+b.fta+' ('+rate(b.ftm,b.fta)+')</p><p>Rebotes '+(b.orb+b.drb)+' · Pérdidas '+b.tov+'</p>';
+    }
+    html+='<small>'+esc(actual.box.source)+'</small></details>';
+  }
+  return html+'<small>Solo resultados observados antes del encuentro para las tendencias. Los porcentajes se calculan con tiros acumulados, no promedios de porcentajes. Datos faltantes no se contabilizan como cero.</small></section>';
+}
+function memoryOverview(m){
+  if(!m?.coverage)return "";
+  const c=m.coverage;
+  return '<section class="panel"><h2>Base histórica propia · desde 13/12/2026</h2><p>'+c.finals+' finales · '+c.periods+' con períodos · '+c.boxes+' con estadísticas completas de equipo</p><small>Registro permanente, independiente del límite visual de 30 días. '+c.conflicts+' conflictos excluidos.</small></section>';
+}

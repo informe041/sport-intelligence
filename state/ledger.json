@@ -12327,5 +12327,266 @@
         "published": "2026-12-14T05:46:15.217Z"
       }
     }
+  ],
+  "22600367": [
+    {
+      "observed": "2026-12-14T22:39:20.858843+00:00",
+      "prediction": {
+        "tip": "2026-12-15T23:00:00-05:00",
+        "home": "Portland Trail Blazers",
+        "away": "Denver Nuggets",
+        "home_points": 115.1,
+        "away_points": 113.4,
+        "total": 228.5,
+        "margin": 1.7,
+        "distribution": {
+          "home_win": 56.1,
+          "away_win": 43.9,
+          "total_range80": [
+            203.79,
+            255.48
+          ],
+          "margin_range80": [
+            -17.2,
+            20.6
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 1.1,
+          "efficiency": 1.1,
+          "elo_difference": 16.9
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 108.7,
+          "pa": 109.6,
+          "diff": -0.9,
+          "rest": 2,
+          "league_rest": 2,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 118.1,
+          "pa": 121.2,
+          "diff": -3.1,
+          "rest": 2,
+          "league_rest": 2,
+          "back_to_back": false
+        },
+        "challengers": {
+          "scale": 55.7,
+          "joint": 58.4
+        },
+        "evidence": {
+          "agree": 4,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "player_forecasts": [
+          {
+            "side": "home",
+            "id": "1629630",
+            "fields": {
+              "pts": 18,
+              "reb": 2.5,
+              "ast": 4.2,
+              "threes": 1.8,
+              "minutes": 31.2,
+              "pra": 24.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642270",
+            "fields": {
+              "pts": 12.1,
+              "reb": 11.9,
+              "ast": 2.7,
+              "threes": 0.9,
+              "minutes": 30.0,
+              "pra": 26.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "1643257",
+            "fields": {
+              "pts": 4,
+              "reb": 1.9,
+              "ast": 0.1,
+              "threes": 1.2,
+              "minutes": 10.8,
+              "pra": 6
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630166",
+            "fields": {
+              "pts": 23.9,
+              "reb": 8.7,
+              "ast": 6.3,
+              "threes": 2.5,
+              "minutes": 32.8,
+              "pra": 38.9
+            }
+          },
+          {
+            "side": "home",
+            "id": "1641739",
+            "fields": {
+              "pts": 13.1,
+              "reb": 5.3,
+              "ast": 1.7,
+              "threes": 2.6,
+              "minutes": 33.7,
+              "pra": 20.1
+            }
+          },
+          {
+            "side": "home",
+            "id": "1631321",
+            "fields": {
+              "pts": 7.9,
+              "reb": 3.9,
+              "ast": 1.9,
+              "threes": 1.4,
+              "minutes": 27.3,
+              "pra": 13.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630703",
+            "fields": {
+              "pts": 14.8,
+              "reb": 3.5,
+              "ast": 2.8,
+              "threes": 2.1,
+              "minutes": 27.8,
+              "pra": 21.1
+            }
+          },
+          {
+            "side": "home",
+            "id": "1629057",
+            "fields": {
+              "pts": 4.1,
+              "reb": 6,
+              "ast": 0.4,
+              "threes": 0,
+              "minutes": 17.0,
+              "pra": 10.6
+            }
+          },
+          {
+            "side": "away",
+            "id": "203999",
+            "fields": {
+              "pts": 23.5,
+              "reb": 10.6,
+              "ast": 8.9,
+              "threes": 1.4,
+              "minutes": 35.9,
+              "pra": 43
+            }
+          },
+          {
+            "side": "away",
+            "id": "1629661",
+            "fields": {
+              "pts": 13.4,
+              "reb": 3,
+              "ast": 3.4,
+              "threes": 2.4,
+              "minutes": 28.2,
+              "pra": 19.8
+            }
+          },
+          {
+            "side": "away",
+            "id": "1627750",
+            "fields": {
+              "pts": 26.1,
+              "reb": 3.3,
+              "ast": 4.7,
+              "threes": 2.9,
+              "minutes": 35.8,
+              "pra": 34.1
+            }
+          },
+          {
+            "side": "away",
+            "id": "203932",
+            "fields": {
+              "pts": 8.6,
+              "reb": 4.6,
+              "ast": 3.1,
+              "threes": 0.7,
+              "minutes": 27.0,
+              "pra": 16.2
+            }
+          },
+          {
+            "side": "away",
+            "id": "1631128",
+            "fields": {
+              "pts": 14.3,
+              "reb": 4.6,
+              "ast": 3,
+              "threes": 1.9,
+              "minutes": 32.1,
+              "pra": 21.9
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642350",
+            "fields": {
+              "pts": 5.5,
+              "reb": 3.1,
+              "ast": 0.2,
+              "threes": 0.8,
+              "minutes": 15.4,
+              "pra": 8.8
+            }
+          },
+          {
+            "side": "away",
+            "id": "201942",
+            "fields": {
+              "pts": 10.3,
+              "reb": 2.1,
+              "ast": 1.7,
+              "threes": 0,
+              "minutes": 20.5,
+              "pra": 14.1
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642948",
+            "fields": {
+              "pts": 4.7,
+              "reb": 1.1,
+              "ast": 3.3,
+              "threes": 0.3,
+              "minutes": 16.5,
+              "pra": 9.1
+            }
+          }
+        ],
+        "model": "ridge-24-25-v05",
+        "version": 576,
+        "published": "2026-12-14T05:46:15.217Z"
+      }
+    }
   ]
 }

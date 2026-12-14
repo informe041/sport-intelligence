@@ -11,6 +11,9 @@ class PlayerProfilesTest(unittest.TestCase):
             events.append(dict(date=f"2026-12-{i+1:02d}",home="H",away="A",h=110,a=100,players={"home":{"1":p},"away":{}}))
         r=profiles(events,"H")[0]
         self.assertEqual(r["n"],9)
+        self.assertEqual(len(r["series"]),9)
+        self.assertEqual(r["series"][-1]["pts"],20)
+        self.assertEqual(r["series"][-1]["date"],"2026-12-10")
         self.assertEqual(r["values"]["pra"]["mean"],29)
         self.assertEqual(r["values"]["threes"]["n"],9)
         self.assertEqual(r["split"]["dnp"]["n"],1)

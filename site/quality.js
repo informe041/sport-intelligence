@@ -30,30 +30,56 @@ function qualityList(games,context,updated,day,now,minimum,offline){
   const rows=games.map((g,index)=>({g,index})).filter(x=>x.g.date===day&&Date.parse(x.g.tip)>now).map(x=>({...x,q:evidenceQuality(overlayContext(x.g,context),updated,now,offline)})).filter(x=>x.q.level>=minimum);
   return '<section class="panel"><h2>Cobertura de la jornada</h2><small>Filtra por datos disponibles; el orden sigue el horario del encuentro.</small><label for="quality-filter">Nivel mínimo de cobertura</label><select id="quality-filter">'+[1,2,3,4,5,6].map(v=>'<option value="'+v+'" '+(v===minimum?"selected":"")+'>'+v+' / 6</option>').join("")+'</select>'+rows.map(({g,index,q})=>'<button class="quality-game" data-game="'+index+'"><span>'+esc(g.away)+' – '+esc(g.home)+'</span><strong>'+q.level+'/6</strong></button>').join("")+(rows.length?"":"<p>No hay próximos encuentros que cumplan este filtro.</p>")+'</section>';
 }
-function playerProfilesPanel(g,now=Date.now()){
-  const names={pts:"PTS",reb:"REB",ast:"AST",threes:"3P",pra:"PRA",minutes:"MIN",fg_pct:"TC%",three_pct:"3P%",ft_pct:"TL%",fga:"Tiros",tpa:"3PA",fta:"TLA",stl:"ROB",blk:"TAP",tov:"PER"};
-  const report=g.context?.injuries;
-  const cutoff=Date.parse(g.tip)<=now?Date.parse(g.snapshot_at):now;
+
+const profileLabels={pts:"PTS",reb:"REB",ast:"AST",threes:"3P",pra:"PRA",minutes:"MIN",fg_pct:"TC%",three_pct:"3P%",ft_pct:"TL%",fga:"Tiros",tpa:"3PA",fta:"TLA",stl:"ROB",blk:"TAP",tov:"PER"};
+function playerChart(p,field){
+  const rows=(p.series||[]).filter(r=>Number.isFinite(r[field])&&r[field]>=0&&typeof r.date==="string").slice(-10);
+  if(!rows.length)return '<p class="muted">Serie histórica no disponible para este indicador.</p>';
+  const max=Math.max(1,...rows.map(r=>r[field]));
+  return '<div class="player-bars" role="img" aria-label="'+esc(profileLabels[field]+": "+rows.map(r=>r.date+" "+numberES(r[field])).join(", "))+'">'+rows.map(r=>'<div class="player-bar"><b>'+numberES(r[field])+'</b><div class="bar-track"><i style="height:'+Math.max(1,100*r[field]/max).toFixed(2)+'%"></i></div><small>'+esc(r.date.slice(8))+'/'+esc(r.date.slice(5,7))+'</small></div>').join("")+'</div><small>Actuaciones observadas · '+rows.length+' partidos · '+esc(profileLabels[field])+'</small>';
+}
+function playerProfileCard(p,g,side,now,compact=false){
+  const report=g.context?.injuries, cutoff=Date.parse(g.tip)<=now?Date.parse(g.snapshot_at):now;
   const fresh=Number.isFinite(cutoff)&&Date.parse(report?.report)<=Date.parse(report?.observed)&&Date.parse(report?.observed)<=cutoff&&cutoff-Date.parse(report?.report)<=3*3600000;
+  const status=fresh?report.clubs?.[side]?.players?.find(r=>personKey(r.name)===personKey(p.name)):null;
   const statuses={Out:"Fuera",Doubtful:"Dudoso",Questionable:"En duda",Probable:"Probable",Available:"Disponible según reporte"};
-  let html='<section class="panel"><h2>Perfiles individuales</h2><p>Referencias experimentales individuales: promedio de apariciones recientes, condicionado a participar. Se archivan antes del encuentro para evaluar su error.</p>';
+  const available=status?statuses[status.status]||"No confirmado":"No confirmado";
+  const main=["pts","reb","ast","minutes"];
+  const all=Object.entries(profileLabels).filter(([k])=>Number.isFinite(p.values?.[k]?.mean));
+  const metric=k=>'<div><small>'+profileLabels[k]+'</small><strong>'+(Number.isFinite(p.values?.[k]?.mean)?numberES(p.values[k].mean):"—")+'</strong></div>';
+  const key=esc((g.id||"game")+"-"+side+"-"+p.nba_id+(compact?"-key":"-full"));
+  const portrait=/^\d+$/.test(String(p.nba_id))?'<img loading="lazy" width="64" height="49" src="https://cdn.nba.com/headshots/nba/latest/260x190/'+esc(p.nba_id)+'.png" alt="" onerror="this.onerror=null;this.src=\'assets/logo.svg\'">':'<span class="profile-avatar">♙</span>';
+  let html='<details class="profile profile-card" data-keep="'+key+'"><summary><div class="profile-top">'+portrait+'<div class="profile-title"><b>'+esc(p.name)+'</b><small>'+esc(g[side])+' · '+(p.role==="starter"?"Titular en último registro":"Suplente en último registro")+'</small><small class="profile-status">'+esc(available)+'</small></div><span class="profile-chevron" aria-hidden="true">⌄</span></div><div class="profile-quick">'+main.map(metric).join("")+'</div><small>Promedio reciente · '+(Number(p.n)||0)+' PJ · Toca para ampliar</small></summary>';
+  html+='<div class="profile-body"><div class="profile-grid">'+all.map(([k,label])=>'<div><small>'+label+'</small><strong>'+numberES(p.values[k].mean)+(k.endsWith('_pct')?'%':'')+'</strong><small>n='+p.values[k].n+(Number.isFinite(p.values[k].low)&&Number.isFinite(p.values[k].high)?' · '+numberES(p.values[k].low)+'–'+numberES(p.values[k].high):' · tiros acumulados')+'</small></div>').join("")+'</div>';
+  const fields=["pts","reb","ast","threes","minutes"].filter(k=>(p.series||[]).some(r=>Number.isFinite(r[k])));
+  if(fields.length)html+='<div class="profile-chart"><label>Últimos partidos <select class="player-chart-select" aria-label="Indicador del gráfico de '+esc(p.name)+'">'+fields.map(k=>'<option value="'+k+'">'+profileLabels[k]+'</option>').join("")+'</select></label>'+fields.map((k,i)=>'<div data-series="'+k+'"'+(i?' hidden':'')+'>'+playerChart(p,k)+'</div>').join("")+'</div>';
+  else html+='<small>Sin serie individual disponible para esta ficha.</small>';
+  const a=p.split?.played,b=p.split?.dnp;
+  if(a?.n>=5&&b?.n>=5)html+='<p>Margen medio con participación '+numberES(a.margin)+' (n='+a.n+'); sin participación registrada '+numberES(b.margin)+' (n='+b.n+'). Comparación no causal.</p>';
+  else html+='<small>Con/sin jugador: muestra insuficiente.</small>';
+  if(p.study?.n>=5&&Number.isFinite(p.study.mean))html+='<p>Ausencias comparables: '+esc(signed(p.study.mean))+' puntos de margen (n='+p.study.n+'). Asociación histórica.</p>';
+  return html+'<small>Plantilla '+esc(p.last_roster)+' · referencias condicionadas a participar, no quinteto confirmado. Rangos observados, no garantías.</small></div></details>';
+}
+function playerProfilesPanel(g,now=Date.now()){
+  let html='<section class="panel player-hub"><h2>Perfiles individuales</h2><small>Promedios recientes, condicionados a jugar.</small>';
   for(const side of ["away","home"]){
-    html+='<h3>'+esc(g[side])+'</h3>';
     const profiles=g[side+"_profiles"]||[];
-    if(!profiles.length){html+='<p>El archivo de perfiles ampliados aún no está disponible para esta ficha.</p>';continue;}
-    for(const p of profiles){
-      const status=fresh?report.clubs?.[side]?.players?.find(r=>personKey(r.name)===personKey(p.name)):null;
-      const vals=Object.entries(names).filter(([k])=>Number.isFinite(p.values?.[k]?.mean));
-      html+='<details class="profile"><summary>'+esc(p.name)+' · '+(p.role==="starter"?"Titular en último registro":"Suplente en último registro")+'</summary><small>'+esc(status?statuses[status.status]||"Estado no confirmado":"Disponibilidad no confirmada")+' · Plantilla '+esc(p.last_roster)+' · '+p.n+' apariciones recientes.</small><div class="profile-grid">'+vals.map(([k,label])=>'<div><small>'+label+'</small><strong>'+numberES(p.values[k].mean)+(k.endsWith('_pct')?'%':'')+'</strong><small>n='+p.values[k].n+(Number.isFinite(p.values[k].low)&&Number.isFinite(p.values[k].high)?' · '+numberES(p.values[k].low)+'–'+numberES(p.values[k].high):' · tiros acumulados')+'</small></div>').join("")+'</div>';
-      if(!vals.length)html+='<p>Muestra insuficiente (mínimo cinco apariciones).</p>';
-      const a=p.split?.played,b=p.split?.dnp;
-      if(a?.n>=5&&b?.n>=5)html+='<p>Diferencial medio del equipo: con participación '+numberES(a.margin)+' (n='+a.n+'); DNP registrado '+numberES(b.margin)+' (n='+b.n+'). Comparación descriptiva, no causal.</p>';
-      else html+='<small>Con/sin jugador: muestra insuficiente para comparar.</small>';
-      if(p.study?.n>=5&&Number.isFinite(p.study.mean))html+='<p>Estudio comparable de ausencias: '+esc(signed(p.study.mean))+' puntos de diferencial medio (n='+p.study.n+'). Asociación histórica, no causal ni ajuste del pronóstico.</p>';
-      html+='</details>';
-    }
+    html+='<details class="compact-section team-profiles" data-keep="'+esc((g.id||"game")+"-"+side+"-team")+'"><summary><b>'+esc(g[side])+'</b><small>'+profiles.length+' perfiles</small></summary><div class="compact-body">'+(profiles.length?profiles.map(p=>playerProfileCard(p,g,side,now)).join(""):'<p>Sin perfiles disponibles.</p>')+'</div></details>';
   }
-  return html+'<small>Los intervalos indican mínimos y máximos observados, no predicciones. No se infiere un quinteto confirmado ni se ajusta el modelo por bajas.</small></section>';
+  return html+'</section>';
+}
+function keyPlayerCards(g,now=Date.now()){
+  const cards=[];
+  for(const side of ["away","home"]){
+    const pool=(g[side+"_profiles"]||[]).filter(p=>Number.isFinite(p.values?.pts?.mean));
+    const p=pool.sort((a,b)=>b.values.pts.mean-a.values.pts.mean)[0];
+    if(p)cards.push(playerProfileCard(p,g,side,now,true));
+  }
+  return cards.length?'<section class="panel player-hub"><h2>Jugadores destacados</h2>'+cards.join("")+'<button class="all-players" data-tab="2">Ver plantillas completas</button></section>':"";
+}
+function compactSection(id,label,body){
+  if(!body)return "";
+  return '<details class="compact-section" data-keep="'+esc(id)+'"><summary><b>'+esc(label)+'</b><span aria-hidden="true">⌄</span></summary><div class="compact-body">'+body+'</div></details>';
 }
 function verifiedAlerts(context,games,now=Date.now()){
   const rows=[];

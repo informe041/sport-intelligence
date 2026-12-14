@@ -20,7 +20,7 @@ def profiles(events, team):
     reserves = sorted((pid for pid,p in roster.items() if not p.get("position") and finite(p.get("minutes")) and p["minutes"]>0), key=lambda pid:-roster[pid]["minutes"])[:3]
     out = []
     for pid in starters + reserves:
-        samples, played, dnp = [], [], []
+        samples, played, dnp, series = [], [], [], []
         for e in events:
             s = "home" if e["home"] == team else "away"
             p = e["players"][s].get(pid)
@@ -31,6 +31,7 @@ def profiles(events, team):
                 played.append(margin)
                 if e in recent:
                     samples.append(p)
+                    series.append(dict(date=e['date'], **{k:round(p[k],1) for k in ('pts','reb','ast','threes','minutes') if finite(p.get(k))}))
             elif p.get("dnp"):
                 dnp.append(margin)
         values={}
@@ -47,6 +48,6 @@ def profiles(events, team):
                 values[rate]=dict(mean=round(100*sum(a for a,_ in pairs)/sum(b for _,b in pairs),1),n=len(pairs))
         study=matched_absences(events,team,pid) if all("tip" in e for e in events) else None
         out.append(dict(study=study,name=roster[pid]["name"],nba_id=pid,role="starter" if pid in starters else "reserve",
-                        last_roster=latest["date"],n=len(samples),values=values,
+                        last_roster=latest["date"],n=len(samples),values=values,series=series,
                         split={k:dict(n=len(v),margin=round(mean(v),1) if v else None) for k,v in (("played",played),("dnp",dnp))}))
     return out

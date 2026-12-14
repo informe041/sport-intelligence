@@ -537,12 +537,15 @@ function explainGame(g,memory,now=Date.now()){
   return out;
 }
 function explainPanel(g,memory,now=Date.now()){
-  const e=explainGame(g,memory,now);
+  const e=explainGame(g,memory,now), key=esc((g.id||"game")+"-summary");
   const p=t=>"<p>"+esc(t)+"</p>";
   return '<section class="panel editorial-summary"><div class="analysis"><div class="ai">SI</div><div><h2>Resumen del análisis</h2><p><b>'+esc(e.conclusion)+'</b></p></div></div>'+
+    (e.context.length?p(e.context[0]):"")+
+    (e.risks.length?'<p class="summary-risk"><b>Atención:</b> '+esc(e.risks[0])+'</p>':"")+
+    '<details class="summary-more" data-keep="'+key+'"><summary>Ver fundamento y análisis completo</summary>'+
     (e.basis?'<h3>¿De dónde sale la proyección?</h3>'+p(e.basis):"")+
-    (e.context.length?'<h3>Claves del encuentro</h3>'+e.context.slice(0,4).map(p).join("")+(e.context.length>4?'<details><summary>Más contexto y último partido</summary>'+e.context.slice(4).map(p).join("")+'</details>':""):"")+
-    '<h3>Qué puede cambiar la evaluación</h3>'+e.risks.map(p).join("")+
-    (e.after?'<h3>Resultado posterior</h3>'+p(e.after):"")+
-    '<small>Explicación automática basada en los datos registrados, no una opinión externa ni un nuevo cálculo de probabilidades.</small></section>';
+    (e.context.length>1?'<h3>Claves del encuentro</h3>'+e.context.slice(1).map(p).join(""):"")+
+    (e.risks.length?'<h3>Qué puede cambiar la evaluación</h3>'+e.risks.map(p).join(""):"")+
+    '<small>Explicación automática basada en los datos registrados, no una opinión externa ni un nuevo cálculo de probabilidades.</small></details>'+
+    (e.after?'<h3>Resultado posterior</h3>'+p(e.after):"")+'</section>';
 }

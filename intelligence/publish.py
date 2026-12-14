@@ -8,6 +8,7 @@ from .history import simulate
 from . import market, validation
 from .bridge import augment
 from .head_to_head import attach as attach_head_to_head, historical as historical_head_to_head
+from .league_center import league_center
 import csv
 from .player_profiles import profiles
 from .advanced import evaluate_players, calibration_summary, player_forecasts, shadow_absence, forecast_audit
@@ -524,6 +525,7 @@ def main():
     season, model = augment(season, model, memory, now)
     data = retain_journey(export(season, model, ledger, now, context_only), old, ledger, season["calendar"], now)
     attach_head_to_head(data, season, memory, now)
+    data["league_center"] = league_center(season, now, memory)
     data["memory_added"] = season.get("memory_added", [])
     store(LEDGER, ledger)
     store(PUBLIC, data)

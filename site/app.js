@@ -217,6 +217,8 @@ async function notifyNew(){
 }
 
 function draw() {
+  const openKeys=new Set([...document.querySelectorAll("details[data-keep][open]")].map(x=>x.dataset.keep));
+  const chartChoices=new Map([...document.querySelectorAll(".profile-card[data-keep] .player-chart-select")].map(x=>[x.closest(".profile-card").dataset.keep,x.value]));
   const now = Date.now();
   upcoming(now);
   const expired =
@@ -224,9 +226,9 @@ function draw() {
   const today = nbaDay.format(now);
   const date = data.games[selected]?.date;
   const count = data.games.filter((g) => g.date === date).length;
-  const alertNav=document.querySelector('[data-page="alerts"]');
   const unread=verifiedAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
-  if(alertNav){alertNav.innerHTML='<span>♧</span>Alertas'+(unread?' <b class="alert-count">'+Math.min(99,unread)+'</b>':"");}
+  const bell=$("alert-bell"), countBadge=$("bell-count");
+  if(bell&&countBadge){countBadge.hidden=!unread;countBadge.textContent=unread>99?"99+":String(unread);bell.setAttribute("aria-label",unread?"Alertas: "+unread+" sin leer":"Alertas: ninguna sin leer");bell.title=bell.getAttribute("aria-label");}
   $("status").textContent = stale
     ? "Sin conexión"
     : !data.origin
@@ -318,22 +320,35 @@ function draw() {
     p = lead == null ? null : lead === g.home ? h : a;
   let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && review.state!=="base" ? "Favorito base · "+(review.state==="review"?"revisión":"provisional") : "Ganador proyectado"}</small><div class="winner">${lead ? (!archived && review.state!=="base" ? "" : "🏆 ") + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. prepartido</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
   let content = "";
-  if (tab === 0) {
-    content = explainPanel(g,memoryData,now) + scanPanel(g,scanStatus) + contextPanel(g) + injuryStudyPanel(g,now) + newsPanel(g,newsData,now) + `<div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}${g.away_advanced_stale||g.home_advanced_stale?'<small>Comparativa avanzada del corte base; actualización incompleta.</small>':""}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+  const wrap=(key,label,html)=>compactSection(g.id+"-"+key,label,html);
+  if(tab===0){
+    content=explainPanel(g,memoryData,now)+keyPlayerCards(g,now)
+      +wrap("context","Disponibilidad y actualización",scanPanel(g,scanStatus)+contextPanel(g))
+      +wrap("impact","Impacto de bajas",injuryStudyPanel(g,now))
+      +wrap("news","Noticias y fuentes externas",newsPanel(g,newsData,now))
+      +wrap("compare","Comparativa de equipos",'<section class="panel">'+compare(g)+(g.away_advanced_stale||g.home_advanced_stale?'<small>Estadísticas avanzadas con corte anterior.</small>':"")+'<small>Por 100 posesiones estimadas / ritmo.</small></section>');
   }
-  if (tab === 1)
-    content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
-  if (tab === 1) content += memoryPanel(g,memoryData,now,data.through,data.memory_added||[]) + evidence(g) + details(g);
-  if (tab === 1 && g.home_points != null)
-    content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
-  if (tab === 2)
-    content = `<section class="panel"><h2>Jugadores y disponibilidad</h2>${people(g)}<p class="warning">${data.demo ? "Perfiles ilustrativos; no indican disponibilidad real." : "Promedios de apariciones con minutos registrados en los últimos 10 partidos. Mínimo 5. No se confirma la disponibilidad ni el quinteto."}</p></section>`;
-  if (tab === 2) content += playerProfilesPanel(g,now) + contextPanel(g, true) + playersPanel(g) + rotation(g);
-  if (tab === 3) content = marketsPanel(g) + marketHistoryPanel(g);
+  if(tab===1){
+    content='<section class="panel"><h2>Comparativa de equipos</h2>'+compare(g)+'<p>Descanso visitante / local: '+fmt(g.away_form?.rest)+' / '+fmt(g.home_form?.rest)+' días.</p></section>'
+      +wrap("range","Rango de puntos y marcador",'<section class="panel"><div class="tiles">'+tile("Límite inferior",fmt(d.total_range80?.[0]))+tile("Límite superior",fmt(d.total_range80?.[1]))+'</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small><p>'+esc(g.away)+' '+fmt(g.away_points)+' · '+esc(g.home)+' '+fmt(g.home_points)+'</p></section>')
+      +wrap("memory","Memoria deportiva",memoryPanel(g,memoryData,now,data.through,data.memory_added||[]))
+      +wrap("models","Modelos y evidencia",evidence(g))
+      +wrap("details","Estadísticas detalladas",details(g));
+  }
+  if(tab===2){
+    content=keyPlayerCards(g,now)+playerProfilesPanel(g,now)
+      +wrap("injuries","Disponibilidad oficial",contextPanel(g,true))
+      +wrap("individual","Impacto y registros individuales",playersPanel(g))
+      +wrap("rotation","Rotaciones anteriores",rotation(g));
+    if(!(g.home_profiles?.length||g.away_profiles?.length))content='<section class="panel"><h2>Jugadores clave</h2>'+people(g)+'</section>'+content;
+  }
+  if(tab===3)content=marketsPanel(g)+wrap("market-history","Historial de referencias",marketHistoryPanel(g));
   $("game").innerHTML =
     (archived ? "" : qualityPanel(evidenceQuality(g,data.updated,now,stale||expired))) + hero + (archived ? resultPanel(g) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
-    content + (archived ? manualSlatePanel(manualStatus,day) : tab!==0 ? scanPanel(g,scanStatus) : "") + (tab===0 ? qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired) : "");
+    content + (archived ? wrap("manual","Verificación del marcador",manualSlatePanel(manualStatus,day)) : tab!==0 ? wrap("scan","Actualización de fuentes",scanPanel(g,scanStatus)) : "") + (tab===0 ? wrap("day","Otros partidos de la jornada",qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired)) : "");
+  document.querySelectorAll("details[data-keep]").forEach(el=>{if(openKeys.has(el.dataset.keep))el.open=true;});
+  document.querySelectorAll(".profile-card[data-keep] .player-chart-select").forEach(el=>{const v=chartChoices.get(el.closest(".profile-card").dataset.keep);if(v&&[...el.options].some(o=>o.value===v)){el.value=v;setPlayerChart(el);}});
 }
 $("day").onchange = (e) => {
   selected = Math.max(
@@ -375,9 +390,11 @@ document.addEventListener("click", (e) => {
   } else if (b.dataset.page) {
     page = b.dataset.page;
     draw();
+    window.scrollTo(0,0);
   }
 });
-document.addEventListener("change",e=>{if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
+function setPlayerChart(el){el.closest(".profile-chart").querySelectorAll("[data-series]").forEach(x=>x.hidden=x.dataset.series!==el.value);}
+document.addEventListener("change",e=>{if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
 $("sources").onclick = () => {
   page = "sources";
   draw();

@@ -123,3 +123,9 @@ assert.match(ctx.alertPanel(qAlerts,[qAlerts[0].id],"all"),/0 sin leer/);
 assert.doesNotMatch(ctx.alertPanel(qAlerts,[],"final"),/Questionable/);
 assert.match(ctx.qualityList([qGame],qContext,qStamp,qGame.date,qNow,5,false),/No hay próximos/);
 assert.match(ctx.playerProfilesPanel({...qGame,home_profiles:[{name:"Player",role:"starter",n:5,last_roster:"2026-12-13",values:{pts:{mean:20,n:5,low:10,high:30}},split:{played:{n:5,margin:3},dnp:{n:1,margin:1}}}]},qNow),/Titular en último registro/);
+
+assert.match(ctx.calibrationPanel({live_calibration:[{low:70,n:2,expected:75,actual:50,interval:[9,91]}],prospective:{shadow:{n:2,base_mae:5,scenario_mae:4}}}),/Error medio base/);
+assert.match(ctx.playerProfilesPanel({...qGame,home_profiles:[{name:"Player",role:"starter",n:5,last_roster:"2026-12-13",values:{fg_pct:{mean:45,n:5}}}]},qNow),/45%/);
+assert.match(ctx.newsPanel(qGame,{status:"Consulta completada",items:[{url:"https://example.org/report",domain:"example.org",seen:qStamp,observed:qStamp,matches:[{id:"q",mention:"Player"}]}]},qNow),/example.org/);
+assert.doesNotMatch(ctx.newsPanel(qGame,{items:[{url:"https://example.org/future",domain:"example.org",seen:qStamp,observed:"2026-12-16T00:00:00Z",matches:[{id:"q",mention:"Player"}]}]},qNow),/example.org/);
+assert.match(ctx.injuryStudyPanel({...qGame,absence_shadow:{player:"Player",base:5,margin:3}},qNow),/Escenario paralelo archivado/);

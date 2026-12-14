@@ -219,6 +219,45 @@ async function notifyNew(){
   }catch(e){}
 }
 
+
+/* SI local analytical assistant and configurable evidence generator. */
+const siGen={days:[],count:10,kind:"all",one:true,view:"new",run:false,question:"",asked:false};
+let siSaved=[];try{const v=JSON.parse(localStorage.getItem("si-generated-v1")||"[]");if(Array.isArray(v))siSaved=v.slice(0,20)}catch(e){}
+function siCandidates(now,expired){
+ if(stale||expired||!data.origin)return [];
+ return data.games.filter(g=>Date.parse(g.tip)>now&&(!siGen.days.length||siGen.days.includes(g.date))).map(base=>overlayContext(base,contextData)).flatMap(g=>{
+ const p=slateProjection(g,now,false);if(!p.valid)return [];
+ const title=g.away+" · "+g.home,review=reviewRequired(g)?" · Contexto bajo revisión":"";
+ const rows=[];const add=(kind,label,value,detail)=>rows.push({id:g.id,title,date:g.date,kind,label,value,detail:detail+review});
+ if(p.favorite&&p.probability!=null)add("winner","Favorito del modelo",p.favorite+" · "+numberES(p.probability)+"%","Estimación experimental sin calibrar");
+ if(Number.isFinite(g.total))add("total","Total proyectado",numberES(g.total)+" puntos","Marcador estimado: "+numberES(g.away_points)+" – "+numberES(g.home_points));
+ if(Number.isFinite(g.margin))add("margin","Margen proyectado",numberES(Math.abs(g.margin))+" puntos",p.favorite||"Sin favorito");
+ for(const side of ["away","home"])for(const player of g[side+"_profiles"]||[]){
+ const v=player.values?.pts;if(Number.isFinite(v?.mean)&&Number(v.n??player.n)>=5)add("players",player.name,numberES(v.mean)+" PTS","Promedio histórico; condicionado a participar");
+ }
+ return rows;
+ });
+}
+function siGenRows(now,expired){
+ let rows=siCandidates(now,expired).filter(x=>siGen.kind==="all"||x.kind===siGen.kind);
+ if(siGen.one){const seen=new Set();rows=rows.filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true})}
+ return rows.slice(0,siGen.count);
+}
+function siEvidenceCards(rows){return rows.map(x=>'<article class="si-section si-gen-card"><small>'+esc(x.date+" · "+x.title)+'</small><h3>'+esc(x.label)+'</h3><strong>'+esc(x.value)+'</strong><p>'+esc(x.detail)+'</p></article>').join("")||'<p class="si-footnote">No hay evidencia suficiente para estos criterios. No se generan cifras ficticias.</p>'}
+function siGenerator(now,expired){
+ const dates=[...new Set(data.games.filter(g=>Date.parse(g.tip)>now).map(g=>g.date))].sort();
+ return '<section class="panel si-gen"><h2>Generador NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button></div>'+
+ (siGen.view==="saved"?siSaved.map(x=>'<details class="si-group"><summary>'+esc(x.at)+'</summary>'+siEvidenceCards(x.rows)+'</details>').join("")||'<p>No hay análisis guardados.</p>':
+ '<label for="gen-count">Cantidad de resultados</label><select id="gen-count">'+[1,5,10,20,50,100].map(n=>'<option '+(n===siGen.count?"selected":"")+'>'+n+'</option>').join("")+'</select><details class="si-group"><summary>Fechas · '+(siGen.days.length||"Todas")+'</summary>'+dates.map(d=>'<label class="si-gen-option"><input type="checkbox" data-gen-day="'+esc(d)+'" '+(siGen.days.includes(d)?"checked":"")+'> '+esc(d)+'</label>').join("")+'</details><label for="gen-kind">Indicadores</label><select id="gen-kind">'+[["all","Todos"],["winner","Ganador"],["total","Puntos totales"],["margin","Margen"],["players","Puntos de jugadores"]].map(([k,v])=>'<option value="'+k+'" '+(siGen.kind===k?"selected":"")+'>'+v+'</option>').join("")+'</select><label class="si-gen-option"><input id="gen-one" type="checkbox" '+(siGen.one?"checked":"")+'> Un análisis por partido</label><button class="si-gen-primary" data-gen-run="1">Generar análisis</button><small>Resultados independientes, no combinaciones ni garantías. Actualización con cada nueva carga de datos.</small>'+(siGen.run?'<h2>Tu análisis</h2>'+siEvidenceCards(siGenRows(now,expired))+'<button class="si-gen-primary" data-gen-save="1">Guardar análisis</button><button class="si-gen-primary" data-gen-run="1">Regenerar</button>':""))+'</section>';
+}
+function siAssistant(now,expired){
+ const q=siGen.question.trim().toLowerCase(),rows=siCandidates(now,expired);
+ const clubs=[...new Set(data.games.flatMap(g=>[g.away,g.home]))].filter(c=>q.includes(c.toLowerCase())||q.split(/[^a-z0-9]+/).includes(code(c).toLowerCase()));
+ const kind=/jugador|rebote|asistencia|triple/.test(q)?"players":/total|puntos/.test(q)?"total":/margen|diferencia/.test(q)?"margin":"winner";
+ const matches=rows.filter(x=>x.kind===kind&&(!clubs.length||clubs.some(c=>x.title.includes(c))));
+ return '<section class="panel si-gen"><h2>Asistente virtual SI</h2><p>Consulta el motor NBA y sus datos publicados. Asistente local basado en reglas; no es un modelo de lenguaje.</p><label for="si-question">Escribe tu consulta</label><input id="si-question" maxlength="250" value="'+esc(siGen.question)+'" placeholder="Ej.: ¿Qué equipos son favoritos hoy?"><button class="si-gen-primary" data-si-ask="1">Consultar</button>'+(siGen.asked?'<h3>Respuesta basada en datos SI</h3><small>'+esc(siGen.question)+'</small>'+(/rebote|asistencia|triple/.test(q)?'<p>Este asistente aún no responde esas métricas. Consulta Estadísticas.</p>':siEvidenceCards(matches.slice(0,10)))+'<small>Datos: '+esc(data.updated||"Sin fecha")+'</small>':"")+'</section>';
+}
+
 function draw() {
   const openKeys=new Set([...document.querySelectorAll("details[data-keep][open]")].map(x=>x.dataset.keep));
   const chartChoices=new Map([...document.querySelectorAll(".profile-card[data-keep] .player-chart-select")].map(x=>[x.closest(".profile-card").dataset.keep,x.value]));
@@ -255,6 +294,8 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
+    if(page==="generator"){ $("other").innerHTML=siGenerator(now,expired); return; }
+    if(page==="assistant"){ $("other").innerHTML=siAssistant(now,expired); return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
@@ -377,6 +418,10 @@ $("fixture").onchange = (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.genView){siGen.view=b.dataset.genView;draw();return;}
+  if(b.dataset.genRun){siGen.run=true;draw();return;}
+  if(b.dataset.genSave){const now=Date.now(),expired=!data.origin||now-Date.parse(data.origin.published)>48*3600000;const rows=siGenRows(now,expired);if(rows.length){siSaved=[{at:new Date(now).toLocaleString("es"),rows},...siSaved].slice(0,20);try{localStorage.setItem("si-generated-v1",JSON.stringify(siSaved))}catch(e){}siGen.view="saved";draw();}return;}
+  if(b.dataset.siAsk){siGen.question=$("si-question").value;siGen.asked=true;draw();return;}
   if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;centerState.profile="";centerState.query="";centerState.compareA="";centerState.compareB="";draw();return;}
   if(b.dataset.centerView){centerState.view=b.dataset.centerView;centerState.profile="";draw();return;}
   if(b.dataset.centerProfile){centerState.profile=b.dataset.centerProfile;centerState.profileTab="overview";draw();window.scrollTo(0,0);return;}
@@ -422,7 +467,7 @@ document.addEventListener("click", (e) => {
   }
 });
 function setPlayerChart(el){el.closest(".profile-chart").querySelectorAll("[data-series]").forEach(x=>x.hidden=x.dataset.series!==el.value);}
-document.addEventListener("change",e=>{if(e.target.id==="slate-query"){slateQuery=e.target.value;draw();return;}const fields={"center-window":"window","center-club":"club","center-metric":"metric","center-team-metric":"teamMetric","center-query":"query","center-compare-a":"compareA","center-compare-b":"compareB"};if(fields[e.target.id]){centerState[fields[e.target.id]]=e.target.value;draw();return;}if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
+document.addEventListener("change",e=>{if(e.target.id==="gen-count"){siGen.count=Number(e.target.value);draw();return;}if(e.target.id==="gen-kind"){siGen.kind=e.target.value;draw();return;}if(e.target.id==="gen-one"){siGen.one=e.target.checked;draw();return;}if(e.target.dataset.genDay){const d=e.target.dataset.genDay;siGen.days=e.target.checked?[...new Set([...siGen.days,d])]:siGen.days.filter(x=>x!==d);draw();return;}if(e.target.id==="slate-query"){slateQuery=e.target.value;draw();return;}const fields={"center-window":"window","center-club":"club","center-metric":"metric","center-team-metric":"teamMetric","center-query":"query","center-compare-a":"compareA","center-compare-b":"compareB"};if(fields[e.target.id]){centerState[fields[e.target.id]]=e.target.value;draw();return;}if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
 $("sources").onclick = () => {
   page = "sources";
   draw();

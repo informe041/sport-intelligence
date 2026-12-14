@@ -20,15 +20,15 @@ def evaluate_players(events):
             for pid,p in e.get("players",{}).get(side,{}).items():
                 if not valid(p.get("minutes")) or p["minutes"]<=0:
                     continue
-                key=(e[side],pid)
-                prior=[q for day,q in history[key] if day<e["date"]][-10:]
+                previous=[roster for day,roster in history[e[side]] if day<e["date"]][-10:]
+                prior=[roster[pid] for roster in previous if pid in roster and valid(roster[pid].get("minutes")) and roster[pid]["minutes"]>0]
                 for field in FIELDS:
                     actual=value(p,field)
                     vals=[value(q,field) for q in prior if valid(value(q,field))]
                     if valid(actual) and len(vals)>=5:
                         baseline=mean(vals)
                         errors[field].append((abs(baseline-actual),min(vals)<=actual<=max(vals)))
-                history[key].append((e["date"],p))
+            history[e[side]].append((e["date"],e.get("players",{}).get(side,{})))
     return {k:dict(n=len(v),mae=round(mean(x[0] for x in v),2),range_coverage=round(100*mean(x[1] for x in v),1)) for k,v in errors.items()}
 
 def matched_absences(events,team,pid):

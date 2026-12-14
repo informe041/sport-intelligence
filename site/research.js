@@ -417,6 +417,62 @@ function gameFlowPanel(d) {
   return '<details><summary>Marcador por períodos · datos del partido</summary>'+d.periods.map(p=>'<p>'+esc(p.period<=4?"Cuarto "+p.period:"Prórroga "+(p.period-4))+' · '+esc(p.away)+' – '+esc(p.home)+'</p>').join("")+'<small>Visitante – local. Datos posteriores al inicio; no modifican el pronóstico original. <a href="https://ballexclusives.com/data/" target="_blank" rel="noopener noreferrer">Ball Exclusives</a>.</small></details>';
 }
 
+/* Historical matchup results: descriptive, not predictive. */
+function h2hLeader(roster, score) {
+  if (!roster || Array.isArray(roster) || typeof roster !== "object") return null;
+  const rows=Object.entries(roster), valid=n=>Number.isInteger(n)&&n>=0;
+  if (!rows.length||!rows.every(([,p])=>valid(p.pts))||rows.reduce((sum,[,p])=>sum+p.pts,0)!==score) return null;
+  const played=rows.filter(([,p])=>!p.dnp&&(p.minutes||p.pts||p.reb||p.ast));
+  if (!played.length||!played.every(([,p])=>p.name&&[p.pts,p.reb,p.ast].every(valid))) return null;
+  played.sort(([id,a],[other,b])=>(b.pts+b.reb+b.ast)-(a.pts+a.reb+a.ast)||b.pts-a.pts||b.ast-a.ast||b.reb-a.reb||id.localeCompare(other));
+  const [nba_id,p]=played[0];return {nba_id,name:p.name,pts:p.pts,reb:p.reb,ast:p.ast};
+}
+function headToHeadRows(g,data,memory,context,now=Date.now()) {
+  const before=Math.min(now,Date.parse(g.tip)),rows=new Map(),conflicts=new Set();
+  const matching=r=>r&&r.id!==g.id&&((r.home===g.home&&r.away===g.away)||(r.home===g.away&&r.away===g.home))&&Date.parse(r.tip)<before;
+  const valid=n=>Number.isInteger(n)&&n>0;
+  function add(r) {
+    if(!matching(r)||!r.id||!valid(r.home_score)||!valid(r.away_score)||r.home_score===r.away_score||(r.verified_at&&!(Date.parse(r.verified_at)<before)))return;
+    if(memory?.games?.[r.id]?.conflict||context?.games?.[r.id]?.resultConflict){conflicts.add(r.id);return;}
+    const old=rows.get(r.id);
+    if(old&&(old.home!==r.home||old.away!==r.away||old.home_score!==r.home_score||old.away_score!==r.away_score)){conflicts.add(r.id);return;}
+    rows.set(r.id,old?{...old,leaders:{home:old.leaders?.home||r.leaders?.home,away:old.leaders?.away||r.leaders?.away}}:r);
+  }
+  for(const r of g.head_to_head||[])add(r);
+  for(const base of data?.games||[]){
+    if(!matching(base))continue;
+    const c=context?.games?.[base.id];
+    if(c?.resultConflict){conflicts.add(base.id);continue;}
+    const sources=[base.result];
+    if(c?.tip===base.tip&&c.home===base.home&&c.away===base.away)sources.push(c.result);
+    for(const r of sources)if(r?.status==="final"&&r.verified_at)add({id:base.id,date:base.date,tip:base.tip,home:base.home,away:base.away,home_score:r.home,away_score:r.away,source:r.source,verified_at:r.verified_at});
+  }
+  for(const r of Object.values(memory?.games||{})){
+    if(!matching(r)||r.result?.status!=="final"||!r.result.verified_at)continue;
+    const leaders={};
+    if(Date.parse(r.box?.observed)<before)for(const s of ["home","away"])leaders[s]=h2hLeader(r.box?.players?.[s],r.result[s]);
+    add({id:r.id,date:r.date,tip:r.tip,home:r.home,away:r.away,home_score:r.result.home,away_score:r.result.away,source:r.result.source,verified_at:r.result.verified_at,leaders});
+  }
+  return [...rows.values()].filter(r=>!conflicts.has(r.id)).sort((a,b)=>Date.parse(b.tip)-Date.parse(a.tip)).slice(0,5);
+}
+function headToHeadPanel(g,data,memory,context,now=Date.now()){
+  const rows=headToHeadRows(g,data,memory,context,now);
+  const title='<section class="panel h2h-panel"><h2>Enfrentamientos directos</h2><small>Últimos 5 cruces disponibles · '+esc(data?.head_to_head_scope||"Historial de finales publicados")+'</small>';
+  if(!rows.length)return title+'<p>No hay cruces anteriores verificados en el registro disponible.</p><small>La cobertura se amplía con las actualizaciones del histórico.</small></section>';
+  const wins=rows.filter(r=>(r.home_score>r.away_score?r.home:r.away)===g.away).length;
+  const player=(team,p)=>{
+    const valid=p?.name&&[p.pts,p.reb,p.ast].every(n=>Number.isInteger(n)&&n>=0);
+    return '<div class="h2h-player"><small>'+esc(short(team))+'</small>'+(valid?
+      '<div class="h2h-person">'+(p.nba_id&&/^\d+$/.test(String(p.nba_id))?'<img src="https://cdn.nba.com/headshots/nba/latest/260x190/'+esc(p.nba_id)+'.png" alt="" loading="lazy" onerror="this.hidden=true">':'')+'<b>'+esc(p.name)+'</b></div><small>'+p.pts+' PTS · '+p.reb+' REB · '+p.ast+' AST</small><small><b>'+(p.pts+p.reb+p.ast)+' PRA</b></small>':'<small>Sin box score individual completo</small>')+'</div>';
+  };
+  return title+'<div class="h2h-series"><b>'+esc(short(g.away))+' '+wins+' – '+(rows.length-wins)+' '+esc(short(g.home))+'</b><small>Balance de los '+rows.length+' cruces mostrados</small></div>'+
+    rows.map(r=>{
+      const winner=r.away_score>r.home_score?r.away:r.home;
+      const day=String(r.date||"").split("-").reverse().join("/");
+      return '<article class="h2h-game"><div class="h2h-meta"><small>'+esc(day)+'</small><b>✓ '+esc(short(winner))+' ganó</b></div><div class="result-score"><span>'+esc(r.away)+'</span><strong>'+r.away_score+' – '+r.home_score+'</strong><span>'+esc(r.home)+'</span></div><small>Destacados por equipo · PRA</small><div class="h2h-players">'+player(r.away,r.leaders?.away)+player(r.home,r.leaders?.home)+'</div><small>Fuente del resultado: '+esc(r.source||"Registro verificado")+'</small></article>';
+    }).join("")+'<small>Destacado estadístico = puntos + rebotes + asistencias; desempate por puntos, asistencias y rebotes. No es un MVP oficial. Solo finales anteriores al inicio; los datos faltantes no se inventan.</small></section>';
+}
+
 function memoryGames(memory,club,tip,now=Date.now()){
   const before=Math.min(Date.parse(tip),now);
   return Object.values(memory.games||{}).filter(r=>!r.conflict && r.result?.status==="final" &&

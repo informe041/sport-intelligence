@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - run: node --check site/research.js && node --check site/pregame.js && node --check site/app.js && node --check site/sw.js
+      - run: node --check site/research.js && node --check site/pregame.js && node --check site/quality.js && node --check site/app.js && node --check site/sw.js
       - run: node tests/reference.js
       - uses: actions/cache/restore@v4
         with:
@@ -68,6 +68,7 @@ jobs:
         run: python -m intelligence.memory
       - name: Recalcular proyecciones con memoria verificada
         run: python -m intelligence.publish --context-only
+      - run: python -m unittest discover -s tests -v
       - name: Conservar observaciones de contexto
         run: |
           git config user.name github-actions[bot]

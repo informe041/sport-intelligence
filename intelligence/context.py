@@ -183,6 +183,60 @@ def parse_final(payload, card, now):
         raise ValueError("Tied final")
     return result
 
+
+SLATE_SOURCE = "Ball Exclusives · Data API"
+SLATE_BASE = "https://ballexclusives.com/wp-json/btl-data/v1/slate"
+
+
+def slate_url(day):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+        raise ValueError("Invalid date")
+    return SLATE_BASE + "?league=nba&date=" + day.replace("-", "")
+
+
+def canonical_team(value):
+    raw = str(value or "").upper()
+    return {"SA":"SAS", "NO":"NOP", "GS":"GSW", "NY":"NYK", "UT":"UTA",
+            "WSH":"WAS", "BRK":"BKN"}.get(raw, raw)
+
+
+def parse_slate(payload, cards, day, now):
+    generated = datetime.fromisoformat(payload["generated_at"].replace("Z", "+00:00"))
+    if (payload.get("league") != "nba" or str(payload.get("date")) != day.replace("-", "")
+            or payload.get("stale") is not False or generated > now + timedelta(minutes=1)
+            or not isinstance(payload.get("games"), list)):
+        raise ValueError("Unverified slate")
+    finals = {}
+    for card in cards:
+        if card["date"] != day:
+            continue
+        tip = datetime.fromisoformat(card["tip"])
+        if tip >= now or generated < tip:
+            continue
+        matches = []
+        for row in payload["games"]:
+            try:
+                start = datetime.fromisoformat(row["start"].replace("Z", "+00:00"))
+                if (canonical_team(row["home"]["abbr"]) == CODES[team(card["home"])]
+                    and canonical_team(row["away"]["abbr"]) == CODES[team(card["away"])]
+                    and abs(start - tip) <= timedelta(minutes=30)):
+                    matches.append(row)
+            except (KeyError, TypeError, ValueError):
+                continue
+        if len(matches) != 1:
+            continue
+        row = matches[0]
+        if row.get("state") != "post" or not re.match(r"^final\b", str(row.get("detail", "")), re.I):
+            continue
+        h, a = row["home"].get("score"), row["away"].get("score")
+        if type(h) is not int or type(a) is not int or min(h, a) <= 0 or h == a:
+            continue
+        finals[card["id"]] = dict(status="final", home=h, away=a, source=SLATE_SOURCE,
+                                    source_updated=payload["generated_at"], url=slate_url(day),
+                                    verified_at=now.isoformat())
+    return finals
+
+
 def changes(previous, current):
     def flatten(s):
         return {(side,person(p["name"])):p for side,group in (s or {}).get("clubs",{}).items()
@@ -241,7 +295,24 @@ def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data
                     verified += 1
             except Exception:
                 pass
-    health["results"] = f"{verified} finales nuevos; {queried} consultas. Sin marcador confirmado se conserva pendiente."
+    # One lightweight query per missing-result date (maximum three recent dates).
+    missing = [g for gid,g in cards.items() if gid in records
+               and now-timedelta(days=2) <= datetime.fromisoformat(g["tip"]) <= now
+               and not g.get("result") and not records[gid].get("result")]
+    days = sorted({g["date"] for g in missing}, reverse=True)[:3]
+    alternate = 0
+    diagnostics = []
+    for day in days:
+        try:
+            raw = json.loads(get(slate_url(day), 2_000_000))
+            found = parse_slate(raw, missing, day, now if fixed_clock else datetime.now(UTC))
+            for gid, result in found.items():
+                records[gid]["result"] = result
+                alternate += 1
+            diagnostics.append(f"{day}: {len(found)} finales")
+        except Exception as exc:
+            diagnostics.append(f"{day}: {type(exc).__name__}")
+    health["results"] = f"NBA: {verified} finales nuevos; {queried} consultas. Alternativa: {alternate} finales nuevos. " + "; ".join(diagnostics) + ". Sin marcador confirmado se conserva pendiente."
     store(path,dict(schema=1,updated=now.isoformat(),sources=health,games=records))
     print(health)
 

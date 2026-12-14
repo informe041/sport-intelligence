@@ -294,7 +294,22 @@ function siProjection(g,now,offline,view){
  return '<details class="si-group" open><summary>'+title+' · esperado '+fmt(center)+'</summary>'+[-6,-4,-2,0,2,4,6].map(delta=>{const line=Math.floor(center)+0.5+delta,[a,,b]=scenarioRates(hist,line);return '<div class="si-analysis-row"><b>'+fmt(line)+'</b><div>'+bar(a*100,b*100)+'<small>Superior '+pct(a*100)+' · Inferior '+pct(b*100)+'</small></div></div>';}).join("")+'</details>';};
  return segment+'<div class="si-section">'+row("Victoria visitante / local",esc(code(g.away))+' / '+esc(code(g.home)),pct(d.away_win)+' / '+pct(d.home_win))+bar(d.away_win,d.home_win)+'</div>'+lines(g.hist?.total,g.total,"Total de puntos")+lines(g.hist?.margin,g.margin,"Margen local (local − visitante)")+'<small class="si-footnote">Distribución de simulaciones SI, no cuotas ni probabilidades calibradas. Las referencias son umbrales estadísticos.</small>';
  }
- return segment+'<section class="si-section">'+row("Marcador proyectado",fmt(g.away_points)+' – '+fmt(g.home_points))+row("Ganador proyectado (incluye prórroga)",esc(p.favorite||"Sin favorito"),pct(p.probability))+row("Total esperado",fmt(g.total))+row("Diferencia prevista",p.favorite?esc(code(p.favorite))+' por '+fmt(Math.abs(g.margin)):"—")+row("Rango central de puntos (80%)",Array.isArray(d.total_range80)?d.total_range80.map(fmt).join(" – "):"—")+row("Rango central de margen local (80%)",Array.isArray(d.margin_range80)?d.margin_range80.map(fmt).join(" a "):"—")+'</section><small class="si-footnote">Proyección '+(d.calibrated===true?"calibrada":"experimental sin calibrar")+'. Las cifras no garantizan resultados.</small>';
+
+ const m=freshMarkets(g);
+ const directional=(hist,line)=>{
+   if(!Array.isArray(hist)||!hist.length||!Number.isFinite(line)||!hist.every(x=>Array.isArray(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>=0)||!hist.some(x=>x[1]>0))return null;
+   const [over,push,under]=scenarioRates(hist,line);return {over,push,under};
+ };
+ const totalLine=Number.isFinite(m.total)?m.total:Math.floor(g.total)+0.5;
+ const totalRates=directional(g.hist?.total,totalLine);
+ const totalRow=totalRates?row("Puntos totales",(totalRates.over>=totalRates.under?"Más de ":"Menos de ")+fmt(totalLine),pct(100*Math.max(totalRates.over,totalRates.under))):row("Puntos totales","Sin distribución suficiente");
+ const spread=Number.isFinite(m.home_spread)?m.home_spread:null;
+ const marginLine=spread!==null?-spread:Math.sign(g.margin)*(Math.floor(Math.abs(g.margin))+0.5);
+ const marginRates=directional(g.hist?.margin,marginLine);
+ const marginRow=marginRates?(()=>{const home=marginRates.over>=marginRates.under,adj=home?-marginLine:marginLine;return row(spread!==null?"Hándicap":"Hándicap estadístico SI",esc(home?g.home:g.away)+" "+(adj>0?"+":"")+fmt(adj),pct(100*Math.max(marginRates.over,marginRates.under)));})():row("Hándicap","Sin distribución suficiente");
+ const teamRow=side=>{const label="Puntos "+esc(g[side]),center=g[side+"_points"],hist=g.hist?.[side];const line=Math.floor(center)+0.5,r=directional(hist,line);return r?row(label,(r.over>=r.under?"Más de ":"Menos de ")+fmt(line),pct(100*Math.max(r.over,r.under))):row(label,"Proyección: "+fmt(center)+" puntos");};
+ return segment+'<section class="si-section">'+row("Ganador (incluida la prórroga)",esc(p.favorite||"Sin favorito"),pct(p.probability))+marginRow+teamRow("away")+totalRow+teamRow("home")+row("Doble oportunidad (reglamento)","Sin distribución de tiempo reglamentario")+ '</section><small class="si-footnote">'+(m.totals?"Total: referencia de mercado archivada. ":"Total: umbral estadístico SI, no línea de mercado. ")+(spread!==null?"Hándicap: referencia de mercado archivada. ":"Hándicap: umbral estadístico SI. ")+'Porcentajes de simulación experimental; no son cuotas ni garantías. '+(totalRates?.push>0?"Igualdad en total: "+pct(100*totalRates.push)+". ":"")+(marginRates?.push>0?"Igualdad en hándicap: "+pct(100*marginRates.push)+". ":"")+'Los puntos de cada equipo sin distribución se muestran solo como marcador previsto.</small>';
+
 }
 function siLineup(g){
  const court=side=>{

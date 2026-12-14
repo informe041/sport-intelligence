@@ -97,6 +97,74 @@ def from_season(record, season, now):
                 source_version=season.get("source",{}).get("version"),observed=now.isoformat())
 
 
+
+def label(value):
+    return re.sub(r"[^a-z0-9]", "", str(value).lower())
+
+
+def alternative_boxes(payload,record,now):
+    """Accept explicit team stats only, with team identity and points reconciliation."""
+    box=payload.get("box_score") or {}
+    game=box.get("game") or {}
+    # Endpoint identity is also matched to the previously verified slate.
+    expected_event=record.get("details",{}).get("box_score","").split("event=")[-1]
+    event=str(payload.get("event_id") or payload.get("event") or game.get("id") or "")
+    if not expected_event.isdigit() or event!=expected_event:
+        raise ValueError("Box event identity")
+    if payload.get("league") not in (None,"nba") or payload.get("stale") is True:
+        raise ValueError("Box unavailable")
+    clubs=box.get("teams")
+    if isinstance(clubs,dict):
+        clubs=[dict(v,side=k) for k,v in clubs.items() if isinstance(v,dict)]
+    if not isinstance(clubs,list):
+        raise ValueError("Team stats missing")
+    output={}
+    for club in clubs:
+        identity=club.get("team") or club
+        if not isinstance(identity,dict):
+            continue
+        abbr=canonical_team(identity.get("abbr") or identity.get("abbreviation") or club.get("abbr"))
+        sides=[side for side in ("away","home") if CODES.get(team(record[side]))==abbr]
+        if len(sides)!=1:
+            continue
+        side=sides[0]
+        stats=club.get("stats") or club.get("statistics")
+        if isinstance(stats,list):
+            stats={label(v.get("name") or v.get("label") or v.get("abbreviation")):
+                   v.get("displayValue",v.get("value")) for v in stats if isinstance(v,dict)}
+        elif isinstance(stats,dict):
+            stats={label(k):v for k,v in stats.items()}
+        else:
+            continue
+        def get(*keys):
+            for key in keys:
+                if key in stats:
+                    return stats[key]
+            return None
+        def integer(*keys):
+            v=get(*keys)
+            return int(v) if re.fullmatch(r"\d+",str(v)) else None
+        def pair(made,attempts,combined):
+            a,b=integer(*made),integer(*attempts)
+            if a is None or b is None:
+                v=get(*combined)
+                m=re.fullmatch(r"\s*(\d+)\s*[-/]\s*(\d+)\s*",str(v))
+                if m: a,b=map(int,m.groups())
+            return a,b
+        fgm,fga=pair(("fgm","fieldgoalsmade"),("fga","fieldgoalsattempted"),("fg","fieldgoals","fieldgoalsmadefieldgoalsattempted"))
+        threes,tpa=pair(("3pm","threepointersmade"),("3pa","threepointersattempted"),("3pt","threepointfieldgoals","threepointers","threepointfieldgoalsmadethreepointfieldgoalsattempted"))
+        ftm,fta=pair(("ftm","freethrowsmade"),("fta","freethrowsattempted"),("ft","freethrows","freethrowsmadefreethrowsattempted"))
+        b=dict(fgm=fgm,fga=fga,threes=threes,tpa=tpa,ftm=ftm,fta=fta,
+               orb=integer("offensiverebounds","rebounds offensive".replace(" ",""),"oreb"),
+               drb=integer("defensiverebounds","reboundsdefensive","dreb"),
+               tov=integer("turnovers","totalturnovers","to","tov"))
+        if valid_box(b,record["result"][side]):
+            output[side]=b
+    if set(output)!={"home","away"}:
+        raise ValueError("Incomplete team stats")
+    return dict(teams=output,source="Ball Exclusives · Data API",url=record["details"]["box_score"],observed=now.isoformat())
+
+
 def refresh(now=None,get=get_bytes,path=MEMORY,context_path=Path("site/context.json"),season_path=Path(".intelligence/cache/season.json")):
     now=now or datetime.now(UTC)
     memory=ingest(read(path,{"schema":1,"start":START,"games":{}}),read(context_path,{}),now)
@@ -117,7 +185,13 @@ def refresh(now=None,get=get_bytes,path=MEMORY,context_path=Path("site/context.j
             payload=json.loads(get(box_url(r),2_000_000))
             r["box"]=nba_boxes(payload,r,r["result"],now)
         except Exception:
-            pass
+            try:
+                url=r.get("details",{}).get("box_score","")
+                if not re.fullmatch(r"https://ballexclusives\.com/wp-json/btl-data/v1/game\?league=nba&event=\d{1,15}",url):
+                    continue
+                r["box"]=alternative_boxes(json.loads(get(url,2_000_000)),r,now)
+            except Exception:
+                pass
     memory["updated"]=now.isoformat()
     memory["coverage"]=dict(finals=sum(not r.get("conflict") for r in memory["games"].values()),
                             periods=sum(bool(r.get("details")) and not r.get("conflict") for r in memory["games"].values()),

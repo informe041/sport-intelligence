@@ -69,6 +69,7 @@ let data = { games: [], sources: {} },
   tab = 0,
   page = "dashboard",
   showMatch = false,
+  centerState = {mode:"players",window:"season",metric:"pts",teamMetric:"pf",club:"",query:"",compare:[]},
   sport = "NBA",
   stale = false,
   contextData = {games:{}, sources:{}},
@@ -253,6 +254,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
+    if(page==="statistics") { $("other").innerHTML=centerStatsPanel(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=standingsPage(data); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
     let a = data.audit || {};
@@ -334,6 +336,7 @@ function draw() {
   if(tab===1){
     content='<section class="panel"><h2>Comparativa de equipos</h2>'+compare(g)+'<p>Descanso visitante / local: '+fmt(g.away_form?.rest)+' / '+fmt(g.home_form?.rest)+' días.</p></section>'
       +recentComparison(g)+headToHeadPanel(g,data,memoryData,contextData,now)
+      +wrap("periods","Mitades y cuartos",periodHistoryPanel(g,memoryData,now))
       +wrap("range","Rango de puntos y marcador",'<section class="panel"><div class="tiles">'+tile("Límite inferior",fmt(d.total_range80?.[0]))+tile("Límite superior",fmt(d.total_range80?.[1]))+'</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small><p>'+esc(g.away)+' '+fmt(g.away_points)+' · '+esc(g.home)+' '+fmt(g.home_points)+'</p></section>')
       +wrap("memory","Memoria deportiva",memoryPanel(g,memoryData,now,data.through,data.memory_added||[]))
       +wrap("models","Modelos y evidencia",evidence(g))
@@ -372,6 +375,9 @@ $("fixture").onchange = (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;draw();return;}
+  if(b.dataset.centerClear){centerState.compare=[];draw();return;}
+  if(b.dataset.centerPlayer){const id=b.dataset.centerPlayer;centerState.compare=centerState.compare.includes(id)?centerState.compare.filter(x=>x!==id):[...centerState.compare.slice(-1),id];draw();return;}
   if(b.dataset.backSlate){showMatch=false;tab=0;draw();window.scrollTo(0,0);return;}
   if(b.dataset.slateDay){const i=data.games.findIndex(g=>g.date===b.dataset.slateDay);if(i>=0){selected=i;showMatch=false;tab=0;draw();}return;}
   if(b.dataset.openMatch!=null){const i=Number(b.dataset.openMatch);if(data.games[i]){selected=i;showMatch=true;page="dashboard";tab=0;draw();window.scrollTo(0,0);}return;}
@@ -407,7 +413,7 @@ document.addEventListener("click", (e) => {
   }
 });
 function setPlayerChart(el){el.closest(".profile-chart").querySelectorAll("[data-series]").forEach(x=>x.hidden=x.dataset.series!==el.value);}
-document.addEventListener("change",e=>{if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
+document.addEventListener("change",e=>{const fields={"center-window":"window","center-club":"club","center-metric":"metric","center-team-metric":"teamMetric","center-query":"query"};if(fields[e.target.id]){centerState[fields[e.target.id]]=e.target.value;draw();return;}if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
 $("sources").onclick = () => {
   page = "sources";
   draw();

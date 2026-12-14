@@ -160,8 +160,8 @@ function resultDirection(first, second, actual) {
   return actual * (first - second) > 0 ? "Acertado" : "Fallado";
 }
 function resultRow(label, detail, status) {
-  const cls = status === "Acertado" || status === "Dentro del rango" ? "good" :
-    status === "Fallado" || status === "Fuera del rango" ? "bad" : "neutral";
+  const cls = status === "Acertado" || status === "Dentro del rango" || status === "Cumplido" ? "good" :
+    status === "Fallado" || status === "Fuera del rango" || status === "No cumplido" ? "bad" : "neutral";
   return `<div class="result-row"><div><b>${esc(label)}</b><small>${esc(detail)}</small></div><strong class="${cls}">${cls === "good" ? "✓ " : cls === "bad" ? "✗ " : ""}${esc(status)}</strong></div>`;
 }
 function resultPanel(g) {
@@ -185,6 +185,12 @@ function resultPanel(g) {
     if (Array.isArray(range) && range.length === 2)
       rows += resultRow("Rango de puntos (80%)", range.map(numberES).join("–") + " · Real: " + total,
         total >= range[0] && total <= range[1] ? "Dentro del rango" : "Fuera del rango");
+    const marginRange = g.distribution?.margin_range80;
+    if (Array.isArray(marginRange) && marginRange.length===2 && marginRange.every(Number.isFinite))
+      rows += resultRow("Rango del margen local (80%)", marginRange.map(signed).join(" a ")+" · Real: "+signed(margin),
+        margin>=marginRange[0] && margin<=marginRange[1] ? "Dentro del rango" : "Fuera del rango");
+    rows += resultRow("Diferencia proyectada", (predicted==="Sin señal" ? "Sin favorito" : predicted+" por "+numberES(Math.abs(g.margin))+" · Real: "+winner+" por "+Math.abs(margin)),
+      numberES(Math.abs(margin-g.margin))+" pts de error");
     const m = freshMarkets(g);
     if (g.hist?.total?.length) {
       const line = m.totals?.point ?? g.total;
@@ -199,7 +205,12 @@ function resultPanel(g) {
       rows += resultRow("Hándicap · línea histórica",
         (home > away ? g.home : home < away ? g.away : "Sin señal") + " · Línea local " + signed(m.spreads.point),
         resultDirection(home, away, margin+m.spreads.point));
-    } else rows += resultRow("Hándicap", "Sin línea de mercado verificable en la ficha", "No evaluable");
+    } else if (g.margin !== 0) {
+      const target = Math.floor(Math.abs(g.margin))+1;
+      const achieved = margin*Math.sign(g.margin)>=target;
+      rows += resultRow("Margen de referencia SI", predicted+" por "+target+" o más · Real: "+winner+" por "+Math.abs(margin),
+        achieved ? "Cumplido" : "No cumplido");
+    }
   }
   return `<section class="panel result-card"><h2>✓ Partido finalizado</h2>
     <div class="result-score"><span>${esc(g.away)}</span><strong>${r.away} – ${r.home}</strong><span>${esc(g.home)}</span></div>
@@ -207,6 +218,10 @@ function resultPanel(g) {
     ${valid && Number.isFinite(g.margin) ? `<p>Margen local real: <b>${signed(margin)}</b> · Proyección: ${signed(g.margin)} · Error: ${numberES(Math.abs(margin-g.margin))}</p>` : ""}
     ${valid && pregameProbability(g)!=null ? `<p>Probabilidad prepartido del ganador proyectado: <b>${pct(pregameProbability(g))}</b> (estimación sin calibrar).</p>` : ""}
     ${rows || "<p>No hay un pronóstico anterior al inicio verificable para evaluar.</p>"}
+    ${valid ? teamErrorPanel(g,r) : ""}
+    ${!freshMarkets(g).spreads ? '<small>Hándicap externo: no se archivó una línea antes del partido. El margen SI es una referencia estadística propia, no una cuota ni una línea de mercado.</small>' : ""}
+    ${valid ? modelReviewPanel(g,margin) : ""}
+    ${g.context?.details ? gameFlowPanel(g.context.details) : ""}
     ${notice}<small>Resultado: ${esc(r.source || "fuente registrada")} · La auditoría global usa la primera versión prepartido.</small></section>`;
 }
 
@@ -371,4 +386,20 @@ function pregameProbability(g) {
   if(!Number.isFinite(g.margin)||g.margin===0) return null;
   const p=g.margin>0?g.distribution?.home_win:g.distribution?.away_win;
   return Number.isFinite(p)&&p>=0&&p<=100?p:null;
+}
+
+function teamErrorPanel(g,r) {
+  if(!Number.isFinite(g.away_points)||!Number.isFinite(g.home_points))return "";
+  return '<details><summary>Desviación por equipo</summary>'+["away","home"].map(side=>
+    '<p>'+esc(g[side])+': '+numberES(g[side+"_points"])+' previstos / '+r[side]+' reales · Error absoluto '+numberES(Math.abs(g[side+"_points"]-r[side]))+' pts</p>').join("")+'</details>';
+}
+function modelReviewPanel(g,margin) {
+  const models=[["Regresión",g.margin],["Forma reciente",g.other_margins?.recent],["Eficiencia",g.other_margins?.efficiency],["Elo",g.other_margins?.elo_difference]].filter(x=>Number.isFinite(x[1])&&x[1]!==0);
+  if(!models.length)return "";
+  const hits=models.filter(x=>x[1]*margin>0).length;
+  return '<details><summary>Contraste de modelos · '+hits+'/'+models.length+' direcciones acertadas</summary>'+models.map(([label,value])=>resultRow(label,value>0?g.home:g.away,value*margin>0?"Acertado":"Fallado")).join("")+'<small>Modelos correlacionados; no son pruebas independientes ni probabilidades calibradas.</small></details>';
+}
+function gameFlowPanel(d) {
+  if(!d || !Array.isArray(d.periods)||!d.periods.length)return "";
+  return '<details><summary>Marcador por períodos · datos del partido</summary>'+d.periods.map(p=>'<p>'+esc(p.period<=4?"Cuarto "+p.period:"Prórroga "+(p.period-4))+' · '+esc(p.away)+' – '+esc(p.home)+'</p>').join("")+'<small>Visitante – local. Datos posteriores al inicio; no modifican el pronóstico original. <a href="https://ballexclusives.com/data/" target="_blank" rel="noopener noreferrer">Ball Exclusives</a>.</small></details>';
 }

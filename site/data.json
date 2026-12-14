@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-14T15:24:02.181679+00:00",
+  "updated": "2026-12-14T15:28:50.364115+00:00",
   "through": "2026-12-13",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -1153,8 +1153,36 @@
         "away": 115,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-14T15:24:02.181679+00:00"
-      }
+        "verified_at": "2026-12-14T15:28:50.364115+00:00"
+      },
+      "head_to_head": [
+        {
+          "id": "22600128",
+          "date": "2026-10-27",
+          "tip": "2026-10-27T19:30:00-04:00",
+          "home": "Boston Celtics",
+          "away": "Brooklyn Nets",
+          "home_score": 125,
+          "away_score": 124,
+          "leaders": {
+            "home": {
+              "name": "Jayson Tatum",
+              "nba_id": "1628369",
+              "pts": 40,
+              "reb": 5,
+              "ast": 8
+            },
+            "away": {
+              "name": "Michael Porter Jr.",
+              "nba_id": "1629008",
+              "pts": 27,
+              "reb": 12,
+              "ast": 2
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600350",
@@ -2292,8 +2320,9 @@
         "away": 110,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-14T15:24:02.181679+00:00"
-      }
+        "verified_at": "2026-12-14T15:28:50.364115+00:00"
+      },
+      "head_to_head": []
     },
     {
       "id": "22600351",
@@ -3413,8 +3442,9 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-14T15:24:02.181679+00:00"
-      }
+        "verified_at": "2026-12-14T15:28:50.364115+00:00"
+      },
+      "head_to_head": []
     },
     {
       "id": "22600352",
@@ -4550,8 +4580,9 @@
         "away": 107,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-14T15:24:02.181679+00:00"
-      }
+        "verified_at": "2026-12-14T15:28:50.364115+00:00"
+      },
+      "head_to_head": []
     },
     {
       "id": "22600353",
@@ -5682,8 +5713,36 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-14T15:24:02.181679+00:00"
-      }
+        "verified_at": "2026-12-14T15:28:50.364115+00:00"
+      },
+      "head_to_head": [
+        {
+          "id": "22600273",
+          "date": "2026-11-19",
+          "tip": "2026-11-19T20:00:00-05:00",
+          "home": "San Antonio Spurs",
+          "away": "LA Clippers",
+          "home_score": 124,
+          "away_score": 112,
+          "leaders": {
+            "home": {
+              "name": "Victor Wembanyama",
+              "nba_id": "1641705",
+              "pts": 32,
+              "reb": 11,
+              "ast": 3
+            },
+            "away": {
+              "name": "Brook Lopez",
+              "nba_id": "201572",
+              "pts": 23,
+              "reb": 3,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600354",
@@ -6807,8 +6866,62 @@
         "away": 122,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-14T15:24:02.181679+00:00"
-      }
+        "verified_at": "2026-12-14T15:28:50.364115+00:00"
+      },
+      "head_to_head": [
+        {
+          "id": "22600318",
+          "date": "2026-11-30",
+          "tip": "2026-11-30T22:00:00-05:00",
+          "home": "Sacramento Kings",
+          "away": "New Orleans Pelicans",
+          "home_score": 105,
+          "away_score": 113,
+          "leaders": {
+            "home": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 32,
+              "reb": 2,
+              "ast": 7
+            },
+            "away": {
+              "name": "Zion Williamson",
+              "nba_id": "1629627",
+              "pts": 34,
+              "reb": 12,
+              "ast": 5
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        },
+        {
+          "id": "22600145",
+          "date": "2026-10-29",
+          "tip": "2026-10-29T20:00:00-04:00",
+          "home": "New Orleans Pelicans",
+          "away": "Sacramento Kings",
+          "home_score": 132,
+          "away_score": 120,
+          "leaders": {
+            "home": {
+              "name": "Jeremiah Fears",
+              "nba_id": "1642847",
+              "pts": 22,
+              "reb": 8,
+              "ast": 13
+            },
+            "away": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 34,
+              "reb": 6,
+              "ast": 14
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600355",
@@ -11364,7 +11477,35 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22601213",
+          "date": "2026-12-07",
+          "tip": "2026-12-07T19:30:00-05:00",
+          "home": "Toronto Raptors",
+          "away": "Charlotte Hornets",
+          "home_score": 117,
+          "away_score": 111,
+          "leaders": {
+            "home": {
+              "name": "Scottie Barnes",
+              "nba_id": "1630567",
+              "pts": 54,
+              "reb": 7,
+              "ast": 7
+            },
+            "away": {
+              "name": "Naz Reid",
+              "nba_id": "1629675",
+              "pts": 24,
+              "reb": 14,
+              "ast": 1
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600356",
@@ -16085,7 +16226,35 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600017",
+          "date": "2026-10-30",
+          "tip": "2026-10-30T19:30:00-04:00",
+          "home": "Brooklyn Nets",
+          "away": "Detroit Pistons",
+          "home_score": 94,
+          "away_score": 110,
+          "leaders": {
+            "home": {
+              "name": "Julius Randle",
+              "nba_id": "203944",
+              "pts": 15,
+              "reb": 8,
+              "ast": 3
+            },
+            "away": {
+              "name": "Cade Cunningham",
+              "nba_id": "1630595",
+              "pts": 20,
+              "reb": 5,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600357",
@@ -20846,7 +21015,61 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600343",
+          "date": "2026-12-12",
+          "tip": "2026-12-12T19:30:00-05:00",
+          "home": "Philadelphia 76ers",
+          "away": "Orlando Magic",
+          "home_score": 100,
+          "away_score": 118,
+          "leaders": {
+            "home": {
+              "name": "Tyrese Maxey",
+              "nba_id": "1630178",
+              "pts": 29,
+              "reb": 1,
+              "ast": 2
+            },
+            "away": {
+              "name": "Jalen Suggs",
+              "nba_id": "1630591",
+              "pts": 22,
+              "reb": 5,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        },
+        {
+          "id": "22600261",
+          "date": "2026-11-18",
+          "tip": "2026-11-18T19:00:00-05:00",
+          "home": "Orlando Magic",
+          "away": "Philadelphia 76ers",
+          "home_score": 116,
+          "away_score": 121,
+          "leaders": {
+            "home": {
+              "name": "Franz Wagner",
+              "nba_id": "1630532",
+              "pts": 27,
+              "reb": 8,
+              "ast": 11
+            },
+            "away": {
+              "name": "Joel Embiid",
+              "nba_id": "203954",
+              "pts": 26,
+              "reb": 6,
+              "ast": 7
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600358",
@@ -25732,7 +25955,35 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600053",
+          "date": "2026-11-24",
+          "tip": "2026-11-24T20:00:00-05:00",
+          "home": "Washington Wizards",
+          "away": "Boston Celtics",
+          "home_score": 116,
+          "away_score": 131,
+          "leaders": {
+            "home": {
+              "name": "Anthony Davis",
+              "nba_id": "203076",
+              "pts": 33,
+              "reb": 13,
+              "ast": 1
+            },
+            "away": {
+              "name": "Jayson Tatum",
+              "nba_id": "1628369",
+              "pts": 41,
+              "reb": 6,
+              "ast": 8
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600359",
@@ -30560,7 +30811,8 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600360",
@@ -35418,7 +35670,8 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600361",
@@ -40215,7 +40468,61 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600270",
+          "date": "2026-11-19",
+          "tip": "2026-11-19T20:00:00-05:00",
+          "home": "Memphis Grizzlies",
+          "away": "Golden State Warriors",
+          "home_score": 126,
+          "away_score": 98,
+          "leaders": {
+            "home": {
+              "name": "Jaylen Wells",
+              "nba_id": "1642377",
+              "pts": 22,
+              "reb": 7,
+              "ast": 0
+            },
+            "away": {
+              "name": "Charles Bassey",
+              "nba_id": "1629646",
+              "pts": 16,
+              "reb": 13,
+              "ast": 1
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        },
+        {
+          "id": "22600101",
+          "date": "2026-10-23",
+          "tip": "2026-10-23T22:00:00-04:00",
+          "home": "Golden State Warriors",
+          "away": "Memphis Grizzlies",
+          "home_score": 108,
+          "away_score": 111,
+          "leaders": {
+            "home": {
+              "name": "Yaxel Lendeborg",
+              "nba_id": "1642865",
+              "pts": 18,
+              "reb": 13,
+              "ast": 6
+            },
+            "away": {
+              "name": "Cameron Boozer",
+              "nba_id": "1643409",
+              "pts": 25,
+              "reb": 13,
+              "ast": 6
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600362",
@@ -44948,7 +45255,8 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600363",
@@ -49594,7 +49902,8 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600364",
@@ -54165,7 +54474,35 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600198",
+          "date": "2026-11-08",
+          "tip": "2026-11-08T19:00:00-05:00",
+          "home": "Minnesota Timberwolves",
+          "away": "Utah Jazz",
+          "home_score": 115,
+          "away_score": 100,
+          "leaders": {
+            "home": {
+              "name": "LaMelo Ball",
+              "nba_id": "1630163",
+              "pts": 24,
+              "reb": 3,
+              "ast": 5
+            },
+            "away": {
+              "name": "Darryn Peterson",
+              "nba_id": "1643408",
+              "pts": 26,
+              "reb": 6,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600365",
@@ -58697,7 +59034,35 @@
             "observed": "2026-12-14T07:13:51.863077+00:00"
           }
         }
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600332",
+          "date": "2026-12-02",
+          "tip": "2026-12-02T20:00:00-05:00",
+          "home": "New Orleans Pelicans",
+          "away": "Los Angeles Lakers",
+          "home_score": 123,
+          "away_score": 129,
+          "leaders": {
+            "home": {
+              "name": "Jeremiah Fears",
+              "nba_id": "1642847",
+              "pts": 20,
+              "reb": 7,
+              "ast": 10
+            },
+            "away": {
+              "name": "Luka Doncic",
+              "nba_id": "1629029",
+              "pts": 45,
+              "reb": 12,
+              "ast": 11
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600366",
@@ -62650,7 +63015,8 @@
         "models": 4,
         "availability": "unverified",
         "status": "limited"
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600367",
@@ -66109,7 +66475,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600169",
+          "date": "2026-11-02",
+          "tip": "2026-11-02T21:00:00-05:00",
+          "home": "Denver Nuggets",
+          "away": "Portland Trail Blazers",
+          "home_score": 110,
+          "away_score": 118,
+          "leaders": {
+            "home": {
+              "name": "Jamal Murray",
+              "nba_id": "1627750",
+              "pts": 35,
+              "reb": 5,
+              "ast": 6
+            },
+            "away": {
+              "name": "Donovan Clingan",
+              "nba_id": "1642270",
+              "pts": 17,
+              "reb": 18,
+              "ast": 3
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600368",
@@ -69578,7 +69972,35 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600053",
+          "date": "2026-11-24",
+          "tip": "2026-11-24T20:00:00-05:00",
+          "home": "Washington Wizards",
+          "away": "Boston Celtics",
+          "home_score": 116,
+          "away_score": 131,
+          "leaders": {
+            "home": {
+              "name": "Anthony Davis",
+              "nba_id": "203076",
+              "pts": 33,
+              "reb": 13,
+              "ast": 1
+            },
+            "away": {
+              "name": "Jayson Tatum",
+              "nba_id": "1628369",
+              "pts": 41,
+              "reb": 6,
+              "ast": 8
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600369",
@@ -72923,7 +73345,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600238",
+          "date": "2026-11-15",
+          "tip": "2026-11-15T16:30:00-05:00",
+          "home": "LA Clippers",
+          "away": "Charlotte Hornets",
+          "home_score": 113,
+          "away_score": 105,
+          "leaders": {
+            "home": {
+              "name": "Darius Garland",
+              "nba_id": "1629636",
+              "pts": 27,
+              "reb": 6,
+              "ast": 7
+            },
+            "away": {
+              "name": "Moussa Diabate",
+              "nba_id": "1631217",
+              "pts": 12,
+              "reb": 12,
+              "ast": 2
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600370",
@@ -76264,7 +76714,8 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600371",
@@ -79614,7 +80065,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600372",
@@ -82815,7 +83267,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22601207",
+          "date": "2026-12-06",
+          "tip": "2026-12-06T18:00:00-05:00",
+          "home": "Cleveland Cavaliers",
+          "away": "Orlando Magic",
+          "home_score": 105,
+          "away_score": 118,
+          "leaders": {
+            "home": {
+              "name": "Donovan Mitchell",
+              "nba_id": "1628378",
+              "pts": 31,
+              "reb": 5,
+              "ast": 8
+            },
+            "away": {
+              "name": "Franz Wagner",
+              "nba_id": "1630532",
+              "pts": 37,
+              "reb": 7,
+              "ast": 7
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600373",
@@ -86179,7 +86659,35 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600199",
+          "date": "2026-11-08",
+          "tip": "2026-11-08T19:30:00-05:00",
+          "home": "Dallas Mavericks",
+          "away": "Brooklyn Nets",
+          "home_score": 130,
+          "away_score": 93,
+          "leaders": {
+            "home": {
+              "name": "Cooper Flagg",
+              "nba_id": "1642843",
+              "pts": 25,
+              "reb": 5,
+              "ast": 12
+            },
+            "away": {
+              "name": "Michael Porter Jr.",
+              "nba_id": "1629008",
+              "pts": 19,
+              "reb": 9,
+              "ast": 0
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600374",
@@ -89218,7 +89726,35 @@
       "load": {
         "home": 3,
         "away": 3
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600339",
+          "date": "2026-12-02",
+          "tip": "2026-12-02T20:00:00-05:00",
+          "home": "San Antonio Spurs",
+          "away": "Toronto Raptors",
+          "home_score": 120,
+          "away_score": 109,
+          "leaders": {
+            "home": {
+              "name": "Victor Wembanyama",
+              "nba_id": "1641705",
+              "pts": 34,
+              "reb": 11,
+              "ast": 5
+            },
+            "away": {
+              "name": "Allen Graves",
+              "nba_id": "1643512",
+              "pts": 25,
+              "reb": 8,
+              "ast": 3
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600375",
@@ -92513,7 +93049,8 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600376",
@@ -95965,7 +96502,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600377",
@@ -98916,7 +99454,8 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600378",
@@ -101968,7 +102507,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600244",
+          "date": "2026-11-15",
+          "tip": "2026-11-15T21:00:00-05:00",
+          "home": "Sacramento Kings",
+          "away": "Oklahoma City Thunder",
+          "home_score": 103,
+          "away_score": 125,
+          "leaders": {
+            "home": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 26,
+              "reb": 0,
+              "ast": 6
+            },
+            "away": {
+              "name": "Shai Gilgeous-Alexander",
+              "nba_id": "1628983",
+              "pts": 37,
+              "reb": 2,
+              "ast": 2
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600379",
@@ -105462,7 +106029,35 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600138",
+          "date": "2026-10-28",
+          "tip": "2026-10-28T20:00:00-04:00",
+          "home": "Milwaukee Bucks",
+          "away": "Houston Rockets",
+          "home_score": 100,
+          "away_score": 132,
+          "leaders": {
+            "home": {
+              "name": "Tyler Herro",
+              "nba_id": "1629639",
+              "pts": 23,
+              "reb": 3,
+              "ast": 0
+            },
+            "away": {
+              "name": "Fred VanVleet",
+              "nba_id": "1627832",
+              "pts": 24,
+              "reb": 6,
+              "ast": 5
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600380",
@@ -108814,7 +109409,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600381",
@@ -112251,7 +112847,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600382",
@@ -115688,7 +116285,8 @@
       "load": {
         "home": 2,
         "away": 3
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600383",
@@ -119042,7 +119640,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600384",
@@ -122169,7 +122768,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600386",
@@ -125505,7 +126105,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22601208",
+          "date": "2026-12-06",
+          "tip": "2026-12-06T18:00:00-05:00",
+          "home": "New York Knicks",
+          "away": "Washington Wizards",
+          "home_score": 112,
+          "away_score": 115,
+          "leaders": {
+            "home": {
+              "name": "Jalen Brunson",
+              "nba_id": "1628973",
+              "pts": 37,
+              "reb": 3,
+              "ast": 7
+            },
+            "away": {
+              "name": "Anthony Davis",
+              "nba_id": "203076",
+              "pts": 37,
+              "reb": 16,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600390",
@@ -128721,7 +129349,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600387",
@@ -131981,7 +132610,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600388",
@@ -135256,7 +135886,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600044",
+          "date": "2026-11-20",
+          "tip": "2026-11-20T19:30:00-05:00",
+          "home": "Brooklyn Nets",
+          "away": "Orlando Magic",
+          "home_score": 111,
+          "away_score": 113,
+          "leaders": {
+            "home": {
+              "name": "Julius Randle",
+              "nba_id": "203944",
+              "pts": 27,
+              "reb": 9,
+              "ast": 6
+            },
+            "away": {
+              "name": "Franz Wagner",
+              "nba_id": "1630532",
+              "pts": 35,
+              "reb": 5,
+              "ast": 7
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600389",
@@ -138510,7 +139168,8 @@
       "load": {
         "home": 2,
         "away": 3
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600385",
@@ -141964,7 +142623,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600186",
+          "date": "2026-11-04",
+          "tip": "2026-11-04T22:30:00-05:00",
+          "home": "LA Clippers",
+          "away": "Miami Heat",
+          "home_score": 116,
+          "away_score": 117,
+          "leaders": {
+            "home": {
+              "name": "Rui Hachimura",
+              "nba_id": "1629060",
+              "pts": 21,
+              "reb": 9,
+              "ast": 7
+            },
+            "away": {
+              "name": "Bam Adebayo",
+              "nba_id": "1628389",
+              "pts": 35,
+              "reb": 10,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600391",
@@ -145507,7 +146194,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600392",
@@ -148868,7 +149556,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600393",
@@ -152220,7 +152909,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600394",
@@ -155111,7 +155801,87 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600354",
+          "date": "2026-12-13",
+          "tip": "2026-12-13T21:00:00-05:00",
+          "home": "Sacramento Kings",
+          "away": "New Orleans Pelicans",
+          "home_score": 110,
+          "away_score": 122,
+          "leaders": {
+            "home": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 36,
+              "reb": 5,
+              "ast": 5
+            },
+            "away": {
+              "name": "Michael Porter Jr.",
+              "nba_id": "1629008",
+              "pts": 28,
+              "reb": 7,
+              "ast": 1
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        },
+        {
+          "id": "22600318",
+          "date": "2026-11-30",
+          "tip": "2026-11-30T22:00:00-05:00",
+          "home": "Sacramento Kings",
+          "away": "New Orleans Pelicans",
+          "home_score": 105,
+          "away_score": 113,
+          "leaders": {
+            "home": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 32,
+              "reb": 2,
+              "ast": 7
+            },
+            "away": {
+              "name": "Zion Williamson",
+              "nba_id": "1629627",
+              "pts": 34,
+              "reb": 12,
+              "ast": 5
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        },
+        {
+          "id": "22600145",
+          "date": "2026-10-29",
+          "tip": "2026-10-29T20:00:00-04:00",
+          "home": "New Orleans Pelicans",
+          "away": "Sacramento Kings",
+          "home_score": 132,
+          "away_score": 120,
+          "leaders": {
+            "home": {
+              "name": "Jeremiah Fears",
+              "nba_id": "1642847",
+              "pts": 22,
+              "reb": 8,
+              "ast": 13
+            },
+            "away": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 34,
+              "reb": 6,
+              "ast": 14
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600395",
@@ -158287,7 +159057,35 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600220",
+          "date": "2026-11-11",
+          "tip": "2026-11-11T20:00:00-05:00",
+          "home": "Chicago Bulls",
+          "away": "San Antonio Spurs",
+          "home_score": 119,
+          "away_score": 124,
+          "leaders": {
+            "home": {
+              "name": "Jalen Smith",
+              "nba_id": "1630188",
+              "pts": 23,
+              "reb": 4,
+              "ast": 3
+            },
+            "away": {
+              "name": "Victor Wembanyama",
+              "nba_id": "1641705",
+              "pts": 32,
+              "reb": 9,
+              "ast": 1
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600396",
@@ -161574,7 +162372,8 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600397",
@@ -164826,7 +165625,35 @@
       "load": {
         "home": 2,
         "away": 3
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600085",
+          "date": "2026-10-21",
+          "tip": "2026-10-21T19:00:00-04:00",
+          "home": "Orlando Magic",
+          "away": "Atlanta Hawks",
+          "home_score": 125,
+          "away_score": 132,
+          "leaders": {
+            "home": {
+              "name": "Paolo Banchero",
+              "nba_id": "1631094",
+              "pts": 35,
+              "reb": 7,
+              "ast": 10
+            },
+            "away": {
+              "name": "Jalen Johnson",
+              "nba_id": "1630552",
+              "pts": 20,
+              "reb": 14,
+              "ast": 6
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600398",
@@ -168289,7 +169116,8 @@
       "load": {
         "home": 3,
         "away": 3
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600399",
@@ -171785,7 +172613,8 @@
       "load": {
         "home": 2,
         "away": 3
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600400",
@@ -175190,7 +176019,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600401",
@@ -178557,7 +179387,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600323",
+          "date": "2026-12-01",
+          "tip": "2026-12-01T20:30:00-05:00",
+          "home": "Houston Rockets",
+          "away": "Toronto Raptors",
+          "home_score": 119,
+          "away_score": 114,
+          "leaders": {
+            "home": {
+              "name": "Kevin Durant",
+              "nba_id": "201142",
+              "pts": 23,
+              "reb": 6,
+              "ast": 9
+            },
+            "away": {
+              "name": "Scottie Barnes",
+              "nba_id": "1630567",
+              "pts": 39,
+              "reb": 4,
+              "ast": 9
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600402",
@@ -181967,7 +182825,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600403",
@@ -185089,7 +185948,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600404",
@@ -188274,7 +189134,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600202",
+          "date": "2026-11-08",
+          "tip": "2026-11-08T21:00:00-05:00",
+          "home": "Sacramento Kings",
+          "away": "Miami Heat",
+          "home_score": 108,
+          "away_score": 114,
+          "leaders": {
+            "home": {
+              "name": "Darius Acuff Jr.",
+              "nba_id": "1643411",
+              "pts": 32,
+              "reb": 5,
+              "ast": 10
+            },
+            "away": {
+              "name": "Giannis Antetokounmpo",
+              "nba_id": "203507",
+              "pts": 29,
+              "reb": 14,
+              "ast": 3
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600405",
@@ -191432,7 +192320,35 @@
       "load": {
         "home": 3,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600265",
+          "date": "2026-11-18",
+          "tip": "2026-11-18T20:00:00-05:00",
+          "home": "Oklahoma City Thunder",
+          "away": "Atlanta Hawks",
+          "home_score": 112,
+          "away_score": 117,
+          "leaders": {
+            "home": {
+              "name": "Shai Gilgeous-Alexander",
+              "nba_id": "1628983",
+              "pts": 34,
+              "reb": 5,
+              "ast": 3
+            },
+            "away": {
+              "name": "Onyeka Okongwu",
+              "nba_id": "1630168",
+              "pts": 28,
+              "reb": 9,
+              "ast": 2
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600406",
@@ -194270,7 +195186,35 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22600278",
+          "date": "2026-11-21",
+          "tip": "2026-11-21T20:00:00-05:00",
+          "home": "San Antonio Spurs",
+          "away": "New Orleans Pelicans",
+          "home_score": 114,
+          "away_score": 91,
+          "leaders": {
+            "home": {
+              "name": "Victor Wembanyama",
+              "nba_id": "1641705",
+              "pts": 50,
+              "reb": 18,
+              "ast": 1
+            },
+            "away": {
+              "name": "Jeremiah Fears",
+              "nba_id": "1642847",
+              "pts": 29,
+              "reb": 5,
+              "ast": 4
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600407",
@@ -197662,7 +198606,61 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": [
+        {
+          "id": "22601201",
+          "date": "2026-12-05",
+          "tip": "2026-12-05T19:30:00-05:00",
+          "home": "Detroit Pistons",
+          "away": "Boston Celtics",
+          "home_score": 103,
+          "away_score": 117,
+          "leaders": {
+            "home": {
+              "name": "Ausar Thompson",
+              "nba_id": "1641709",
+              "pts": 18,
+              "reb": 13,
+              "ast": 10
+            },
+            "away": {
+              "name": "Jayson Tatum",
+              "nba_id": "1628369",
+              "pts": 27,
+              "reb": 6,
+              "ast": 6
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        },
+        {
+          "id": "22600001",
+          "date": "2026-10-20",
+          "tip": "2026-10-20T15:00:00-04:00",
+          "home": "Detroit Pistons",
+          "away": "Boston Celtics",
+          "home_score": 121,
+          "away_score": 113,
+          "leaders": {
+            "home": {
+              "name": "Cade Cunningham",
+              "nba_id": "1630595",
+              "pts": 22,
+              "reb": 4,
+              "ast": 8
+            },
+            "away": {
+              "name": "Paul George",
+              "nba_id": "202331",
+              "pts": 38,
+              "reb": 5,
+              "ast": 3
+            }
+          },
+          "source": "Kaggle / Eoin A. Moore · CC0"
+        }
+      ]
     },
     {
       "id": "22600408",
@@ -201005,7 +202003,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     },
     {
       "id": "22600409",
@@ -204500,7 +205499,8 @@
       "load": {
         "home": 2,
         "away": 2
-      }
+      },
+      "head_to_head": []
     }
   ],
   "audit": {
@@ -205095,5 +206095,6 @@
     "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
     "Mercado": "Contexto: sin consultas externas nuevas."
   },
+  "head_to_head_scope": "Temporada regular 2026–27",
   "memory_added": []
 }

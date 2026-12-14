@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v11-pregame";
+const CACHE = "sport-intel-v12-memory-bridge";
 const SHELL = [
   "./",
   "./index.html",

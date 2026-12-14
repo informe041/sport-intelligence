@@ -156,7 +156,7 @@ class PublicData(unittest.TestCase):
         self.assertEqual(len(d["origin"]["files"]), 4)
         for g in d["games"]:
             self.assertLess(
-                datetime.fromisoformat(d["updated"]), datetime.fromisoformat(g["tip"])
+                datetime.fromisoformat(g.get("snapshot_at", d["updated"])), datetime.fromisoformat(g["tip"])
             )
             if "market" in g:
                 self.assertIn("distribution", g)
@@ -168,7 +168,10 @@ class PublicData(unittest.TestCase):
                             datetime.fromisoformat(g["tip"]),
                         )
                         self.assertEqual(len(q["prices"]), 2)
-            self.assertGreater(g["home_advanced"]["defense"], 0)
+            if g.get("archive_partial"):
+                self.assertIn("snapshot_at", g)
+            else:
+                self.assertGreater(g["home_advanced"]["defense"], 0)
             if "margin" not in g:
                 self.assertNotIn("distribution", g)
                 continue

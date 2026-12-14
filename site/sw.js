@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v21-generator-r1";
+const CACHE = "sport-intel-v24-recovery";
 const SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const SHELL = [
   "./manifest.json",
 ];
 self.addEventListener("install", (e) =>
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))),
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(()=>self.skipWaiting())),
 );
 self.addEventListener("activate", (e) =>
   e.waitUntil(
@@ -25,7 +25,7 @@ self.addEventListener("activate", (e) =>
             .filter((k) => k.startsWith("sport-intel-") && k !== CACHE)
             .map((k) => caches.delete(k)),
         ),
-      ),
+      ).then(()=>self.clients.claim()),
   ),
 );
 self.addEventListener("fetch", (e) => {
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (e) => {
   )
     return;
   e.respondWith(
-    fetch(e.request).catch(() =>
+    fetch(e.request).then(response=>{if(response.ok && /\.[0-9a-f]{12}\.(js|css)$/.test(u.pathname)){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return response;}).catch(() =>
       caches.match(e.request).then((r) => r || Response.error()),
     ),
   );

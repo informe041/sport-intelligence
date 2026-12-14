@@ -335,7 +335,7 @@ function draw() {
   let g = data.games[selected];
   if (!g) {
     $("game").innerHTML =
-      '<section class="panel empty">No hay partidos disponibles en el registro.</section>';
+      '<section class="panel empty">No hay partidos disponibles en el registro. <button onclick="document.getElementById(\'refresh\').click()">Reintentar carga</button></section>';
     return;
   }
   if(!showMatch){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery); return; }
@@ -511,24 +511,29 @@ async function refreshPregame(cards,day){
   }
 }
 
+async function siLoadJson(path, timeout=25000) {
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), timeout);
+  try {
+    const response = await fetch(path,{cache:"no-store",signal:controller.signal});
+    if(!response.ok) throw Error("HTTP "+response.status);
+    return await response.json();
+  } finally {clearTimeout(timer);}
+}
 async function load(manual=false) {
   if ($("refresh").disabled) return;
   $("refresh").disabled = true;
   const requestedDay = data.games[selected]?.date;
   if (manual) $("status").textContent = "Consultando contexto y resultados…";
   try {
-    const cr = fetch("context.json", {cache:"no-store"}).then(async r => {
-      if (!r.ok) return;
-      const c = await r.json();
+    const cr = siLoadJson("context.json",12000).then(c => {
       if (c.schema === 1 && c.games && typeof c.games === "object" && (!serverContext.updated || Date.parse(c.updated)>=Date.parse(serverContext.updated))) serverContext = c;
       contextData = mergeSlate(serverContext,manualContext);
     }).catch(()=>{});
-    const mr = fetch("memory.json",{cache:"no-store"}).then(async r=>{if(r.ok){const m=await r.json();if(m.schema===1&&m.games)memoryData=m;}}).catch(()=>{});
-    const nr=fetch("news.json",{cache:"no-store"}).then(async r=>{if(r.ok){const x=await r.json();if(x.schema===1&&Array.isArray(x.items))newsData=x;}}).catch(()=>{});
-    let r = await fetch("data.json", { cache: "no-store" });
-    await Promise.all([cr,mr,nr]);
-    if (!r.ok) throw Error("no data");
-    let x = await r.json();
+    const mr = siLoadJson("memory.json",12000).then(m=>{if(m.schema===1&&m.games)memoryData=m;}).catch(()=>{});
+    const nr=siLoadJson("news.json",12000).then(x=>{if(x.schema===1&&Array.isArray(x.items))newsData=x;}).catch(()=>{});
+    let x;
+    try { x=await siLoadJson("data.json",30000); } catch(e) { x=await siLoadJson("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/data.json",30000); }
     if (
       x.schema !== 4 ||
       x.demo !== false ||
@@ -548,6 +553,8 @@ async function load(manual=false) {
     data = x;
     stale = false;
     selected = Math.min(selected, Math.max(0, data.games.length - 1));
+    draw();
+    await Promise.allSettled([cr,mr,nr]);
   } catch (e) {
     stale = true;
   } finally {
@@ -583,6 +590,7 @@ async function load(manual=false) {
 }
 $("refresh").onclick = () => load(true);
 draw();
+window.siBooted = true;
 load();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !document.activeElement.matches("input,select"))

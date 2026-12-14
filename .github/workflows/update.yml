@@ -83,6 +83,8 @@ jobs:
             git commit -m "Actualizar contexto NBA y resultados verificados"
             git push origin HEAD:main
           fi
+      - name: Generar nombres de recursos únicos por contenido
+        run: python tests/version_assets.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

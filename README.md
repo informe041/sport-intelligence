@@ -91,3 +91,7 @@ Una región (US), tres mercados de partido completo, máximo tres consultas al d
 - Reconcilia finales verificados por ID, equipos, hora y momento de observación antes de calcular la forma reciente y Elo; no duplica resultados ya incluidos en el dataset base.
 - Reutiliza el modelo y caché del último corte; recalcula después de cada ciclo contextual, sin consultas de mercado adicionales. Las estadísticas de eficiencia de equipos con boxscores incompletos se marcan como anteriores y se excluye su voto del contraste.
 - Conserva pronósticos originales y resultados. Si no hay caché válida, conserva la publicación previa; no genera cifras ficticias. Las bajas siguen siendo contexto cualitativo, no ajuste numérico.
+
+
+## V0.13 · Resumen explicativo
+La pestaña Resumen presenta primero la conclusión del modelo, su metodología, forma reciente, descanso, contexto de jugadores y último encuentro registrado, evidencia contradictoria y límites. Distingue entradas efectivas de regresión de datos complementarios de jugadores, eficiencia y lesiones. La memoria y los reportes usados para explicar una ficha histórica se limitan a observaciones previas a su captura; el resultado posterior se muestra separado. La explicación se actualiza con los datos recibidos al pulsar ↻, sin alterar los pronósticos ni inventar estadísticas individuales.

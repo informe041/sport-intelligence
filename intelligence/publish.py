@@ -330,7 +330,7 @@ def export(season, model, ledger, now, context_only=False):
     events, market_status = (
         market.request(now)
         if not context_only and any("margin" in c for c in cards)
-        else ([], "Sin proyecciones disponibles.")
+        else ([], "Contexto: sin consultas externas nuevas." if context_only else "Sin proyecciones disponibles.")
     )
     for c in cards:
         c["load"] = {}
@@ -470,7 +470,7 @@ def retain_journey(data, old, ledger, calendar, now):
         if (g and g["status"] == "final" and g["tip"] == c["tip"]
                 and (g["home_name"], g["away_name"]) == (c["home"], c["away"])):
             c["result"] = dict(home=g["h"], away=g["a"], status="final",
-                               source=data["origin"]["provider"], verified_at=now.isoformat())
+                               source=g.get("memory_source",data["origin"]["provider"]), verified_at=g.get("memory_observed",now.isoformat()))
         # Never replace a verified final with an absent or delayed result.
     current = {c["id"]: c for c in data["games"]}
     current.update({gid: c for gid, c in archived.items() if gid not in current})

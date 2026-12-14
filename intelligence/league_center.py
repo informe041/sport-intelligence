@@ -26,6 +26,14 @@ def summarize(rows):
         attempts = sum(b for _,b in pairs)
         if attempts:
             out[k] = dict(mean=round(100*sum(a for a,_ in pairs)/attempts,2),n=len(pairs),attempts=attempts)
+    attempts=sum(p["fga"]+.44*p["fta"] for p in rows if all(valid(p.get(k)) for k in ("pts","fga","fta")))
+    qualified=[p for p in rows if all(valid(p.get(k)) for k in ("pts","fga","fta"))]
+    if attempts:
+        out["ts_pct"]=dict(mean=round(100*sum(p["pts"] for p in qualified)/(2*attempts),2),n=len(qualified))
+    for label,target in (("dd",2),("td",3)):
+        complete=[p for p in rows if all(valid(p.get(k)) for k in ("pts","reb","ast","stl","blk"))]
+        if complete:
+            out[label]=dict(mean=round(100*sum(sum(p[k]>=10 for k in ("pts","reb","ast","stl","blk"))>=target for p in complete)/len(complete),2),n=len(complete))
     return out
 
 def league_center(season, now, memory=None):
@@ -52,8 +60,9 @@ def league_center(season, now, memory=None):
         latest=rows[-1]
         values=summarize(rows)
         windows={str(n):summarize(rows[-n:]) for n in (5,10)}
+        splits={side:summarize([p for p in rows if p["side"]==side]) for side in ("home","away")}
         series=[dict(date=p["date"],opponent=p["opponent"],side=p["side"],**{k:p[k] for k in BASE if valid(p.get(k))}) for p in rows[-10:]]
-        players.append(dict(id=pid,name=latest["name"],team=teams[latest["club"]]["name"],n=len(rows),values=values,windows=windows,series=series))
+        players.append(dict(id=pid,name=latest["name"],team=teams[latest["club"]]["name"],n=len(rows),values=values,windows=windows,splits=splits,series=series))
     team_rows=[]
     for club,t in teams.items():
         s=t["season"]

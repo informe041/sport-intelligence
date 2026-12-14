@@ -1902,6 +1902,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 210.5,
+              "prices": [
+                1.91,
+                1.89
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": 2.5,
@@ -2035,6 +2043,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 2.5,
+              "prices": [
+                1.87,
+                1.98
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -2162,6 +2178,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                2.15,
+                1.74
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -2909,6 +2933,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 231.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": -7.5,
@@ -3042,6 +3074,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -7.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -3169,6 +3209,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.36,
+                3.25
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -3917,6 +3965,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 223.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": 1.5,
@@ -4050,6 +4106,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 1.5,
+              "prices": [
+                1.89,
+                1.95
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -4177,6 +4241,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.95,
+                1.87
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -4847,6 +4919,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 210.5,
+              "prices": [
+                1.94,
+                1.88
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": 1.5,
@@ -4980,6 +5060,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 1.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -5107,6 +5195,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.95,
+                1.87
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -5765,6 +5861,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 212.5,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": -8.5,
@@ -5898,6 +6002,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -8.5,
+              "prices": [
+                1.96,
+                1.85
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -6025,6 +6137,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.3,
+                3.65
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -6717,6 +6837,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 213.5,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": -10.5,
@@ -6850,6 +6978,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -10.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -6977,6 +7113,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.22,
+                4.35
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -7670,6 +7814,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 234.5,
+              "prices": [
+                1.89,
+                1.93
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": 7.5,
@@ -7793,6 +7945,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 7.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -7920,6 +8080,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                3.4,
+                1.34
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -8613,6 +8781,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 212.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": -4.0,
@@ -8746,6 +8922,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -4.0,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -8873,6 +9057,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.59,
+                2.45
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -9543,6 +9735,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 222.5,
+              "prices": [
+                1.88,
+                1.94
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": -2.5,
@@ -9676,6 +9876,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -2.5,
+              "prices": [
+                1.95,
+                1.87
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -9803,6 +10011,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.74,
+                2.15
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -10461,6 +10677,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 224.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": 5.0,
@@ -10594,6 +10818,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 5.0,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -10721,6 +10953,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                2.7,
+                1.5
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },
@@ -11390,6 +11630,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 228.5,
+              "prices": [
+                1.95,
+                1.87
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "home_spread": -6.5,
@@ -11523,6 +11771,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -6.5,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           },
           "h2h": {
@@ -11650,6 +11906,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.37,
+                3.2
+              ],
+              "observed": "2026-12-14T07:13:51.863077+00:00"
             }
           }
         },

@@ -336,7 +336,7 @@ function draw() {
       +wrap("details","Estadísticas detalladas",details(g));
   }
   if(tab===2){
-    content=keyPlayerCards(g,now)+playerProfilesPanel(g,now)
+    content=playerProfilesPanel(g,now)
       +wrap("injuries","Disponibilidad oficial",contextPanel(g,true))
       +wrap("individual","Impacto y registros individuales",playersPanel(g))
       +wrap("rotation","Rotaciones anteriores",rotation(g));
@@ -384,6 +384,7 @@ document.addEventListener("click", (e) => {
   } else if (b.dataset.tab != null) {
     tab = Number(b.dataset.tab);
     draw();
+    if(b.classList.contains("all-players"))document.querySelector(".player-hub")?.scrollIntoView({block:"start",behavior:"auto"});
     document
       .querySelector('[data-tab="' + tab + '"]')
       .focus({ preventScroll: true });

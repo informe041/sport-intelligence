@@ -258,3 +258,58 @@ function periodHistoryPanel(g,memory,now){
   };
   return '<section class="panel"><h2>Mitades y cuartos</h2><small>Promedios de puntos anotados en hasta 10 partidos anteriores con períodos completos. No son proyecciones.</small><div class="expected-columns"><span>'+logo(g.away)+' '+esc(code(g.away))+'</span><span></span><span>'+logo(g.home)+' '+esc(code(g.home))+'</span></div>'+[["1.er cuarto",[0]],["2.º cuarto",[1]],["Primera mitad",[0,1]],["3.er cuarto",[2]],["4.º cuarto",[3]],["Segunda mitad",[2,3]]].map(([label,indices])=>'<div class="expected-row recent-row"><div>'+cell(sets[0],g.away,indices)+'</div><small>'+label+'</small><div>'+cell(sets[1],g.home,indices)+'</div></div>').join("")+'<small>Prórrogas excluidas. Una muestra escasa no permite estimar probabilidades confiables.</small></section>';
 }
+
+/* Compact match workspace, inspired by the reference video, using original SI data. */
+function compactSlate(data,context,day,now,offline,filter="all",query=""){
+ const dates=[...new Set(data.games.map(g=>g.date))].sort(),at=dates.indexOf(day);
+ const label=day?new Date(day+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"Sin jornada";
+ const rows=data.games.map((base,index)=>({g:overlayContext(base,context),index})).filter(x=>x.g.date===day).map(x=>{
+  const {g}=x,p=slateProjection(g,now,offline),r=g.result,l=g.context?.live;
+  const final=!g.contextConflict&&r?.status==="final",live=!g.contextConflict&&!final&&l?.status==="live"&&now-Date.parse(l.source_updated)<=900000;
+  const state=final?"final":live?"live":p.archived?"pending":"next";
+  return {...x,p,state,score:final?[r.away,r.home]:live?[l.away,l.home]:p.valid?[Math.round(g.away_points),Math.round(g.home_points)]:["—","—"]};
+ });
+ const term=query.toLowerCase().trim(),visible=rows.filter(({g,state})=>(filter==="all"||state===filter)&&(!term||(g.away+" "+g.home+" "+code(g.away)+" "+code(g.home)).toLowerCase().includes(term)));
+ const arrow=(text,date,aria)=>'<button class="si-arrow" '+(date?'data-slate-day="'+esc(date)+'"':'disabled')+' aria-label="'+aria+'">'+text+'</button>';
+ return '<section class="si-slate"><div class="si-segment"><b>Jornada NBA</b><small>Acceso libre</small></div><div class="si-date">'+arrow("‹",dates[at-1],"Anterior")+'<b>'+esc(label)+'</b>'+arrow("›",dates[at+1],"Siguiente")+'</div><input class="si-search" id="slate-query" type="search" placeholder="Buscar equipo…" value="'+esc(query)+'"><div class="si-filters">'+[["all","Todos"],["live","En vivo"],["next","Próximos"],["final","Finalizados"],["pending","Pendientes"]].map(([k,v])=>'<button data-slate-filter="'+k+'" class="'+(filter===k?"active":"")+'">'+v+'</button>').join("")+'</div><div class="si-league"><span>NBA · Temporada regular</span><small>'+rows.length+' partidos</small></div><div class="si-list">'+visible.map(({g,index,p,state,score})=>{
+ const time=new Date(g.tip).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"});
+ const team=(s,i)=>'<span class="si-teamline">'+logo(g[s])+'<b>'+esc(g[s])+'</b>'+(s==="home"?'<small>LOCAL</small>':"")+'<strong>'+esc(score[i])+'</strong></span>';
+ return '<button class="si-game-row" data-open-match="'+index+'"><span class="si-game-time"><b>'+esc(time)+'</b><small>'+({final:"FINAL",live:"VIVO",next:"ET",pending:"PEND."})[state]+'</small></span><span class="si-game-teams">'+team("away",0)+team("home",1)+'</span><span class="si-game-info">'+(state==="next"&&p.probability!=null?'<b>'+numberES(p.probability)+'%</b><small>'+esc(code(p.favorite))+' · SI</small>':state==="final"?'<small>Real</small>':state==="live"?'<small>Provisional</small>':'<small>Ver ficha</small>')+'<span aria-hidden="true">›</span></span></button>';
+ }).join("")+(visible.length?"":'<p class="si-empty">No hay partidos en este filtro.</p>')+'</div><small class="si-footnote">Marcadores previstos en los próximos partidos; resultados verificados en los finalizados. Todos los encuentros están disponibles.</small></section>';
+}
+function siMatchHeader(g,now){
+ const colors={BOS:"#087c43",WAS:"#0d3666",LAL:"#69439b",GSW:"#174f96",CHI:"#a7203b",HOU:"#a51d39",NYK:"#2256a0",PHX:"#69439b",MIA:"#941f3f",MIL:"#176344",SAS:"#343c4a",OKC:"#155c9c",BKN:"#323743",CLE:"#752940",DEN:"#243b6a",DAL:"#15538a",MIN:"#20496e",ATL:"#a8223c",TOR:"#9b233a",NOP:"#243c66",LAC:"#a32339",SAC:"#633c99",MEM:"#395b8b",DET:"#194c92",ORL:"#1469a4",IND:"#785900",POR:"#a4243e",UTA:"#554199",CHA:"#186d83",PHI:"#175d9b"};
+ const side=s=>'<div class="si-club" style="--club:'+ (colors[code(g[s])]||"#253c66")+'">'+(s==="home"?'<small class="si-home-tag">LOCAL</small>':"")+logo(g[s])+'<b>'+esc(g[s])+'</b><small>'+esc(g[s+"_record"]||"")+'</small></div>';
+ return '<section class="si-match-header"><div class="si-match-time">'+esc(new Date(g.tip).toLocaleString("es-ES",{timeZone:"America/New_York",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))+' ET</div><div class="si-clubs">'+side("away")+'<div class="si-vs"><i class="art nba"></i><small>VS</small></div>'+side("home")+'</div></section>';
+}
+function siProjection(g,now,offline,view){
+ const p=slateProjection(g,now,offline),d=g.distribution||{};
+ const segment='<div class="si-filters si-mode"><button data-si-view="summary" class="'+(view==="summary"?"active":"")+'">Resumen</button><button data-si-view="analytic" class="'+(view==="analytic"?"active":"")+'">Analítico</button></div>';
+ if(!p.valid)return segment+'<section class="si-section"><p>Proyección no disponible. Consulta los datos históricos de este partido.</p></section>';
+ const fmt=n=>Number.isFinite(n)?numberES(n):"—",pct=n=>Number.isFinite(n)?numberES(n)+"%":"—";
+ const bar=(a,b)=>'<div class="si-bar" role="img" aria-label="'+esc(pct(a)+" / "+pct(b))+'"><span style="width:'+clamp(a)+'%"></span><i style="width:'+clamp(b)+'%"></i></div>';
+ const row=(label,val,extra="")=>'<div class="si-proj-row"><span><small>'+label+'</small><b>'+val+'</b></span><strong>'+extra+'</strong></div>';
+ if(view==="analytic"){
+ const lines=(hist,center,title)=>{if(!Array.isArray(hist)||!hist.length||!Number.isFinite(center))return "";
+ return '<details class="si-group" open><summary>'+title+' · esperado '+fmt(center)+'</summary>'+[-6,-4,-2,0,2,4,6].map(delta=>{const line=Math.floor(center)+0.5+delta,[a,,b]=scenarioRates(hist,line);return '<div class="si-analysis-row"><b>'+fmt(line)+'</b><div>'+bar(a*100,b*100)+'<small>Superior '+pct(a*100)+' · Inferior '+pct(b*100)+'</small></div></div>';}).join("")+'</details>';};
+ return segment+'<div class="si-section">'+row("Victoria visitante / local",esc(code(g.away))+' / '+esc(code(g.home)),pct(d.away_win)+' / '+pct(d.home_win))+bar(d.away_win,d.home_win)+'</div>'+lines(g.hist?.total,g.total,"Total de puntos")+lines(g.hist?.margin,g.margin,"Margen local (local − visitante)")+'<small class="si-footnote">Distribución de simulaciones SI, no cuotas ni probabilidades calibradas. Las referencias son umbrales estadísticos.</small>';
+ }
+ return segment+'<section class="si-section">'+row("Marcador proyectado",fmt(g.away_points)+' – '+fmt(g.home_points))+row("Victoria proyectada",esc(p.favorite||"Sin favorito"),pct(p.probability))+bar(d.away_win,d.home_win)+row("Total esperado",fmt(g.total))+row("Diferencia prevista",p.favorite?esc(code(p.favorite))+' por '+fmt(Math.abs(g.margin)):"—")+row("Rango central de puntos (80%)",Array.isArray(d.total_range80)?d.total_range80.map(fmt).join(" – "):"—")+row("Rango central de margen local (80%)",Array.isArray(d.margin_range80)?d.margin_range80.map(fmt).join(" a "):"—")+'</section><small class="si-footnote">Proyección '+(d.calibrated===true?"calibrada":"experimental sin calibrar")+'. Las cifras no garantizan resultados.</small>';
+}
+function siLineup(g){
+ const court=side=>{
+ const r=g[side+"_rotation"],profiles=g[side+"_profiles"]||[],players=(r?.players||[]).filter(p=>p.pos).slice(0,5);
+ return '<div class="si-court-side"><b>'+esc(g[side])+'</b><small>Último quinteto registrado · '+esc(r?.date||"Sin fecha")+'</small><div class="si-court">'+players.map((p,i)=>{
+ const profile=profiles.find(x=>x.name===p.name);
+ return '<div class="si-court-player slot-'+i+'">'+(profile?centerPortrait({id:profile.nba_id}):'<span class="si-court-dot">●</span>')+'<b>'+esc(p.name)+'</b><small>'+esc(p.pos)+'</small></div>';
+ }).join("")+(players.length?"":'<small>Sin quinteto registrado</small>')+'</div></div>';};
+ return '<section class="si-section"><h3>Quintetos anteriores</h3><div class="si-courts">'+court("away")+court("home")+'</div><small class="si-footnote">Última alineación observada, no titularidad confirmada para hoy.</small></section>';
+}
+function siPlayerTable(g){
+ const keys=[["pts","Puntos"],["reb","Rebotes"],["ast","Asistencias"],["threes","Triples"],["pra","PRA"],["pr","Puntos + rebotes"],["pa","Puntos + asistencias"],["ra","Rebotes + asistencias"],["stl","Robos"],["blk","Tapones"],["stocks","Robos + tapones"],["tov","Pérdidas"]];
+ const metric=(p,k)=>Number.isFinite(p.values?.[k]?.mean)?p.values[k].mean:centerMetric(p,k,"10",true);
+ return keys.map(([k,label],idx)=>'<details class="si-group" '+(idx===0?"open":"")+'><summary>'+label+'</summary><div class="si-player-columns">'+["away","home"].map(s=>'<div><h4>'+esc(code(g[s]))+'</h4>'+((g[s+"_profiles"]||[]).map(p=>({p,v:metric(p,k)})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v).map(({p,v})=>'<div class="si-player-row">'+centerPortrait({id:p.nba_id})+'<span><b>'+esc(p.name)+'</b><small>'+p.n+' PJ</small></span><strong>'+numberES(v)+'</strong></div>').join("")||'<small>Sin datos</small>')+'</div>').join("")+'</div><small class="si-footnote">Promedio reciente de apariciones registradas, no probabilidad futura.</small></details>').join("");
+}
+function siLeaders(g){
+ return '<section class="si-section"><h3>Líderes recientes</h3><small>Ordenados por promedio observado; no probabilidad de liderar el próximo juego.</small>'+["pts","reb","ast","threes","pra"].map(k=>'<details class="si-group" '+(k==="pts"?"open":"")+'><summary>'+esc(centerLabels[k])+'</summary>'+["away","home"].flatMap(s=>(g[s+"_profiles"]||[]).map(p=>({p,s,v:p.values?.[k]?.mean}))).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v).slice(0,6).map(({p,s,v})=>'<div class="si-player-row">'+centerPortrait({id:p.nba_id})+'<span><b>'+esc(p.name)+'</b><small>'+esc(code(g[s]))+'</small></span><strong>'+numberES(v)+'</strong></div>').join("")+'</details>').join("")+'</section>';
+}

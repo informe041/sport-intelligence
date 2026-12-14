@@ -423,7 +423,7 @@ function memoryStats(rows,club,cutoff){
   return {n:sample.length,fg:rate(aggregate.fgm,aggregate.fga),three:rate(aggregate.threes,aggregate.tpa),ft:rate(aggregate.ftm,aggregate.fta),
     attempts:sample.length?numberES(aggregate.fga/sample.length):"—",reb:sample.length?numberES((aggregate.orb+aggregate.drb)/sample.length):"—"};
 }
-function memoryPanel(g,memory,now=Date.now(),through=null){
+function memoryPanel(g,memory,now=Date.now(),through=null,incorporated=[]){
   if(!memory?.games)return "";
   const cutoff=Math.min(Date.parse(g.tip),now);
   let html='<section class="panel"><h2>Memoria deportiva SI</h2><small>Registro propio desde el 13/12/2026. No sustituye la proyección base ni duplica su historial.</small>';
@@ -442,7 +442,7 @@ function memoryPanel(g,memory,now=Date.now(),through=null){
     }
     const latest=rows[0], opp=latest.home===club?latest.away:latest.home;
     html+='<p>Último registrado: '+esc(latest.date)+' vs '+esc(opp)+' · '+latest.result[latest.home===club?"home":"away"]+' – '+latest.result[latest.home===club?"away":"home"]+'.</p>';
-    if(through && rows.some(r=>r.date>through))html+='<p class="warning">Hay resultados propios posteriores al corte del modelo base ('+esc(through)+'). Se muestran como contexto, no se ha recalculado la probabilidad.</p>';
+    if(through && rows.some(r=>r.date>through&&!incorporated.includes(r.id)))html+='<p class="warning">Hay resultados propios posteriores al corte base todavía no incorporados al cálculo.</p>'; else if(rows.some(r=>incorporated.includes(r.id)))html+='<p>Resultados de memoria incorporados al cálculo de forma reciente.</p>';
   }
   const actual=memory.games[g.id];
   if(actual&&!actual.conflict&&actual.box&&actual.tip===g.tip&&actual.home===g.home&&actual.away===g.away){

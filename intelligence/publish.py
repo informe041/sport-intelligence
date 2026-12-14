@@ -8,6 +8,7 @@ from .history import simulate
 from . import market, validation
 from .bridge import augment
 from .player_profiles import profiles
+from .advanced import evaluate_players, calibration_summary
 import sys
 from .replay import efficiency, run
 from .season import CACHE, REPORT, require
@@ -297,6 +298,8 @@ def audit(ledger, calendar):
                 markets=market.outcomes(versions, g),
                 agreement=p.get("evidence", {}).get("agree"),
                 hit=m * p["margin"] > 0,
+                favorite_probability=max(p["distribution"]["home_win"],p["distribution"]["away_win"]),
+                favorite_hit=(p["distribution"]["home_win"]>50)==(m>0) if p["distribution"]["home_win"]!=50 else False,
                 total=abs(g["h"] + g["a"] - p["total"]),
                 margin=abs(m - p["margin"]),
                 brier=(int(m > 0) - p["distribution"]["home_win"] / 100) ** 2,
@@ -406,6 +409,8 @@ def export(season, model, ledger, now, context_only=False):
         for g in calendar.values()
     )
     info = audit(ledger, calendar)
+    info["live_calibration"]=calibration_summary(info["history"])
+    info["player_benchmark"]=evaluate_players([e for e in calendar.values() if e["status"]=="final" and e.get("players")])
     info.update(
         validation=validation.monitor(season, model, config),
         residual_n=len(model["errors"]),

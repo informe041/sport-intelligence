@@ -69,7 +69,7 @@ let data = { games: [], sources: {} },
   tab = 0,
   page = "dashboard",
   showMatch = false,
-  slateFilter = "all", slateQuery = "", siView = "summary",
+  slateFilter = "all", slateQuery = "", siView = "summary", conference = "all",
   centerState = {mode:"players",view:"search",profile:"",profileTab:"overview",compareA:"",compareB:"",window:"season",metric:"pts",teamMetric:"pf",club:"",query:"",compare:[]},
   sport = "NBA",
   stale = false,
@@ -256,7 +256,7 @@ function draw() {
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
-    if(page==="standings") { $("other").innerHTML=standingsPage(data); return; }
+    if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
     let a = data.audit || {};
     $("other").innerHTML =
@@ -336,7 +336,7 @@ function draw() {
   }
   if(tab===1){content=periodHistoryPanel(g,memoryData,now);}
   if(tab===3){
-    content='<section class="panel"><h2>Comparativa de equipos</h2>'+compare(g)+'<p>Descanso visitante / local: '+fmt(g.away_form?.rest)+' / '+fmt(g.home_form?.rest)+' días.</p></section>'
+    content=siMatchTeamStats(g)
       +recentComparison(g)+headToHeadPanel(g,data,memoryData,contextData,now)
 
       +wrap("range","Rango de puntos y marcador",'<section class="panel"><div class="tiles">'+tile("Límite inferior",fmt(d.total_range80?.[0]))+tile("Límite superior",fmt(d.total_range80?.[1]))+'</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small><p>'+esc(g.away)+' '+fmt(g.away_points)+' · '+esc(g.home)+' '+fmt(g.home_points)+'</p></section>')
@@ -384,6 +384,7 @@ document.addEventListener("click", (e) => {
   if(b.dataset.centerProfileTab){centerState.profileTab=b.dataset.centerProfileTab;draw();return;}
   if(b.dataset.centerClear){centerState.compare=[];draw();return;}
   if(b.dataset.centerPlayer){const id=b.dataset.centerPlayer;centerState.compare=centerState.compare.includes(id)?centerState.compare.filter(x=>x!==id):[...centerState.compare.slice(-1),id];draw();return;}
+  if(b.dataset.conference){conference=b.dataset.conference;draw();return;}
   if(b.dataset.slateFilter){slateFilter=b.dataset.slateFilter;draw();return;}
   if(b.dataset.siView){siView=b.dataset.siView;draw();return;}
   if(b.dataset.backSlate){showMatch=false;tab=0;draw();window.scrollTo(0,0);return;}

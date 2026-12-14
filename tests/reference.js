@@ -129,3 +129,14 @@ assert.match(ctx.playerProfilesPanel({...qGame,home_profiles:[{name:"Player",rol
 assert.match(ctx.newsPanel(qGame,{status:"Consulta completada",items:[{url:"https://example.org/report",domain:"example.org",seen:qStamp,observed:qStamp,matches:[{id:"q",mention:"Player"}]}]},qNow),/example.org/);
 assert.doesNotMatch(ctx.newsPanel(qGame,{items:[{url:"https://example.org/future",domain:"example.org",seen:qStamp,observed:"2026-12-16T00:00:00Z",matches:[{id:"q",mention:"Player"}]}]},qNow),/example.org/);
 assert.match(ctx.injuryStudyPanel({...qGame,absence_shadow:{player:"Player",base:5,margin:3}},qNow),/Escenario paralelo archivado/);
+
+const sampleProfile={name:"Player",nba_id:"123",role:"starter",n:5,last_roster:"2026-12-13",values:{pts:{mean:20,n:5,low:10,high:30}},series:[{date:"2026-12-12",pts:10,reb:4},{date:"2026-12-13",pts:30,reb:8}]};
+const compact=ctx.playerProfileCard(sampleProfile,qGame,"home",qNow,true);
+assert.match(compact,/headshots\/nba\/latest\/260x190\/123.png/);
+assert.match(compact,/player-chart-select/);
+assert.match(compact,/data-series="reb" hidden/);
+assert.match(ctx.playerChart(sampleProfile,"pts"),/30/);
+assert.match(ctx.playerChart(sampleProfile,"ast"),/no disponible/);
+assert.match(ctx.compactSection("example","Detalle","<p>Prueba</p>"),/data-keep="example"/);
+assert.match(ctx.keyPlayerCards({...qGame,home_profiles:[sampleProfile]},qNow),/Ver plantillas completas/);
+assert.match(ctx.explainPanel(qGame,mem,qNow),/Ver fundamento y análisis completo/);

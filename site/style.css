@@ -1259,3 +1259,41 @@ header {position:sticky;top:0;z-index:20;background:#f6f8fcf5;backdrop-filter:bl
 .h2h-person{display:flex;align-items:center;gap:5px;min-width:0;margin:4px 0}
 .h2h-person img{width:38px;height:38px;object-fit:cover;border-radius:50%;background:#e5effb;flex-shrink:0}
 .h2h-person b{font-size:12px;min-width:0}
+
+/* Public daily calendar · SI visual identity, responsive sports dashboard */
+.expected-slate,.expected-overview,.standings-panel{border-top:3px solid #008bd6}
+.slate-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#0875ba;font-size:10px;font-weight:800;letter-spacing:.045em}
+.public-tag{background:#e1f8ed;color:#086344;padding:4px 7px;border-radius:6px;white-space:nowrap;font-size:9px}
+.expected-slate h2,.expected-overview h2,.standings-panel h2{font-size:19px;margin:8px 0 12px}
+.slate-day{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:8px;text-align:center;margin:8px 0}
+.slate-day b{text-transform:capitalize;font-size:14px}
+.day-arrow{border:1px solid #d4e2f0;border-radius:8px;min-height:34px;background:#f4f8ff;font-size:23px;color:#086ba8;font-weight:800}
+.slate-totals,.slate-expected{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+.slate-totals{background:#14223b;color:#fff;padding:12px 5px;border-radius:10px;margin:10px 0}
+.slate-totals small,.slate-expected small{display:block;font-size:10px}
+.slate-totals small{color:#c2d4e9}.slate-totals b{display:block;font-size:20px;margin-top:3px}
+.slate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.slate-game{border:1px solid #dce5f0;border-radius:11px;padding:10px;min-width:0;background:#fff}
+.slate-selected{border-color:#008bd6;box-shadow:0 0 0 1px #008bd633}
+.slate-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:8px}
+.slate-state{font-size:10px;font-weight:750;padding:3px 6px;border-radius:5px;background:#edf2fa;color:#415477}
+.slate-state.final{background:#dcf9e9;color:#086344}.slate-state.live{background:#fff1cb;color:#825400}
+.slate-team{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:6px;min-height:35px;font-size:12px;font-weight:700}
+.slate-team img,.slate-team .crest,.standing-team img,.standing-team .crest{width:25px;height:25px;object-fit:contain;flex-shrink:0}
+.slate-team span{overflow-wrap:anywhere}.slate-team b{font-size:17px;font-variant-numeric:tabular-nums}
+.score-caption{display:block;text-align:right;margin:3px 0 8px}
+.slate-expected{background:#f1f6fc;border-radius:7px;padding:7px 3px;margin-bottom:7px}
+.slate-expected b{display:block;color:#0868a4;font-size:13px;margin-top:3px}
+.slate-open{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:#0879bc;color:white;border-radius:7px;padding:8px;font-size:12px;font-weight:750;text-align:left;min-height:36px}
+.slate-open span{font-size:18px}.match-back{background:#fff;border:1px solid #d3dfed;border-radius:8px;padding:8px 12px;color:#0875ba;font-weight:750;margin:5px 0 10px}
+.expected-columns,.expected-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(75px,1fr) minmax(0,1fr);align-items:center;text-align:center;gap:5px}
+.expected-columns span{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:800;color:#075ca5}
+.expected-columns img,.expected-columns .crest{width:28px;height:28px;object-fit:contain}
+.expected-row{border-top:1px solid #e3eaf4;padding:10px 0;margin-top:4px}.expected-row>b{font-size:19px;color:#075ca5}.expected-row small{display:block}
+.expected-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.expected-chips div{background:#f0f6ff;padding:9px;border-radius:8px;text-align:center}.expected-chips small{display:block}.expected-chips strong{display:block;font-size:22px;color:#075ca5;margin:4px 0}
+.recent-row b{display:block;font-size:15px;color:#075ca5}
+.standings-scroll{overflow-x:auto;margin-top:10px}.standings-scroll table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.standings-scroll th,.standings-scroll td{text-align:center;padding:8px 4px;border-bottom:1px solid #e5ebf4}.standings-scroll th{background:#14223b;color:white}
+.standing-team{display:flex;align-items:center;gap:4px}.stand-pos{color:#087a44;font-weight:750}.stand-neg{color:#ad2847;font-weight:750}
+@media(max-width:520px){.slate-grid{grid-template-columns:1fr}.slate-team{font-size:13px}.standings-scroll th,.standings-scroll td{padding:7px 3px;font-size:11px}}

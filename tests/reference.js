@@ -32,3 +32,10 @@ assert.match(ctx.resultPanel(historical),/Acertado/);
 assert.match(ctx.resultPanel(historical),/No evaluable/);
 assert.match(ctx.resultPanel({...historical,result:undefined}),/pendiente de verificación/);
 assert.match(ctx.resultPanel({...historical,result:{status:"final",home:116,away:106}}),/Fallado/);
+
+const archivedGame={...historical,id:"x"};
+const context={games:{x:{tip:archivedGame.tip,home:archivedGame.home,away:archivedGame.away,result:{status:"final",home:106,away:116,source:"Test"}}}};
+assert.equal(ctx.fixtureMark({...archivedGame,result:undefined},context,archivedGame.snapshot_at,Date.now())," ✓");
+assert.equal(ctx.fixtureMark({...archivedGame,result:undefined,margin:7.4},context,archivedGame.snapshot_at,Date.now())," ✗");
+assert.equal(ctx.overlayContext({...archivedGame,result:{status:"final",home:107,away:116}},context).contextConflict,true);
+assert.equal(ctx.overlayContext({...archivedGame,home:"Otro"},context).context,undefined);

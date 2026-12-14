@@ -62,3 +62,17 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(out["n"],3)
         self.assertEqual(out["line_span"],2)
         self.assertEqual(out["price_span"],[0.1,0.09])
+
+    def test_public_slate(self):
+        from intelligence.context import parse_slate
+        now = datetime.fromisoformat("2026-12-14T03:00:00+00:00")
+        event = dict(start=GAME["tip"],state="post",detail="Final",
+                     home=dict(abbr="IND",score=122),away=dict(abbr="DET",score=108))
+        payload = dict(league="nba",date="20261213",generated_at="2026-12-14T02:59:00Z",
+                       stale=False,games=[event])
+        self.assertEqual(parse_slate(payload,[GAME],GAME["date"],now)[GAME["id"]]["away"],108)
+        self.assertEqual(parse_slate(dict(payload,games=[dict(event,state="in")]),[GAME],GAME["date"],now),{})
+        self.assertEqual(parse_slate(dict(payload,games=[event,event]),[GAME],GAME["date"],now),{})
+        self.assertEqual(parse_slate(dict(payload,games=[dict(event,detail="Canceled")]),[GAME],GAME["date"],now),{})
+        with self.assertRaises(ValueError):
+            parse_slate(dict(payload,stale=True),[GAME],GAME["date"],now)

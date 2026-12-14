@@ -171,8 +171,9 @@ function resultPanel(g) {
   }) + " ET" : "sin hora prepartido verificable";
   const notice = `<small>Última ficha conservada antes del inicio: ${esc(stamp)}. No es una recomendación vigente.${g.archive_partial ? " Registro parcial." : ""}</small>`;
   const r = g.result;
+  if (g.contextConflict) return `<section class="panel result-card"><h2>⚠ Resultado en revisión</h2><p>Las fuentes discrepan. No se contabiliza un acierto ni un fallo hasta aclarar el marcador.</p>${notice}</section>`;
   if (r?.status !== "final" || !Number.isFinite(r.home) || !Number.isFinite(r.away))
-    return `<section class="panel result-card"><h2>◷ Hora de inicio alcanzada</h2><p>Pronóstico cerrado. Resultado final pendiente de verificación.</p>${notice}</section>`;
+    { const l=g.context?.live; if(l?.status==="live" && Date.now()-Date.parse(l.source_updated)<=15*60000) return `<section class="panel result-card"><h2>● Partido en juego · ${esc(l.detail)}</h2><div class="result-score"><span>${esc(g.away)}</span><strong>${l.away} – ${l.home}</strong><span>${esc(g.home)}</span></div><p>Resultado provisional · ${esc(l.source)}. No se califica hasta el final.</p>${notice}</section>`; return `<section class="panel result-card"><h2>◷ Hora de inicio alcanzada</h2><p>Pronóstico cerrado. Resultado final pendiente de verificación.</p>${notice}</section>`; }
   const total = r.home + r.away, margin = r.home - r.away;
   let rows = "";
   if (valid && Number.isFinite(g.margin) && Number.isFinite(g.total)) {
@@ -204,6 +205,7 @@ function resultPanel(g) {
     <div class="result-score"><span>${esc(g.away)}</span><strong>${r.away} – ${r.home}</strong><span>${esc(g.home)}</span></div>
     <p>Total real: <b>${total}</b>${valid && Number.isFinite(g.total) ? " · Proyección: " + numberES(g.total) + " · Error: " + numberES(Math.abs(total-g.total)) : ""}</p>
     ${valid && Number.isFinite(g.margin) ? `<p>Margen local real: <b>${signed(margin)}</b> · Proyección: ${signed(g.margin)} · Error: ${numberES(Math.abs(margin-g.margin))}</p>` : ""}
+    ${valid && pregameProbability(g)!=null ? `<p>Probabilidad prepartido del ganador proyectado: <b>${pct(pregameProbability(g))}</b> (estimación sin calibrar).</p>` : ""}
     ${rows || "<p>No hay un pronóstico anterior al inicio verificable para evaluar.</p>"}
     ${notice}<small>Resultado: ${esc(r.source || "fuente registrada")} · La auditoría global usa la primera versión prepartido.</small></section>`;
 }
@@ -212,6 +214,7 @@ function overlayContext(g, data) {
   const c = data.games?.[g.id];
   if (!c || c.tip !== g.tip || c.home !== g.home || c.away !== g.away) return g;
   const out = {...g, context:c};
+  if(c.resultConflict) return {...out,contextConflict:true,result:null};
   const r = c.result;
   if (r?.status === "final" && Number.isInteger(r.home) && Number.isInteger(r.away) && r.home > 0 && r.away > 0 && r.home !== r.away) {
     if (g.result?.status === "final" && (g.result.home !== r.home || g.result.away !== r.away))
@@ -227,7 +230,7 @@ function fixtureMark(g, data, stamp, now) {
       return g.margin * (r.home-r.away) > 0 ? " ✓" : " ✗";
     return " · Final";
   }
-  return Date.parse(g.tip) <= now ? " ◷" : "";
+  return x.contextConflict ? " ⚠" : x.context?.live?.status==="live" && now-Date.parse(x.context.live.source_updated)<=15*60000 ? " ●" : Date.parse(g.tip) <= now ? " ◷" : "";
 }
 function contextPanel(g, expanded=false) {
   const c = g.context || {}, i = c.injuries;
@@ -301,4 +304,71 @@ function reviewRequired(g) {
 function contextSources(c) {
   const source=c.sources||{};
   return '<section class="panel"><h2>Contexto independiente</h2><p>Última consulta: '+esc(c.updated||"Pendiente")+'</p>'+Object.entries(source).map(([k,v])=>'<p>'+esc(k)+': '+esc(v)+'</p>').join("")+'<a class="source" href="https://www.nba.com/players/injury-report">NBA · Reportes oficiales de disponibilidad</a><small>Consulta periódica, no tiempo real garantizado. Las fuentes sin datos verificados no se usan para ajustar cifras.</small></section>';
+}
+
+const SLATE_SOURCE = "Ball Exclusives · Data API";
+const SLATE_BASE = "https://ballexclusives.com/wp-json/btl-data/v1/slate";
+function slateUrl(day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error("Fecha inválida");
+  return SLATE_BASE+"?league=nba&date="+day.replaceAll("-","");
+}
+function canonicalTeam(value) {
+  const raw=String(value||"").toUpperCase();
+  return ({SA:"SAS",NO:"NOP",GS:"GSW",NY:"NYK",UT:"UTA",WSH:"WAS",BRK:"BKN"})[raw]||raw;
+}
+function slateRecords(payload, cards, day, now=Date.now()) {
+  const stamp=Date.parse(payload.generated_at);
+  if(payload.league!=="nba" || String(payload.date)!==day.replaceAll("-","") ||
+      payload.stale!==false || !Number.isFinite(stamp) || stamp>now+60000 ||
+      !Array.isArray(payload.games)) throw Error("Fuente no verificable o desactualizada");
+  const result={};
+  for(const g of cards.filter(g=>g.date===day)) {
+    const tip=Date.parse(g.tip);
+    const matched=payload.games.filter(r=>canonicalTeam(r.home?.abbr)===canonicalTeam(code(g.home)) &&
+      canonicalTeam(r.away?.abbr)===canonicalTeam(code(g.away)) &&
+      Number.isFinite(Date.parse(r.start)) && Math.abs(Date.parse(r.start)-tip)<=30*60000);
+    if(matched.length!==1) continue;
+    const r=matched[0],h=r.home.score,a=r.away.score;
+    const record={date:day,tip:g.tip,home:g.home,away:g.away};
+    const observed={source:SLATE_SOURCE,url:slateUrl(day),verified_at:new Date(now).toISOString(),source_updated:payload.generated_at};
+    if(r.state==="post" && /^final\b/i.test(String(r.detail||"")) && tip<now && stamp>=tip &&
+      Number.isInteger(h)&&Number.isInteger(a)&&h>0&&a>0&&h!==a) {
+      record.result={...observed,status:"final",home:h,away:a};
+    } else if(r.state==="in" && tip<=now && stamp>=tip && now-stamp<=15*60000 &&
+      Number.isInteger(h)&&Number.isInteger(a)&&h>=0&&a>=0) {
+      record.live={...observed,status:"live",home:h,away:a,detail:String(r.detail||"En juego").slice(0,100)};
+    } else if(r.state==="pre" && tip>now) {
+      record.live={...observed,status:"scheduled",detail:"Programado"};
+    } else continue;
+    result[g.id]=record;
+  }
+  return result;
+}
+function mergeSlate(server, manual) {
+  const games={...(server.games||{})};
+  for(const [id,m] of Object.entries(manual.games||{})) {
+    const c=games[id];
+    if(c && (c.tip!==m.tip || c.home!==m.home || c.away!==m.away)) continue;
+    const record={...c,...m};
+    if(c?.result?.status==="final") {
+      if(m.result?.status==="final" && (c.result.home!==m.result.home || c.result.away!==m.result.away)) {
+        record.result=null;record.resultConflict=true;
+      } else record.result=c.result;
+    }
+    games[id]=record;
+  }
+  return {...server,games};
+}
+function manualSlatePanel(status, day) {
+  if(!day) return "";
+  const link="https://www.google.com/search?q="+encodeURIComponent("NBA resultados "+day);
+  const current=status?.day===day?status:null;
+  return '<section class="panel"><h2>Verificar resultados</h2><p>'+esc(current?.message||"Pulsa ↻ para consultar el marcador de esta fecha.")+'</p>'+
+    (current?.at?'<small>Consulta: '+esc(new Date(current.at).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET</small>':'')+
+    '<p><a class="source" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Consultar resultados en Google</a></p><small>La consulta directa es experimental. Los finales se cotejan con la ficha previa; no se recalculan las probabilidades.</small></section>';
+}
+function pregameProbability(g) {
+  if(!Number.isFinite(g.margin)||g.margin===0) return null;
+  const p=g.margin>0?g.distribution?.home_win:g.distribution?.away_win;
+  return Number.isFinite(p)&&p>=0&&p<=100?p:null;
 }

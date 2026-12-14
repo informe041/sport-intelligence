@@ -39,3 +39,20 @@ assert.equal(ctx.fixtureMark({...archivedGame,result:undefined},context,archived
 assert.equal(ctx.fixtureMark({...archivedGame,result:undefined,margin:7.4},context,archivedGame.snapshot_at,Date.now())," ✗");
 assert.equal(ctx.overlayContext({...archivedGame,result:{status:"final",home:107,away:116}},context).contextConflict,true);
 assert.equal(ctx.overlayContext({...archivedGame,home:"Otro"},context).context,undefined);
+
+ctx.code = n=>({"Indiana Pacers":"IND","Detroit Pistons":"DET","San Antonio Spurs":"SAS"}[n]||n);
+const card={id:"22600351",date:"2026-12-13",tip:"2026-12-13T22:00:00Z",home:"Indiana Pacers",away:"Detroit Pistons",margin:-1.6,distribution:{away_win:53.2,home_win:46.8}};
+const checked=Date.parse("2026-12-14T03:00:00Z");
+const event={start:card.tip,state:"post",detail:"Final",home:{abbr:"IND",score:122},away:{abbr:"DET",score:108}};
+const payload={league:"nba",date:"20261213",generated_at:"2026-12-14T02:59:00Z",stale:false,games:[event]};
+const final=ctx.slateRecords(payload,[card],card.date,checked);
+assert.equal(final[card.id].result.home,122);
+assert.equal(ctx.fixtureMark(card,{games:final},"2026-12-13T20:00:00Z",checked)," ✗");
+assert.equal(ctx.pregameProbability(card),53.2);
+assert.equal(Object.keys(ctx.slateRecords({...payload,games:[{...event,detail:"Canceled"}]},[card],card.date,checked)).length,0);
+assert.equal(Object.keys(ctx.slateRecords({...payload,games:[event,event]},[card],card.date,checked)).length,0);
+assert.throws(()=>ctx.slateRecords({...payload,stale:true},[card],card.date,checked));
+const liveRecords=ctx.slateRecords({...payload,games:[{...event,state:"in",detail:"Q4"}]},[card],card.date,checked);
+assert.equal(liveRecords[card.id].result,undefined);
+assert.equal(liveRecords[card.id].live.status,"live");
+assert.equal(ctx.mergeSlate({games:{[card.id]:{...final[card.id],result:{status:"final",home:125,away:108}}}},{games:final}).games[card.id].resultConflict,true);

@@ -278,17 +278,10 @@ function draw() {
   let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && review.state!=="base" ? "Favorito base · "+(review.state==="review"?"revisión":"provisional") : "Ganador proyectado"}</small><div class="winner">${lead ? (!archived && review.state!=="base" ? "" : "🏆 ") + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. prepartido</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
   let content = "";
   if (tab === 0) {
-    let af = g.away_form || {},
-      hf = g.home_form || {},
-      diff =
-        af.pf != null && hf.pf != null && af.pa != null && hf.pa != null
-          ? af.pf - af.pa - (hf.pf - hf.pa)
-          : null;
-    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>${g.margin == null ? "Previa" : "Análisis prepartido"}</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${g.margin != null && g.evidence ? g.evidence.agree + "/" + g.evidence.models + " coinciden" : "Sin calibrar"}</span><span class="signal risk">⚠ ${g.context?.injuries ? "Ver reporte de bajas" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}${g.away_advanced_stale||g.home_advanced_stale?'<small>Comparativa avanzada del corte base; actualización incompleta.</small>':""}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+    content = explainPanel(g,memoryData,now) + scanPanel(g,scanStatus) + contextPanel(g) + `<div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}${g.away_advanced_stale||g.home_advanced_stale?'<small>Comparativa avanzada del corte base; actualización incompleta.</small>':""}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
   }
   if (tab === 1)
     content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
-  if (tab === 0) content = contextPanel(g) + content;
   if (tab === 1) content += memoryPanel(g,memoryData,now,data.through,data.memory_added||[]) + evidence(g) + details(g);
   if (tab === 1 && g.home_points != null)
     content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
@@ -297,9 +290,9 @@ function draw() {
   if (tab === 2) content += contextPanel(g, true) + playersPanel(g) + rotation(g);
   if (tab === 3) content = marketsPanel(g) + marketHistoryPanel(g);
   $("game").innerHTML =
-    hero + (archived ? resultPanel(g) : scanPanel(g,scanStatus)) + (archived ? manualSlatePanel(manualStatus,day) : "") +
+    hero + (archived ? resultPanel(g) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
-    content;
+    content + (archived ? manualSlatePanel(manualStatus,day) : tab!==0 ? scanPanel(g,scanStatus) : "");
 }
 $("day").onchange = (e) => {
   selected = Math.max(

@@ -67,7 +67,7 @@ assert.match(audit,/Desviación por equipo/);
 assert.match(audit,/4\/4 direcciones acertadas/);
 assert.match(audit,/Prórroga 1/);
 
-const mem={games:{old:{id:"old",tip:"2026-12-13T22:00:00Z",home:"Spurs",away:"Clippers",result:{status:"final",home:111,away:106,verified_at:"2026-12-14T04:00:00Z"}},future:{id:"future",tip:"2026-12-15T22:00:00Z",home:"Spurs",away:"Clippers",result:{status:"final",home:115,away:101,verified_at:"2026-12-16T04:00:00Z"}}}};
+const mem={games:{old:{id:"old",date:"2026-12-13",tip:"2026-12-13T22:00:00Z",home:"Spurs",away:"Clippers",result:{status:"final",home:111,away:106,verified_at:"2026-12-14T04:00:00Z"}},future:{id:"future",date:"2026-12-15",tip:"2026-12-15T22:00:00Z",home:"Spurs",away:"Clippers",result:{status:"final",home:115,away:101,verified_at:"2026-12-16T04:00:00Z"}}}};
 assert.equal(ctx.memoryGames(mem,"Spurs","2026-12-15T00:00:00Z",Date.parse("2026-12-14T05:00:00Z")).length,1);
 assert.equal(ctx.memoryGames(mem,"Spurs","2026-12-14T00:00:00Z",Date.parse("2026-12-14T05:00:00Z")).length,0);
 
@@ -91,3 +91,18 @@ assert.equal(ctx.reviewState({...fixture,context:good},checkTime).state,"base");
 assert.equal(ctx.reportChanges(snapshot.injuries,good.injuries,new Date(checkTime).toISOString())[0].after,"Available");
 const incomplete=ctx.parseReportRows(lines.map(x=>x.replace("NOTHING TO REPORT","NOT YET SUBMITTED").replace("Out   Injury","Available   Injury")),[fixture],reportTime,"test",checkTime).next;
 assert.equal(ctx.reviewState({...fixture,context:incomplete},checkTime).state,"limited");
+
+const explainFixture={id:"today",tip:"2026-12-15T00:00:00Z",date:"2026-12-14",away:"Clippers",home:"Spurs",margin:0.9,total:220,distribution:{home_win:51.9,away_win:48.1},away_form:{n:10,wins:2,pf:106,pa:114,diff:-8,rest:0},home_form:{n:10,wins:8,pf:117,pa:109,diff:8,rest:1},other_margins:{recent:8,efficiency:null,elo_difference:-12},away_advanced_stale:true,players:[{name:"Victor Wembanyama",description:"Spurs · 30.5 PTS · 4.2 AST",status:"8 PJ · sin confirmar"}]};
+const explained=ctx.explainGame(explainFixture,mem,Date.parse("2026-12-14T05:00:00Z"));
+assert.match(explained.conclusion,/51,9%/);
+assert.match(explained.conclusion,/equilibrado/);
+assert.match(explained.basis,/últimos diez partidos/);
+assert.match(explained.context.join(" "),/Victor Wembanyama registra 30,5 puntos/);
+assert.match(explained.context.join(" "),/111–106/);
+assert.match(explained.risks.join(" "),/Elo/);
+assert.match(explained.risks.join(" "),/corte anterior/);
+assert.match(ctx.explainPanel(explainFixture,mem,Date.parse("2026-12-14T05:00:00Z")),/Resumen del análisis/);
+const frozen=ctx.explainGame({...explainFixture,tip:"2026-12-14T00:00:00Z",snapshot_at:"2026-12-13T21:00:00Z",result:{status:"final",home:111,away:106}},mem,Date.parse("2026-12-14T05:00:00Z"));
+assert.doesNotMatch(frozen.context.join(" "),/111–106/);
+assert.match(frozen.after,/resultado posterior/);
+assert.match(ctx.explainGame({...explainFixture,margin:null},null).conclusion,/no sustenta/);

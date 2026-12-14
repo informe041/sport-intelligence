@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-14T06:00:20.100752+00:00",
+  "updated": "2026-12-14T06:08:07.676716+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
     "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. . Sin marcador confirmado se conserva pendiente.",
@@ -248,9 +248,9 @@
       "home": "Charlotte Hornets",
       "away": "Toronto Raptors",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "not_submitted",
@@ -293,7 +293,56 @@
           }
         },
         "key_players": []
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ajayi, Michael",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Boswell, Kylan",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Hall, PJ",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Knueppel, Kon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Hamstring Strain"
+                },
+                {
+                  "name": "McNeeley, Liam",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Steinbach, Hannes",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        }
+      ]
     },
     "22600356": {
       "date": "2026-12-14",
@@ -301,9 +350,9 @@
       "home": "Detroit Pistons",
       "away": "Brooklyn Nets",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "not_submitted",
@@ -315,7 +364,25 @@
           }
         },
         "key_players": []
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        }
+      ]
     },
     "22600357": {
       "date": "2026-12-14",
@@ -323,9 +390,9 @@
       "home": "Orlando Magic",
       "away": "Philadelphia 76ers",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -390,23 +457,106 @@
         },
         "key_players": [
           {
+            "name": "Barlow, Dominick",
+            "status": "Probable",
+            "side": "away",
+            "minutes": 13.6,
+            "split": null
+          },
+          {
             "name": "Wagner, Franz",
             "status": "Out",
             "side": "home",
-            "minutes": 33.9,
-            "split": {
-              "played": {
-                "n": 23,
-                "margin": -0.8
-              },
-              "dnp": {
-                "n": 0,
-                "margin": null
-              }
-            }
+            "minutes": 18.4,
+            "split": null
           }
         ]
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Barlow, Dominick",
+                  "status": "Probable",
+                  "reason": "Injury/Illness - Right Knee Sprain"
+                },
+                {
+                  "name": "Brown, Jaylen",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hukporti, Ariel",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Wade, Dean",
+                  "status": "Out",
+                  "reason": ""
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Banchero, Paolo",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Bitadze, Goga",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Face mask"
+                },
+                {
+                  "name": "Isaac, Jonathan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Nelson, Izaiyah",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Penda, Noah",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Wagner, Franz",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Barlow, Dominick",
+              "status": "Probable",
+              "side": "away",
+              "minutes": 13.6,
+              "split": null
+            },
+            {
+              "name": "Wagner, Franz",
+              "status": "Out",
+              "side": "home",
+              "minutes": 18.4,
+              "split": null
+            }
+          ]
+        }
+      ]
     },
     "22600358": {
       "date": "2026-12-14",
@@ -414,9 +564,9 @@
       "home": "Boston Celtics",
       "away": "Washington Wizards",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -448,8 +598,63 @@
             "players": []
           }
         },
-        "key_players": []
-      }
+        "key_players": [
+          {
+            "name": "George, Kyshawn",
+            "status": "Questionable",
+            "side": "away",
+            "minutes": 32.7,
+            "split": null
+          }
+        ]
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Champagnie, Justin",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Foot Surgery"
+                },
+                {
+                  "name": "George, Kyshawn",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Vukcevic, Tristan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Hip Impingement"
+                },
+                {
+                  "name": "Watkins, Jamir",
+                  "status": "Out",
+                  "reason": ""
+                }
+              ]
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": [
+            {
+              "name": "George, Kyshawn",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 32.7,
+              "split": null
+            }
+          ]
+        }
+      ]
     },
     "22600359": {
       "date": "2026-12-14",
@@ -457,9 +662,9 @@
       "home": "Chicago Bulls",
       "away": "Miami Heat",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -482,7 +687,36 @@
           }
         },
         "key_players": []
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Antetokounmpo, Giannis",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Left Toe soreness"
+                },
+                {
+                  "name": "Larsson, Pelle",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        }
+      ]
     },
     "22600360": {
       "date": "2026-12-14",
@@ -490,9 +724,9 @@
       "home": "Dallas Mavericks",
       "away": "Milwaukee Bucks",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -575,8 +809,114 @@
             ]
           }
         },
-        "key_players": []
-      }
+        "key_players": [
+          {
+            "name": "Irving, Kyrie",
+            "status": "Doubtful",
+            "side": "home",
+            "minutes": 34.6,
+            "split": null
+          }
+        ]
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Trent Jr., Gary",
+                  "status": "Probable",
+                  "reason": ""
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Biberovic, Tarik",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Heel Bursitis"
+                },
+                {
+                  "name": "Cisse, Moussa",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Shoulder Sprain"
+                },
+                {
+                  "name": "de Larrea, Sergio",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Sprain"
+                },
+                {
+                  "name": "Howard, Jett",
+                  "status": "Questionable",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Irving, Kyrie",
+                  "status": "Doubtful",
+                  "reason": "Injury/Illness - Left Thumb Splint"
+                },
+                {
+                  "name": "Lawal, Tobi",
+                  "status": "Questionable",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Lively II, Dereck",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Foot Surgery"
+                },
+                {
+                  "name": "Martin, Caleb",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Thumb Splint"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Irving, Kyrie",
+              "status": "Doubtful",
+              "side": "home",
+              "minutes": 34.6,
+              "split": null
+            }
+          ]
+        }
+      ]
     },
     "22600361": {
       "date": "2026-12-14",
@@ -584,9 +924,9 @@
       "home": "Memphis Grizzlies",
       "away": "Golden State Warriors",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -650,7 +990,77 @@
           }
         },
         "key_players": []
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Butler III, Jimmy",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Green, Draymond",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Moody, Moses",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Payton II, Gary",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Porzingis, Kristaps",
+                  "status": "Out",
+                  "reason": "Not With Team"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Boozer, Cameron",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jackson, GG",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jerome, Ty",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Lopez, Karim",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Saunders, Richie",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        }
+      ]
     },
     "22600362": {
       "date": "2026-12-14",
@@ -658,9 +1068,9 @@
       "home": "Houston Rockets",
       "away": "New York Knicks",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -692,20 +1102,53 @@
             "name": "Brunson, Jalen",
             "status": "Questionable",
             "side": "away",
-            "minutes": 36.0,
-            "split": {
-              "played": {
-                "n": 25,
-                "margin": 3.0
-              },
-              "dnp": {
-                "n": 0,
-                "margin": null
-              }
-            }
+            "minutes": 36.5,
+            "split": null
           }
         ]
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Brunson, Jalen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Wrist Soreness"
+                },
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": [
+            {
+              "name": "Brunson, Jalen",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.5,
+              "split": null
+            }
+          ]
+        }
+      ]
     },
     "22600363": {
       "date": "2026-12-14",
@@ -713,9 +1156,9 @@
       "home": "Phoenix Suns",
       "away": "Atlanta Hawks",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -783,20 +1226,103 @@
             "name": "Johnson, Jalen",
             "status": "Out",
             "side": "away",
-            "minutes": 31.7,
-            "split": {
-              "played": {
-                "n": 20,
-                "margin": 1.9
-              },
-              "dnp": {
-                "n": 0,
-                "margin": null
-              }
-            }
+            "minutes": 9.3,
+            "split": null
+          },
+          {
+            "name": "Maluach, Khaman",
+            "status": "Questionable",
+            "side": "home",
+            "minutes": 18.8,
+            "split": null
           }
         ]
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Castro, Rafael",
+                  "status": "Doubtful",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Dort, Luguentz",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Gueye, Mouhamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Foot Fracture"
+                },
+                {
+                  "name": "Johnson, Jalen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                },
+                {
+                  "name": "McCollum, CJ",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "Newell, Asa",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Great Toe Surgery"
+                },
+                {
+                  "name": "Veesaar, Henri",
+                  "status": "Out",
+                  "reason": ""
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Kennard, Luke",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Maluach, Khaman",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                },
+                {
+                  "name": "Williams, Mark",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Shoulder Surgery"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Johnson, Jalen",
+              "status": "Out",
+              "side": "away",
+              "minutes": 9.3,
+              "split": null
+            },
+            {
+              "name": "Maluach, Khaman",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 18.8,
+              "split": null
+            }
+          ]
+        }
+      ]
     },
     "22600364": {
       "date": "2026-12-14",
@@ -804,9 +1330,9 @@
       "home": "Utah Jazz",
       "away": "Minnesota Timberwolves",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -880,7 +1406,87 @@
           }
         },
         "key_players": []
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ball, LaMelo",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                },
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Aidoo, Jonas",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Bufkin, Kobe",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Green, Josh",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Ankle Sprain"
+                },
+                {
+                  "name": "Ingram, Harrison",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jackson Jr., Jaren",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right MCL Tear"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        }
+      ]
     },
     "22600365": {
       "date": "2026-12-14",
@@ -888,9 +1494,9 @@
       "home": "Los Angeles Lakers",
       "away": "New Orleans Pelicans",
       "injuries": {
-        "report": "2026-12-14T00:45:00-05:00",
-        "observed": "2026-12-14T05:47:40.071286+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_45AM.pdf",
+        "report": "2026-12-14T01:00:00-05:00",
+        "observed": "2026-12-14T06:08:08.402233+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "not_submitted",
@@ -930,7 +1536,53 @@
             }
           }
         ]
-      }
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T01:00:00-05:00",
+          "observed": "2026-12-14T06:08:08.402233+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Out",
+              "side": "home",
+              "minutes": 37.2,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

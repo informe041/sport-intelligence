@@ -69,9 +69,19 @@
         ><button data-page="sources"><span>◎</span>Fuentes</button>
       </nav>
     </main>
-    <script src="research.js?v=23></script>
-    <script src="pregame.js?v=23></script>
-    <script src="quality.js?v=23></script>
-    <script src="app.js?v=23></script>
+    <script>
+      window.siBooted = false;
+      function siBootError() {
+        if (window.siBooted) return;
+        document.getElementById("status").textContent = "Error al iniciar la aplicación";
+        document.getElementById("game").innerHTML = '<section class="panel"><h2>No se pudo iniciar SI</h2><p>Falló la carga de un archivo de la interfaz.</p><button onclick="location.reload()">Reintentar</button></section>';
+      }
+      window.addEventListener("error", function(e) { if (!window.siBooted) siBootError(); }, true);
+      setTimeout(siBootError, 12000);
+    </script>
+    <script src="research.js"></script>
+    <script src="pregame.js"></script>
+    <script src="quality.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>

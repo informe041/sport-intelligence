@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <link rel="icon" href="assets/logo.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=22" />
     <title>Sport Intelligence</title>
   </head>
   <body>
@@ -38,6 +38,10 @@
           </button>
         </div>
       </header>
+      <nav aria-label="Inteligencia deportiva" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <button data-page="assistant" style="background:#6443d1;color:white;border:0;border-radius:10px;min-height:46px;font-weight:700">◉ Asistente virtual</button>
+        <button data-page="generator" style="background:#6443d1;color:white;border:0;border-radius:10px;min-height:46px;font-weight:700">✦ Generador NBA</button>
+      </nav>
       <nav class="sports" aria-label="Deportes">
         <button class="active" data-sport="NBA">
           <i class="art nba"></i> NBA</button
@@ -47,7 +51,7 @@
       </nav>
       <div class="toolbar">
         <div class="status">
-          <span id="status" role="status">Cargando…</span><small class="si-release" title="Versión de la interfaz">SI 21</small>
+          <span id="status" role="status">Cargando…</span><small class="si-release" title="Versión de la interfaz">SI 22</small>
         </div>
         <div id="schedule">
           <select id="day" aria-label="Fecha de jornada"></select
@@ -68,6 +72,6 @@
     <script src="research.js"></script>
     <script src="pregame.js"></script>
     <script src="quality.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=22"></script>
   </body>
 </html>

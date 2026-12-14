@@ -64,3 +64,10 @@ Una región (US), tres mercados de partido completo, máximo tres consultas al d
 - La fuente alternativa también se consulta para finales faltantes en las ejecuciones de contexto ya existentes, máximo tres fechas recientes por ejecución. Las consultas manuales permanecen en la sesión del navegador; el registro compartido se conserva cuando las ejecuciones de contexto verifican los finales.
 - La probabilidad mostrada sigue siendo una estimación prepartido no calibrada; no es una probabilidad en vivo. El porcentaje de aciertos observados se calcula solo para partidos finalizados con predicción prepartido.
 - La disponibilidad de terceros no está garantizada: si falla una consulta se muestra el aviso correspondiente y se conserva el último registro.
+
+
+## V0.9 · Auditoría deportiva ampliada
+- Conserva el ganador, total, margen y distribución originales. Añade errores por equipo, intervalo de margen, revisión de los cuatro modelos y cumplimiento del margen estadístico SI que ya aparecía en Líneas (primer entero superior al margen previsto). Ese margen no sustituye ni representa el hándicap de una casa.
+- No inventa líneas externas retrospectivas. Cuando una referencia de mercado válida no se archivó, explica la limitación fuera de la tabla de resultados deportivos.
+- El contexto consulta, para finales recientes, el CSV público documentado de Ball Exclusives. El marcador de cada período se deduce de los acumulados y solo se publica si concuerda con el final, liga e identificador del partido. Máximo 12 consultas de detalle por ejecución, con caché persistente de lo verificado. Los datos posteriores al inicio no se usan para modificar pronósticos.
+- Datos deportivos: https://ballexclusives.com/data/. Sin nuevas cuentas ni servicios pagos. Los datos históricos de mercado siguen sujetos a disponibilidad y autorización del proveedor.

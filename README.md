@@ -56,3 +56,11 @@ Una región (US), tres mercados de partido completo, máximo tres consultas al d
 - La interfaz alerta de márgenes estrechos, discrepancia entre modelos, reportes ausentes o incompletos y cambios explícitos de disponibilidad. No altera probabilidades ni marcador por lesiones: falta validar impacto, reemplazos y alineaciones. Los umbrales son avisos heurísticos, no recomendaciones.
 - Referencias de mercado opcionales: con una clave existente autorizada, se guardan comparables del proveedor y la variación observada dentro de una misma casa y línea. No se activan credenciales ni se aumenta la cuota. Sin datos verificados se muestra esa condición. Apuestas Royal, TriunfoBet y MiCasino no tienen integración verificada.
 - No se hace scraping de redes, no se ejecutan apuestas, no se ajustan pesos con una sola jornada. Próxima etapa: contrastar fuentes, titulares oficiales y modelo de impacto individual con validación cronológica.
+
+
+## V0.8 · Consulta manual de resultados
+- El botón ↻ consulta directamente, por fecha seleccionada, la API pública documentada de Ball Exclusives (https://ballexclusives.com/data/api/), sin clave ni coste. No usa scraping de Google ni ESPN. El enlace Google es solo para consulta humana.
+- La consulta manual no vuelve a entrenar ni cambia la previsión original. Distingue programado, en juego y final; exige fecha, equipos, hora y estado coincidentes. Marcadores parciales nunca cuentan como acierto o fallo. Si los finales publicados y consultados discrepan se suspende la calificación.
+- La fuente alternativa también se consulta para finales faltantes en las ejecuciones de contexto ya existentes, máximo tres fechas recientes por ejecución. Las consultas manuales permanecen en la sesión del navegador; el registro compartido se conserva cuando las ejecuciones de contexto verifican los finales.
+- La probabilidad mostrada sigue siendo una estimación prepartido no calibrada; no es una probabilidad en vivo. El porcentaje de aciertos observados se calcula solo para partidos finalizados con predicción prepartido.
+- La disponibilidad de terceros no está garantizada: si falla una consulta se muestra el aviso correspondiente y se conserva el último registro.

@@ -29,7 +29,8 @@ assert.equal(ctx.freshMarkets(historical).total,219);
 assert.match(ctx.resultPanel(historical),/Partido finalizado/);
 assert.match(ctx.resultPanel(historical),/Ganador/);
 assert.match(ctx.resultPanel(historical),/Acertado/);
-assert.match(ctx.resultPanel(historical),/No evaluable/);
+assert.match(ctx.resultPanel(historical),/Margen de referencia SI/);
+assert.match(ctx.resultPanel(historical),/Hándicap externo: no se archivó/);
 assert.match(ctx.resultPanel({...historical,result:undefined}),/pendiente de verificación/);
 assert.match(ctx.resultPanel({...historical,result:{status:"final",home:116,away:106}}),/Fallado/);
 
@@ -56,3 +57,12 @@ const liveRecords=ctx.slateRecords({...payload,games:[{...event,state:"in",detai
 assert.equal(liveRecords[card.id].result,undefined);
 assert.equal(liveRecords[card.id].live.status,"live");
 assert.equal(ctx.mergeSlate({games:{[card.id]:{...final[card.id],result:{status:"final",home:125,away:108}}}},{games:final}).games[card.id].resultConflict,true);
+
+const spurs={...historical,home:"Spurs",away:"Clippers",margin:12.8,total:221.8,home_points:117.3,away_points:104.5,distribution:{home_win:80,total_range80:[196,247.6],margin_range80:[-6.51,31.63]},other_margins:{recent:8.1,efficiency:8,elo_difference:199.6},market:{},result:{status:"final",home:111,away:106,source:"Test"},context:{details:{periods:[{period:1,away:20,home:21},{period:5,away:4,home:9}]}}};
+const audit=ctx.resultPanel(spurs);
+assert.match(audit,/Spurs por 13 o más/);
+assert.match(audit,/No cumplido/);
+assert.match(audit,/Rango del margen local/);
+assert.match(audit,/Desviación por equipo/);
+assert.match(audit,/4\/4 direcciones acertadas/);
+assert.match(audit,/Prórroga 1/);

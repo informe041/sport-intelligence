@@ -22,7 +22,7 @@ def augment(season, model, memory, now):
                 or not all(type(result.get(k)) is int and result[k]>0 for k in ("home","away"))
                 or result["home"]==result["away"]):
             continue
-        e.update(status="final",h=result["home"],a=result["away"],memory_observed=result["verified_at"])
+        e.update(status="final",h=result["home"],a=result["away"],memory_observed=result["verified_at"],memory_source=result["source"])
         boxes=r.get("box",{}).get("teams",{})
         box_seen=instant(r.get("box",{}).get("observed"))
         if box_seen and tip<box_seen<=now and all(valid_box(boxes.get(s),result[s]) for s in ("home","away")):

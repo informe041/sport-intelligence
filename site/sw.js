@@ -1,10 +1,11 @@
-const CACHE = "sport-intel-v10-memory";
+const CACHE = "sport-intel-v11-pregame";
 const SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./research.js",
+  "./pregame.js",
   "./assets/approved.png",
   "./assets/logo.svg",
   "./assets/icon-192.png",

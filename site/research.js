@@ -365,6 +365,8 @@ function mergeSlate(server, manual) {
     const c=games[id];
     if(c && (c.tip!==m.tip || c.home!==m.home || c.away!==m.away)) continue;
     const record={...c,...m};
+    if(c?.injuries && (!m.injuries || Date.parse(c.injuries.report)>=Date.parse(m.injuries.report))) {record.injuries=c.injuries;record.changes=c.changes||[];}
+    else if(m.injuries) {record.changes=[...(c?.changes||[]),...(m.changes||[])].filter((v,i,a)=>a.findIndex(x=>x.name===v.name&&x.side===v.side&&x.before===v.before&&x.after===v.after&&x.observed===v.observed)===i).slice(-40);}
     if(c?.result?.status==="final") {
       if(m.result?.status==="final" && (c.result.home!==m.result.home || c.result.away!==m.result.away)) {
         record.result=null;record.resultConflict=true;

@@ -389,7 +389,7 @@ async function load(manual=false) {
     const cr = fetch("context.json", {cache:"no-store"}).then(async r => {
       if (!r.ok) return;
       const c = await r.json();
-      if (c.schema === 1 && c.games && typeof c.games === "object") serverContext = c;
+      if (c.schema === 1 && c.games && typeof c.games === "object" && (!serverContext.updated || Date.parse(c.updated)>=Date.parse(serverContext.updated))) serverContext = c;
       contextData = mergeSlate(serverContext,manualContext);
     }).catch(()=>{});
     const mr = fetch("memory.json",{cache:"no-store"}).then(async r=>{if(r.ok){const m=await r.json();if(m.schema===1&&m.games)memoryData=m;}}).catch(()=>{});

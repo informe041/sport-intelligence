@@ -71,3 +71,10 @@ Una región (US), tres mercados de partido completo, máximo tres consultas al d
 - No inventa líneas externas retrospectivas. Cuando una referencia de mercado válida no se archivó, explica la limitación fuera de la tabla de resultados deportivos.
 - El contexto consulta, para finales recientes, el CSV público documentado de Ball Exclusives. El marcador de cada período se deduce de los acumulados y solo se publica si concuerda con el final, liga e identificador del partido. Máximo 12 consultas de detalle por ejecución, con caché persistente de lo verificado. Los datos posteriores al inicio no se usan para modificar pronósticos.
 - Datos deportivos: https://ballexclusives.com/data/. Sin nuevas cuentas ni servicios pagos. Los datos históricos de mercado siguen sujetos a disponibilidad y autorización del proveedor.
+
+
+## V0.10 · Memoria deportiva SI
+- Desde 13/12/2026 se conserva cada final verificado en site/memory.json, sin eliminar registros por el límite de 30 días de la interfaz. Se deduplica por ID y se excluyen conflictos de marcador.
+- Guarda períodos verificados, estadísticas completas de equipo cuando estén disponibles y registros de jugadores del proveedor. Contrasta tiros y puntos con el marcador. Importa boxscores del dataset CC0 a medida que se actualice, o intenta el boxscore oficial NBA de finales recientes.
+- Métricas muestra tendencias propias de los últimos 5/10/20 encuentros disponibles, con tamaño de muestra y corte temporal. No mezcla automáticamente estas observaciones con el histórico que ya usa el modelo. Los resultados posteriores al corte base se muestran como contexto complementario, sin modificar probabilidades no validadas.
+- Auditoría muestra cobertura de finales, períodos y boxscores. No se infieren tiros faltantes, no se consideran cero. El registro de pronósticos state/ledger.json permanece independiente e inmutable respecto a resultados posteriores.

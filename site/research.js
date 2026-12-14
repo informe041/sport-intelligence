@@ -162,7 +162,7 @@ function resultDirection(first, second, actual) {
 function resultRow(label, detail, status) {
   const cls = status === "Acertado" || status === "Dentro del rango" ? "good" :
     status === "Fallado" || status === "Fuera del rango" ? "bad" : "neutral";
-  return `<div class="result-row"><div><b>${esc(label)}</b><small>${esc(detail)}</small></div><strong class="${cls}">${esc(status)}</strong></div>`;
+  return `<div class="result-row"><div><b>${esc(label)}</b><small>${esc(detail)}</small></div><strong class="${cls}">${cls === "good" ? "✓ " : cls === "bad" ? "✗ " : ""}${esc(status)}</strong></div>`;
 }
 function resultPanel(g) {
   const valid = Date.parse(g.snapshot_at) < Date.parse(g.tip);
@@ -206,4 +206,75 @@ function resultPanel(g) {
     ${valid && Number.isFinite(g.margin) ? `<p>Margen local real: <b>${signed(margin)}</b> · Proyección: ${signed(g.margin)} · Error: ${numberES(Math.abs(margin-g.margin))}</p>` : ""}
     ${rows || "<p>No hay un pronóstico anterior al inicio verificable para evaluar.</p>"}
     ${notice}<small>Resultado: ${esc(r.source || "fuente registrada")} · La auditoría global usa la primera versión prepartido.</small></section>`;
+}
+
+function overlayContext(g, data) {
+  const c = data.games?.[g.id];
+  if (!c || c.tip !== g.tip || c.home !== g.home || c.away !== g.away) return g;
+  const out = {...g, context:c};
+  const r = c.result;
+  if (r?.status === "final" && Number.isInteger(r.home) && Number.isInteger(r.away) && r.home > 0 && r.away > 0 && r.home !== r.away) {
+    if (g.result?.status === "final" && (g.result.home !== r.home || g.result.away !== r.away))
+      return {...out, contextConflict:true, result:null};
+    out.result = r;
+  }
+  return out;
+}
+function fixtureMark(g, data, stamp, now) {
+  const x = overlayContext(g,data), r = x.result;
+  if (r?.status === "final") {
+    if (Date.parse(g.snapshot_at || stamp) < Date.parse(g.tip) && Number.isFinite(g.margin) && g.margin !== 0)
+      return g.margin * (r.home-r.away) > 0 ? " ✓" : " ✗";
+    return " · Final";
+  }
+  return Date.parse(g.tip) <= now ? " ◷" : "";
+}
+function contextPanel(g, expanded=false) {
+  const c = g.context || {}, i = c.injuries;
+  const warnings = [];
+  if (Number.isFinite(g.margin) && Math.abs(g.margin)<3) warnings.push("Margen estrecho: alta incertidumbre.");
+  if (g.evidence && g.evidence.agree < g.evidence.models) warnings.push("Los modelos discrepan.");
+  if (g.contextConflict) warnings.push("Las fuentes de resultados discrepan; pendiente de revisión.");
+  const fresh = i && (g.snapshot_at || Date.now()-Date.parse(i.observed) < 3*3600000);
+  if (!fresh) warnings.push("Sin reporte reciente de lesiones verificado.");
+  const statuses = {Out:"Baja",Doubtful:"Dudoso",Questionable:"En duda",Probable:"Probable",Available:"Disponible"};
+  const warnPlayers = (i?.key_players||[]).filter(p=>p.status==="Out"||p.status==="Doubtful"||p.status==="Questionable");
+  if (fresh && warnPlayers.length) warnings.push("Jugador relevante afectado: " + warnPlayers.map(p=>p.name+" ("+(statuses[p.status]||p.status)+")").join(", ")+". Proyección base sin ajustar.");
+  if (fresh && (i.clubs?.home?.status==="not_submitted"||i.clubs?.away?.status==="not_submitted"||!i.clubs?.home||!i.clubs?.away)) warnings.push("Reporte de equipos incompleto.");
+  if (!expanded && !warnings.length && !(c.changes||[]).length) return "";
+  let html = '<section class="panel result-card"><h2>Contexto y alertas</h2>'+warnings.map(w=>'<p class="warning">⚠ '+esc(w)+'</p>').join("");
+  if (i) {
+    html += '<small>NBA · reporte '+esc(new Date(i.report).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET'+(!fresh?" · antiguo":"")+'</small>';
+    if (expanded) for (const side of ["away","home"]) {
+      const group=i.clubs?.[side];
+      html += '<h2>'+esc(g[side])+'</h2>';
+      if (!group || group.status==="not_submitted") html += '<p>Sin reporte confirmado.</p>';
+      else if (group.status==="nothing_reported") html += '<p>Sin incidencias declaradas en este reporte.</p>';
+      else html += (group.players||[]).map(p=>'<p><b>'+esc(p.name)+'</b> · '+esc(statuses[p.status]||p.status)+'<br><small>'+esc(p.reason)+'</small></p>').join("") || '<p>Sin filas verificadas.</p>';
+    }
+  }
+  if ((c.changes||[]).length) html += '<details><summary>Cambios registrados ('+c.changes.length+')</summary>'+c.changes.slice().reverse().map(p=>'<p>'+esc(p.name)+': '+esc(statuses[p.before]||p.before)+' → '+esc(statuses[p.after]||p.after)+'<br><small>'+esc(new Date(p.observed).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET</small></p>').join("")+'</details>';
+  html += '<small>Alertas informativas, no ajuste numérico por lesiones ni confirmación del quinteto.</small></section>';
+  if (expanded && g.result?.players) html += '<section class="panel"><h2>Actuaciones del partido finalizado</h2>'+["away","home"].map(side=>'<h2>'+esc(g[side])+'</h2>'+((g.result.players[side]||[]).map(p=>'<p>'+esc(p.name)+' · '+esc(p.points)+' PTS · '+esc(p.rebounds??"—")+' REB · '+esc(p.assists??"—")+' AST</p>').join("")||"<p>Sin estadísticas verificadas.</p>")).join("")+'<small>Datos posteriores al encuentro: no modifican la proyección guardada.</small></section>';
+  return html;
+}
+function contextAudit(games, context, stamp) {
+  const rows = games.map(g=>overlayContext(g,context)).filter(g=>g.result?.status==="final" && Date.parse(g.snapshot_at||stamp)<Date.parse(g.tip) && Number.isFinite(g.margin) && Number.isFinite(g.total));
+  if (!rows.length) return '<section class="panel"><h2>Auditoría rápida</h2><p>Sin finales verificados disponibles todavía.</p></section>';
+  const dates=[...new Set(rows.map(g=>g.date))].sort().reverse();
+  return '<section class="panel"><h2>Auditoría rápida · fichas originales</h2>'+dates.map(day=>{
+    const group=rows.filter(g=>g.date===day);
+    const hits=group.filter(g=>g.margin*(g.result.home-g.result.away)>0).length;
+    const mae=group.reduce((sum,g)=>sum+Math.abs(g.result.home+g.result.away-g.total),0)/group.length;
+    return '<details '+(day===dates[0]?"open":"")+'><summary>'+esc(day)+' · '+hits+'/'+group.length+' aciertos · MAE total '+numberES(mae)+'</summary>'+group.map(g=>resultRow(code(g.away)+' – '+code(g.home),g.result.away+' – '+g.result.home,g.margin===0?"Sin señal":g.margin*(g.result.home-g.result.away)>0?"Acertado":"Fallado")).join("")+'</details>';
+  }).join("")+'<small>Solo finales verificados y proyecciones prepartido. No incluye rentabilidad ni líneas de apuestas.</small></section>';
+}
+function marketHistoryPanel(g) {
+  const items = ["totals","spreads","h2h"].flatMap(k=>{
+    const q=g.market?.[k];
+    if(!q?.first || q.book!==q.first.book && q.first.book) return [];
+    const change = Number.isFinite(q.point) && Number.isFinite(q.first.point) ? numberES(q.point-q.first.point)+" puntos" : "sin cambio de línea medible";
+    return ['<p>'+esc(k)+' · '+esc(q.book)+' · '+esc(change)+'</p><small>Primera observación y última del mismo operador; no mide movimiento continuo.</small>'];
+  });
+  return '<section class="panel"><h2>Historial de referencias</h2>'+(items.join("")||'<p>Sin dos observaciones comparables verificadas.</p>')+'<small>No se infieren movimientos cuando falta una fuente.</small></section>';
 }

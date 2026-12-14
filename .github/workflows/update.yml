@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 12,18,23 * * *'
+    - cron: '7,37 0-5,13-23 * * *'
 permissions:
   contents: read
 concurrency:
@@ -27,7 +28,7 @@ jobs:
       - run: node --check site/research.js && node --check site/app.js && node --check site/sw.js
       - run: node tests/reference.js
       - uses: actions/cache/restore@v4
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '7,37 0-5,13-23 * * *'
         with:
           path: .intelligence/cache
           key: nba-v04-1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -35,10 +36,10 @@ jobs:
             nba-v04-1-
       - name: Consultar la versión gratuita y validar la temporada
         id: ingest
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '7,37 0-5,13-23 * * *'
         run: python -m intelligence.season
       - name: Calcular proyecciones y referencias opcionales
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '7,37 0-5,13-23 * * *'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m intelligence.publish
@@ -49,13 +50,28 @@ jobs:
           key: nba-v04-1-${{ github.run_id }}-${{ github.run_attempt }}
       - run: python -m unittest discover -s tests -v
       - name: Conservar versiones anteriores al inicio
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '7,37 0-5,13-23 * * *'
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add -- site/data.json state/ledger.json state/odds-usage.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar corte NBA e historial prepartido"
+            git push origin HEAD:main
+          fi
+      - name: Actualizar contexto oficial y resultados
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y poppler-utils
+          fi
+          python -m intelligence.context
+      - name: Conservar observaciones de contexto
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -- site/context.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar contexto NBA y resultados verificados"
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5

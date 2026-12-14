@@ -151,6 +151,11 @@ def reference(card, events, now):
         # Pick an actual quoted line, never interpolate prices between books.
         choice = options[(len(options) - 1) // 2]
         choice["books"] = len(options)
+        # Keep a bounded, alphabetical sample of contemporaneous public references.
+        choice["comparables"] = [
+            {k: q[k] for k in ("book", "point", "prices", "published", "observed")}
+            for q in sorted(options, key=lambda q: q["book"])[:12]
+        ]
         if kind != "h2h":
             total = kind == "totals"
             result["total" if total else "home_spread"] = choice["point"]
@@ -190,3 +195,26 @@ def outcomes(versions, game):
             )
             break
     return results
+
+
+def observed_movement(current, previous):
+    """Compare observed quotes from the same operator, never interpolate prices."""
+    observations = {}
+    for q in [*previous, current]:
+        if q.get("book") != current.get("book"):
+            continue
+        stamp = q.get("published")
+        prices = q.get("prices")
+        if not stamp or not isinstance(prices, list) or len(prices) != 2:
+            continue
+        observations[(stamp, q.get("point"), tuple(prices))] = {
+            "published": stamp, "point": q.get("point"), "prices": prices
+        }
+    rows = sorted(observations.values(), key=lambda q: q["published"])
+    points = [q["point"] for q in rows if q["point"] is not None]
+    same = [q["prices"] for q in rows if q["point"] == current.get("point")]
+    return dict(n=len(rows), first=rows[0] if rows else None, last=rows[-1] if rows else None,
+                line_span=round(max(points)-min(points),2) if len(points)>1 else None,
+                same_line_n=len(same),
+                price_span=[round(max(v[i] for v in same)-min(v[i] for v in same),3) for i in (0,1)]
+                if len(same)>1 else None)

@@ -1,8 +1,8 @@
-# Sport Intelligence V0.5
+# Sport Intelligence V0.7
 
 [Aplicación](https://informe041.github.io/sport-intelligence/) · [Informe de la primera entrega](INFORME-v04.md) · [Actualizaciones](https://github.com/informe041/sport-intelligence/actions/workflows/update.yml)
 
-Análisis experimental NBA en español. La interfaz aprobada está en `site/`. Los prototipos de la raíz y el ZIP son históricos. No se usan para Pages. La tarjeta muestra primero al visitante y expresa la ventaja a favor del equipo proyectado. El marcador se redondea a enteros y los cálculos conservan decimales. Partidos muestra las próximas siete jornadas disponibles en hora del Este de EE. UU. Los juegos desaparecen al inicio. La previa compara los datos disponibles y la proyección se calcula a menos de 36 horas si no quedan partidos anteriores pendientes. El corte de resultados figura en Fuentes. En Fuentes se muestran versión, publicación, hora de proceso y antigüedad.
+Análisis experimental NBA en español. La interfaz aprobada está en `site/`. Los prototipos de la raíz y el ZIP son históricos. No se usan para Pages. La tarjeta muestra primero al visitante y expresa la ventaja a favor del equipo proyectado. El marcador se redondea a enteros y los cálculos conservan decimales. Partidos muestra las próximas siete jornadas disponibles en hora del Este de EE. UU. Los juegos conservan su ficha original tras el inicio y pueden consultarse por fecha durante 30 días. La previa compara los datos disponibles y la proyección se calcula a menos de 36 horas si no quedan partidos anteriores pendientes. El corte de resultados figura en Fuentes. En Fuentes se muestran versión, publicación, hora de proceso y antigüedad.
 
 ## Reproducir con Python 3.12 y Node
 
@@ -32,7 +32,7 @@ Los ensayos opcionales `python -m intelligence.history` y `python -m intelligenc
 
 GitHub Pages usa GitHub Actions. El flujo solo funciona en main y en repositorio público. Al integrar código publica la instantánea comprobada. Las ejecuciones manuales y las programadas a las 12:17, 18:17 y 23:17 UTC actualizan datos, registran versiones en `state/ledger.json`, verifican la exportación, guardan los cambios de datos en main y despliegan únicamente `site/`. El token efímero de Actions necesita escritura de contenido para esas rutas y el contador de consultas. Las referencias del modelo no requieren credenciales. Se puede pausar desde Actions → Sport Intelligence · NBA y Pages → Disable workflow.
 
-La caché de Actions guarda únicamente la instantánea reducida, el modelo y consumo. Puede caducar. El historial y el último JSON publicado se conservan en Git aunque se pierda la caché. Si falla una descarga o la validación, se detiene el despliegue y se conserva la publicación previa. El navegador calcula la antigüedad de la fuente y retira las proyecciones tras 48 h o al llegar la hora prevista. No hay promesa de disponibilidad en tiempo real. No se ejecutan apuestas.
+La caché de Actions guarda únicamente la instantánea reducida, el modelo y consumo. Puede caducar. El historial y el último JSON publicado se conservan en Git aunque se pierda la caché. Si falla una descarga o la validación, se detiene el despliegue y se conserva la publicación previa. El navegador calcula la antigüedad de la fuente y retira las proyecciones vigentes tras 48 h; las fichas prepartido se conservan como historial tras el inicio. No hay promesa de disponibilidad en tiempo real. No se ejecutan apuestas.
 
 ## V0.5 · Uso y límites
 
@@ -46,3 +46,13 @@ La caché de Actions guarda únicamente la instantánea reducida, el modelo y co
 La aplicación funciona sin registrar cuentas. Solo el proveedor externo requiere una clave gratuita propia de [The Odds API](https://the-odds-api.com/) con uso autorizado según sus [condiciones](https://the-odds-api.com/terms-and-conditions.html). Guardarla exclusivamente como `ODDS_API_KEY` en [Actions Secrets](https://github.com/informe041/sport-intelligence/settings/secrets/actions/new) y ejecutar el flujo desde main. Nunca incluirla en archivos públicos. Sin clave o con error se muestran las referencias automáticas del modelo. La fuente y su estado se muestran en Fuentes.
 
 Una región (US), tres mercados de partido completo, máximo tres consultas al día UTC y 279 créditos presupuestados al mes. El contador en `state/odds-usage.json` se actualiza antes de consultar y se persiste con las publicaciones exitosas. Un trabajo interrumpido antes del commit puede perder el último cargo. No se comparten credenciales ni se contratan ampliaciones. Se descartan referencias de más de dos horas, rivales distintos, horarios con diferencia superior a 15 minutos y pares de precios incompatibles. Se selecciona una cotización observada por mercado, ordenando por línea y casa, y se compara con la primera del mismo proveedor. El historial empieza al disponer de referencias. No equivale a una línea oficial de apertura o cierre.
+
+
+## V0.7 · Contexto y verificación independiente
+
+- `python -m intelligence.context` obtiene enlaces del índice oficial de lesiones de NBA.com y valida fecha, equipo, partido y hora impresa del PDF con pdftotext. Si no se obtiene un documento legible, se conserva el último registro con su fecha; ausencia de datos no equivale a ausencia de bajas.
+- Consulta los boxscores públicos de NBA.com para finales recientes (hasta 20 por ejecución), verifica identificador, equipos, hora y estado final. Guarda marcadores y, cuando consten, principales actuaciones. No modifica los pronósticos congelados. Si hay conflicto entre fuentes, la interfaz suspende la evaluación.
+- Contexto se solicita a los minutos 07 y 37 de las horas UTC 00–05 y 13–23; el proceso completo sigue a las 12:17, 18:17 y 23:17 UTC. GitHub Actions puede retrasar o saltar ejecuciones. No es tiempo real garantizado ni notificaciones push. La app abierta consulta archivos publicados cada cinco minutos.
+- La interfaz alerta de márgenes estrechos, discrepancia entre modelos, reportes ausentes o incompletos y cambios explícitos de disponibilidad. No altera probabilidades ni marcador por lesiones: falta validar impacto, reemplazos y alineaciones. Los umbrales son avisos heurísticos, no recomendaciones.
+- Referencias de mercado opcionales: con una clave existente autorizada, se guardan comparables del proveedor y la variación observada dentro de una misma casa y línea. No se activan credenciales ni se aumenta la cuota. Sin datos verificados se muestra esa condición. Apuestas Royal, TriunfoBet y MiCasino no tienen integración verificada.
+- No se hace scraping de redes, no se ejecutan apuestas, no se ajustan pesos con una sola jornada. Próxima etapa: contrastar fuentes, titulares oficiales y modelo de impacto individual con validación cronológica.

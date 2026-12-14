@@ -69,7 +69,8 @@ let data = { games: [], sources: {} },
   tab = 0,
   page = "dashboard",
   sport = "NBA",
-  stale = false;
+  stale = false,
+  contextData = {games:{}, sources:{}};
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -207,8 +208,8 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? performance(a)
-        : `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
+        ? contextAudit(data.games, contextData, data.updated) + performance(a)
+        : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )
             .map(([k, v]) => `<p><b>${esc(k)}</b><br>${esc(v)}</p>`)
@@ -233,7 +234,7 @@ function draw() {
   $("fixture").innerHTML = data.games
     .map((x, i) =>
       x.date === day
-        ? `<option value="${i}" ${selected === i ? "selected" : ""}>${esc(code(x.away))} · ${esc(code(x.home))}${x.result?.status === "final" ? " ✓" : Date.parse(x.tip) <= now ? " ◷" : ""}</option>`
+        ? `<option value="${i}" ${selected === i ? "selected" : ""}>${esc(code(x.away))} · ${esc(code(x.home))}${fixtureMark(x, contextData, data.updated, now)}</option>`
         : "",
     )
     .join("");
@@ -245,6 +246,7 @@ function draw() {
   }
   const archived = Date.parse(g.tip) <= now;
   if (archived) g = { ...g, snapshot_at: g.snapshot_at || data.updated };
+  g = overlayContext(g, contextData);
   if ((expired || stale) && !archived)
     g = {
       ...g,
@@ -267,7 +269,7 @@ function draw() {
           ? g.home
           : g.away,
     p = lead == null ? null : lead === g.home ? h : a;
-  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>Ganador proyectado</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. estimada</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
+  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && reviewRequired(g) ? "Proyección en revisión" : "Ganador proyectado"}</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. estimada</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
   let content = "";
   if (tab === 0) {
     let af = g.away_form || {},
@@ -276,17 +278,18 @@ function draw() {
         af.pf != null && hf.pf != null && af.pa != null && hf.pa != null
           ? af.pf - af.pa - (hf.pf - hf.pa)
           : null;
-    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>${g.margin == null ? "Previa" : "Análisis prepartido"}</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${g.margin != null && g.evidence ? g.evidence.agree + "/" + g.evidence.models + " coinciden" : "Sin calibrar"}</span><span class="signal risk">⚠ ${g.injuries ? "Impacto de bajas no calculado" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+    content = `<section class="panel"><div class="analysis"><div class="ai">SI</div><div><h2>${g.margin == null ? "Previa" : "Análisis prepartido"}</h2><p>${esc(g.summary || "No hay evidencia suficiente.")}</p></div></div><div class="signals">${diff != null && diff !== 0 ? `<span class="signal">Dif. 10 PJ ${esc(code(diff > 0 ? g.away : g.home))}</span>` : ""}<span class="signal neutral">${g.margin != null && g.evidence ? g.evidence.agree + "/" + g.evidence.models + " coinciden" : "Sin calibrar"}</span><span class="signal risk">⚠ ${g.context?.injuries ? "Ver reporte de bajas" : "Bajas sin verificar"}</span></div></section><div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
   }
   if (tab === 1)
     content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
+  if (tab === 0) content = contextPanel(g) + content;
   if (tab === 1) content += evidence(g) + details(g);
   if (tab === 1 && g.home_points != null)
     content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
   if (tab === 2)
     content = `<section class="panel"><h2>Jugadores y disponibilidad</h2>${people(g)}<p class="warning">${data.demo ? "Perfiles ilustrativos; no indican disponibilidad real." : "Promedios de apariciones con minutos registrados en los últimos 10 partidos. Mínimo 5. No se confirma la disponibilidad ni el quinteto."}</p></section>`;
-  if (tab === 2) content += playersPanel(g) + rotation(g);
-  if (tab === 3) content = marketsPanel(g);
+  if (tab === 2) content += contextPanel(g, true) + playersPanel(g) + rotation(g);
+  if (tab === 3) content = marketsPanel(g) + marketHistoryPanel(g);
   $("game").innerHTML =
     hero + (archived ? resultPanel(g) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
@@ -336,7 +339,13 @@ async function load() {
   if ($("refresh").disabled) return;
   $("refresh").disabled = true;
   try {
+    const cr = fetch("context.json", {cache:"no-store"}).then(async r => {
+      if (!r.ok) return;
+      const c = await r.json();
+      if (c.schema === 1 && c.games && typeof c.games === "object") contextData = c;
+    }).catch(()=>{});
     let r = await fetch("data.json", { cache: "no-store" });
+    await cr;
     if (!r.ok) throw Error("no data");
     let x = await r.json();
     if (
@@ -375,6 +384,6 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => {
   if (!document.hidden && !document.activeElement.matches("input,select"))
     load();
-}, 15 * 60000);
+}, 5 * 60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});

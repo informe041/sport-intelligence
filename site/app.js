@@ -75,6 +75,7 @@ let data = { games: [], sources: {} },
   manualContext = {games:{}},
   manualStatus = null,
   memoryData = null,
+  newsData = null,
   scanStatus = null,
   minimumQuality = 1,
   alertFilter = "all",
@@ -218,7 +219,7 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
+        ? calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
         : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )
@@ -283,7 +284,7 @@ function draw() {
   let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && review.state!=="base" ? "Favorito base · "+(review.state==="review"?"revisión":"provisional") : "Ganador proyectado"}</small><div class="winner">${lead ? (!archived && review.state!=="base" ? "" : "🏆 ") + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. prepartido</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
   let content = "";
   if (tab === 0) {
-    content = explainPanel(g,memoryData,now) + scanPanel(g,scanStatus) + contextPanel(g) + `<div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}${g.away_advanced_stale||g.home_advanced_stale?'<small>Comparativa avanzada del corte base; actualización incompleta.</small>':""}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
+    content = explainPanel(g,memoryData,now) + scanPanel(g,scanStatus) + contextPanel(g) + injuryStudyPanel(g,now) + newsPanel(g,newsData,now) + `<div class="duo"><section class="panel"><h2>Probabilidad de victoria</h2>${a == null || h == null ? "<p>Proyección pendiente.</p>" : `<div class="chart"><div class="donut" style="--p:${clamp(a)}%"><span><small>🏆<br>${esc(code(lead || g.away))}</small>${pct(p)}</span></div><div class="legend"><span class="blue">${esc(code(g.away))} ${pct(a)}</span><span class="pink">${esc(code(g.home))} ${pct(h)}</span></div></div>`}</section><section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}${g.away_advanced_stale||g.home_advanced_stale?'<small>Comparativa avanzada del corte base; actualización incompleta.</small>':""}<small>${g.away_advanced ? "Por 100 posesiones / ritmo" : "Últimos partidos"}</small></section></div><section class="panel"><h2><em>ϟ</em> Jugadores clave</h2>${people(g)}</section>`;
   }
   if (tab === 1)
     content = `<section class="panel"><h2>Comparativa de equipos</h2>${compare(g)}<p>Descanso visitante / local: ${fmt(g.away_form?.rest)} / ${fmt(g.home_form?.rest)} días.</p><p>${data.demo ? "Valores ficticios." : "Últimos 10 · valores por 100 posesiones estimadas. Marcador redondeado. Total y margen con decimales."}</p></section><section class="panel"><h2>Rango empírico del total</h2><div class="tiles">${tile("Límite inferior", fmt(d.total_range80?.[0]))}${tile("Límite superior", fmt(d.total_range80?.[1]))}</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small></section>`;
@@ -398,8 +399,9 @@ async function load(manual=false) {
       contextData = mergeSlate(serverContext,manualContext);
     }).catch(()=>{});
     const mr = fetch("memory.json",{cache:"no-store"}).then(async r=>{if(r.ok){const m=await r.json();if(m.schema===1&&m.games)memoryData=m;}}).catch(()=>{});
+    const nr=fetch("news.json",{cache:"no-store"}).then(async r=>{if(r.ok){const x=await r.json();if(x.schema===1&&Array.isArray(x.items))newsData=x;}}).catch(()=>{});
     let r = await fetch("data.json", { cache: "no-store" });
-    await Promise.all([cr,mr]);
+    await Promise.all([cr,mr,nr]);
     if (!r.ok) throw Error("no data");
     let x = await r.json();
     if (

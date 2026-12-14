@@ -112,8 +112,12 @@ def latest_report(now, get=get_bytes, extract=pdf_text):
     links = report_links(get(INDEX, 3_000_000).decode("utf-8"), now)
     if not links:
         raise ValueError("No recent official PDF")
-    stamp, url = links[0]
-    return stamp, url, parse_report(extract(get(url, 3_000_000)), stamp)
+    for stamp, url in links[:2]:
+        try:
+            return stamp, url, parse_report(extract(get(url, 3_000_000)), stamp)
+        except Exception:
+            continue
+    raise ValueError("No recent readable report")
 
 def injury_snapshot(card, report, observed):
     stamp, url, rows = report
@@ -184,10 +188,13 @@ def changes(previous, current):
         return {(side,person(p["name"])):p for side,group in (s or {}).get("clubs",{}).items()
                 for p in group["players"]}
     old, new = flatten(previous), flatten(current)
-    return [dict(name=row["name"],side=key[0],before=old[key]["status"],after=row["status"])
-            for key,row in new.items() if key in old and old[key]["status"] != row["status"]]
+    if previous is None:
+        return []
+    return [dict(name=row["name"],side=key[0],before=old.get(key, {}).get("status","No listado"),after=row["status"])
+            for key,row in new.items() if old.get(key, {}).get("status") != row["status"]]
 
 def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data_path=Path("site/data.json")):
+    fixed_clock = now is not None
     now = now or datetime.now(UTC)
     data = read(data_path, {})
     old = read(path, {})
@@ -206,6 +213,7 @@ def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data
     except Exception as exc:
         report = None
         health["injuries"] = "Sin actualización oficial: " + type(exc).__name__
+    observed = now if fixed_clock else datetime.now(UTC)
     queried, verified = 0,0
     for gid,g in cards.items():
         tip = datetime.fromisoformat(g["tip"])
@@ -214,19 +222,20 @@ def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data
         entry = records.setdefault(gid,dict(date=g["date"],tip=g["tip"],home=g["home"],away=g["away"]))
         if (entry["tip"],entry["home"],entry["away"]) != (g["tip"],g["home"],g["away"]):
             continue
-        if report and now < tip:
-            snapshot = injury_snapshot(g,report,now)
+        if report and observed < tip:
+            snapshot = injury_snapshot(g,report,observed)
             prior = entry.get("injuries")
             if snapshot and (not prior or snapshot["report"] > prior["report"]):
                 delta = changes(prior,snapshot)
                 if delta:
-                    entry.setdefault("changes",[]).extend(dict(c,observed=now.isoformat()) for c in delta)
+                    entry.setdefault("changes",[]).extend(dict(c,observed=observed.isoformat()) for c in delta)
                     entry["changes"] = entry["changes"][-40:]
                 entry["injuries"] = snapshot
         if tip+timedelta(hours=2) <= now and not entry.get("result") and not g.get("result") and queried < 20:
             queried += 1
             try:
-                final = parse_final(json.loads(get(box_url(g),2_000_000)),g,now)
+                raw = json.loads(get(box_url(g),2_000_000))
+                final = parse_final(raw,g,now if fixed_clock else datetime.now(UTC))
                 if final:
                     entry["result"] = final
                     verified += 1

@@ -254,7 +254,7 @@ function periodHistoryPanel(g,memory,now){
   const sets=[byTeam("away"),byTeam("home")];
   const cell=(set,club,indices)=>{
     const values=set.map(r=>{const s=r.home===club?"home":"away";return indices.reduce((sum,i)=>sum+r.details.periods[i][s],0);});
-    return values.length?'<b>'+numberES(values.reduce((a,b)=>a+b,0)/values.length)+'</b><small>n='+values.length+'</small>':"<small>Sin datos</small>";
+    return values.length>=5?'<b>'+numberES(values.reduce((a,b)=>a+b,0)/values.length)+'</b><small>n='+values.length+' · rango '+Math.min(...values)+'–'+Math.max(...values)+'</small>':'<small>Muestra insuficiente · '+values.length+'/5</small>';
   };
   return '<section class="panel"><h2>Mitades y cuartos</h2><small>Promedios de puntos anotados en hasta 10 partidos anteriores con períodos completos. No son proyecciones.</small><div class="expected-columns"><span>'+logo(g.away)+' '+esc(code(g.away))+'</span><span></span><span>'+logo(g.home)+' '+esc(code(g.home))+'</span></div>'+[["1.er cuarto",[0]],["2.º cuarto",[1]],["Primera mitad",[0,1]],["3.er cuarto",[2]],["4.º cuarto",[3]],["Segunda mitad",[2,3]]].map(([label,indices])=>'<div class="expected-row recent-row"><div>'+cell(sets[0],g.away,indices)+'</div><small>'+label+'</small><div>'+cell(sets[1],g.home,indices)+'</div></div>').join("")+'<small>Prórrogas excluidas. Una muestra escasa no permite estimar probabilidades confiables.</small></section>';
 }
@@ -284,17 +284,17 @@ function siMatchHeader(g,now){
 }
 function siProjection(g,now,offline,view){
  const p=slateProjection(g,now,offline),d=g.distribution||{};
- const segment='<div class="si-filters si-mode"><button data-si-view="summary" class="'+(view==="summary"?"active":"")+'">Resumen</button><button data-si-view="analytic" class="'+(view==="analytic"?"active":"")+'">Analítico</button></div>';
+ const segment='<div class="si-filters si-mode"><button data-si-view="summary" class="'+(view==="summary"?"active":"")+'">Sugerido</button><button data-si-view="analytic" class="'+(view==="analytic"?"active":"")+'">Analítico</button></div>';
  if(!p.valid)return segment+'<section class="si-section"><p>Proyección no disponible. Consulta los datos históricos de este partido.</p></section>';
  const fmt=n=>Number.isFinite(n)?numberES(n):"—",pct=n=>Number.isFinite(n)?numberES(n)+"%":"—";
  const bar=(a,b)=>'<div class="si-bar" role="img" aria-label="'+esc(pct(a)+" / "+pct(b))+'"><span style="width:'+clamp(a)+'%"></span><i style="width:'+clamp(b)+'%"></i></div>';
- const row=(label,val,extra="")=>'<div class="si-proj-row"><span><small>'+label+'</small><b>'+val+'</b></span><strong>'+extra+'</strong></div>';
+ const row=(label,val,extra="")=>{const n=/^([\d.,]+)%$/.exec(extra);const meter=n?'<span class="si-row-meter" aria-hidden="true"><i style="width:'+clamp(Number(n[1].replace(",",".")))+'%"></i></span>':"";return '<div class="si-proj-row"><span><small>'+label+'</small><b>'+val+'</b></span><strong>'+meter+extra+'</strong></div>';};
  if(view==="analytic"){
  const lines=(hist,center,title)=>{if(!Array.isArray(hist)||!hist.length||!Number.isFinite(center))return "";
  return '<details class="si-group" open><summary>'+title+' · esperado '+fmt(center)+'</summary>'+[-6,-4,-2,0,2,4,6].map(delta=>{const line=Math.floor(center)+0.5+delta,[a,,b]=scenarioRates(hist,line);return '<div class="si-analysis-row"><b>'+fmt(line)+'</b><div>'+bar(a*100,b*100)+'<small>Superior '+pct(a*100)+' · Inferior '+pct(b*100)+'</small></div></div>';}).join("")+'</details>';};
  return segment+'<div class="si-section">'+row("Victoria visitante / local",esc(code(g.away))+' / '+esc(code(g.home)),pct(d.away_win)+' / '+pct(d.home_win))+bar(d.away_win,d.home_win)+'</div>'+lines(g.hist?.total,g.total,"Total de puntos")+lines(g.hist?.margin,g.margin,"Margen local (local − visitante)")+'<small class="si-footnote">Distribución de simulaciones SI, no cuotas ni probabilidades calibradas. Las referencias son umbrales estadísticos.</small>';
  }
- return segment+'<section class="si-section">'+row("Marcador proyectado",fmt(g.away_points)+' – '+fmt(g.home_points))+row("Victoria proyectada",esc(p.favorite||"Sin favorito"),pct(p.probability))+bar(d.away_win,d.home_win)+row("Total esperado",fmt(g.total))+row("Diferencia prevista",p.favorite?esc(code(p.favorite))+' por '+fmt(Math.abs(g.margin)):"—")+row("Rango central de puntos (80%)",Array.isArray(d.total_range80)?d.total_range80.map(fmt).join(" – "):"—")+row("Rango central de margen local (80%)",Array.isArray(d.margin_range80)?d.margin_range80.map(fmt).join(" a "):"—")+'</section><small class="si-footnote">Proyección '+(d.calibrated===true?"calibrada":"experimental sin calibrar")+'. Las cifras no garantizan resultados.</small>';
+ return segment+'<section class="si-section">'+row("Marcador proyectado",fmt(g.away_points)+' – '+fmt(g.home_points))+row("Ganador proyectado (incluye prórroga)",esc(p.favorite||"Sin favorito"),pct(p.probability))+row("Total esperado",fmt(g.total))+row("Diferencia prevista",p.favorite?esc(code(p.favorite))+' por '+fmt(Math.abs(g.margin)):"—")+row("Rango central de puntos (80%)",Array.isArray(d.total_range80)?d.total_range80.map(fmt).join(" – "):"—")+row("Rango central de margen local (80%)",Array.isArray(d.margin_range80)?d.margin_range80.map(fmt).join(" a "):"—")+'</section><small class="si-footnote">Proyección '+(d.calibrated===true?"calibrada":"experimental sin calibrar")+'. Las cifras no garantizan resultados.</small>';
 }
 function siLineup(g){
  const court=side=>{

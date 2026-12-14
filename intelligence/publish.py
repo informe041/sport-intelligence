@@ -8,7 +8,7 @@ from .history import simulate
 from . import market, validation
 from .bridge import augment
 from .player_profiles import profiles
-from .advanced import evaluate_players, calibration_summary
+from .advanced import evaluate_players, calibration_summary, player_forecasts, shadow_absence, forecast_audit
 import sys
 from .replay import efficiency, run
 from .season import CACHE, REPORT, require
@@ -260,7 +260,7 @@ def freeze(ledger, cards, now, source):
                 "away_form",
             )
         }
-        for key in ("market", "challengers", "evidence"):
+        for key in ("market", "challengers", "evidence", "player_forecasts", "absence_shadow"):
             if key in c:
                 row[key] = c[key]
         row.update(
@@ -337,6 +337,7 @@ def export(season, model, ledger, now, context_only=False):
         if not context_only and any("margin" in c for c in cards)
         else ([], "Contexto: sin consultas externas nuevas." if context_only else "Sin proyecciones disponibles.")
     )
+    context=read(Path("site/context.json"),{})
     for c in cards:
         c["load"] = {}
         for side in ("home", "away"):
@@ -352,6 +353,10 @@ def export(season, model, ledger, now, context_only=False):
             c["load"][side] = sum(0 <= (before - d).days < 4 for d in dates)
         if "margin" not in c:
             continue
+        c["player_forecasts"]=player_forecasts(c)
+        shadow=shadow_absence(c,context,now)
+        if shadow:
+            c["absence_shadow"]=shadow
         c["hist"] = market.histogram(c, model["errors"])
         other = c["other_margins"]
         rest = [c[k + "_form"]["league_rest"] for k in ("home", "away")]
@@ -410,6 +415,7 @@ def export(season, model, ledger, now, context_only=False):
     )
     info = audit(ledger, calendar)
     info["live_calibration"]=calibration_summary(info["history"])
+    info["prospective"]=forecast_audit(ledger,calendar)
     info["player_benchmark"]=evaluate_players([e for e in calendar.values() if e["status"]=="final" and e.get("players")])
     info.update(
         validation=validation.monitor(season, model, config),

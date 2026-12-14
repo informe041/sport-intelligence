@@ -1247,3 +1247,15 @@ header {position:sticky;top:0;z-index:20;background:#f6f8fcf5;backdrop-filter:bl
 @media(max-width:360px){.head-actions .icon-btn{width:34px;height:34px}.head-actions{gap:4px}.profile-quick strong{font-size:16px}.player-bar small{font-size:7px}}
 
 @media(max-width:390px){.profile-quick{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-quick strong{font-size:17px}}
+
+/* Direct matchup history, using the existing mobile card palette. */
+.h2h-panel > small,.h2h-series small,.h2h-player small,.h2h-game > small{display:block}
+.h2h-series{background:#eef6ff;border-radius:10px;padding:10px;text-align:center;margin:9px 0;color:#075ca5}
+.h2h-game{border-top:1px solid #e4eaf5;padding:10px 0}
+.h2h-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h2h-meta b{color:#075b33;background:#c9f9db;border-radius:9px;padding:3px 7px;font-size:11px}
+.h2h-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}
+.h2h-player{min-width:0;background:#f2f6fc;border-radius:9px;padding:8px;overflow-wrap:anywhere}
+.h2h-person{display:flex;align-items:center;gap:5px;min-width:0;margin:4px 0}
+.h2h-person img{width:38px;height:38px;object-fit:cover;border-radius:50%;background:#e5effb;flex-shrink:0}
+.h2h-person b{font-size:12px;min-width:0}

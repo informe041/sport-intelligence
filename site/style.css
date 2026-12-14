@@ -1297,3 +1297,6 @@ header {position:sticky;top:0;z-index:20;background:#f6f8fcf5;backdrop-filter:bl
 .standings-scroll th,.standings-scroll td{text-align:center;padding:8px 4px;border-bottom:1px solid #e5ebf4}.standings-scroll th{background:#14223b;color:white}
 .standing-team{display:flex;align-items:center;gap:4px}.stand-pos{color:#087a44;font-weight:750}.stand-neg{color:#ad2847;font-weight:750}
 @media(max-width:520px){.slate-grid{grid-template-columns:1fr}.slate-team{font-size:13px}.standings-scroll th,.standings-scroll td{padding:7px 3px;font-size:11px}}
+
+.bottom{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:359px){.bottom button{font-size:10px}.bottom span{font-size:14px;margin-right:2px}}

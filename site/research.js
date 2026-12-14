@@ -460,3 +460,89 @@ function memoryOverview(m){
   const c=m.coverage;
   return '<section class="panel"><h2>Base histórica propia · desde 13/12/2026</h2><p>'+c.finals+' finales · '+c.periods+' con períodos · '+c.boxes+' con estadísticas completas de equipo</p><small>Registro permanente, independiente del límite visual de 30 días. '+c.conflicts+' conflictos excluidos.</small></section>';
 }
+
+/* Explain the frozen model, not a newly invented forecast. */
+function explainGame(g,memory,now=Date.now()){
+  const num=v=>Number.isFinite(v)?numberES(v):"";
+  const yes=(...v)=>v.every(Number.isFinite);
+  const tip=Date.parse(g.tip), saved=Date.parse(g.snapshot_at);
+  const historical=tip<=now;
+  const cutoff=historical?(Number.isFinite(saved)&&saved<tip?saved:null):now;
+  const lead=yes(g.margin)&&g.margin!==0?(g.margin>0?"home":"away"):null;
+  const other=lead==="home"?"away":"home";
+  const prob=lead?g.distribution?.[lead+"_win"]:null;
+  const out={conclusion:"",basis:"",context:[],risks:[],after:""};
+  if(lead&&yes(prob,g.total)&&prob>=0&&prob<=100){
+    out.conclusion="El modelo base proyecta "+g[lead]+" con "+num(prob)+"% de probabilidad estimada de victoria, una diferencia de "+num(Math.abs(g.margin))+" puntos y "+num(g.total)+" puntos totales.";
+    if(prob<55||Math.abs(g.margin)<3)out.conclusion+=" La diferencia es estrecha: el encuentro se considera equilibrado.";
+    out.basis="El cálculo utiliza la anotación a favor y en contra de los últimos diez partidos, el descanso y la condición de local o visitante. El porcentaje procede de simulaciones con errores históricos; no es un porcentaje de acierto demostrado.";
+  }else{
+    out.conclusion="La información disponible permite describir el encuentro, pero todavía no sustenta una proyección numérica verificable.";
+  }
+  const a=g.away_form||{},h=g.home_form||{};
+  if(yes(a.n,a.wins,a.pf,a.pa,h.n,h.wins,h.pf,h.pa)&&a.n>0&&h.n>0){
+    out.context.push("Forma reciente: "+g.away+" ganó "+a.wins+" de "+a.n+" y promedia "+num(a.pf)+" puntos anotados y "+num(a.pa)+" recibidos; "+g.home+" ganó "+h.wins+" de "+h.n+", con "+num(h.pf)+" anotados y "+num(h.pa)+" recibidos.");
+    if(lead&&yes(a.diff,h.diff)){
+      const delta=lead==="home"?h.diff-a.diff:a.diff-h.diff;
+      if(Math.abs(delta)>=0.5)out.context.push(delta>0?"El diferencial reciente de puntos favorece al equipo que encabeza la proyección ("+num(delta)+" puntos de diferencia entre sus balances medios).":"El diferencial reciente favorece a "+g[other]+" por "+num(-delta)+" puntos, un dato que contradice la dirección del modelo.");
+    }
+  }
+  if(yes(a.rest,h.rest)&&a.rest!==h.rest){
+    const fresher=a.rest>h.rest?"away":"home", tired=fresher==="away"?"home":"away";
+    out.context.push(g[fresher]+" dispone de más descanso previsto ("+Math.max(a.rest,h.rest)+" frente a "+Math.min(a.rest,h.rest)+" días libres). "+g[tired]+(Math.min(a.rest,h.rest)===0?" llega sin día libre entre partidos.":" tiene menos recuperación."));
+  }
+  const ar=g.away_advanced,hr=g.home_advanced;
+  if(!g.away_advanced_stale&&!g.home_advanced_stale&&yes(ar?.off,hr?.off,ar?.defense,hr?.defense)){
+    const attack=ar.off>hr.off?"away":"home",defense=ar.defense<hr.defense?"away":"home";
+    out.context.push("Como contraste táctico, "+g[attack]+" registra mejor eficiencia ofensiva ("+num(Math.max(ar.off,hr.off))+" puntos por 100 posesiones), mientras "+g[defense]+" permite menos puntos por 100 posesiones ("+num(Math.min(ar.defense,hr.defense))+").");
+  }else if(g.away_advanced_stale||g.home_advanced_stale){
+    out.risks.push("La eficiencia avanzada de al menos un equipo aún tiene un corte anterior; no se usa como confirmación actualizada.");
+  }
+  // Players and contextual stats are descriptive, not inputs of the current regression.
+  const playerLines=(g.players||[]).filter(p=>p.name&&typeof p.description==="string").slice(0,2).map(p=>{
+    const pts=p.description.match(/(\d+(?:[.,]\d+)?)\s*PTS/i), ast=p.description.match(/(\d+(?:[.,]\d+)?)\s*AST/i);
+    const sample=String(p.status||"").match(/(\d+)\s*PJ/);
+    if(!pts&&!ast)return "";
+    return p.name+" registra "+[pts?pts[1].replace(".",",")+" puntos":null,ast?ast[1].replace(".",",")+" asistencias":null].filter(Boolean).join(" y ")+" de media"+(sample?" en "+sample[1]+" apariciones recientes":"");
+  }).filter(Boolean);
+  if(playerLines.length)out.context.push("Jugadores a observar: "+playerLines.join("; ")+". Sus actuaciones describen el contexto ofensivo, pero no modifican directamente el porcentaje base.");
+  if(cutoff!==null&&memory?.games){
+    for(const side of ["away","home"]){
+      const last=memoryGames(memory,g[side],g.tip,cutoff)[0];
+      if(!last)continue;
+      const home=last.home===g[side],s=home?"home":"away",opp=home?"away":"home";
+      const b=last.box?.teams?.[s];
+      let line=g[side]+" "+(last.result[s]>last.result[opp]?"ganó":"perdió")+" su último encuentro registrado en memoria ("+last.date.slice(8)+"/"+last.date.slice(5,7)+") por "+last.result[s]+"–"+last.result[opp]+".";
+      if(b&&Date.parse(last.box.observed)<cutoff&&yes(b.fgm,b.fga,b.threes,b.tpa)&&b.fga>0){
+        line+=" En ese partido convirtió "+num(100*b.fgm/b.fga)+"% de sus tiros de campo"+(b.tpa>0?" y "+num(100*b.threes/b.tpa)+"% de sus triples":"")+".";
+      }
+      out.context.push(line);
+    }
+  }
+  if(lead){
+    const opposing=Object.entries(g.other_margins||{}).filter(([k,v])=>["recent","efficiency","elo_difference"].includes(k)&&yes(v)&&v*g.margin<0).map(([k])=>({recent:"forma reciente",efficiency:"eficiencia",elo_difference:"Elo"}[k]));
+    if(opposing.length)out.risks.push("La evaluación no es unánime: "+opposing.join(", ")+" favorece(n) al rival.");
+  }
+  const i=g.context?.injuries;
+  if(cutoff!==null&&i&&Date.parse(i.observed)<=cutoff&&Date.parse(i.report)<=Date.parse(i.observed)&&cutoff-Date.parse(i.report)<=3*3600000){
+    const key=(i.key_players||[]).filter(p=>["Out","Doubtful","Questionable"].includes(p.status));
+    if(key.length)out.risks.push("Disponibilidad: "+key.slice(0,4).map(p=>p.name+" ("+({Out:"baja",Doubtful:"dudoso",Questionable:"en duda"}[p.status])+")").join(", ")+". Estos cambios todavía no se incorporan numéricamente a la proyección.");
+    if(["away","home"].some(s=>!i.clubs?.[s]||i.clubs[s].status==="not_submitted"))out.risks.push("El reporte oficial de disponibilidad de uno o ambos equipos está incompleto.");
+  }else out.risks.push("No hay reporte de disponibilidad reciente verificable para el momento de este análisis.");
+  out.risks.push("Las alineaciones y el impacto individual no están incorporados matemáticamente; la probabilidad no está calibrada.");
+  if(historical&&g.result?.status==="final"&&!g.contextConflict){
+    const r=g.result,m=r.home-r.away;
+    out.after="El resultado posterior fue "+g.away+" "+r.away+" – "+r.home+" "+g.home+". "+(lead?(m*g.margin>0?"La dirección del ganador coincidió.":"La dirección del ganador no coincidió."):"No había una proyección numérica que evaluar.")+(yes(g.total)?" El error del total fue de "+num(Math.abs(r.home+r.away-g.total))+" puntos.":"");
+  }
+  return out;
+}
+function explainPanel(g,memory,now=Date.now()){
+  const e=explainGame(g,memory,now);
+  const p=t=>"<p>"+esc(t)+"</p>";
+  return '<section class="panel editorial-summary"><div class="analysis"><div class="ai">SI</div><div><h2>Resumen del análisis</h2><p><b>'+esc(e.conclusion)+'</b></p></div></div>'+
+    (e.basis?'<h3>¿De dónde sale la proyección?</h3>'+p(e.basis):"")+
+    (e.context.length?'<h3>Claves del encuentro</h3>'+e.context.slice(0,4).map(p).join("")+(e.context.length>4?'<details><summary>Más contexto y último partido</summary>'+e.context.slice(4).map(p).join("")+'</details>':""):"")+
+    '<h3>Qué puede cambiar la evaluación</h3>'+e.risks.map(p).join("")+
+    (e.after?'<h3>Resultado posterior</h3>'+p(e.after):"")+
+    '<small>Explicación automática basada en los datos registrados, no una opinión externa ni un nuevo cálculo de probabilidades.</small></section>';
+}

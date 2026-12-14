@@ -195,3 +195,66 @@ function standingsPage(data){
   const rows=(data.standings||[]).filter(t=>Number.isFinite(t.n)&&t.n>0);
   return '<section class="panel standings-panel"><div class="slate-kicker"><span>NBA · TEMPORADA REGULAR</span><span class="public-tag">ESTADÍSTICAS</span></div><h2>Clasificación general</h2><small>Corte '+esc(data.through)+' · Orden por porcentaje de victorias, sin desempates oficiales.</small><div class="standings-scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>V</th><th>D</th><th>V%</th><th>Dif.</th></tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(i+1)+'</td><td><span class="standing-team">'+logo(t.name)+'<b>'+esc(code(t.name))+'</b></span></td><td>'+t.n+'</td><td>'+t.wins+'</td><td>'+(t.n-t.wins)+'</td><td>'+numberES(100*t.wins/t.n)+'%</td><td class="'+(t.diff>0?'stand-pos':t.diff<0?'stand-neg':'')+'">'+esc(signed(t.diff))+'</td></tr>').join("")+'</tbody></table></div>'+(rows.length?"":"<p>Clasificación aún no disponible.</p>")+'</section>';
 }
+
+/* Independent league statistics center. All figures are observed, not predictions. */
+const centerLabels={pts:"Puntos",reb:"Rebotes",ast:"Asistencias",threes:"Triples",minutes:"Minutos",stl:"Robos",blk:"Tapones",tov:"Pérdidas",pra:"PTS + REB + AST",pr:"PTS + REB",pa:"PTS + AST",ra:"REB + AST",stocks:"Robos + tapones",fg_pct:"TC%",three_pct:"3P%",ft_pct:"TL%",fga:"Tiros intentados",tpa:"Triples intentados",fta:"Libres intentados"};
+const centerTeamLabels={pf:"Puntos anotados",pa:"Puntos permitidos",diff:"Diferencial",win:"Victorias %",off:"Eficiencia ofensiva",defense:"Eficiencia defensiva",net:"Eficiencia neta",pace:"Ritmo",efg:"eFG%",ts:"TS%",three:"3P%",tov:"Pérdidas %",orb:"Rebote ofensivo %"};
+function centerData(data){
+  if(Array.isArray(data.league_center?.players)&&data.league_center.players.length)return {...data.league_center,limited:false};
+  const players=new Map(),teams=new Map();
+  for(const g of data.games||[])for(const side of ["home","away"]){
+    for(const p of g[side+"_profiles"]||[]){
+      const prev=players.get(p.nba_id);
+      if(p.nba_id&&(!prev||String(p.last_roster)>String(prev.last_roster)))players.set(p.nba_id,{...p,id:p.nba_id,team:g[side]});
+    }
+    const r=g[side+"_advanced"];
+    if(r&&!g[side+"_advanced_stale"])teams.set(g[side],r);
+  }
+  return {scope:"Corte reciente disponible",limited:true,through:data.through,players:[...players.values()],teams:(data.standings||[]).map(t=>({...t,ratings:teams.get(t.name)||{}}))};
+}
+function centerMetric(p,k,window,limited){
+  if(window==="season")return limited?null:p.values?.[k]?.mean;
+  if(p.windows?.[window])return p.windows[window]?.[k]?.mean;
+  const rows=(p.series||[]).slice(-Number(window));
+  const combos={pra:["pts","reb","ast"],pr:["pts","reb"],pa:["pts","ast"],ra:["reb","ast"],stocks:["stl","blk"]};
+  const keys=combos[k]||[k];
+  const values=rows.filter(r=>keys.every(x=>Number.isFinite(r[x]))).map(r=>keys.reduce((s,x)=>s+r[x],0));
+  return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
+}
+function centerPortrait(p){
+  return /^\d+$/.test(String(p.id))?'<img class="center-portrait" loading="lazy" src="https://cdn.nba.com/headshots/nba/latest/260x190/'+esc(p.id)+'.png" alt="" onerror="this.hidden=true">':'';
+}
+function centerStatsPanel(data,state){
+  const d=centerData(data),mode=state.mode==="teams"?"teams":"players",window=d.limited?(state.window==="5"?"5":"10"):state.window||"season";
+  const opts=(values,current)=>Object.entries(values).map(([k,v])=>'<option value="'+esc(k)+'" '+(current===k?"selected":"")+'>'+esc(v)+'</option>').join("");
+  const button=(v,label)=>'<button data-center-mode="'+v+'" aria-pressed="'+(mode===v)+'" class="'+(mode===v?"active":"")+'">'+label+'</button>';
+  const value=n=>Number.isFinite(n)?numberES(n):"—";
+  const title='<section class="panel center-panel"><div class="center-kicker">SI · INTELIGENCIA ESTADÍSTICA <span>NBA</span></div><h2>Centro estadístico</h2><small>'+esc(d.scope)+' · Corte '+esc(d.through)+'</small><div class="center-switch">'+button("players","Jugadores")+button("teams","Equipos")+'</div>';
+  if(mode==="teams"){
+    const key=Object.hasOwn(centerTeamLabels,state.teamMetric)?state.teamMetric:"pf";
+    const get=t=>key==="win"?100*t.wins/t.n:["pf","pa","diff"].includes(key)?t[key]:t.ratings?.[key];
+    const ordered=d.teams.filter(t=>Number.isFinite(get(t))&&(!t.ratings_stale||["pf","pa","diff","win"].includes(key))).sort((a,b)=>["pa","defense","tov"].includes(key)?get(a)-get(b):get(b)-get(a));
+    return title+'<label>Clasificar por <select id="center-team-metric">'+opts(centerTeamLabels,key)+'</select></label><div class="center-ranking">'+ordered.map((t,i)=>'<div class="center-rank"><span class="rank-number">'+(i+1)+'</span>'+logo(t.name)+'<div><b>'+esc(t.name)+'</b><small>'+t.wins+'V – '+(t.n-t.wins)+'D</small></div><strong>'+value(get(t))+'</strong></div>').join("")+'</div><small>Los indicadores avanzados usan el corte disponible y excluyen equipos con actualización incompleta.</small></section>';
+  }
+  const metric=Object.hasOwn(centerLabels,state.metric)?state.metric:"pts";
+  const clubs=Object.fromEntries([...new Set(d.players.map(p=>p.team))].sort().map(t=>[t,t]));
+  const term=String(state.query||"").toLocaleLowerCase().trim();
+  const ranked=d.players.filter(p=>(!state.club||p.team===state.club)&&(!term||p.name.toLocaleLowerCase().includes(term))&&Number.isFinite(centerMetric(p,metric,window,d.limited))).sort((a,b)=>centerMetric(b,metric,window,d.limited)-centerMetric(a,metric,window,d.limited));
+  const selected=(state.compare||[]).map(id=>d.players.find(p=>String(p.id)===id)).filter(Boolean);
+  const comparison=selected.length?'<div class="center-compare"><h3>Comparar jugadores</h3><div class="center-compare-head">'+selected.map(p=>'<div>'+centerPortrait(p)+'<b>'+esc(p.name)+'</b><small>'+esc(code(p.team))+'</small></div>').join("")+'</div>'+["pts","reb","ast","threes","pra","pr","pa","ra","stocks","minutes","fg_pct","three_pct","ft_pct"].map(k=>'<div class="center-compare-row"><small>'+esc(centerLabels[k])+'</small><div>'+selected.map(p=>'<b>'+value(centerMetric(p,k,window,d.limited))+'</b>').join("")+'</div></div>').join("")+'<button data-center-clear="1">Limpiar comparación</button></div>':"";
+  return title+(d.limited?'<p class="center-note">Modo provisional: perfiles recientes publicados, no clasificación completa de la liga.</p>':"")+'<div class="center-filters"><label>Período <select id="center-window">'+opts(d.limited?{"5":"Últimas 5 apariciones","10":"Últimas 10 apariciones"}:{"season":"Temporada","5":"Últimas 5 apariciones","10":"Últimas 10 apariciones"},window)+'</select></label><label>Equipo <select id="center-club">'+opts({"":"Todos los equipos",...clubs},state.club||"")+'</select></label><label>Indicador <select id="center-metric">'+opts(centerLabels,metric)+'</select></label><label>Buscar jugador <input id="center-query" type="search" placeholder="Nombre del jugador" value="'+esc(state.query||"")+'"></label></div>'+comparison+'<p class="center-note">'+ranked.length+' jugadores con datos · Selecciona hasta dos para comparar. Sin mínimos oficiales de elegibilidad.</p><div class="center-ranking">'+ranked.map((p,i)=>'<div class="center-rank"><span class="rank-number">'+(i+1)+'</span>'+centerPortrait(p)+'<div><b>'+esc(p.name)+'</b><small>'+esc(code(p.team))+' · '+p.n+' PJ del registro</small></div><strong>'+value(centerMetric(p,metric,window,d.limited))+'</strong><button class="center-add" data-center-player="'+esc(p.id)+'" aria-label="Comparar '+esc(p.name)+'" aria-pressed="'+(state.compare||[]).includes(String(p.id))+'">'+((state.compare||[]).includes(String(p.id))?"✓":"+")+'</button></div>').join("")+(ranked.length?"":"<p>Sin resultados para estos filtros.</p>")+'</div><small>Promedios de apariciones registradas; las combinaciones se calculan por partido. Porcentajes de tiro ponderados por intentos cuando están disponibles.</small></section>';
+}
+function periodHistoryPanel(g,memory,now){
+  const cutoff=Math.min(Date.parse(g.tip),now);
+  const rows=Object.values(memory?.games||{}).filter(r=>{
+    const p=r.details?.periods;
+    return !r.conflict&&r.result?.status==="final"&&Date.parse(r.result.verified_at)<cutoff&&Date.parse(r.tip)<cutoff&&Date.parse(r.details?.observed)<cutoff&&Array.isArray(p)&&p.length>=4&&p.every((x,i)=>x.period===i+1&&Number.isInteger(x.away)&&x.away>=0&&Number.isInteger(x.home)&&x.home>=0)&&["away","home"].every(s=>p.reduce((sum,x)=>sum+x[s],0)===r.result[s]);
+  });
+  const byTeam=side=>rows.filter(r=>r.home===g[side]||r.away===g[side]).sort((a,b)=>Date.parse(b.tip)-Date.parse(a.tip)).slice(0,10);
+  const sets=[byTeam("away"),byTeam("home")];
+  const cell=(set,club,indices)=>{
+    const values=set.map(r=>{const s=r.home===club?"home":"away";return indices.reduce((sum,i)=>sum+r.details.periods[i][s],0);});
+    return values.length?'<b>'+numberES(values.reduce((a,b)=>a+b,0)/values.length)+'</b><small>n='+values.length+'</small>':"<small>Sin datos</small>";
+  };
+  return '<section class="panel"><h2>Mitades y cuartos</h2><small>Promedios de puntos anotados en hasta 10 partidos anteriores con períodos completos. No son proyecciones.</small><div class="expected-columns"><span>'+logo(g.away)+' '+esc(code(g.away))+'</span><span></span><span>'+logo(g.home)+' '+esc(code(g.home))+'</span></div>'+[["1.er cuarto",[0]],["2.º cuarto",[1]],["Primera mitad",[0,1]],["3.er cuarto",[2]],["4.º cuarto",[3]],["Segunda mitad",[2,3]]].map(([label,indices])=>'<div class="expected-row recent-row"><div>'+cell(sets[0],g.away,indices)+'</div><small>'+label+'</small><div>'+cell(sets[1],g.home,indices)+'</div></div>').join("")+'<small>Prórrogas excluidas. Una muestra escasa no permite estimar probabilidades confiables.</small></section>';
+}

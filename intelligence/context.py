@@ -3,6 +3,8 @@ No keys, no odds collection, no numeric injury adjustments. Fail closed on missi
 """
 import re
 import json
+import csv
+import io
 import subprocess
 import tempfile
 import unicodedata
@@ -234,7 +236,79 @@ def parse_slate(payload, cards, day, now):
         finals[card["id"]] = dict(status="final", home=h, away=a, source=SLATE_SOURCE,
                                     source_updated=payload["generated_at"], url=slate_url(day),
                                     verified_at=now.isoformat())
+        event = str(row.get("id",""))
+        if re.fullmatch(r"\d{1,15}",event):
+            finals[card["id"]]["event_id"]=event
     return finals
+
+
+
+def parse_periods(raw, event, final):
+    """Derive period scores from the documented cumulative play-by-play CSV."""
+    if not re.fullmatch(r"\d{1,15}", str(event)):
+        raise ValueError("Invalid event identifier")
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    if not rows or len(rows) > 5000:
+        raise ValueError("Missing play sequence")
+    by_period = {}
+    for row in rows:
+        if row.get("league") != "nba" or row.get("event_id") != str(event):
+            raise ValueError("Unmatched play event")
+        if not all(re.fullmatch(r"\d+", row.get(key) or "") for key in
+                   ("seq", "period", "away_score", "home_score")):
+            continue
+        seq, period, away, home = (int(row[k]) for k in ("seq","period","away_score","home_score"))
+        if period < 1 or period > 20 or away > final["away"] or home > final["home"]:
+            raise ValueError("Invalid cumulative score")
+        if period not in by_period or seq > by_period[period][0]:
+            by_period[period] = (seq, away, home)
+    if not by_period or sorted(by_period) != list(range(1, max(by_period)+1)) or max(by_period)<4:
+        raise ValueError("Incomplete periods")
+    periods, pa, ph, prev_seq = [], 0, 0, -1
+    for period, (seq,a,h) in sorted(by_period.items()):
+        if a<pa or h<ph or seq<=prev_seq:
+            raise ValueError("Invalid period order")
+        periods.append(dict(period=period,away=a-pa,home=h-ph))
+        pa,ph,prev_seq=a,h,seq
+    if (pa,ph)!=(final["away"],final["home"]):
+        raise ValueError("Play-by-play does not match final")
+    return periods
+
+
+def enrich_periods(cards, records, get, now):
+    pending = [g for gid,g in cards.items() if gid in records
+               and now-timedelta(days=2) <= datetime.fromisoformat(g["tip"]) <= now
+               and records[gid].get("result", {}).get("status")=="final"
+               and not records[gid].get("details")]
+    completed, queries, errors = 0, 0, []
+    for day in sorted({g["date"] for g in pending}, reverse=True)[:3]:
+        try:
+            slate=json.loads(get(slate_url(day), 2_000_000))
+            finals=parse_slate(slate,pending,day,now)
+        except Exception as exc:
+            errors.append(type(exc).__name__)
+            continue
+        for g in pending:
+            gid=g["id"]
+            if gid not in finals or queries>=12:
+                continue
+            final=records[gid]["result"]
+            if any(final[k]!=finals[gid][k] for k in ("home","away")):
+                continue
+            event=finals[gid].get("event_id")
+            if not event:
+                continue
+            queries+=1
+            try:
+                url="https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event="+event+"&format=csv"
+                periods=parse_periods(get(url, 2_000_000),event,final)
+                records[gid]["details"]=dict(periods=periods, source=SLATE_SOURCE, url=url,
+                    box_score="https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event="+event,
+                    observed=now.isoformat())
+                completed+=1
+            except Exception as exc:
+                errors.append(type(exc).__name__)
+    return f"{completed} fichas por períodos verificadas; {queries} consultas; {len(errors)} incidencias."
 
 
 def changes(previous, current):
@@ -313,6 +387,7 @@ def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data
         except Exception as exc:
             diagnostics.append(f"{day}: {type(exc).__name__}")
     health["results"] = f"NBA: {verified} finales nuevos; {queried} consultas. Alternativa: {alternate} finales nuevos. " + "; ".join(diagnostics) + ". Sin marcador confirmado se conserva pendiente."
+    health["periods"] = enrich_periods(cards,records,get,now if fixed_clock else datetime.now(UTC))
     store(path,dict(schema=1,updated=now.isoformat(),sources=health,games=records))
     print(health)
 

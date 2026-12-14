@@ -85,8 +85,8 @@ function parseReportRows(lines,cards,stamp,url,observed){
       const d=part.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
       if(d){date=d[3]+"-"+d[1].padStart(2,"0")+"-"+d[2].padStart(2,"0");match=null;current=null;}
       else if(/^[A-Z]{2,3}@[A-Z]{2,3}$/.test(part)){match=part;current=null;}
-      else if(/^[A-Z][a-zA-Z .'-]+$/.test(part)&&teams.has(date+"|"+match+"|"+part)){
-        current=teams.get(date+"|"+match+"|"+part);
+      else if(teams.has(date+"|"+match+"|"+(part==="Los Angeles Clippers"?"LA Clippers":part))){
+        current=teams.get(date+"|"+match+"|"+(part==="Los Angeles Clippers"?"LA Clippers":part));
         const g=current.g;
         const record=result[g.id]||={date:g.date,tip:g.tip,home:g.home,away:g.away,
           injuries:{report:new Date(stamp).toISOString(),observed:new Date(observed).toISOString(),url,clubs:{},key_players:[]}};
@@ -149,4 +149,27 @@ async function scanOfficial(cards,signal){
     if(!Object.keys(found).length)throw Error("Sin partidos reconocidos");
     return found;
   }finally{await doc.destroy();}
+}
+
+function reviewState(g,now=Date.now()){
+  if(Date.parse(g.tip)<=now)return {state:"closed",label:"Pronóstico cerrado",reason:"La evaluación prepartido permanece congelada."};
+  if(!Number.isFinite(g.margin)||g.margin===0)return {state:"limited",label:"Sin conclusión suficiente",reason:"Falta una proyección base verificable."};
+  const i=g.context?.injuries,stamp=Date.parse(i?.report),observed=Date.parse(i?.observed),tip=Date.parse(g.tip);
+  const fresh=i&&Number.isFinite(stamp)&&stamp<=observed&&observed<=now&&observed<tip&&now-stamp<=3*3600000;
+  if(!fresh)return {state:"limited",label:"Disponibilidad por verificar",reason:"No hay reporte oficial reciente para confirmar las condiciones de la proyección."};
+  const key=importantPlayers(g,i.clubs||{}).filter(p=>["Out","Doubtful","Questionable"].includes(p.status));
+  if(key.length)return {state:"review",label:"Evaluación en revisión",reason:key.map(p=>p.name+" · "+({Out:"baja",Doubtful:"dudoso",Questionable:"en duda"}[p.status])).join("; ")+". El modelo base no incorpora este cambio.",key};
+  if(["away","home"].some(s=>!i.clubs?.[s]||i.clubs[s].status==="not_submitted"))return {state:"limited",label:"Reporte incompleto",reason:"Al menos un equipo aún no ha publicado información suficiente."};
+  return {state:"base",label:"Proyección base sin cambios",reason:"El reporte recibido no identifica bajas o dudas de los jugadores relevantes reconocidos. No confirma el quinteto ni garantiza disponibilidad."};
+}
+function scanPanel(g,status){
+  const r=reviewState(g);
+  if(r.state==="closed")return "";
+  const s=status?.day===g.date?status:null;
+  const i=g.context?.injuries;
+  const clock=t=>Number.isFinite(Date.parse(t))?new Date(t).toLocaleString("es-ES",{timeZone:"America/New_York"}):"—";
+  return '<section class="panel result-card"><h2>Escaneo prepartido · '+esc(r.label)+'</h2><p>'+esc(r.reason)+'</p>'+
+    (i?'<small>Reporte oficial: '+esc(clock(i.report))+' ET · observado '+esc(clock(i.observed))+' ET.</small>':'<small>Sin reporte oficial registrado para este encuentro.</small>')+
+    (s?'<p>'+esc(s.message)+'</p><small>Consulta manual: '+esc(clock(new Date(s.at).toISOString()))+' ET.</small>':'<p>Pulsa ↻ para volver a consultar resultados, memoria y disponibilidad.</p>')+
+    '<p><a class="source" href="'+NBA_REPORT_INDEX+'" target="_blank" rel="noopener noreferrer">Abrir reporte oficial NBA</a></p><small>La revisión actualiza la evaluación cualitativa. La probabilidad numérica sigue siendo la del modelo base; no se ha validado un ajuste matemático por bajas.</small></section>';
 }

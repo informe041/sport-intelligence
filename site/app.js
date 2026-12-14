@@ -79,8 +79,11 @@ let data = { games: [], sources: {} },
   scanStatus = null,
   minimumQuality = 1,
   alertFilter = "all",
-  readAlerts = [];
+  readAlerts = [],
+  localNoticeIds = [],
+  localNotices = false;
 try { const saved=JSON.parse(localStorage.getItem("si-read-alerts")||"[]"); if(Array.isArray(saved))readAlerts=saved.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
+try { localNotices=localStorage.getItem("si-local-notices")==="yes"; const v=JSON.parse(localStorage.getItem("si-notified")||"[]"); if(Array.isArray(v))localNoticeIds=v.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -184,6 +187,35 @@ function upcoming(now) {
   if (Number.isFinite(next))
     rollover = setTimeout(draw, Math.min(next - now + 50, 2147483647));
 }
+
+function noticeSettings(){
+  const supported="Notification" in window && "serviceWorker" in navigator;
+  return '<section class="panel"><h2>Avisos en el dispositivo</h2><p>'+(!supported?'Este navegador no admite avisos locales.':localNotices?'Avisos locales activados.':'Avisos locales desactivados.')+'</p>'+(supported?'<button class="alert-read" data-notices="1">'+(localNotices?"Desactivar avisos":"Activar avisos")+'</button>':'')+'<small>Requiere tu permiso. Solo emite novedades verificadas mientras la aplicación está abierta; no es push en segundo plano.</small></section>';
+}
+async function toggleNotices(){
+  if(localNotices){localNotices=false;}
+  else if("Notification" in window && "serviceWorker" in navigator){
+    try {
+      localNotices=(await Notification.requestPermission())==="granted";
+      if(localNotices)localNoticeIds=verifiedAlerts(contextData,data.games).map(r=>r.id);
+    }catch(e){localNotices=false;}
+  }
+  try {localStorage.setItem("si-local-notices",localNotices?"yes":"no");localStorage.setItem("si-notified",JSON.stringify(localNoticeIds));}catch(e){}
+  draw();
+}
+async function notifyNew(){
+  if(!localNotices||!("Notification" in window)||Notification.permission!=="granted"||!("serviceWorker" in navigator))return;
+  try {
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(!reg)return;
+    const rows=verifiedAlerts(contextData,data.games);
+    const fresh=rows.filter(r=>!localNoticeIds.includes(r.id)&&Date.now()-r.stamp<=60*60000);
+    if(fresh.length)await reg.showNotification("Sport Intelligence · "+fresh.length+" novedad"+(fresh.length===1?"":"es"),{body:fresh.length===1?fresh[0].title+" · "+fresh[0].message:"Consulta el centro de alertas para ver los cambios de disponibilidad y resultados.",tag:"si-sports-update"});
+    localNoticeIds=[...new Set([...localNoticeIds,...rows.map(r=>r.id)])].slice(-500);
+    localStorage.setItem("si-notified",JSON.stringify(localNoticeIds));
+  }catch(e){}
+}
+
 function draw() {
   const now = Date.now();
   upcoming(now);
@@ -192,6 +224,9 @@ function draw() {
   const today = nbaDay.format(now);
   const date = data.games[selected]?.date;
   const count = data.games.filter((g) => g.date === date).length;
+  const alertNav=document.querySelector('[data-page="alerts"]');
+  const unread=verifiedAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
+  if(alertNav){alertNav.innerHTML='<span>♧</span>Alertas'+(unread?' <b class="alert-count">'+Math.min(99,unread)+'</b>':"");}
   $("status").textContent = stale
     ? "Sin conexión"
     : !data.origin
@@ -215,7 +250,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
-    if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter); return; }
+    if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
@@ -316,7 +351,7 @@ $("fixture").onchange = (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if(b.dataset.readAlert || b.dataset.readAll) {
+  if(b.dataset.notices) { toggleNotices(); } else if(b.dataset.readAlert || b.dataset.readAll) {
     const ids=b.dataset.readAll?verifiedAlerts(contextData,data.games).map(x=>x.id):[b.dataset.readAlert];
     readAlerts=[...new Set([...readAlerts,...ids])].slice(-500);
     try {localStorage.setItem("si-read-alerts",JSON.stringify(readAlerts));} catch(e) {}
@@ -453,6 +488,7 @@ async function load(manual=false) {
     }
     $("refresh").disabled = false;
     draw();
+    notifyNew();
   }
 }
 $("refresh").onclick = () => load(true);

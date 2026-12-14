@@ -298,7 +298,7 @@ def audit(ledger, calendar):
                 markets=market.outcomes(versions, g),
                 agreement=p.get("evidence", {}).get("agree"),
                 hit=m * p["margin"] > 0,
-                favorite_probability=max(p["distribution"]["home_win"],p["distribution"]["away_win"]),
+                favorite_probability=max(p["distribution"]["home_win"],p["distribution"]["away_win"]) if p["distribution"]["home_win"]!=50 else None,
                 favorite_hit=(p["distribution"]["home_win"]>50)==(m>0) if p["distribution"]["home_win"]!=50 else False,
                 total=abs(g["h"] + g["a"] - p["total"]),
                 margin=abs(m - p["margin"]),

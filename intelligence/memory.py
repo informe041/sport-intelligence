@@ -72,6 +72,11 @@ def ingest(memory, context, now):
         else:
             record=dict(id=gid,date=entry["date"],tip=entry["tip"],home=entry["home"],away=entry["away"],result=r.copy())
             games[gid]=record
+        history=entry.get("injury_history") or ([entry["injuries"]] if entry.get("injuries") else [])
+        prior=record.get("injury_history", [])
+        valid={v["report"]:v for v in prior+history if isinstance(v,dict) and instant(v.get("report")) and instant(v.get("observed")) and instant(v["report"])<=instant(v["observed"])<tip}
+        if valid:
+            record["injury_history"]=sorted(valid.values(),key=lambda v:instant(v["report"]))[-40:]
         d=entry.get("details") or {}
         periods=d.get("periods")
         dt=instant(d.get("observed"))

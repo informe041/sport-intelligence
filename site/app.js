@@ -70,7 +70,7 @@ let data = { games: [], sources: {} },
   page = "dashboard",
   showMatch = false,
   slateFilter = "all", slateQuery = "", siView = "summary",
-  centerState = {mode:"players",window:"season",metric:"pts",teamMetric:"pf",club:"",query:"",compare:[]},
+  centerState = {mode:"players",view:"search",profile:"",profileTab:"overview",compareA:"",compareB:"",window:"season",metric:"pts",teamMetric:"pf",club:"",query:"",compare:[]},
   sport = "NBA",
   stale = false,
   contextData = {games:{}, sources:{}},
@@ -255,7 +255,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
-    if(page==="statistics") { $("other").innerHTML=centerStatsPanel(data,centerState); return; }
+    if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=standingsPage(data); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
     let a = data.audit || {};
@@ -377,7 +377,11 @@ $("fixture").onchange = (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;draw();return;}
+  if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;centerState.profile="";centerState.query="";centerState.compareA="";centerState.compareB="";draw();return;}
+  if(b.dataset.centerView){centerState.view=b.dataset.centerView;centerState.profile="";draw();return;}
+  if(b.dataset.centerProfile){centerState.profile=b.dataset.centerProfile;centerState.profileTab="overview";draw();window.scrollTo(0,0);return;}
+  if(b.dataset.centerBack){centerState.profile="";draw();return;}
+  if(b.dataset.centerProfileTab){centerState.profileTab=b.dataset.centerProfileTab;draw();return;}
   if(b.dataset.centerClear){centerState.compare=[];draw();return;}
   if(b.dataset.centerPlayer){const id=b.dataset.centerPlayer;centerState.compare=centerState.compare.includes(id)?centerState.compare.filter(x=>x!==id):[...centerState.compare.slice(-1),id];draw();return;}
   if(b.dataset.slateFilter){slateFilter=b.dataset.slateFilter;draw();return;}
@@ -417,7 +421,7 @@ document.addEventListener("click", (e) => {
   }
 });
 function setPlayerChart(el){el.closest(".profile-chart").querySelectorAll("[data-series]").forEach(x=>x.hidden=x.dataset.series!==el.value);}
-document.addEventListener("change",e=>{if(e.target.id==="slate-query"){slateQuery=e.target.value;draw();return;}const fields={"center-window":"window","center-club":"club","center-metric":"metric","center-team-metric":"teamMetric","center-query":"query"};if(fields[e.target.id]){centerState[fields[e.target.id]]=e.target.value;draw();return;}if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
+document.addEventListener("change",e=>{if(e.target.id==="slate-query"){slateQuery=e.target.value;draw();return;}const fields={"center-window":"window","center-club":"club","center-metric":"metric","center-team-metric":"teamMetric","center-query":"query","center-compare-a":"compareA","center-compare-b":"compareB"};if(fields[e.target.id]){centerState[fields[e.target.id]]=e.target.value;draw();return;}if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
 $("sources").onclick = () => {
   page = "sources";
   draw();

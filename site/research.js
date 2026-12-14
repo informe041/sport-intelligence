@@ -159,10 +159,20 @@ function resultDirection(first, second, actual) {
   if (actual === 0) return "Empate";
   return actual * (first - second) > 0 ? "Acertado" : "Fallado";
 }
-function resultRow(label, detail, status) {
-  const cls = status === "Acertado" || status === "Dentro del rango" || status === "Cumplido" ? "good" :
-    status === "Fallado" || status === "Fuera del rango" || status === "No cumplido" ? "bad" : "neutral";
+function resultRow(label, detail, status, styleClass = null) {
+  const cls = styleClass ?? (status === "Acertado" || status === "Dentro del rango" || status === "Cumplido" ? "good" :
+    status === "Fallado" || status === "Fuera del rango" || status === "No cumplido" ? "bad" : "neutral");
   return `<div class="result-row"><div><b>${esc(label)}</b><small>${esc(detail)}</small></div><strong class="${cls}">${cls === "good" ? "✓ " : cls === "bad" ? "✗ " : ""}${esc(status)}</strong></div>`;
+}
+function projectedMarginError(projected, actual) {
+  // Measure the deviation from the projected favorite, not the home-team sign.
+  const delta = (actual - projected) * Math.sign(projected);
+  const magnitude = Math.round(Math.abs(projected === 0 ? actual : delta) * 10) / 10;
+  const direction = projected === 0 || magnitude === 0 ? 0 : Math.sign(delta);
+  return {
+    label: (direction > 0 ? "+" : direction < 0 ? "−" : "") + numberES(magnitude) + " pts de error",
+    styleClass: "margin-error-" + (direction > 0 ? "positive" : direction < 0 ? "negative" : "neutral"),
+  };
 }
 function resultPanel(g) {
   const valid = Date.parse(g.snapshot_at) < Date.parse(g.tip);
@@ -189,8 +199,9 @@ function resultPanel(g) {
     if (Array.isArray(marginRange) && marginRange.length===2 && marginRange.every(Number.isFinite))
       rows += resultRow("Rango del margen local (80%)", marginRange.map(signed).join(" a ")+" · Real: "+signed(margin),
         margin>=marginRange[0] && margin<=marginRange[1] ? "Dentro del rango" : "Fuera del rango");
-    rows += resultRow("Diferencia proyectada", (predicted==="Sin señal" ? "Sin favorito" : predicted+" por "+numberES(Math.abs(g.margin))+" · Real: "+winner+" por "+Math.abs(margin)),
-      numberES(Math.abs(margin-g.margin))+" pts de error");
+    const marginError = projectedMarginError(g.margin, margin);
+    rows += resultRow("Diferencia proyectada", (predicted==="Sin señal" ? "Sin favorito · error absoluto" : predicted+" por "+numberES(Math.abs(g.margin))+" · Real: "+winner+" por "+Math.abs(margin)),
+      marginError.label, marginError.styleClass);
     const m = freshMarkets(g);
     if (g.hist?.total?.length) {
       const line = m.totals?.point ?? g.total;

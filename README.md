@@ -95,3 +95,11 @@ Una región (US), tres mercados de partido completo, máximo tres consultas al d
 
 ## V0.13 · Resumen explicativo
 La pestaña Resumen presenta primero la conclusión del modelo, su metodología, forma reciente, descanso, contexto de jugadores y último encuentro registrado, evidencia contradictoria y límites. Distingue entradas efectivas de regresión de datos complementarios de jugadores, eficiencia y lesiones. La memoria y los reportes usados para explicar una ficha histórica se limitan a observaciones previas a su captura; el resultado posterior se muestra separado. La explicación se actualiza con los datos recibidos al pulsar ↻, sin alterar los pronósticos ni inventar estadísticas individuales.
+
+
+## V0.14 · Calidad de evidencia, perfiles individuales y alertas
+- La escala experimental 1–6 cuenta seis condiciones comprobables de cobertura: proyección vigente, forma reciente, eficiencia actualizada, reporte oficial reciente de ambos clubes, intervalo y calibración. Si no hay proyección vigente se limita a 1; las fichas históricas no se reclasifican retrospectivamente. No representa tamaño de apuesta, probabilidad de victoria, edge ni una clasificación validada de rendimiento. La fórmula definitiva del documento queda pendiente de evaluación.
+- Filtro de cobertura para próximos partidos en la jornada, en orden cronológico. Explicación de los criterios en la tarjeta. La falta de reporte no confirma alineaciones.
+- Perfiles de hasta cinco titulares del último registro y tres suplentes con más minutos; últimos diez partidos con mínimo cinco apariciones por estadística. Se muestran promedios observados, mínimos/máximos, n y minutos; PRA suma puntos, rebotes y asistencias de la misma aparición. Los triples requieren que la fuente los incluya (cachés antiguas pueden carecer del campo). Con/sin se muestra solo con cinco o más casos por grupo, sin inferencia causal. No se etiquetan estos datos como pronósticos individuales validados.
+- Centro de alertas de cambios de disponibilidad y resultados verificados; elimina duplicados, permite filtros y conserva la lectura en el almacenamiento local del navegador. No envía notificaciones push ni alertas de oportunidades económicas.
+- Sin cambios de pesos, integración de nuevas cuotas, ajustes matemáticos de lesiones ni modificación de pronósticos históricos. Sin servicios pagos nuevos.

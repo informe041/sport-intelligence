@@ -1169,6 +1169,9 @@ h2 em {
 .result-row .good { color:#075b33; background:#c9f9db; }
 .result-row .bad { color:#a31544; background:#ffe0ea; }
 .result-row .neutral { color:#25527e; background:#e5effb; }
+.result-row .margin-error-positive { color:#075b33; background:#fff0b8; }
+.result-row .margin-error-negative { color:#a31544; background:#fff0b8; }
+.result-row .margin-error-neutral { color:#795500; background:#fff0b8; }
 
 .editorial-summary h3 {font-size:14px;margin:14px 0 5px;color:#075ca5}
 .editorial-summary p {line-height:1.48;margin:5px 0 10px}

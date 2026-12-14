@@ -134,9 +134,12 @@ def injury_snapshot(card, report, observed):
              if (card["date"],match,club) in rows}
     if not clubs:
         return None
-    known = {person(p["name"]): p for p in card.get("players", [])}
     key_changes = []
     for side, group in clubs.items():
+        known = {person(p["name"]): p for p in card.get("players", [])}
+        for p in (card.get(side+"_rotation") or {}).get("players", []):
+            if p.get("name") and (p.get("pos") or (p.get("minutes") or 0)>=20):
+                known[person(p["name"])]=p
         for row in group["players"]:
             p = known.get(person(row["name"]))
             if p and row["status"] != "Available":
@@ -359,6 +362,8 @@ def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data
                     entry.setdefault("changes",[]).extend(dict(c,observed=observed.isoformat()) for c in delta)
                     entry["changes"] = entry["changes"][-40:]
                 entry["injuries"] = snapshot
+                entry.setdefault("injury_history", []).append(snapshot)
+                entry["injury_history"] = entry["injury_history"][-40:]
         if tip+timedelta(hours=2) <= now and not entry.get("result") and not g.get("result") and queried < 20:
             queried += 1
             try:

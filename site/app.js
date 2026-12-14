@@ -74,7 +74,8 @@ let data = { games: [], sources: {} },
   serverContext = {games:{}, sources:{}},
   manualContext = {games:{}},
   manualStatus = null,
-  memoryData = null;
+  memoryData = null,
+  scanStatus = null;
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -262,6 +263,7 @@ function draw() {
       other_margins: null,
       summary: "Copia sin actualizar. Sin señal.",
     };
+  const review = reviewState(g,now);
   let d = g.distribution || {},
     m = freshMarkets(g),
     a = d.away_win,
@@ -273,7 +275,7 @@ function draw() {
           ? g.home
           : g.away,
     p = lead == null ? null : lead === g.home ? h : a;
-  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && reviewRequired(g) ? "Proyección en revisión" : "Ganador proyectado"}</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. prepartido</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
+  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && review.state!=="base" ? "Favorito base · "+(review.state==="review"?"revisión":"provisional") : "Ganador proyectado"}</small><div class="winner">${lead ? (!archived && review.state!=="base" ? "" : "🏆 ") + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. prepartido</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
   let content = "";
   if (tab === 0) {
     let af = g.away_form || {},
@@ -295,7 +297,7 @@ function draw() {
   if (tab === 2) content += contextPanel(g, true) + playersPanel(g) + rotation(g);
   if (tab === 3) content = marketsPanel(g) + marketHistoryPanel(g);
   $("game").innerHTML =
-    hero + (archived ? resultPanel(g) : "") + manualSlatePanel(manualStatus,day) +
+    hero + (archived ? resultPanel(g) : scanPanel(g,scanStatus)) + (archived ? manualSlatePanel(manualStatus,day) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
     content;
 }
@@ -339,16 +341,55 @@ $("sources").onclick = () => {
   page = "sources";
   draw();
 };
+
+async function refreshPregame(cards,day){
+  const controller=new AbortController();
+  let timer;
+  const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error("Tiempo límite"));},15000);});
+  const stamp=()=>Date.now();
+  // Fetch latest published source from the repository, even before Pages finishes deploying.
+  const latest=fetch("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/context.json",{cache:"no-store",credentials:"omit",signal:controller.signal}).then(async r=>{
+    if(!r.ok)throw Error("Registro no disponible");
+    const c=await r.json();
+    if(c.schema!==1||!c.games||!Number.isFinite(Date.parse(c.updated)))throw Error("Registro inválido");
+    if(!serverContext.updated||Date.parse(c.updated)>Date.parse(serverContext.updated))serverContext=c;
+    return true;
+  });
+  const direct=scanOfficial(cards,controller.signal);
+  try{
+    const [published,live]=await Promise.race([Promise.allSettled([latest,direct]),deadline]);
+    if(live.status==="fulfilled"){
+      let count=0;
+      for(const [id,record] of Object.entries(live.value)){
+        if(Date.parse(record.tip)<=stamp())continue;
+        const prior=mergeSlate(serverContext,manualContext).games[id];
+        if(prior?.injuries && Date.parse(prior.injuries.report)>Date.parse(record.injuries.report))continue;
+        const current=manualContext.games[id]||{};
+        const delta=reportChanges(prior?.injuries,record.injuries,record.injuries.observed);
+        manualContext.games[id]={...current,...record,changes:[...(current.changes||[]),...delta].slice(-40)};
+        count++;
+      }
+      scanStatus={day,at:stamp(),message:"Consulta directa NBA: "+count+" encuentros con reporte reconocido. "+cards.length+" encuentros próximos en la jornada."};
+    }else{
+      scanStatus={day,at:stamp(),message:(published.status==="fulfilled"?"Registro automático más reciente consultado. ":"Se conserva el registro anterior. ")+"El navegador no pudo leer directamente el reporte NBA; no se confirma un escaneo nuevo."};
+    }
+  }catch(e){
+    scanStatus={day,at:stamp(),message:"La consulta directa excedió el límite o no está disponible. Se usa el último reporte automático con su hora real."};
+  }finally{
+    clearTimeout(timer);controller.abort();contextData=mergeSlate(serverContext,manualContext);
+  }
+}
+
 async function load(manual=false) {
   if ($("refresh").disabled) return;
   $("refresh").disabled = true;
   const requestedDay = data.games[selected]?.date;
-  if (manual) $("status").textContent = "Consultando resultados…";
+  if (manual) $("status").textContent = "Consultando contexto y resultados…";
   try {
     const cr = fetch("context.json", {cache:"no-store"}).then(async r => {
       if (!r.ok) return;
       const c = await r.json();
-      if (c.schema === 1 && c.games && typeof c.games === "object") serverContext = c;
+      if (c.schema === 1 && c.games && typeof c.games === "object" && (!serverContext.updated || Date.parse(c.updated)>=Date.parse(serverContext.updated))) serverContext = c;
       contextData = mergeSlate(serverContext,manualContext);
     }).catch(()=>{});
     const mr = fetch("memory.json",{cache:"no-store"}).then(async r=>{if(r.ok){const m=await r.json();if(m.schema===1&&m.games)memoryData=m;}}).catch(()=>{});
@@ -381,6 +422,8 @@ async function load(manual=false) {
     if (manual && sport === "NBA") {
       const day=requestedDay || data.games[selected]?.date;
       if(day) {
+        const future=data.games.filter(g=>g.date===day&&Date.parse(g.tip)>Date.now());
+        const pregameTask=future.length?refreshPregame(future,day):Promise.resolve();
         const controller=new AbortController();
         const timeout=setTimeout(()=>controller.abort(),12000);
         try {
@@ -391,13 +434,14 @@ async function load(manual=false) {
           for(const [id,record] of Object.entries(records)) {
             const prior=manualContext.games[id];
             if(prior?.result && !record.result) continue;
-            manualContext.games[id]=record;
+            manualContext.games[id]={...prior,...record};
           }
           contextData=mergeSlate(serverContext,manualContext);
           manualStatus={day,at:Date.now(),message:values.length?`${finals} finales y ${values.length-finals} estados programados/en juego recibidos; ${data.games.filter(g=>g.date===day).length} fichas en esta jornada.`:"No hubo coincidencias verificables. Se conserva el último registro."};
         } catch(e) {
           manualStatus={day,at:Date.now(),message:"No se pudo consultar la fuente directa. Se conserva el último resultado registrado; puedes comprobarlo en Google."};
         } finally { clearTimeout(timeout); }
+        await pregameTask;
       }
     }
     $("refresh").disabled = false;

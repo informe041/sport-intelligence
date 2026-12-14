@@ -103,3 +103,12 @@ La pestaña Resumen presenta primero la conclusión del modelo, su metodología,
 - Perfiles de hasta cinco titulares del último registro y tres suplentes con más minutos; últimos diez partidos con mínimo cinco apariciones por estadística. Se muestran promedios observados, mínimos/máximos, n y minutos; PRA suma puntos, rebotes y asistencias de la misma aparición. Los triples requieren que la fuente los incluya (cachés antiguas pueden carecer del campo). Con/sin se muestra solo con cinco o más casos por grupo, sin inferencia causal. No se etiquetan estos datos como pronósticos individuales validados.
 - Centro de alertas de cambios de disponibilidad y resultados verificados; elimina duplicados, permite filtros y conserva la lectura en el almacenamiento local del navegador. No envía notificaciones push ni alertas de oportunidades económicas.
 - Sin cambios de pesos, integración de nuevas cuotas, ajustes matemáticos de lesiones ni modificación de pronósticos históricos. Sin servicios pagos nuevos.
+
+
+## V0.15 · Inteligencia individual y validación
+- Amplía perfiles con lanzamientos, triples, tiros libres, robos, tapones, pérdidas y porcentajes acumulados si los campos existen. Relectura del mismo CSV verificado por SHA-256 dentro del límite de consultas gratuito. Se mantienen faltantes como desconocidos.
+- Prueba retrospectiva de promedios individuales con solo apariciones de días anteriores, muestra mínima cinco. Reporta MAE y cobertura del rango observado; no valida pronósticos condicionados a disponibilidad futura.
+- Estudio de ausencias DNP con al menos cinco casos comparables y tres apariciones anteriores por caso, misma localía y diferencia de forma reciente menor o igual a cinco puntos. Asociación descriptiva, no causal. No se suma el impacto de varias bajas ni se cambia el modelo principal.
+- Auditoría de calibración en bandas con intervalos Wilson 95% y comparación de modelos logísticos ya existentes, sin promoción automática. Los pronósticos anteriores se mantienen intactos.
+- Descubrimiento de referencias periodísticas mediante índice GDELT DOC 2.0 (consulta acotada, sin clave), con enlaces, dominios y fecha de indexación. No descarga ni reproduce artículos, no asume hechos confirmados ni cobertura exhaustiva de redes. Conserva el último registro si falla.
+- Las alineaciones oficiales prepartido, los ajustes matemáticos validados, las cuotas externas sin clave y las notificaciones push con la app cerrada siguen sin integración confirmada. Sin servicios pagos nuevos.

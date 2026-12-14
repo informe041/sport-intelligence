@@ -117,3 +117,10 @@ La pestaña Resumen presenta primero la conclusión del modelo, su metodología,
 ### Validación prospectiva adicional
 Los promedios individuales de la ficha se guardan como estimación experimental condicionada a jugar, con el primer registro previo al inicio; la auditoría compara PTS/REB/AST/3P/PRA/minutos cuando existen boxscores individuales compatibles. Registros sin actuación comprobada se excluyen y cuentan aparte. Para una única baja confirmada entre perfiles reconocidos, y muestra histórica suficiente, se archiva un escenario paralelo de margen: asociación histórica reducida por n/(n+10), signo según localía. Es una hipótesis fija que requiere contrastar MAE frente a la base en los mismos encuentros. No recalcula la probabilidad principal ni suma impactos.
 Los avisos locales son opcionales, solo mientras la aplicación está abierta, requieren permiso de notificación y un navegador compatible. No se promete push remoto con la app cerrada. Fuentes de referencia: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/ y https://the-odds-api.com/sports/nba-odds.html. No se activa un servicio con costo ni una cuenta de apuestas.
+
+
+## V0.16 · Interfaz móvil compacta
+- Campana de alertas junto al botón actualizar, con contador de novedades sin leer y estado accesible. Se conserva la lectura local; la barra inferior vuelve a tres secciones.
+- Resumen conciso visible y análisis completo desplegable. Comparativas, memoria, lesiones, noticias, rotaciones, historial y resto de la jornada se organizan en secciones que se abren bajo demanda.
+- Fichas de jugadores con retratos NBA por identificador, promedios de puntos, rebotes, asistencias y minutos a primera vista. Detalles ampliados y gráficos de barras seleccionables por PTS/REB/AST/3P/MIN, basados en las actuaciones observadas de los últimos diez partidos del equipo; sin inventar series. Fichas históricas anteriores sin series muestran la limitación.
+- Las fichas abiertas y el indicador de gráfico seleccionado se conservan al redibujar la misma vista. No se modifica el motor predictivo, los permisos de avisos ni la conexión segura de datos.

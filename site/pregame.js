@@ -158,7 +158,7 @@ function reviewState(g,now=Date.now()){
   const fresh=i&&Number.isFinite(stamp)&&stamp<=observed&&observed<=now&&observed<tip&&now-stamp<=3*3600000;
   if(!fresh)return {state:"limited",label:"Disponibilidad por verificar",reason:"No hay reporte oficial reciente para confirmar las condiciones de la proyección."};
   const key=importantPlayers(g,i.clubs||{}).filter(p=>["Out","Doubtful","Questionable"].includes(p.status));
-  if(key.length)return {state:"review",label:"Evaluación en revisión",reason:key.map(p=>p.name+" · "+({Out:"baja",Doubtful:"dudoso",Questionable:"en duda"}[p.status])).join("; ")+". El modelo base no incorpora este cambio.",key};
+  if(key.length)return {state:"review",label:"Evaluación en revisión",reason:key.map(p=>g[p.side]+": "+p.name+" · "+({Out:"baja",Doubtful:"dudoso",Questionable:"en duda"}[p.status])+(Number.isFinite(p.minutes)?" · "+p.minutes+" min recientes":"")).join("; ")+". El modelo base no incorpora este cambio.",key};
   if(["away","home"].some(s=>!i.clubs?.[s]||i.clubs[s].status==="not_submitted"))return {state:"limited",label:"Reporte incompleto",reason:"Al menos un equipo aún no ha publicado información suficiente."};
   return {state:"base",label:"Proyección base sin cambios",reason:"El reporte recibido no identifica bajas o dudas de los jugadores relevantes reconocidos. No confirma el quinteto ni garantiza disponibilidad."};
 }

@@ -1404,3 +1404,29 @@ header{background:#191c24;border:1px solid #303640;border-radius:10px;padding:7p
 
 .si-matrix-player{padding:3px 0 7px;border-bottom:1px solid #30343d}.si-matrix-player .si-player-row{border-bottom:0}.si-matrix-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:0 4px}.si-matrix-cells>div{background:#242832;border-radius:5px;text-align:center;padding:4px 1px}.si-matrix-cells small{display:block;font-size:8px;color:#b5bed0}.si-matrix-cells b{display:block;color:#c9b9ff;font-size:11px;padding:3px 0}
 .si-explorer .standings-scroll table{background:#1c2027;border-radius:7px;color:#f1f3f8}.si-explorer .standings-scroll th,.si-explorer .standings-scroll td{border-color:#30343d}.si-explorer .standings-scroll th{background:#292d37}.si-explorer .stand-pos{color:#64d9a0}.si-explorer .stand-neg{color:#ff9caa}
+
+
+/* Match detail: graphite reference layout and accessible legacy cards. */
+.app{max-width:1100px}
+.bottom{width:min(100%,1100px)}
+#game .tabs{max-width:710px;margin:20px auto 14px;border-radius:30px;background:#252629;border:0;padding:5px}
+#game .tabs button{font-size:14px;min-height:40px;border-radius:24px}
+#game .tabs .active,#game .si-mode button.active{background:#303237;box-shadow:inset 0 0 0 1px #41434a;color:#fff}
+.si-clubs{min-height:220px;border-radius:20px}
+.si-club{gap:9px;padding:24px 20px}.si-club img,.si-club .crest{width:76px;height:76px}.si-club b{font-size:23px}.si-club small{font-size:13px}
+.si-vs{padding:13px;border-radius:15px}.si-vs .nba{width:45px;height:34px}.si-vs small{font-size:13px}
+.si-mode{max-width:710px;margin:16px auto 26px;background:#252629}.si-mode button{min-height:40px;font-size:14px}
+.si-section{border-radius:15px;background:#191a1d;padding:0 12px}
+.si-proj-row{display:grid;grid-template-columns:1fr minmax(90px,1fr) 1fr;min-height:74px;padding:13px 5px;border-color:#34353a}
+.si-proj-row>span{grid-column:2}.si-proj-row>strong{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px;font-size:19px;color:#b09aff}
+.si-proj-row small{font-size:14px;color:#b5b7bf}.si-proj-row b{font-size:18px;color:#f5f5f7;margin-top:7px}
+.si-row-meter{display:inline-block;width:55px;height:7px;border-radius:8px;background:#383940;overflow:hidden}.si-row-meter i{display:block;height:100%;background:#a58aff;border-radius:8px}
+.panel .warning{background:#38232d;color:#ffd6e1;border-left-color:#f0719a}.panel .warning b{color:#ffe6ed}
+.panel .signal{background:#173b2d;color:#bff7d7}.panel .signal.risk{background:#432631;color:#ffd2df}.panel .signal.neutral{background:#22354b;color:#d2e8ff}
+.profile-card,.profile-grid div,.profile-quick>div,.profile-chart,.player,.player:nth-child(even),.slate-game,.slate-expected{background:#272d39;color:#f0f2f7;border-color:#41495b}
+.profile-card small,.profile-grid small,.profile-quick small,.profile-title .profile-status,.player small{color:#c1cadb}
+.profile-grid strong,.profile-quick strong,.quality-head strong,.summary-more>summary,.slate-expected b{color:#cdbbff}
+.panel .summary-risk{color:#ffd28a!important}.panel .alert-read{background:#29374b;color:#d5e8ff;border-color:#52647c}
+.compare .good{background:#214333;color:#c7f9da}.compare .bad{background:#492b38;color:#ffd2df}.compare td{color:#e6e9f1}
+.si-matrix-cells small{font-size:10px}.si-matrix-cells b{font-size:15px}.si-player-row b{font-size:13px}.si-player-row small{font-size:11px}
+@media(max-width:520px){#game .tabs button{font-size:10px;min-height:40px}.si-clubs{min-height:160px}.si-club{padding:20px 9px}.si-club b{font-size:16px}.si-club img,.si-club .crest{width:53px;height:53px}.si-vs{padding:7px}.si-vs .nba{width:28px;height:24px}.si-proj-row{grid-template-columns:1fr minmax(0,2fr) minmax(64px,1fr);min-height:65px}.si-proj-row small{font-size:11px}.si-proj-row b{font-size:14px}.si-proj-row>strong{font-size:15px;gap:4px}.si-row-meter{width:24px}.si-player-columns{grid-template-columns:1fr}}

@@ -1326,3 +1326,53 @@ header {position:sticky;top:0;z-index:20;background:#f6f8fcf5;backdrop-filter:bl
 .center-compare-row{border-top:1px solid #333b4b;padding:6px 0;text-align:center}.center-compare-row>div{display:flex;justify-content:space-evenly;gap:8px}.center-compare-row b{color:#e1ccff;font-size:15px}
 .bottom{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:430px){.bottom button{font-size:9px;min-height:36px}.bottom span{display:block;margin:0;font-size:16px}.center-rank{gap:5px}.center-rank b{font-size:12px}.center-portrait,.center-rank>img,.center-rank>.crest{width:32px;height:32px}}
+
+/* Compact, graphite SI workspace. Original logo and team colours retained. */
+:root{color:#f0f2f7;background:#101216;--muted:#a5afc0;--border:#30343e;--shadow:none}
+body{background:#101216;color:#eef0f5}
+.app{max-width:740px;padding:10px 12px 82px}
+header{background:#191c24;border:1px solid #303640;border-radius:10px;padding:7px;margin-bottom:8px}
+.brand{background:#f1f4fb;border-radius:7px;padding:3px 6px}
+.icon-btn{background:#242936;color:#e9edf9;border-color:#394052;box-shadow:none}
+.sports,.tabs{gap:4px;background:#1d2027;border:1px solid #30343d;padding:4px;border-radius:12px}
+.sports button,.tabs button{background:transparent;border:0;color:#bfc5d3;border-radius:8px;font-size:11px;min-height:35px;box-shadow:none;white-space:normal;line-height:1.2}
+.sports .active,.tabs .active{background:#6443d1;color:white;box-shadow:none}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0}
+.toolbar{background:transparent}.status{color:#a5afc0}.status span:first-child{color:#c6b7ff}
+#schedule select,.panel select,.panel input{background:#232731;color:#eef0f5;border-color:#414654}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,740px);background:#1c2028f5;border:1px solid #383d4c;border-radius:16px 16px 0 0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:0 -4px 16px #0004}
+.bottom button{color:#aeb7ca}.bottom .active{background:#6443d1;color:white;border-radius:10px}
+.panel,.compact-section,.compact-body>.panel{background:#1c2027;color:#eef0f5;border:1px solid #333944;box-shadow:none}
+.panel h2,.panel h3,.compact-section summary{color:#f0f2f7}.panel small,.compact-section small{color:#b0b9c9}
+.panel p,.panel label{color:#d8deeb}.panel .source{color:#bdb0ff}
+.tile,.expected-chips div,.h2h-player,.h2h-series{background:#272d39;color:#f1f3f8;border-color:#41495b}
+.tile strong,.expected-chips strong,.expected-row>b,.recent-row b,.expected-columns span{color:#d7c9ff}
+.result-row,.h2h-game,.expected-row{border-color:#353b49}.result-score strong{color:#f5f7ff}.result-row .margin-error-positive{color:#075b33;background:#fff0b8}.result-row .margin-error-negative{color:#a31544;background:#fff0b8}.result-row .margin-error-neutral{color:#795500;background:#fff0b8}
+.result-card{border-left:3px solid #8f76ff}.result-card h2{color:#b8a8ff}
+.match-back{background:transparent;border:0;color:#cec1ff;margin:2px 0 8px;padding:6px 0}
+.si-slate,.si-section,.si-group{background:#1a1d23;border:1px solid #30343d;border-radius:9px;color:#eff1f7;margin:8px 0;overflow:hidden}
+.si-slate{padding:8px}.si-segment,.si-date{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#242731;border-radius:7px;margin:0 0 7px}
+.si-segment{background:#5635bb;color:white}.si-segment small{color:#e2d8ff}.si-date b{font-size:13px;text-transform:capitalize}
+.si-arrow{background:#343945;color:white;border:0;border-radius:50%;height:30px;width:30px;font-size:20px}.si-search{width:100%;min-height:34px;padding:7px 10px;border-radius:7px;border:1px solid #343946;background:#13161c;color:#fff}
+.si-filters{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:8px 0}.si-filters button{background:#272b34;border:0;border-radius:20px;color:#c4cad7;font-size:11px;padding:6px 10px;font-weight:700}.si-filters button.active{background:#7855ec;color:white}
+.si-league{display:flex;justify-content:space-between;gap:6px;background:#c45b18;color:white;border-radius:6px 6px 0 0;padding:8px 10px;font-weight:800;font-size:12px}.si-league small{color:white;font-size:10px}
+.si-game-row{display:grid;grid-template-columns:44px minmax(0,1fr) 61px;gap:8px;align-items:center;width:100%;text-align:left;background:#1b1e25;color:#f3f5fa;border:0;border-bottom:1px solid #30343d;padding:8px 5px;min-height:58px}
+.si-game-row:hover,.si-game-row:focus-visible{background:#292b3d}.si-game-time,.si-game-info{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#b5bdd0}
+.si-game-time small,.si-game-info small{font-size:9px;color:#aeb7ca}.si-game-info b{color:#b9a5ff}.si-game-info>span{font-size:17px;color:#8d80ca}
+.si-game-teams{min-width:0}.si-teamline{display:grid;grid-template-columns:21px minmax(0,1fr) auto auto;gap:4px;align-items:center;min-height:24px}.si-teamline img,.si-teamline .crest{width:19px;height:19px;object-fit:contain}.si-teamline b{font-size:12px;overflow-wrap:anywhere}.si-teamline small{color:#aeb7ca;font-size:8px}.si-teamline strong{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.si-footnote{display:block;color:#a7b1c3;font-size:10px;line-height:1.45;padding:7px 5px}.si-empty{color:#a7b1c3;padding:12px}
+.si-match-time{text-align:center;font-size:11px;color:#b4bdce;margin:3px 0 6px}.si-clubs{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:9px;overflow:hidden;min-height:127px}
+.si-club{position:relative;background:var(--club);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 10px;text-align:center;color:white}.si-club img,.si-club .crest{width:46px;height:46px;object-fit:contain}.si-club b{font-size:14px;line-height:1.2}.si-club small{font-size:10px;color:white}.si-home-tag{position:absolute;top:6px;right:6px;background:#ffffff22;padding:3px 5px;border-radius:5px}
+.si-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#10141c;border:1px solid #353b49;border-radius:7px;padding:5px;display:grid;justify-items:center;z-index:1;color:white}.si-vs .nba{width:26px;height:20px}.si-vs small{font-size:9px}
+.si-mode{background:#1a1d23;padding:4px;border-radius:20px;display:grid;grid-template-columns:1fr 1fr}.si-mode button{font-size:12px}
+.si-section{padding:9px}.si-section h3{font-size:14px;margin:5px 0 9px}.si-section>small{color:#b0b9c9}
+.si-proj-row{display:flex;justify-content:space-between;align-items:center;text-align:center;padding:8px 5px;border-bottom:1px solid #30343d;gap:5px}.si-proj-row>span{flex:1}.si-proj-row small{display:block;color:#abb4c6;font-size:11px}.si-proj-row b{font-size:14px;display:block;margin-top:3px}.si-proj-row strong{color:#bca8ff;font-size:14px}
+.si-bar{display:flex;height:8px;overflow:hidden;border-radius:4px;background:#363b48;margin:6px 0}.si-bar span{background:#9879ff}.si-bar i{background:#515968}
+.si-group summary{padding:10px;font-weight:750;font-size:12px;cursor:pointer;background:#20242d;list-style:none}.si-group summary:after{content:"⌄";float:right;color:#bca8ff}.si-group[open] summary:after{content:"⌃"}
+.si-analysis-row{display:grid;grid-template-columns:55px 1fr;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #30343d}.si-analysis-row b{font-size:12px}.si-analysis-row small{display:block;color:#c0c7d5;font-size:10px}
+.si-courts,.si-player-columns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.si-court-side{text-align:center;min-width:0}.si-court-side>b{font-size:12px;display:block}.si-court-side>small{font-size:9px;color:#aeb7ca;display:block}
+.si-court{position:relative;height:210px;margin:8px 0;background:repeating-linear-gradient(90deg,#c99452 0 13px,#dca969 13px 26px);border:3px solid #f3d5aa;border-radius:4px;overflow:hidden}
+.si-court:before{content:"";position:absolute;left:25%;right:25%;top:0;height:32%;border:2px solid #fff9;border-top:0}.si-court:after{content:"";position:absolute;left:5%;right:5%;height:60%;top:-26%;border:2px solid #fff9;border-radius:50%}
+.si-court-player{position:absolute;z-index:1;width:46%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translate(-50%,-50%)}.si-court-player img{height:30px;width:30px;border:1px solid white}.si-court-player b,.si-court-player small{background:#141822e8;color:#fff;font-size:9px;padding:2px 3px;border-radius:4px;overflow-wrap:anywhere}.si-court-dot{color:#fff;background:#30343d;border-radius:50%;width:25px;height:25px}.slot-0{left:50%;top:78%}.slot-1{left:23%;top:52%}.slot-2{left:77%;top:52%}.slot-3{left:24%;top:19%}.slot-4{left:76%;top:19%}
+.si-player-columns>div{min-width:0}.si-player-columns h4{color:#c4b4ff;margin:8px;font-size:11px}.si-player-row{display:flex;align-items:center;gap:5px;padding:7px 5px;border-bottom:1px solid #30343d;min-width:0}.si-player-row img{width:25px;height:25px;flex-shrink:0}.si-player-row span{flex:1;min-width:0}.si-player-row b{font-size:11px;overflow-wrap:anywhere}.si-player-row small{display:block;color:#a5afc0;font-size:9px}.si-player-row strong{font-size:12px;color:#c9b9ff}
+@media(max-width:360px){.app{padding-left:6px;padding-right:6px}.tabs button{font-size:9px}.si-game-row{grid-template-columns:38px minmax(0,1fr) 44px;gap:4px}.si-teamline b{font-size:11px}.si-court{height:190px}.si-player-row img{width:20px;height:20px}}

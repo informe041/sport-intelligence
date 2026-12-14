@@ -85,3 +85,9 @@ Una región (US), tres mercados de partido completo, máximo tres consultas al d
 - La actualización automática existente conserva el ciclo contextual aproximado de 30 minutos en las ventanas de actividad; la interfaz abierta consulta el registro cada cinco minutos. Los retrasos de Actions son posibles.
 - La evaluación cualitativa pasa a revisión ante bajas o dudas de jugadores relevantes, incluyendo titulares y jugadores de rotación reciente con 20 minutos o más; si los reportes son incompletos o antiguos, queda provisional. Se muestra el favorito y la probabilidad BASE diferenciados; no se altera numéricamente la predicción sin validar un modelo de impacto.
 - Guarda hasta 40 reportes oficiales por encuentro en el contexto automático y los traslada al archivo permanente cuando hay final. Los escaneos directos se conservan en la sesión del navegador; no se afirma haberlos guardado en el servidor. No modifica los pronósticos congelados. No confirma quintetos, no automatiza búsqueda de redes o noticias, no cambia pesos ni habilita servicios pagos.
+
+## V0.12 · Memoria conectada al motor
+
+- Reconcilia finales verificados por ID, equipos, hora y momento de observación antes de calcular la forma reciente y Elo; no duplica resultados ya incluidos en el dataset base.
+- Reutiliza el modelo y caché del último corte; recalcula después de cada ciclo contextual, sin consultas de mercado adicionales. Las estadísticas de eficiencia de equipos con boxscores incompletos se marcan como anteriores y se excluye su voto del contraste.
+- Conserva pronósticos originales y resultados. Si no hay caché válida, conserva la publicación previa; no genera cifras ficticias. Las bajas siguen siendo contexto cualitativo, no ajuste numérico.

@@ -31,12 +31,12 @@ function qualityList(games,context,updated,day,now,minimum,offline){
   return '<section class="panel"><h2>Cobertura de la jornada</h2><small>Filtra por datos disponibles; el orden sigue el horario del encuentro.</small><label for="quality-filter">Nivel mínimo de cobertura</label><select id="quality-filter">'+[1,2,3,4,5,6].map(v=>'<option value="'+v+'" '+(v===minimum?"selected":"")+'>'+v+' / 6</option>').join("")+'</select>'+rows.map(({g,index,q})=>'<button class="quality-game" data-game="'+index+'"><span>'+esc(g.away)+' – '+esc(g.home)+'</span><strong>'+q.level+'/6</strong></button>').join("")+(rows.length?"":"<p>No hay próximos encuentros que cumplan este filtro.</p>")+'</section>';
 }
 function playerProfilesPanel(g,now=Date.now()){
-  const names={pts:"PTS",reb:"REB",ast:"AST",threes:"3P",pra:"PRA",minutes:"MIN"};
+  const names={pts:"PTS",reb:"REB",ast:"AST",threes:"3P",pra:"PRA",minutes:"MIN",fg_pct:"TC%",three_pct:"3P%",ft_pct:"TL%",fga:"Tiros",tpa:"3PA",fta:"TLA",stl:"ROB",blk:"TAP",tov:"PER"};
   const report=g.context?.injuries;
   const cutoff=Date.parse(g.tip)<=now?Date.parse(g.snapshot_at):now;
   const fresh=Number.isFinite(cutoff)&&Date.parse(report?.report)<=Date.parse(report?.observed)&&Date.parse(report?.observed)<=cutoff&&cutoff-Date.parse(report?.report)<=3*3600000;
   const statuses={Out:"Fuera",Doubtful:"Dudoso",Questionable:"En duda",Probable:"Probable",Available:"Disponible según reporte"};
-  let html='<section class="panel"><h2>Perfiles individuales</h2><p>Promedios observados, condicionados a que el jugador participe. No son proyecciones validadas.</p>';
+  let html='<section class="panel"><h2>Perfiles individuales</h2><p>Referencias experimentales individuales: promedio de apariciones recientes, condicionado a participar. Se archivan antes del encuentro para evaluar su error.</p>';
   for(const side of ["away","home"]){
     html+='<h3>'+esc(g[side])+'</h3>';
     const profiles=g[side+"_profiles"]||[];
@@ -44,11 +44,12 @@ function playerProfilesPanel(g,now=Date.now()){
     for(const p of profiles){
       const status=fresh?report.clubs?.[side]?.players?.find(r=>personKey(r.name)===personKey(p.name)):null;
       const vals=Object.entries(names).filter(([k])=>Number.isFinite(p.values?.[k]?.mean));
-      html+='<details class="profile"><summary>'+esc(p.name)+' · '+(p.role==="starter"?"Titular en último registro":"Suplente en último registro")+'</summary><small>'+esc(status?statuses[status.status]||"Estado no confirmado":"Disponibilidad no confirmada")+' · Plantilla '+esc(p.last_roster)+' · '+p.n+' apariciones recientes.</small><div class="profile-grid">'+vals.map(([k,label])=>'<div><small>'+label+'</small><strong>'+numberES(p.values[k].mean)+'</strong><small>n='+p.values[k].n+' · '+numberES(p.values[k].low)+'–'+numberES(p.values[k].high)+'</small></div>').join("")+'</div>';
+      html+='<details class="profile"><summary>'+esc(p.name)+' · '+(p.role==="starter"?"Titular en último registro":"Suplente en último registro")+'</summary><small>'+esc(status?statuses[status.status]||"Estado no confirmado":"Disponibilidad no confirmada")+' · Plantilla '+esc(p.last_roster)+' · '+p.n+' apariciones recientes.</small><div class="profile-grid">'+vals.map(([k,label])=>'<div><small>'+label+'</small><strong>'+numberES(p.values[k].mean)+(k.endsWith('_pct')?'%':'')+'</strong><small>n='+p.values[k].n+(Number.isFinite(p.values[k].low)&&Number.isFinite(p.values[k].high)?' · '+numberES(p.values[k].low)+'–'+numberES(p.values[k].high):' · tiros acumulados')+'</small></div>').join("")+'</div>';
       if(!vals.length)html+='<p>Muestra insuficiente (mínimo cinco apariciones).</p>';
       const a=p.split?.played,b=p.split?.dnp;
       if(a?.n>=5&&b?.n>=5)html+='<p>Diferencial medio del equipo: con participación '+numberES(a.margin)+' (n='+a.n+'); DNP registrado '+numberES(b.margin)+' (n='+b.n+'). Comparación descriptiva, no causal.</p>';
       else html+='<small>Con/sin jugador: muestra insuficiente para comparar.</small>';
+      if(p.study?.n>=5&&Number.isFinite(p.study.mean))html+='<p>Estudio comparable de ausencias: '+esc(signed(p.study.mean))+' puntos de diferencial medio (n='+p.study.n+'). Asociación histórica, no causal ni ajuste del pronóstico.</p>';
       html+='</details>';
     }
   }
@@ -74,4 +75,45 @@ function verifiedAlerts(context,games,now=Date.now()){
 function alertPanel(rows,read,filter){
   const filtered=rows.filter(x=>filter==="all"||x.type===filter);
   return '<section class="panel"><h2>Centro de alertas deportivas</h2><p>'+rows.filter(x=>!read.includes(x.id)).length+' sin leer · Cambios registrados de disponibilidad y finales.</p><label for="alert-filter">Tipo de alerta</label><select id="alert-filter">'+[["all","Todas"],["injury","Disponibilidad"],["final","Resultados"]].map(([k,v])=>'<option value="'+k+'" '+(filter===k?"selected":"")+'>'+v+'</option>').join("")+'</select><button class="alert-read" data-read-all="1">Marcar todas como leídas</button>'+filtered.map(x=>'<div class="alert-item"><h3>'+esc(x.title)+'</h3><p>'+esc(x.message)+'</p><small>'+esc(new Date(x.stamp).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET</small>'+(read.includes(x.id)?'<small> · Leída</small>':'<button class="alert-read" data-read-alert="'+esc(x.id)+'">Marcar leída</button>')+'</div>').join("")+(filtered.length?"":"<p>No hay alertas de este tipo registradas.</p>")+'<small>Se actualiza con los datos de la plataforma. Sin notificaciones push; lectura guardada únicamente en este navegador.</small></section>';
+}
+
+function injuryStudyPanel(g,now=Date.now()){
+  if(Date.parse(g.tip)<=now)return "";
+  const i=g.context?.injuries;
+  const stamp=Date.parse(i?.report),seen=Date.parse(i?.observed);
+  const fresh=Number.isFinite(stamp)&&stamp<=seen&&seen<=now&&seen<Date.parse(g.tip)&&now-stamp<=3*3600000;
+  const list=[];
+  if(fresh)for(const side of ["away","home"]){
+    for(const row of i.clubs?.[side]?.players||[]){
+      if(!["Out","Doubtful","Questionable"].includes(row.status))continue;
+      const p=(g[side+"_profiles"]||[]).find(p=>personKey(p.name)===personKey(row.name));
+      if(!p)continue;
+      const study=p.study;
+      list.push('<p><b>'+esc(p.name)+'</b> · '+esc(g[side])+' · '+esc(({Out:"Fuera",Doubtful:"Dudoso",Questionable:"En duda"})[row.status])+
+        (study?.n>=5&&Number.isFinite(study.mean)?'<br>Asociación de ausencia: '+esc(signed(study.mean))+' pts de diferencial del equipo; '+study.n+' ausencias comparables. Rango observado '+esc(signed(study.low))+' a '+esc(signed(study.high))+' pts.':'<br>Muestra comparable insuficiente para estimar su impacto.')+'</p>');
+    }
+  }
+  const shadow=g.absence_shadow;
+  const trial=shadow?'<p><b>Escenario paralelo archivado:</b> '+esc(shadow.player)+' · margen local base '+esc(signed(shadow.base))+' / experimental '+esc(signed(shadow.margin))+' pts. No se usa como conclusión vigente.</p>':"";
+  return '<section class="panel"><h2>Impacto individual · estudio experimental</h2>'+trial+(list.join("")||'<p>'+ (fresh?'No hay bajas o dudas relevantes con un perfil reconocido.':'No hay un reporte oficial reciente para estudiar cambios de disponibilidad.')+'</p>')+'<small>Comparación con partidos previos de localía y forma similares. No controla todos los factores, no suma efectos de varias bajas y no cambia el marcador ni la probabilidad base. Requiere validación prospectiva.</small></section>';
+}
+function calibrationPanel(a){
+  const band=a.live_calibration||[];
+  const bench=a.player_benchmark||{};
+  const v=a.validation||{};
+  const live=a.prospective||{}, shadow=live.shadow||{};
+  return '<section class="panel"><h2>Validación del modelo</h2><p>Calibración de pronósticos originales, por banda de probabilidad. Los intervalos de la frecuencia observada son Wilson 95%.</p>'+
+    (band.map(b=>'<p><b>'+b.low+'–'+(b.low===90?100:b.low+9)+'%</b> · n='+b.n+'<br>Estimado '+numberES(b.expected)+'% · Observado '+numberES(b.actual)+'% · IC '+b.interval.map(numberES).join('–')+'%</p>').join("")||'<p>Aún no hay finales evaluables.</p>')+
+    (v.n?'<h3>Contraste cronológico de modelos de probabilidad</h3><p>'+v.n+' partidos de prueba. Brier (menor es mejor): '+["raw","scale","joint"].filter(k=>Number.isFinite(v[k]?.brier)).map(k=>esc(({raw:"Base",scale:"Logístico",joint:"Logístico + Elo"})[k])+': '+v[k].brier).join(' · ')+'</p>':"")+
+    '<small>Las bandas pequeñas tienen alta incertidumbre. No se promueve automáticamente un modelo ni se convierte el nivel de calidad en probabilidad.</small><h3>Prueba individual de promedios recientes</h3>'+
+    (Object.entries(bench).map(([k,b])=>'<p>'+esc(({pts:"Puntos",reb:"Rebotes",ast:"Asistencias",threes:"Triples",minutes:"Minutos",pra:"PRA"})[k]||k)+' · '+b.n+' apariciones · MAE '+numberES(b.mae)+' · rango histórico '+numberES(b.range_coverage)+'%</p>').join("")||'<p>Prueba pendiente de carga.</p>')+
+    '<small>Validación retrospectiva en apariciones reales; no predice participación futura. Cada referencia utiliza solo apariciones de días anteriores.</small><h3>Auditoría de estimaciones archivadas</h3>'+ (Object.entries(live.players||{}).map(([k,b])=>'<p>'+esc(k)+' · n='+b.n+' · MAE '+numberES(b.mae)+'</p>').join('')||'<p>Sin resultados individuales posteriores a esta versión.</p>')+'<small>Sin actuación confirmada o datos de minutos: '+(live.missing_appearances||0)+' registros excluidos.</small><h3>Escenario experimental de ausencia</h3>'+(shadow.n?'<p>'+shadow.n+' partidos · Error medio base '+numberES(shadow.base_mae)+' / experimental '+numberES(shadow.scenario_mae)+'</p>':'<p>Aún no hay escenarios archivados y finalizados para comparar.</p>')+'<small>No sustituye al modelo principal. El ajuste experimental requiere evaluación prospectiva.</small></section>';
+}
+function newsPanel(g,news,now=Date.now()){
+  if(Date.parse(g.tip)<=now)return "";
+  const rows=(news?.items||[]).filter(x=>Date.parse(x.observed)<=now&&Date.parse(x.observed)<Date.parse(g.tip)&&x.matches?.some(m=>m.id===g.id)).slice(0,8);
+  return '<section class="panel"><h2>Noticias y contexto externo</h2><small>'+esc(news?.status||"Consulta automática pendiente")+'</small>'+
+    rows.map(x=>'<p><a class="source" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.domain)+' · '+esc([...new Set(x.matches.filter(m=>m.id===g.id).map(m=>m.mention))].join(", "))+'</a><small>Detectado '+esc(new Date(x.seen).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET (indexación, no fecha confirmada de publicación).</small></p>').join("")+
+    (rows.length?"":"<p>No se han registrado coincidencias verificables de texto para este encuentro.</p>")+
+    '<p><a class="source" href="https://www.nba.com/news" target="_blank" rel="noopener noreferrer">NBA · Noticias</a> · <a class="source" href="https://www.espn.com/nba/" target="_blank" rel="noopener noreferrer">ESPN NBA</a></p><small>GDELT identifica referencias periodísticas; no confirma hechos ni cubre todas las redes. Las lesiones se verifican mediante el reporte oficial, no por titulares.</small></section>';
 }

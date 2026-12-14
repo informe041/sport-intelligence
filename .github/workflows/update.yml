@@ -37,13 +37,16 @@ jobs:
         id: ingest
         if: (github.event_name != 'push' && github.event.schedule != '7,37 0-5,13-23 * * *') || (github.event_name == 'push' && hashFiles('.intelligence/cache/season.json') == '')
         run: python -m intelligence.season
+      - name: Completar campos individuales en caché
+        if: github.event_name == 'push' || steps.ingest.outcome == 'success'
+        run: python -m intelligence.season --backfill-players
       - name: Calcular proyecciones y referencias opcionales
         if: steps.ingest.outcome == 'success'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m intelligence.publish
       - uses: actions/cache/save@v4
-        if: always() && steps.ingest.outcome != 'skipped' && hashFiles('.intelligence/cache/kaggle.json') != ''
+        if: always() && (github.event_name == 'push' || steps.ingest.outcome != 'skipped') && hashFiles('.intelligence/cache/kaggle.json') != ''
         with:
           path: .intelligence/cache
           key: nba-v04-1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -68,12 +71,14 @@ jobs:
         run: python -m intelligence.memory
       - name: Recalcular proyecciones con memoria verificada
         run: python -m intelligence.publish --context-only
+      - name: Actualizar referencias periodísticas
+        run: python -m intelligence.news
       - run: python -m unittest discover -s tests -v
       - name: Conservar observaciones de contexto
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -- site/context.json site/memory.json site/data.json state/ledger.json
+          git add -- site/context.json site/memory.json site/data.json site/news.json state/ledger.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar contexto NBA y resultados verificados"
             git push origin HEAD:main

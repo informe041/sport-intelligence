@@ -267,7 +267,7 @@ def players(folder, boxes):
                 pts=int(r["points"]),
                 ast=int(r["assists"]),
                 reb=int(r["reboundsTotal"]),
-                threes=int(r["threePointersMade"]) if r.get("threePointersMade", "").isdigit() else None,
+                **{k:int(r[col]) if str(r.get(col,"")).isdigit() else None for k,col in {"threes":"threePointersMade","fgm":"fieldGoalsMade","fga":"fieldGoalsAttempted","tpa":"threePointersAttempted","ftm":"freeThrowsMade","fta":"freeThrowsAttempted","stl":"steals","blk":"blocks","tov":"turnovers"}.items()},
             ),
         )
     require(people.keys() == boxes.keys(), "Faltan plantillas")
@@ -350,6 +350,50 @@ def build(folder, source, now):
     )
 
 
+def backfill_player_fields():
+    """Rebuild the player fields from the identical versioned CSV, once within the existing quota."""
+    old=read(REPORT)
+    if not old or old.get("player_schema")==2:
+        return
+    attempt=CACHE / "player-backfill.json"
+    today=datetime.now(UTC).date().isoformat()
+    if read(attempt,{}).get("day")==today:
+        return
+    store(attempt,{"day":today})
+    manifest=old["source"]["files"]["PlayerStatistics"]
+    version=old["source"]["version"]
+    folder=ROOT / str(version)
+    folder.mkdir(parents=True,exist_ok=True)
+    path=folder / "PlayerStatistics.csv"
+    expected=manifest["size"]
+    url=BASE+"download/"+DATASET+"/PlayerStatistics.csv?datasetVersionNumber="+str(version)
+    require(0<expected<600_000_000,"Tamaño inesperado")
+    try:
+        if not path.exists():
+            tmp=path.with_suffix(".part")
+            digest=hashlib.sha256()
+            with request(url) as response,tmp.open("wb") as dest:
+                while chunk:=response.read(1024*1024):
+                    require(dest.tell()+len(chunk)<=expected,"Exceso de bytes")
+                    dest.write(chunk)
+                    digest.update(chunk)
+            require(tmp.stat().st_size==expected and digest.hexdigest()==manifest["sha256"],"CSV distinto del manifiesto")
+            os.replace(tmp,path)
+        else:
+            with path.open("rb") as stream:
+                require(hashlib.file_digest(stream,"sha256").hexdigest()==manifest["sha256"],"CSV local distinto")
+        boxes={(gid,e[side]):e["boxscores"][side] for gid,e in old["calendar"].items() if e["status"]=="final" for side in ("home","away")}
+        people=players(folder,boxes)
+        for gid,e in old["calendar"].items():
+            if e["status"]=="final":
+                e["players"]={side:people[(gid,e[side])] for side in ("home","away")}
+        old["player_schema"]=2
+        store(REPORT,old)
+        print("Campos individuales ampliados en la versión existente")
+    except (ValueError,KeyError,TypeError,OSError,csv.Error) as exc:
+        print("Ampliación individual pendiente:",type(exc).__name__)
+
+
 def sync():
     old = read(REPORT)
     now = datetime.now(UTC)
@@ -385,6 +429,7 @@ def sync():
                         ),
                         "Se perdieron resultados",
                     )
+                report["player_schema"]=2
                 store(REPORT, report)
                 old = report
     except (ValueError, KeyError, TypeError, OSError, csv.Error, AttributeError) as exc:
@@ -421,4 +466,8 @@ def sync():
 
 
 if __name__ == "__main__":
-    raise SystemExit(0 if sync() else 1)
+    import sys
+    if "--backfill-players" in sys.argv:
+        backfill_player_fields()
+    else:
+        raise SystemExit(0 if sync() else 1)

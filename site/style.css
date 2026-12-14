@@ -1193,3 +1193,5 @@ h2 em {
 .alert-read {display:inline-block;padding:6px 8px;margin:6px 0;background:#edf5fc;border:1px solid #d1e4f5;border-radius:7px;color:#075ca5;font-size:12px}
 .bottom button {min-width:0;flex:1;font-size:11px}
 .bottom span {margin-right:3px}
+
+.alert-count {background:#075ca5;color:white;font-size:9px;border-radius:9px;padding:2px 4px;display:inline-block;line-height:1.2}

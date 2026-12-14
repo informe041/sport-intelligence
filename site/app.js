@@ -359,6 +359,7 @@ $("day").onchange = (e) => {
     0,
     data.games.findIndex((x) => x.date === e.target.value),
   );
+  showMatch = false;
   tab = 0;
   draw();
 };

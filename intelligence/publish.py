@@ -7,6 +7,7 @@ from .feed import ROOT, UTC, read, store
 from .history import simulate
 from . import market, validation
 from .bridge import augment
+from .player_profiles import profiles
 import sys
 from .replay import efficiency, run
 from .season import CACHE, REPORT, require
@@ -145,6 +146,7 @@ def card(gid, g, season, model, now):
                 if r["position"] or r["minutes"]
             ],
         )
+        card[side + "_profiles"] = profiles(roster_events, team)
         p = leaders(roster_events[-10:], team, roster_events)
         if p:
             card["players"].append(

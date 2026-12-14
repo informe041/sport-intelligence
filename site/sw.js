@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v13-summary";
+const CACHE = "sport-intel-v14-quality";
 const SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const SHELL = [
   "./app.js",
   "./research.js",
   "./pregame.js",
+  "./quality.js",
   "./assets/approved.png",
   "./assets/logo.svg",
   "./assets/icon-192.png",

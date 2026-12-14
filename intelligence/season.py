@@ -267,6 +267,7 @@ def players(folder, boxes):
                 pts=int(r["points"]),
                 ast=int(r["assists"]),
                 reb=int(r["reboundsTotal"]),
+                threes=int(r["threePointersMade"]) if r.get("threePointersMade", "").isdigit() else None,
             ),
         )
     require(people.keys() == boxes.keys(), "Faltan plantillas")

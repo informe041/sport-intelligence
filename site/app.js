@@ -75,7 +75,11 @@ let data = { games: [], sources: {} },
   manualContext = {games:{}},
   manualStatus = null,
   memoryData = null,
-  scanStatus = null;
+  scanStatus = null,
+  minimumQuality = 1,
+  alertFilter = "all",
+  readAlerts = [];
+try { const saved=JSON.parse(localStorage.getItem("si-read-alerts")||"[]"); if(Array.isArray(saved))readAlerts=saved.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -210,6 +214,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
+    if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter); return; }
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
@@ -287,12 +292,12 @@ function draw() {
     content += `<section class="panel"><h2>Proyección sin redondear a enteros</h2><p>${esc(g.away)} ${g.away_points} · ${esc(g.home)} ${g.home_points}.</p><small>El modelo usa descanso de liga. El descanso mostrado incluye la final de Copa.</small></section>`;
   if (tab === 2)
     content = `<section class="panel"><h2>Jugadores y disponibilidad</h2>${people(g)}<p class="warning">${data.demo ? "Perfiles ilustrativos; no indican disponibilidad real." : "Promedios de apariciones con minutos registrados en los últimos 10 partidos. Mínimo 5. No se confirma la disponibilidad ni el quinteto."}</p></section>`;
-  if (tab === 2) content += contextPanel(g, true) + playersPanel(g) + rotation(g);
+  if (tab === 2) content += playerProfilesPanel(g,now) + contextPanel(g, true) + playersPanel(g) + rotation(g);
   if (tab === 3) content = marketsPanel(g) + marketHistoryPanel(g);
   $("game").innerHTML =
-    hero + (archived ? resultPanel(g) : "") +
+    (archived ? "" : qualityPanel(evidenceQuality(g,data.updated,now,stale||expired))) + hero + (archived ? resultPanel(g) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
-    content + (archived ? manualSlatePanel(manualStatus,day) : tab!==0 ? scanPanel(g,scanStatus) : "");
+    content + (archived ? manualSlatePanel(manualStatus,day) : tab!==0 ? scanPanel(g,scanStatus) : "") + (tab===0 ? qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired) : "");
 }
 $("day").onchange = (e) => {
   selected = Math.max(
@@ -310,7 +315,12 @@ $("fixture").onchange = (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.sport) {
+  if(b.dataset.readAlert || b.dataset.readAll) {
+    const ids=b.dataset.readAll?verifiedAlerts(contextData,data.games).map(x=>x.id):[b.dataset.readAlert];
+    readAlerts=[...new Set([...readAlerts,...ids])].slice(-500);
+    try {localStorage.setItem("si-read-alerts",JSON.stringify(readAlerts));} catch(e) {}
+    draw();
+  } else if (b.dataset.sport) {
     sport = b.dataset.sport;
     page = "dashboard";
     tab = 0;
@@ -318,6 +328,7 @@ document.addEventListener("click", (e) => {
   } else if (b.dataset.game != null) {
     selected = Number(b.dataset.game);
     tab = 0;
+    page = "dashboard";
     draw();
   } else if (b.dataset.tab != null) {
     tab = Number(b.dataset.tab);
@@ -330,6 +341,7 @@ document.addEventListener("click", (e) => {
     draw();
   }
 });
+document.addEventListener("change",e=>{if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
 $("sources").onclick = () => {
   page = "sources";
   draw();

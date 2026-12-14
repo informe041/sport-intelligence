@@ -1225,7 +1225,7 @@ header {position:sticky;top:0;z-index:20;background:#f6f8fcf5;backdrop-filter:bl
 .profile-title b {font-size:14px;color:#153454}
 .profile-title small {font-size:10px}
 .profile-title .profile-status {font-size:10px;color:#51657c}
-.profile-quick {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 4px}
+.profile-quick {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0 4px}
 .profile-quick>div {border-radius:7px;background:#eaf3ff;text-align:center;padding:5px 2px}
 .profile-quick small,.profile-quick strong {display:block}
 .profile-quick small {font-size:9px;color:#63748c}
@@ -1242,3 +1242,5 @@ header {position:sticky;top:0;z-index:20;background:#f6f8fcf5;backdrop-filter:bl
 .bar-track i {width:100%;background:linear-gradient(0deg,#136bd4,#02b7f2);border-radius:4px 4px 0 0}
 .all-players {display:block;width:100%;min-height:40px;border:1px solid #c8ddf3;border-radius:9px;background:#edf6ff;color:#075ca5;font-size:12px;font-weight:700;margin:6px 0}
 @media(max-width:360px){.head-actions .icon-btn{width:34px;height:34px}.head-actions{gap:4px}.profile-quick strong{font-size:16px}.player-bar small{font-size:7px}}
+
+@media(max-width:390px){.profile-quick{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-quick strong{font-size:17px}}

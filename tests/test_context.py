@@ -76,3 +76,16 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(parse_slate(dict(payload,games=[dict(event,detail="Canceled")]),[GAME],GAME["date"],now),{})
         with self.assertRaises(ValueError):
             parse_slate(dict(payload,stale=True),[GAME],GAME["date"],now)
+
+    def test_period_scores_must_match_final(self):
+        from intelligence.context import parse_periods
+        raw = b"league,event_id,seq,period,away_score,home_score\nnba,123,10,1,25,26\nnba,123,20,2,50,52\nnba,123,30,3,75,78\nnba,123,40,4,100,100\nnba,123,50,5,106,111\n"
+        final=dict(away=106,home=111)
+        periods=parse_periods(raw,"123",final)
+        self.assertEqual(periods[-1],dict(period=5,away=6,home=11))
+        with self.assertRaises(ValueError):
+            parse_periods(raw,"124",final)
+        with self.assertRaises(ValueError):
+            parse_periods(raw,"123",dict(away=107,home=111))
+        with self.assertRaises(ValueError):
+            parse_periods(raw.replace(b",30,3,75,78\n",b",30,2,75,78\n"),"123",final)

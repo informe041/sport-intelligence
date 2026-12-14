@@ -1732,5 +1732,541 @@
         "published": "2026-12-13T07:47:17.107Z"
       }
     }
+  ],
+  "22600355": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T19:00:00-05:00",
+        "home": "Charlotte Hornets",
+        "away": "Toronto Raptors",
+        "home_points": 109.1,
+        "away_points": 110.0,
+        "total": 219.1,
+        "margin": -0.9,
+        "distribution": {
+          "home_win": 48.1,
+          "away_win": 51.9,
+          "total_range80": [
+            192.85,
+            243.85
+          ],
+          "margin_range80": [
+            -19.41,
+            17.73
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -3.0,
+          "efficiency": null,
+          "elo_difference": -54.3
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 2,
+          "pf": 106.7,
+          "pa": 110,
+          "diff": -3.3,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 113.7,
+          "pa": 111.1,
+          "diff": 2.6,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "challengers": {
+          "scale": 47.6,
+          "joint": 44.7
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 3,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600356": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T19:00:00-05:00",
+        "home": "Detroit Pistons",
+        "away": "Brooklyn Nets",
+        "home_points": 108.8,
+        "away_points": 104.9,
+        "total": 213.7,
+        "margin": 3.9,
+        "distribution": {
+          "home_win": 60.0,
+          "away_win": 40.0,
+          "total_range80": [
+            188.5,
+            240.2
+          ],
+          "margin_range80": [
+            -15.39,
+            23.25
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 2.2,
+          "efficiency": null,
+          "elo_difference": 92.5
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 104.7,
+          "pa": 102.4,
+          "diff": 2.3,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 111.3,
+          "pa": 113.4,
+          "diff": -2.1,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "challengers": {
+          "scale": 62.3,
+          "joint": 71.6
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 3,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600358": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T19:30:00-05:00",
+        "home": "Boston Celtics",
+        "away": "Washington Wizards",
+        "home_points": 108.0,
+        "away_points": 102.8,
+        "total": 210.8,
+        "margin": 5.2,
+        "distribution": {
+          "home_win": 65.1,
+          "away_win": 34.9,
+          "total_range80": [
+            185.6,
+            235.84
+          ],
+          "margin_range80": [
+            -14.09,
+            24.81
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 4.5,
+          "efficiency": null,
+          "elo_difference": 115.9
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 6,
+          "pf": 107.8,
+          "pa": 101.9,
+          "diff": 5.9,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 105.9,
+          "pa": 108.9,
+          "diff": -3.0,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "challengers": {
+          "scale": 66.0,
+          "joint": 75.1
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 3,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600359": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T20:00:00-05:00",
+        "home": "Chicago Bulls",
+        "away": "Miami Heat",
+        "home_points": 112.3,
+        "away_points": 115.9,
+        "total": 228.2,
+        "margin": -3.6,
+        "distribution": {
+          "home_win": 40.2,
+          "away_win": 59.8,
+          "total_range80": [
+            202.52,
+            253.19
+          ],
+          "margin_range80": [
+            -22.39,
+            15.3
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -3.4,
+          "efficiency": null,
+          "elo_difference": -84.6
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 6,
+          "pf": 111.5,
+          "pa": 112.8,
+          "diff": -1.3,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 8,
+          "pf": 117.9,
+          "pa": 112.4,
+          "diff": 5.5,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "challengers": {
+          "scale": 39.4,
+          "joint": 35.8
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 3,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600362": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T20:30:00-05:00",
+        "home": "Houston Rockets",
+        "away": "New York Knicks",
+        "home_points": 116.1,
+        "away_points": 108.6,
+        "total": 224.7,
+        "margin": 7.5,
+        "distribution": {
+          "home_win": 70.6,
+          "away_win": 29.4,
+          "total_range80": [
+            199.26,
+            251.2
+          ],
+          "margin_range80": [
+            -11.07,
+            25.73
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 5.5,
+          "efficiency": null,
+          "elo_difference": 97.4
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 8,
+          "pf": 119,
+          "pa": 109.5,
+          "diff": 9.5,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 4,
+          "pf": 108.8,
+          "pa": 110.3,
+          "diff": -1.5,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "challengers": {
+          "scale": 72.1,
+          "joint": 74.8
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 3,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600363": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T21:00:00-05:00",
+        "home": "Phoenix Suns",
+        "away": "Atlanta Hawks",
+        "home_points": 107.4,
+        "away_points": 111.3,
+        "total": 218.7,
+        "margin": -3.9,
+        "distribution": {
+          "home_win": 41.0,
+          "away_win": 59.0,
+          "total_range80": [
+            193.99,
+            245.79
+          ],
+          "margin_range80": [
+            -22.98,
+            14.93
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -4.4,
+          "efficiency": -4.4,
+          "elo_difference": -87.2
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 3,
+          "pf": 109.5,
+          "pa": 114.1,
+          "diff": -4.6,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 7,
+          "pf": 109.8,
+          "pa": 105.5,
+          "diff": 4.3,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "challengers": {
+          "scale": 38.5,
+          "joint": 35.8
+        },
+        "evidence": {
+          "agree": 4,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600364": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T21:00:00-05:00",
+        "home": "Utah Jazz",
+        "away": "Minnesota Timberwolves",
+        "home_points": 111.7,
+        "away_points": 115.9,
+        "total": 227.6,
+        "margin": -4.2,
+        "distribution": {
+          "home_win": 38.8,
+          "away_win": 61.2,
+          "total_range80": [
+            202.87,
+            254.1
+          ],
+          "margin_range80": [
+            -22.77,
+            15.34
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -5.0,
+          "efficiency": -5.0,
+          "elo_difference": -144.9
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 4,
+          "pf": 113,
+          "pa": 115.4,
+          "diff": -2.4,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 8,
+          "pf": 116.3,
+          "pa": 108.7,
+          "diff": 7.6,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "challengers": {
+          "scale": 37.6,
+          "joint": 27.5
+        },
+        "evidence": {
+          "agree": 4,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
+  ],
+  "22600365": [
+    {
+      "observed": "2026-12-14T06:00:22.899769+00:00",
+      "prediction": {
+        "tip": "2026-12-14T22:00:00-05:00",
+        "home": "Los Angeles Lakers",
+        "away": "New Orleans Pelicans",
+        "home_points": 114.6,
+        "away_points": 107.1,
+        "total": 221.7,
+        "margin": 7.5,
+        "distribution": {
+          "home_win": 71.0,
+          "away_win": 29.0,
+          "total_range80": [
+            195.89,
+            249.04
+          ],
+          "margin_range80": [
+            -10.36,
+            26.56
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 2.2,
+          "efficiency": null,
+          "elo_difference": 150.2
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 6,
+          "pf": 109.9,
+          "pa": 108.1,
+          "diff": 1.8,
+          "rest": 3,
+          "league_rest": 3,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 3,
+          "pf": 113.7,
+          "pa": 116.4,
+          "diff": -2.7,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "challengers": {
+          "scale": 72.1,
+          "joint": 82.3
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 3,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "model": "ridge-24-25-v05",
+        "version": 575,
+        "published": "2026-12-13T07:47:17.107Z"
+      }
+    }
   ]
 }

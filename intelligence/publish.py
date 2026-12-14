@@ -6,6 +6,8 @@ from statistics import mean
 from .feed import ROOT, UTC, read, store
 from .history import simulate
 from . import market, validation
+from .bridge import augment
+import sys
 from .replay import efficiency, run
 from .season import CACHE, REPORT, require
 from pathlib import Path
@@ -67,7 +69,7 @@ def projection(gid, model, home, away, rest, elo):
         return {}
     sim = simulate((hp, ap), model["errors"], gid)
     prob = round(100 * sim["home_win"] / (1 - sim["tie"]), 1)
-    eff = efficiency(home["ratings"]["10"], away["ratings"]["10"])
+    eff = None if any("10" in t.get("memory_stale_ratings", []) for t in (home,away)) else efficiency(home["ratings"]["10"], away["ratings"]["10"])
     return dict(
         home_points=hp,
         away_points=ap,
@@ -119,10 +121,13 @@ def card(gid, g, season, model, now):
             info["10"], rest=actual_gap, league_rest=days, back_to_back=actual_gap == 0
         )
         card[side + "_advanced"] = info["ratings"]["10"]
+        if "10" in info.get("memory_stale_ratings", []):
+            card[side+"_advanced_stale"] = True
         card[side + "_record"] = (
             f"{info['season']['wins']} - {info['season']['n'] - info['season']['wins']}"
         )
-        latest = past[-1]
+        roster_events = [e for e in past if e.get("players")]
+        latest = roster_events[-1]
         last_side = "home" if latest["home"] == team else "away"
         roster = latest["players"][last_side]
         card[side + "_rotation"] = dict(
@@ -140,7 +145,7 @@ def card(gid, g, season, model, now):
                 if r["position"] or r["minutes"]
             ],
         )
-        p = leaders(past[-10:], team, past)
+        p = leaders(roster_events[-10:], team, roster_events)
         if p:
             card["players"].append(
                 dict(p, description=card[side].split()[-1] + " · " + p["description"])
@@ -189,9 +194,13 @@ def card(gid, g, season, model, now):
         f"{g['venue'] or 'Sede por confirmar'} · Últimos 10: {form(away)}, {form(home)}. "
         f"Descanso previsto: {card['away_form']['rest']} y {card['home_form']['rest']} días. "
     )
+    if season.get("memory_added"):
+        card["summary"] += "Resultados recientes incorporados desde memoria SI. "
+    if any(card.get(s+"_advanced_stale") for s in ("home","away")):
+        card["summary"] += "Eficiencia y rotaciones pueden tener un corte anterior; sin voto de eficiencia desactualizada. "
     # Use only observed rates. Later fixtures can have an intervening game.
-    attack = away["ratings"]["10"]["off"] - home["ratings"]["10"]["off"]
-    defense = away["ratings"]["10"]["defense"] - home["ratings"]["10"]["defense"]
+    attack = 0 if any(card.get(s+"_advanced_stale") for s in ("home","away")) else away["ratings"]["10"]["off"] - home["ratings"]["10"]["off"]
+    defense = 0 if any(card.get(s+"_advanced_stale") for s in ("home","away")) else away["ratings"]["10"]["defense"] - home["ratings"]["10"]["defense"]
     if attack:
         leader = away if attack > 0 else home
         card["summary"] += (
@@ -302,7 +311,7 @@ def audit(ledger, calendar):
     return info
 
 
-def export(season, model, ledger, now):
+def export(season, model, ledger, now, context_only=False):
     source = season["source"]
     require(source["version"] == model["version"], "Modelo y datos no coinciden")
     calendar = season["calendar"]
@@ -320,7 +329,7 @@ def export(season, model, ledger, now):
     config = read(validation.PARAMS)
     events, market_status = (
         market.request(now)
-        if any("margin" in c for c in cards)
+        if not context_only and any("margin" in c for c in cards)
         else ([], "Sin proyecciones disponibles.")
     )
     for c in cards:
@@ -355,6 +364,10 @@ def export(season, model, ledger, now):
             status="limited",
         )
         quote = market.reference(c, events, now)
+        if context_only and not quote:
+            prior = ledger.get(c["id"], [])
+            if prior and prior[-1]["prediction"]["tip"]==c["tip"]:
+                quote = prior[-1]["prediction"].get("market", {})
         if quote:
             for kind in ("totals", "spreads", "h2h"):
                 if kind not in quote:
@@ -415,7 +428,7 @@ def export(season, model, ledger, now):
         standings=standings,
         sources={
             "Calendario y estadísticas": f"Kaggle · Eoin A. Moore · CC0 · versión {source['version']}. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
-            "Actualización": f"Fuente: {source['published']}. Corte de liga: {season['through']}. {season['finals']} finales y {pending} inicios previos sin resultado en esta versión.",
+            "Actualización": f"Fuente: {source['published']}. Corte base: {season['through']}. {season['finals']} finales y {pending} inicios previos sin resultado. Memoria SI: {len(season.get('memory_added', []))} finales adicionales incorporados al cálculo.",
             "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
             "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
             "Mercado": market_status,
@@ -465,17 +478,26 @@ def retain_journey(data, old, ledger, calendar, now):
     return data
 
 def main():
+    context_only = "--context-only" in sys.argv
     season = read(REPORT)
+    if context_only and (not season or not read(CACHE / "model.json")):
+        print("Caché de modelo no disponible; se conserva publicación anterior.")
+        return
     version = season["source"]["version"]
     model = read(CACHE / "model.json")
     if not model or model["version"] != version:
+        if context_only:
+            print("Modelo y versión no coinciden; se conserva publicación anterior.")
+            return
         model = run(ROOT / str(version), season["source"])
         store(CACHE / "model.json", model)
     old = read(PUBLIC)
     require(not old or old["origin"]["version"] <= version, "Regresión de versión")
     ledger = read(LEDGER, {})
     now = datetime.now(UTC)
-    data = retain_journey(export(season, model, ledger, now), old, ledger, season["calendar"], now)
+    season, model = augment(season, model, read(Path("site/memory.json"), {}), now)
+    data = retain_journey(export(season, model, ledger, now, context_only), old, ledger, season["calendar"], now)
+    data["memory_added"] = season.get("memory_added", [])
     store(LEDGER, ledger)
     store(PUBLIC, data)
     print(

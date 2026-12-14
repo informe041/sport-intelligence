@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "start": "2026-12-13",
+  "games": {
+    "22600349": {
+      "id": "22600349",
+      "date": "2026-12-13",
+      "tip": "2026-12-13T15:00:00-05:00",
+      "home": "Brooklyn Nets",
+      "away": "Boston Celtics",
+      "result": {
+        "status": "final",
+        "home": 105,
+        "away": 115,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-14T05:33:44+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
+        "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 23,
+            "home": 29
+          },
+          {
+            "period": 2,
+            "away": 24,
+            "home": 26
+          },
+          {
+            "period": 3,
+            "away": 44,
+            "home": 22
+          },
+          {
+            "period": 4,
+            "away": 24,
+            "home": 28
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910098&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910098",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 38,
+            "fga": 82,
+            "threes": 21,
+            "tpa": 46,
+            "ftm": 18,
+            "fta": 21,
+            "orb": 8,
+            "drb": 27,
+            "tov": 16
+          },
+          "home": {
+            "fgm": 34,
+            "fga": 79,
+            "threes": 18,
+            "tpa": 46,
+            "ftm": 19,
+            "fta": 22,
+            "orb": 10,
+            "drb": 30,
+            "tov": 19
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910098",
+        "observed": "2026-12-14T05:47:41.899793+00:00"
+      }
+    },
+    "22600350": {
+      "id": "22600350",
+      "date": "2026-12-13",
+      "tip": "2026-12-13T15:30:00-05:00",
+      "home": "Oklahoma City Thunder",
+      "away": "Toronto Raptors",
+      "result": {
+        "status": "final",
+        "home": 116,
+        "away": 110,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-14T05:33:44+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
+        "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 26,
+            "home": 27
+          },
+          {
+            "period": 2,
+            "away": 28,
+            "home": 32
+          },
+          {
+            "period": 3,
+            "away": 34,
+            "home": 26
+          },
+          {
+            "period": 4,
+            "away": 22,
+            "home": 31
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910099&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910099",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 37,
+            "fga": 94,
+            "threes": 9,
+            "tpa": 32,
+            "ftm": 27,
+            "fta": 31,
+            "orb": 17,
+            "drb": 36,
+            "tov": 12
+          },
+          "home": {
+            "fgm": 39,
+            "fga": 83,
+            "threes": 10,
+            "tpa": 27,
+            "ftm": 28,
+            "fta": 39,
+            "orb": 8,
+            "drb": 34,
+            "tov": 9
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910099",
+        "observed": "2026-12-14T05:47:41.899793+00:00"
+      }
+    },
+    "22600351": {
+      "id": "22600351",
+      "date": "2026-12-13",
+      "tip": "2026-12-13T17:00:00-05:00",
+      "home": "Indiana Pacers",
+      "away": "Detroit Pistons",
+      "result": {
+        "status": "final",
+        "home": 122,
+        "away": 108,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-14T05:33:44+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
+        "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 24,
+            "home": 23
+          },
+          {
+            "period": 2,
+            "away": 29,
+            "home": 41
+          },
+          {
+            "period": 3,
+            "away": 28,
+            "home": 29
+          },
+          {
+            "period": 4,
+            "away": 27,
+            "home": 29
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910100&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910100",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 35,
+            "fga": 78,
+            "threes": 13,
+            "tpa": 36,
+            "ftm": 25,
+            "fta": 35,
+            "orb": 10,
+            "drb": 30,
+            "tov": 16
+          },
+          "home": {
+            "fgm": 42,
+            "fga": 93,
+            "threes": 15,
+            "tpa": 33,
+            "ftm": 23,
+            "fta": 24,
+            "orb": 16,
+            "drb": 30,
+            "tov": 11
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910100",
+        "observed": "2026-12-14T05:47:41.899793+00:00"
+      }
+    },
+    "22600352": {
+      "id": "22600352",
+      "date": "2026-12-13",
+      "tip": "2026-12-13T18:00:00-05:00",
+      "home": "Chicago Bulls",
+      "away": "Houston Rockets",
+      "result": {
+        "status": "final",
+        "home": 115,
+        "away": 107,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-14T05:33:44+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
+        "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 29,
+            "home": 25
+          },
+          {
+            "period": 2,
+            "away": 24,
+            "home": 30
+          },
+          {
+            "period": 3,
+            "away": 36,
+            "home": 35
+          },
+          {
+            "period": 4,
+            "away": 18,
+            "home": 25
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910101&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910101",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 45,
+            "fga": 91,
+            "threes": 5,
+            "tpa": 29,
+            "ftm": 12,
+            "fta": 14,
+            "orb": 11,
+            "drb": 24,
+            "tov": 13
+          },
+          "home": {
+            "fgm": 44,
+            "fga": 83,
+            "threes": 15,
+            "tpa": 40,
+            "ftm": 12,
+            "fta": 13,
+            "orb": 7,
+            "drb": 33,
+            "tov": 17
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910101",
+        "observed": "2026-12-14T05:47:41.899793+00:00"
+      }
+    },
+    "22600353": {
+      "id": "22600353",
+      "date": "2026-12-13",
+      "tip": "2026-12-13T19:00:00-05:00",
+      "home": "San Antonio Spurs",
+      "away": "LA Clippers",
+      "result": {
+        "status": "final",
+        "home": 111,
+        "away": 106,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-14T05:33:44+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
+        "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 36,
+            "home": 15
+          },
+          {
+            "period": 2,
+            "away": 26,
+            "home": 29
+          },
+          {
+            "period": 3,
+            "away": 15,
+            "home": 26
+          },
+          {
+            "period": 4,
+            "away": 20,
+            "home": 27
+          },
+          {
+            "period": 5,
+            "away": 9,
+            "home": 14
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910102&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910102",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 41,
+            "fga": 86,
+            "threes": 12,
+            "tpa": 36,
+            "ftm": 12,
+            "fta": 20,
+            "orb": 6,
+            "drb": 37,
+            "tov": 19
+          },
+          "home": {
+            "fgm": 41,
+            "fga": 90,
+            "threes": 12,
+            "tpa": 35,
+            "ftm": 17,
+            "fta": 28,
+            "orb": 9,
+            "drb": 37,
+            "tov": 15
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910102",
+        "observed": "2026-12-14T05:47:41.899793+00:00"
+      }
+    },
+    "22600354": {
+      "id": "22600354",
+      "date": "2026-12-13",
+      "tip": "2026-12-13T21:00:00-05:00",
+      "home": "Sacramento Kings",
+      "away": "New Orleans Pelicans",
+      "result": {
+        "status": "final",
+        "home": 110,
+        "away": 122,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-14T05:33:44+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
+        "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      }
+    }
+  },
+  "updated": "2026-12-14T05:47:41.899793+00:00",
+  "coverage": {
+    "finals": 6,
+    "periods": 5,
+    "boxes": 5,
+    "conflicts": 0
+  }
+}

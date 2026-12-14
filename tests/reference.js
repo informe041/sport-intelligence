@@ -106,3 +106,20 @@ const frozen=ctx.explainGame({...explainFixture,tip:"2026-12-14T00:00:00Z",snaps
 assert.doesNotMatch(frozen.context.join(" "),/111–106/);
 assert.match(frozen.after,/resultado posterior/);
 assert.match(ctx.explainGame({...explainFixture,margin:null},null).conclusion,/no sustenta/);
+
+vm.runInNewContext(fs.readFileSync("site/quality.js","utf8"),ctx);
+const qNow=Date.parse("2026-12-14T15:00:00Z");
+const qGame={...explainFixture,id:"q",tip:"2026-12-15T00:00:00Z",home_advanced:{off:115,defense:110},away_advanced:{off:110,defense:115},away_advanced_stale:false,distribution:{home_win:51.9,away_win:48.1,margin_range80:[-10,12],calibrated:false}};
+const qStamp="2026-12-14T14:00:00Z";
+assert.equal(ctx.evidenceQuality(qGame,qStamp,qNow).level,4);
+assert.equal(ctx.evidenceQuality(qGame,qStamp,qNow,true).level,1);
+assert.equal(ctx.evidenceQuality(qGame,qStamp,Date.parse(qGame.tip)).level,null);
+assert.equal(ctx.evidenceQuality({...qGame,distribution:null},qStamp,qNow).level,1);
+const qContext={games:{q:{tip:qGame.tip,home:qGame.home,away:qGame.away,changes:[{name:"Player",before:"Questionable",after:"Out",observed:qStamp},{name:"Player",before:"Questionable",after:"Out",observed:qStamp},{name:"Other",before:"Out",after:"Available",observed:"2026-12-16T00:00:00Z"}]}}};
+const qAlerts=ctx.verifiedAlerts(qContext,[qGame],qNow);
+assert.equal(qAlerts.length,1);
+assert.match(ctx.alertPanel(qAlerts,[],"all"),/1 sin leer/);
+assert.match(ctx.alertPanel(qAlerts,[qAlerts[0].id],"all"),/0 sin leer/);
+assert.doesNotMatch(ctx.alertPanel(qAlerts,[],"final"),/Questionable/);
+assert.match(ctx.qualityList([qGame],qContext,qStamp,qGame.date,qNow,5,false),/No hay próximos/);
+assert.match(ctx.playerProfilesPanel({...qGame,home_profiles:[{name:"Player",role:"starter",n:5,last_roster:"2026-12-13",values:{pts:{mean:20,n:5,low:10,high:30}},split:{played:{n:5,margin:3},dnp:{n:1,margin:1}}}]},qNow),/Titular en último registro/);

@@ -68,6 +68,7 @@ let data = { games: [], sources: {} },
   selected = 0,
   tab = 0,
   page = "dashboard",
+  showMatch = false,
   sport = "NBA",
   stale = false,
   contextData = {games:{}, sources:{}},
@@ -84,7 +85,7 @@ let data = { games: [], sources: {} },
   localNotices = false;
 try { const saved=JSON.parse(localStorage.getItem("si-read-alerts")||"[]"); if(Array.isArray(saved))readAlerts=saved.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
 try { localNotices=localStorage.getItem("si-local-notices")==="yes"; const v=JSON.parse(localStorage.getItem("si-notified")||"[]"); if(Array.isArray(v))localNoticeIds=v.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
-const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
+const tabs = ["Proyección", "Estadísticas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
 }
@@ -252,6 +253,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
+    if(page==="standings") { $("other").innerHTML=standingsPage(data); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
     let a = data.audit || {};
     $("other").innerHTML =
@@ -292,6 +294,7 @@ function draw() {
       '<section class="panel empty">No hay partidos disponibles en el registro.</section>';
     return;
   }
+  if(!showMatch){ $("game").innerHTML=dailyExpectedPanel(data,contextData,day,selected,now,stale||expired); return; }
   const archived = Date.parse(g.tip) <= now;
   if (archived) g = { ...g, snapshot_at: g.snapshot_at || data.updated };
   g = overlayContext(g, contextData);
@@ -322,7 +325,7 @@ function draw() {
   let content = "";
   const wrap=(key,label,html)=>compactSection(g.id+"-"+key,label,html);
   if(tab===0){
-    content=explainPanel(g,memoryData,now)+keyPlayerCards(g,now)
+    content=expectedOverview(g,now,stale||expired)+explainPanel(g,memoryData,now)+keyPlayerCards(g,now)
       +wrap("context","Disponibilidad y actualización",scanPanel(g,scanStatus)+contextPanel(g))
       +wrap("impact","Impacto de bajas",injuryStudyPanel(g,now))
       +wrap("news","Noticias y fuentes externas",newsPanel(g,newsData,now))
@@ -330,7 +333,7 @@ function draw() {
   }
   if(tab===1){
     content='<section class="panel"><h2>Comparativa de equipos</h2>'+compare(g)+'<p>Descanso visitante / local: '+fmt(g.away_form?.rest)+' / '+fmt(g.home_form?.rest)+' días.</p></section>'
-      +headToHeadPanel(g,data,memoryData,contextData,now)
+      +recentComparison(g)+headToHeadPanel(g,data,memoryData,contextData,now)
       +wrap("range","Rango de puntos y marcador",'<section class="panel"><div class="tiles">'+tile("Límite inferior",fmt(d.total_range80?.[0]))+tile("Límite superior",fmt(d.total_range80?.[1]))+'</div><small>Intervalo central 80%, si hay suficientes residuos. No calibrado.</small><p>'+esc(g.away)+' '+fmt(g.away_points)+' · '+esc(g.home)+' '+fmt(g.home_points)+'</p></section>')
       +wrap("memory","Memoria deportiva",memoryPanel(g,memoryData,now,data.through,data.memory_added||[]))
       +wrap("models","Modelos y evidencia",evidence(g))
@@ -345,9 +348,9 @@ function draw() {
   }
   if(tab===3)content=marketsPanel(g)+wrap("market-history","Historial de referencias",marketHistoryPanel(g));
   $("game").innerHTML =
-    (archived ? "" : qualityPanel(evidenceQuality(g,data.updated,now,stale||expired))) + hero + (archived ? resultPanel(g) : "") +
+    '<button class="match-back" data-back-slate="1">‹ Volver a la jornada</button>' + hero + (archived ? resultPanel(g) : "") +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
-    content + (archived ? wrap("manual","Verificación del marcador",manualSlatePanel(manualStatus,day)) : tab!==0 ? wrap("scan","Actualización de fuentes",scanPanel(g,scanStatus)) : "") + (tab===0 ? wrap("day","Otros partidos de la jornada",qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired)) : "");
+    content + (archived ? "" : qualityPanel(evidenceQuality(g,data.updated,now,stale||expired))) + (archived ? wrap("manual","Verificación del marcador",manualSlatePanel(manualStatus,day)) : tab!==0 ? wrap("scan","Actualización de fuentes",scanPanel(g,scanStatus)) : "") + (tab===0 ? wrap("day","Otros partidos de la jornada",qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired)) : "");
   document.querySelectorAll("details[data-keep]").forEach(el=>{if(openKeys.has(el.dataset.keep))el.open=true;});
   document.querySelectorAll(".profile-card[data-keep] .player-chart-select").forEach(el=>{const v=chartChoices.get(el.closest(".profile-card").dataset.keep);if(v&&[...el.options].some(o=>o.value===v)){el.value=v;setPlayerChart(el);}});
 }
@@ -361,12 +364,16 @@ $("day").onchange = (e) => {
 };
 $("fixture").onchange = (e) => {
   selected = Number(e.target.value);
+  showMatch = true;
   tab = 0;
   draw();
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.backSlate){showMatch=false;tab=0;draw();window.scrollTo(0,0);return;}
+  if(b.dataset.slateDay){const i=data.games.findIndex(g=>g.date===b.dataset.slateDay);if(i>=0){selected=i;showMatch=false;tab=0;draw();}return;}
+  if(b.dataset.openMatch!=null){const i=Number(b.dataset.openMatch);if(data.games[i]){selected=i;showMatch=true;page="dashboard";tab=0;draw();window.scrollTo(0,0);}return;}
   if(b.dataset.notices) { toggleNotices(); } else if(b.dataset.readAlert || b.dataset.readAll) {
     const ids=b.dataset.readAll?verifiedAlerts(contextData,data.games).map(x=>x.id):[b.dataset.readAlert];
     readAlerts=[...new Set([...readAlerts,...ids])].slice(-500);
@@ -374,11 +381,13 @@ document.addEventListener("click", (e) => {
     draw();
   } else if (b.dataset.sport) {
     sport = b.dataset.sport;
+    showMatch = false;
     page = "dashboard";
     tab = 0;
     draw();
   } else if (b.dataset.game != null) {
     selected = Number(b.dataset.game);
+    showMatch = true;
     tab = 0;
     page = "dashboard";
     draw();
@@ -391,6 +400,7 @@ document.addEventListener("click", (e) => {
       .focus({ preventScroll: true });
   } else if (b.dataset.page) {
     page = b.dataset.page;
+    if(page==="dashboard")showMatch=false;
     draw();
     window.scrollTo(0,0);
   }

@@ -355,6 +355,11 @@ def backfill_player_fields():
     old=read(REPORT)
     if not old or old.get("player_schema")==2:
         return
+    attempt=CACHE / "player-backfill.json"
+    today=datetime.now(UTC).date().isoformat()
+    if read(attempt,{}).get("day")==today:
+        return
+    store(attempt,{"day":today})
     manifest=old["source"]["files"]["PlayerStatistics"]
     version=old["source"]["version"]
     folder=ROOT / str(version)

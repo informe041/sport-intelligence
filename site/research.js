@@ -494,7 +494,7 @@ function explainGame(g,memory,now=Date.now()){
   const ar=g.away_advanced,hr=g.home_advanced;
   if(!g.away_advanced_stale&&!g.home_advanced_stale&&yes(ar?.off,hr?.off,ar?.defense,hr?.defense)){
     const attack=ar.off>hr.off?"away":"home",defense=ar.defense<hr.defense?"away":"home";
-    out.context.push("Como contraste táctico, "+g[attack]+" registra mejor eficiencia ofensiva ("+num(Math.max(ar.off,hr.off))+" puntos por 100 posesiones), mientras "+g[defense]+" permite menos puntos por 100 posesiones ("+num(Math.min(ar.defense,hr.defense))+").");
+    out.context.push("Como contraste táctico, "+(ar.off===hr.off?"ambos equipos registran igual eficiencia ofensiva":g[attack]+" registra mejor eficiencia ofensiva ("+num(Math.max(ar.off,hr.off))+" puntos por 100 posesiones)")+"; "+(ar.defense===hr.defense?"ambos permiten los mismos puntos por 100 posesiones":g[defense]+" permite menos puntos por 100 posesiones ("+num(Math.min(ar.defense,hr.defense))+")")+".");
   }else if(g.away_advanced_stale||g.home_advanced_stale){
     out.risks.push("La eficiencia avanzada de al menos un equipo aún tiene un corte anterior; no se usa como confirmación actualizada.");
   }
@@ -505,7 +505,7 @@ function explainGame(g,memory,now=Date.now()){
     if(!pts&&!ast)return "";
     return p.name+" registra "+[pts?pts[1].replace(".",",")+" puntos":null,ast?ast[1].replace(".",",")+" asistencias":null].filter(Boolean).join(" y ")+" de media"+(sample?" en "+sample[1]+" apariciones recientes":"");
   }).filter(Boolean);
-  if(playerLines.length)out.context.push("Jugadores a observar: "+playerLines.join("; ")+". Sus actuaciones describen el contexto ofensivo, pero no modifican directamente el porcentaje base.");
+  if(playerLines.length)out.context.splice(Math.min(2,out.context.length),0,"Jugadores a observar: "+playerLines.join("; ")+". Sus actuaciones describen el contexto ofensivo, pero no modifican directamente el porcentaje base.");
   if(cutoff!==null&&memory?.games){
     for(const side of ["away","home"]){
       const last=memoryGames(memory,g[side],g.tip,cutoff)[0];
@@ -525,7 +525,7 @@ function explainGame(g,memory,now=Date.now()){
   }
   const i=g.context?.injuries;
   if(cutoff!==null&&i&&Date.parse(i.observed)<=cutoff&&Date.parse(i.report)<=Date.parse(i.observed)&&cutoff-Date.parse(i.report)<=3*3600000){
-    const key=(i.key_players||[]).filter(p=>["Out","Doubtful","Questionable"].includes(p.status));
+    const key=(typeof importantPlayers==="function"?importantPlayers(g,i.clubs||{}):i.key_players||[]).filter(p=>["Out","Doubtful","Questionable"].includes(p.status));
     if(key.length)out.risks.push("Disponibilidad: "+key.slice(0,4).map(p=>p.name+" ("+({Out:"baja",Doubtful:"dudoso",Questionable:"en duda"}[p.status])+")").join(", ")+". Estos cambios todavía no se incorporan numéricamente a la proyección.");
     if(["away","home"].some(s=>!i.clubs?.[s]||i.clubs[s].status==="not_submitted"))out.risks.push("El reporte oficial de disponibilidad de uno o ambos equipos está incompleto.");
   }else out.risks.push("No hay reporte de disponibilidad reciente verificable para el momento de este análisis.");

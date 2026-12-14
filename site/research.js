@@ -235,16 +235,16 @@ function contextPanel(g, expanded=false) {
   if (Number.isFinite(g.margin) && Math.abs(g.margin)<3) warnings.push("Margen estrecho: alta incertidumbre.");
   if (g.evidence && g.evidence.agree < g.evidence.models) warnings.push("Los modelos discrepan.");
   if (g.contextConflict) warnings.push("Las fuentes de resultados discrepan; pendiente de revisión.");
-  const fresh = i && (g.snapshot_at || Date.now()-Date.parse(i.observed) < 3*3600000);
+  const fresh = injuryFresh(g);
   if (!fresh) warnings.push("Sin reporte reciente de lesiones verificado.");
   const statuses = {Out:"Baja",Doubtful:"Dudoso",Questionable:"En duda",Probable:"Probable",Available:"Disponible"};
   const warnPlayers = (i?.key_players||[]).filter(p=>p.status==="Out"||p.status==="Doubtful"||p.status==="Questionable");
   if (fresh && warnPlayers.length) warnings.push("Jugador relevante afectado: " + warnPlayers.map(p=>p.name+" ("+(statuses[p.status]||p.status)+")").join(", ")+". Proyección base sin ajustar.");
   if (fresh && (i.clubs?.home?.status==="not_submitted"||i.clubs?.away?.status==="not_submitted"||!i.clubs?.home||!i.clubs?.away)) warnings.push("Reporte de equipos incompleto.");
   if (!expanded && !warnings.length && !(c.changes||[]).length) return "";
-  let html = '<section class="panel result-card"><h2>Contexto y alertas</h2>'+warnings.map(w=>'<p class="warning">⚠ '+esc(w)+'</p>').join("");
+  let html = '<section class="panel result-card"><h2>Contexto y alertas</h2>'+(reviewRequired(g)?'<p class="warning"><b>Proyección bajo revisión</b></p>':"")+warnings.map(w=>'<p class="warning">⚠ '+esc(w)+'</p>').join("");
   if (i) {
-    html += '<small>NBA · reporte '+esc(new Date(i.report).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET'+(!fresh?" · antiguo":"")+'</small>';
+    html += '<small>NBA · reporte '+esc(new Date(i.report).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET'+(!fresh?" · antiguo":"")+' · Observación independiente de la proyección original.</small>';
     if (expanded) for (const side of ["away","home"]) {
       const group=i.clubs?.[side];
       html += '<h2>'+esc(g[side])+'</h2>';
@@ -285,4 +285,20 @@ function marketHistoryPanel(g) {
     return ['<details><summary>'+kinds[k]+' · '+esc(q.book)+'</summary>'+summary+quotes+'<small>Observaciones del proveedor; no implican un resultado ni una ventaja económica.</small></details>'];
   });
   return '<section class="panel"><h2>Historial de referencias</h2>'+(items.join("")||'<p>Sin referencias externas verificadas.</p>')+'<small>Las cuotas son decimales. La muestra no incluye operadores venezolanos verificados ni constituye un registro continuo.</small></section>';
+}
+
+function injuryFresh(g) {
+  const i=g.context?.injuries;
+  if (!i) return false;
+  const report=Date.parse(i.report), observed=Date.parse(i.observed), tip=Date.parse(g.tip);
+  const reference=g.snapshot_at?tip:Date.now();
+  return Number.isFinite(report) && Number.isFinite(observed) && report<=observed && observed<tip &&
+    observed<=reference && reference-report<=3*3600000;
+}
+function reviewRequired(g) {
+  return !!g.contextConflict || (injuryFresh(g) && (g.context.injuries.key_players||[]).some(p=>["Out","Doubtful","Questionable"].includes(p.status)));
+}
+function contextSources(c) {
+  const source=c.sources||{};
+  return '<section class="panel"><h2>Contexto independiente</h2><p>Última consulta: '+esc(c.updated||"Pendiente")+'</p>'+Object.entries(source).map(([k,v])=>'<p>'+esc(k)+': '+esc(v)+'</p>').join("")+'<a class="source" href="https://www.nba.com/players/injury-report">NBA · Reportes oficiales de disponibilidad</a><small>Consulta periódica, no tiempo real garantizado. Las fuentes sin datos verificados no se usan para ajustar cifras.</small></section>';
 }

@@ -7,6 +7,8 @@ from .feed import ROOT, UTC, read, store
 from .history import simulate
 from . import market, validation
 from .bridge import augment
+from .head_to_head import attach as attach_head_to_head, historical as historical_head_to_head
+import csv
 from .player_profiles import profiles
 from .advanced import evaluate_players, calibration_summary, player_forecasts, shadow_absence, forecast_audit
 import sys
@@ -506,10 +508,22 @@ def main():
         store(CACHE / "model.json", model)
     old = read(PUBLIC)
     require(not old or old["origin"]["version"] <= version, "Regresión de versión")
+    # Reuse the already downloaded, versioned CSVs; never issue extra API calls.
+    folder = ROOT / str(version)
+    if not season.get("h2h_history") and all((folder / name).is_file() for name in ("Games.csv", "PlayerStatistics.csv")):
+        try:
+            history = historical_head_to_head(folder)
+            if history:
+                season["h2h_history"] = history
+                store(REPORT, season)
+        except (ValueError, KeyError, TypeError, OSError, csv.Error) as exc:
+            print("Historial de cruces anteriores pendiente:", type(exc).__name__)
     ledger = read(LEDGER, {})
     now = datetime.now(UTC)
-    season, model = augment(season, model, read(Path("site/memory.json"), {}), now)
+    memory = read(Path("site/memory.json"), {})
+    season, model = augment(season, model, memory, now)
     data = retain_journey(export(season, model, ledger, now, context_only), old, ledger, season["calendar"], now)
+    attach_head_to_head(data, season, memory, now)
     data["memory_added"] = season.get("memory_added", [])
     store(LEDGER, ledger)
     store(PUBLIC, data)

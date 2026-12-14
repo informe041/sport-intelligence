@@ -1,0 +1,240 @@
+"""Supplementary official NBA observations, separate from frozen forecasts.
+No keys, no odds collection, no numeric injury adjustments. Fail closed on missing data.
+"""
+import re
+import json
+import subprocess
+import tempfile
+import unicodedata
+from datetime import datetime, timedelta, UTC
+from pathlib import Path
+from urllib.request import Request, urlopen
+from .feed import ET, read, store
+
+PUBLIC = Path("site/context.json")
+INDEX = "https://www.nba.com/players/injury-report"
+PDF_ROOT = "https://ak-static.cms.nba.com/referee/injury/"
+BOX_ROOT = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_"
+PDF_PATTERN = re.compile(r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2})_(\d{2})(AM|PM)\.pdf")
+STATUSES = {"Out", "Doubtful", "Questionable", "Probable", "Available"}
+ALIASES = {"Los Angeles Clippers": "LA Clippers"}
+CODES = dict(zip(
+    ["Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls","Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors","Houston Rockets","Indiana Pacers","LA Clippers","Los Angeles Lakers","Memphis Grizzlies","Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks","Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers","Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"],
+    "ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS".split()))
+
+def team(name):
+    return ALIASES.get(name, name)
+
+def normalized(name):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()).split())
+
+def person(name):
+    if "," in name:
+        last, first = name.split(",", 1)
+        name = first.strip() + " " + last.strip()
+    return normalized(name)
+
+def get_bytes(url, limit):
+    req = Request(url, headers={"User-Agent": "SportIntelligence/0.7 (public NBA reports; limited requests)"})
+    with urlopen(req, timeout=12) as response:
+        raw = response.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError("Response too large")
+        return raw
+
+def report_links(html, now):
+    links = {}
+    for m in PDF_PATTERN.finditer(html):
+        try:
+            stamp = datetime.strptime(" ".join(m.groups()), "%Y-%m-%d %I %M %p").replace(tzinfo=ET)
+        except ValueError:
+            continue
+        if timedelta(0) <= now - stamp <= timedelta(hours=36):
+            links[stamp] = m.group(0)
+    return sorted(links.items(), reverse=True)
+
+def pdf_text(raw):
+    if not raw.startswith(b"%PDF-"):
+        raise ValueError("Not PDF")
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "report.pdf"
+        path.write_bytes(raw)
+        return subprocess.run(["pdftotext","-layout",str(path),"-"], capture_output=True,
+                              check=True, timeout=15).stdout.decode("utf-8")
+
+def parse_report(text, stamp):
+    # Validate the date/time printed on the PDF, not just the filename.
+    head = re.search(r"Injury Report:\s*(\d{1,2}/\d{1,2}/\d{2,4})\s+(\d{1,2}:\d{2}\s+[AP]M)", text)
+    if not head:
+        raise ValueError("Missing report heading")
+    printed = None
+    for fmt in ("%m/%d/%y %I:%M %p","%m/%d/%Y %I:%M %p"):
+        try:
+            printed = datetime.strptime(" ".join(head.groups()), fmt).replace(tzinfo=ET)
+            break
+        except ValueError:
+            pass
+    if printed != stamp:
+        raise ValueError("Report timestamp mismatch")
+    rows, date, matchup, club = {}, None, None, None
+    for line in text.splitlines():
+        parts = re.split(r"\s{2,}", line.strip())
+        if not parts or not parts[0] or parts[0].startswith(("Injury Report:","Page ","Game Date")):
+            continue
+        for i, item in enumerate(parts):
+            if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", item):
+                date = datetime.strptime(item,"%m/%d/%Y").date().isoformat()
+                matchup, club = None, None
+            elif re.fullmatch(r"[A-Z]{2,3}@[A-Z]{2,3}", item):
+                matchup, club = item, None
+            elif team(item) in CODES:
+                club = team(item)
+                if date and matchup and CODES[club] in matchup.split("@"):
+                    rows.setdefault((date, matchup, club), {"status":"listed","players":[]})
+        if not date or not matchup or not club:
+            continue
+        key = (date, matchup, club)
+        if key not in rows:
+            continue
+        if any("NOT YET SUBMITTED" in item.upper() for item in parts):
+            rows[key]["status"] = "not_submitted"
+        elif any("NOTHING TO REPORT" in item.upper() for item in parts):
+            rows[key]["status"] = "nothing_reported"
+        for i, item in enumerate(parts):
+            if item in STATUSES and i and "," in parts[i-1]:
+                rows[key]["players"].append(dict(name=parts[i-1], status=item,
+                                                 reason=" ".join(parts[i+1:])[:300]))
+    if not rows:
+        raise ValueError("No recognizable report rows")
+    return rows
+
+def latest_report(now, get=get_bytes, extract=pdf_text):
+    links = report_links(get(INDEX, 3_000_000).decode("utf-8"), now)
+    if not links:
+        raise ValueError("No recent official PDF")
+    stamp, url = links[0]
+    return stamp, url, parse_report(extract(get(url, 3_000_000)), stamp)
+
+def injury_snapshot(card, report, observed):
+    stamp, url, rows = report
+    tip = datetime.fromisoformat(card["tip"])
+    if not stamp <= observed < tip or stamp >= tip:
+        return None
+    a, h = team(card["away"]), team(card["home"])
+    if a not in CODES or h not in CODES:
+        return None
+    match = CODES[a] + "@" + CODES[h]
+    clubs = {side: rows[(card["date"],match,club)] for side,club in (("away",a),("home",h))
+             if (card["date"],match,club) in rows}
+    if not clubs:
+        return None
+    known = {person(p["name"]): p for p in card.get("players", [])}
+    key_changes = []
+    for side, group in clubs.items():
+        for row in group["players"]:
+            p = known.get(person(row["name"]))
+            if p and row["status"] != "Available":
+                key_changes.append(dict(name=row["name"], status=row["status"], side=side,
+                                        minutes=p.get("minutes"), split=p.get("split")))
+    return dict(report=stamp.isoformat(), observed=observed.isoformat(), url=url,
+                clubs=clubs, key_players=key_changes)
+
+def box_url(card):
+    gid = str(card["id"])
+    if not re.fullmatch(r"\d{8,10}", gid):
+        raise ValueError("Invalid NBA id")
+    return BOX_ROOT + gid.zfill(10) + ".json"
+
+def parse_final(payload, card, now):
+    game = payload["game"]
+    tip = datetime.fromisoformat(card["tip"])
+    if str(game["gameId"]).zfill(10) != str(card["id"]).zfill(10) or tip >= now:
+        raise ValueError("Mismatched game")
+    if game["gameStatus"] != 3 or not str(game.get("gameStatusText","")).lower().startswith("final"):
+        return None
+    stamp = datetime.fromisoformat(game["gameTimeUTC"].replace("Z","+00:00"))
+    if abs(stamp-tip) > timedelta(minutes=30):
+        raise ValueError("Mismatched tip")
+    result = dict(status="final", source="NBA.com · marcador oficial", url=box_url(card),
+                  verified_at=now.isoformat(), players={})
+    for side in ("home","away"):
+        obj = game[side+"Team"]
+        expected = CODES[team(card[side])]
+        if obj["teamTricode"] != expected:
+            raise ValueError("Mismatched team")
+        score = obj["score"]
+        if type(score) is not int or score <= 0:
+            raise ValueError("Invalid score")
+        result[side] = score
+        leaders = []
+        for player in obj.get("players",[]):
+            stats = player.get("statistics") or {}
+            points = stats.get("points")
+            if player.get("played") == "1" and type(points) is int and points >= 0:
+                leaders.append(dict(name=player.get("name") or player.get("nameI") or "",
+                                    points=points, rebounds=stats.get("reboundsTotal"),
+                                    assists=stats.get("assists")))
+        result["players"][side] = sorted(leaders,key=lambda p:p["points"],reverse=True)[:3]
+    if result["home"] == result["away"]:
+        raise ValueError("Tied final")
+    return result
+
+def changes(previous, current):
+    def flatten(s):
+        return {(side,person(p["name"])):p for side,group in (s or {}).get("clubs",{}).items()
+                for p in group["players"]}
+    old, new = flatten(previous), flatten(current)
+    return [dict(name=row["name"],side=key[0],before=old[key]["status"],after=row["status"])
+            for key,row in new.items() if key in old and old[key]["status"] != row["status"]]
+
+def refresh(now=None, get=get_bytes, report_get=latest_report, path=PUBLIC, data_path=Path("site/data.json")):
+    now = now or datetime.now(UTC)
+    data = read(data_path, {})
+    old = read(path, {})
+    records = old.get("games", {})
+    cutoff = (now.astimezone(ET).date()-timedelta(days=30)).isoformat()
+    records = {k:v for k,v in records.items() if v.get("date","") >= cutoff}
+    cards = {g["id"]:g for g in data.get("games",[]) if g["date"] >= cutoff}
+    seed = read(Path("state/archive-seed-2026-12-13.json"), {})
+    for g in seed.get("games", []):
+        if g["date"] >= cutoff:
+            cards.setdefault(g["id"],g)
+    health = {}
+    try:
+        report = report_get(now)
+        health["injuries"] = "Reporte oficial obtenido"
+    except Exception as exc:
+        report = None
+        health["injuries"] = "Sin actualización oficial: " + type(exc).__name__
+    queried, verified = 0,0
+    for gid,g in cards.items():
+        tip = datetime.fromisoformat(g["tip"])
+        if not now-timedelta(days=2) <= tip <= now+timedelta(hours=36):
+            continue
+        entry = records.setdefault(gid,dict(date=g["date"],tip=g["tip"],home=g["home"],away=g["away"]))
+        if (entry["tip"],entry["home"],entry["away"]) != (g["tip"],g["home"],g["away"]):
+            continue
+        if report and now < tip:
+            snapshot = injury_snapshot(g,report,now)
+            prior = entry.get("injuries")
+            if snapshot and (not prior or snapshot["report"] > prior["report"]):
+                delta = changes(prior,snapshot)
+                if delta:
+                    entry.setdefault("changes",[]).extend(dict(c,observed=now.isoformat()) for c in delta)
+                    entry["changes"] = entry["changes"][-40:]
+                entry["injuries"] = snapshot
+        if tip+timedelta(hours=2) <= now and not entry.get("result") and not g.get("result") and queried < 20:
+            queried += 1
+            try:
+                final = parse_final(json.loads(get(box_url(g),2_000_000)),g,now)
+                if final:
+                    entry["result"] = final
+                    verified += 1
+            except Exception:
+                pass
+    health["results"] = f"{verified} finales nuevos; {queried} consultas. Sin marcador confirmado se conserva pendiente."
+    store(path,dict(schema=1,updated=now.isoformat(),sources=health,games=records))
+    print(health)
+
+if __name__ == "__main__":
+    refresh()

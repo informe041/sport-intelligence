@@ -143,3 +143,55 @@ function newsPanel(g,news,now=Date.now()){
     (rows.length?"":"<p>No se han registrado coincidencias verificables de texto para este encuentro.</p>")+
     '<p><a class="source" href="https://www.nba.com/news" target="_blank" rel="noopener noreferrer">NBA · Noticias</a> · <a class="source" href="https://www.espn.com/nba/" target="_blank" rel="noopener noreferrer">ESPN NBA</a></p><small>GDELT identifica referencias periodísticas; no confirma hechos ni cubre todas las redes. Las lesiones se verifican mediante el reporte oficial, no por titulares.</small></section>';
 }
+
+/* Public daily dashboard and expected statistics, using SI's existing verified inputs. */
+function slateProjection(g,now,offline){
+  const tip=Date.parse(g.tip),archived=tip<=now;
+  const valid=Number.isFinite(tip)&&Number.isFinite(g.margin)&&Number.isFinite(g.total)&&
+    Number.isFinite(g.away_points)&&Number.isFinite(g.home_points)&&
+    (archived?Date.parse(g.snapshot_at)<tip:!offline);
+  const favorite=valid&&g.margin!==0?(g.margin>0?g.home:g.away):null;
+  const probability=favorite?(g.margin>0?g.distribution?.home_win:g.distribution?.away_win):null;
+  return {archived,valid,favorite,probability:Number.isFinite(probability)&&probability>=0&&probability<=100?probability:null};
+}
+function dailyExpectedPanel(data,context,day,selected,now,offline){
+  const entries=data.games.map((base,index)=>({g:overlayContext(base,context),index})).filter(x=>x.g.date===day);
+  const dates=[...new Set(data.games.map(g=>g.date))].sort(),at=dates.indexOf(day);
+  const dateLabel=day?new Date(day+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"Sin jornada";
+  const summaries=entries.map(x=>({...x,p:slateProjection(x.g,now,offline)}));
+  const finals=summaries.filter(({g})=>g.result?.status==="final"&&!g.contextConflict).length;
+  const projections=summaries.filter(({p})=>p.valid).length;
+  const dateButton=(label,value,aria)=>'<button class="day-arrow" '+(value?'data-slate-day="'+esc(value)+'"':'disabled')+' aria-label="'+aria+'">'+label+'</button>';
+  const stat=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>';
+  return '<section class="panel expected-slate" id="daily-slate"><div class="slate-kicker"><span>NBA · TEMPORADA REGULAR</span><span class="public-tag">ACCESO LIBRE</span></div><h2>Calendario de proyecciones</h2><div class="slate-day">'+dateButton("‹",dates[at-1],"Jornada anterior")+'<b>'+esc(dateLabel)+'</b>'+dateButton("›",dates[at+1],"Jornada siguiente")+'</div><div class="slate-totals">'+stat("Partidos",entries.length)+stat("Proyecciones",projections)+stat("Finalizados",finals)+'</div><div class="slate-grid">'+summaries.map(({g,index,p})=>{
+    const r=g.result,final=!g.contextConflict&&r?.status==="final"&&Number.isInteger(r.away)&&Number.isInteger(r.home);
+    const live=!g.contextConflict&&!final&&g.context?.live?.status==="live"&&now-Date.parse(g.context.live.source_updated)<=15*60000;
+    const status=g.contextConflict?"En revisión":final?"Final":live?"En juego":p.archived?"Pendiente de verificar":"Programado";
+    const time=new Date(g.tip).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"});
+    const score=final?[r.away,r.home]:live?[g.context.live.away,g.context.live.home]:p.valid?[Math.round(g.away_points),Math.round(g.home_points)]:["—","—"];
+    const resultClass=final?"final":live?"live":"scheduled";
+    const team=(side,i)=>'<div class="slate-team">'+logo(g[side])+'<span>'+esc(g[side])+'</span><b>'+esc(score[i])+'</b></div>';
+    return '<article class="slate-game '+(selected===index?'slate-selected':'')+'"><div class="slate-meta"><small>'+esc(time)+' ET</small><span class="slate-state '+resultClass+'">'+status+'</span></div>'+team("away",0)+team("home",1)+'<small class="score-caption">'+(final?"Marcador final":live?"Marcador provisional":p.valid?"Marcador proyectado":"Marcador aún no disponible")+'</small><div class="slate-expected">'+stat("Favorito SI",esc(p.favorite?code(p.favorite):"—"))+stat("Total",p.valid?numberES(g.total):"—")+stat("Margen",p.valid?numberES(Math.abs(g.margin)):"—")+'</div><button class="slate-open" data-open-match="'+index+'">Ver análisis completo <span aria-hidden="true">›</span></button></article>';
+  }).join("")+'</div><small>Todos los partidos disponibles en la jornada. Las proyecciones se publican cuando hay evidencia suficiente; los resultados no sustituyen las fichas originales.</small></section>';
+}
+function expectedOverview(g,now,offline){
+  const p=slateProjection(g,now,offline),d=g.distribution||{};
+  if(!p.valid)return '<section class="panel expected-overview"><h2>Estadísticas esperadas</h2><p>Proyección no disponible o sin actualizar. Las estadísticas históricas siguen disponibles.</p></section>';
+  const num=n=>Number.isFinite(n)?numberES(n):"—",prob=n=>Number.isFinite(n)&&n>=0&&n<=100?numberES(n)+"%":"—";
+  const interval=r=>Array.isArray(r)&&r.length===2&&r.every(Number.isFinite)?r.map(numberES).join(" a "):"—";
+  const row=(label,a,h)=>'<div class="expected-row"><b>'+a+'</b><small>'+label+'</small><b>'+h+'</b></div>';
+  return '<section class="panel expected-overview"><div class="slate-kicker"><span>MODELO SI</span><span class="public-tag">'+(p.archived?"ARCHIVADO":"PREPARTIDO")+'</span></div><h2>Estadísticas esperadas</h2><div class="expected-columns"><span>'+logo(g.away)+' '+esc(code(g.away))+'</span><span></span><span>'+logo(g.home)+' '+esc(code(g.home))+'</span></div>'+row("Puntos",num(g.away_points),num(g.home_points))+row("Probabilidad de ganar",prob(d.away_win),prob(d.home_win))+'<div class="expected-chips"><div><small>Total de puntos</small><strong>'+num(g.total)+'</strong><small>Rango 80%: '+interval(d.total_range80)+'</small></div><div><small>Margen local</small><strong>'+esc(signed(g.margin))+'</strong><small>Rango 80%: '+interval(d.margin_range80)+'</small></div></div><small>Estimaciones '+(d.calibrated===true?"calibradas":"sin calibrar")+'; no garantías. El margen local es local menos visitante.</small></section>';
+}
+function recentComparison(g){
+  const rows=["away","home"].map(s=>({name:g[s],data:(g.details||[]).find(t=>t.team===g[s])}));
+  const windows=[5,10,20].map(n=>({n,values:rows.map(t=>t.data?.windows?.find(w=>w.n===n))})).filter(t=>t.values.some(Boolean));
+  if(!windows.length)return "";
+  return '<section class="panel"><h2>Forma reciente</h2><div class="expected-columns"><span>'+logo(g.away)+' '+esc(code(g.away))+'</span><span></span><span>'+logo(g.home)+' '+esc(code(g.home))+'</span></div>'+windows.map(({n,values})=>{
+    const cell=w=>w?'<b>'+w.wins+'V – '+(w.n-w.wins)+'D</b><small>'+numberES(w.pf)+' a favor</small><small>'+numberES(w.pa)+' en contra</small>':'<small>Sin muestra</small>';
+    return '<div class="expected-row recent-row"><div>'+cell(values[0])+'</div><small>Últimos '+n+'</small><div>'+cell(values[1])+'</div></div>';
+  }).join("")+'<small>Promedios observados de partidos anteriores, no probabilidades futuras.</small></section>';
+}
+function standingsPage(data){
+  const rows=(data.standings||[]).filter(t=>Number.isFinite(t.n)&&t.n>0);
+  return '<section class="panel standings-panel"><div class="slate-kicker"><span>NBA · TEMPORADA REGULAR</span><span class="public-tag">ESTADÍSTICAS</span></div><h2>Clasificación general</h2><small>Corte '+esc(data.through)+' · Orden por porcentaje de victorias, sin desempates oficiales.</small><div class="standings-scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>V</th><th>D</th><th>V%</th><th>Dif.</th></tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(i+1)+'</td><td><span class="standing-team">'+logo(t.name)+'<b>'+esc(code(t.name))+'</b></span></td><td>'+t.n+'</td><td>'+t.wins+'</td><td>'+(t.n-t.wins)+'</td><td>'+numberES(100*t.wins/t.n)+'%</td><td class="'+(t.diff>0?'stand-pos':t.diff<0?'stand-neg':'')+'">'+esc(signed(t.diff))+'</td></tr>').join("")+'</tbody></table></div>'+(rows.length?"":"<p>Clasificación aún no disponible.</p>")+'</section>';
+}

@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "updated": "2026-12-14T05:33:42.349933+00:00",
+  "updated": "2026-12-14T05:41:49.273882+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
-    "results": "NBA: 0 finales nuevos; 6 consultas. Alternativa: 6 finales nuevos. 2026-12-13: 6 finales. Sin marcador confirmado se conserva pendiente."
+    "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. . Sin marcador confirmado se conserva pendiente.",
+    "periods": "5 fichas por períodos verificadas; 6 consultas; 1 incidencias."
   },
   "games": {
     "22600349": {
@@ -19,6 +20,34 @@
         "source_updated": "2026-12-14T05:33:44+00:00",
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
         "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 23,
+            "home": 29
+          },
+          {
+            "period": 2,
+            "away": 24,
+            "home": 26
+          },
+          {
+            "period": 3,
+            "away": 44,
+            "home": 22
+          },
+          {
+            "period": 4,
+            "away": 24,
+            "home": 28
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910098&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910098",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
       }
     },
     "22600350": {
@@ -34,6 +63,34 @@
         "source_updated": "2026-12-14T05:33:44+00:00",
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
         "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 26,
+            "home": 27
+          },
+          {
+            "period": 2,
+            "away": 28,
+            "home": 32
+          },
+          {
+            "period": 3,
+            "away": 34,
+            "home": 26
+          },
+          {
+            "period": 4,
+            "away": 22,
+            "home": 31
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910099&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910099",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
       }
     },
     "22600351": {
@@ -49,6 +106,34 @@
         "source_updated": "2026-12-14T05:33:44+00:00",
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
         "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 24,
+            "home": 23
+          },
+          {
+            "period": 2,
+            "away": 29,
+            "home": 41
+          },
+          {
+            "period": 3,
+            "away": 28,
+            "home": 29
+          },
+          {
+            "period": 4,
+            "away": 27,
+            "home": 29
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910100&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910100",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
       }
     },
     "22600352": {
@@ -64,6 +149,34 @@
         "source_updated": "2026-12-14T05:33:44+00:00",
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
         "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 29,
+            "home": 25
+          },
+          {
+            "period": 2,
+            "away": 24,
+            "home": 30
+          },
+          {
+            "period": 3,
+            "away": 36,
+            "home": 35
+          },
+          {
+            "period": 4,
+            "away": 18,
+            "home": 25
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910101&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910101",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
       }
     },
     "22600353": {
@@ -79,6 +192,39 @@
         "source_updated": "2026-12-14T05:33:44+00:00",
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261213",
         "verified_at": "2026-12-14T05:33:44.665448+00:00"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 36,
+            "home": 15
+          },
+          {
+            "period": 2,
+            "away": 26,
+            "home": 29
+          },
+          {
+            "period": 3,
+            "away": 15,
+            "home": 26
+          },
+          {
+            "period": 4,
+            "away": 20,
+            "home": 27
+          },
+          {
+            "period": 5,
+            "away": 9,
+            "home": 14
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910102&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910102",
+        "observed": "2026-12-14T05:41:50.030626+00:00"
       }
     },
     "22600354": {

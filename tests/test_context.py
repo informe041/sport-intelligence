@@ -51,3 +51,14 @@ class ContextTests(unittest.TestCase):
         self.assertIsNone(parse_final(dict(game=dict(game,gameStatus=2)),GAME,now))
         with self.assertRaises(ValueError):
             parse_final(dict(game=dict(game,awayTeam=dict(teamTricode="BOS",score=108))),GAME,now)
+
+    def test_market_movement_same_book_and_line(self):
+        from intelligence.market import observed_movement
+        q = dict(book="A",published="2026-12-13T11:00:00Z",point=220,prices=[1.90,1.92])
+        prior = [dict(q,published="2026-12-13T10:00:00Z",prices=[1.80,2.01]),
+                 dict(q,published="2026-12-13T09:00:00Z",point=218),
+                 dict(q,book="B",point=240)]
+        out = observed_movement(q,prior)
+        self.assertEqual(out["n"],3)
+        self.assertEqual(out["line_span"],2)
+        self.assertEqual(out["price_span"],[0.1,0.09])

@@ -374,6 +374,12 @@ def export(season, model, ledger, now):
                             observed=prior["observed"],
                         )
                         break
+                prior_quotes = [
+                    entry["prediction"].get("market", {}).get(kind, {})
+                    for entry in ledger.get(c["id"], [])
+                    if entry["prediction"]["tip"] == c["tip"]
+                ]
+                q["movement"] = market.observed_movement(q, prior_quotes)
             c["market"] = quote
     if events:
         now = max(now, datetime.now(UTC))

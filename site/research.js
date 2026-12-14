@@ -269,12 +269,20 @@ function contextAudit(games, context, stamp) {
     return '<details '+(day===dates[0]?"open":"")+'><summary>'+esc(day)+' · '+hits+'/'+group.length+' aciertos · MAE total '+numberES(mae)+'</summary>'+group.map(g=>resultRow(code(g.away)+' – '+code(g.home),g.result.away+' – '+g.result.home,g.margin===0?"Sin señal":g.margin*(g.result.home-g.result.away)>0?"Acertado":"Fallado")).join("")+'</details>';
   }).join("")+'<small>Solo finales verificados y proyecciones prepartido. No incluye rentabilidad ni líneas de apuestas.</small></section>';
 }
+
 function marketHistoryPanel(g) {
-  const items = ["totals","spreads","h2h"].flatMap(k=>{
-    const q=g.market?.[k];
-    if(!q?.first || q.book!==q.first.book && q.first.book) return [];
-    const change = Number.isFinite(q.point) && Number.isFinite(q.first.point) ? numberES(q.point-q.first.point)+" puntos" : "sin cambio de línea medible";
-    return ['<p>'+esc(k)+' · '+esc(q.book)+' · '+esc(change)+'</p><small>Primera observación y última del mismo operador; no mide movimiento continuo.</small>'];
+  const kinds={totals:"Total",spreads:"Hándicap",h2h:"Ganador"};
+  const market=freshMarkets(g);
+  const items=Object.keys(kinds).flatMap(k=>{
+    const q=market[k];
+    if(!q) return [];
+    const movement=q.movement;
+    const fmt=v=>Number.isFinite(v)?numberES(v):"—";
+    const summary=movement?.n>1
+      ? '<p>'+movement.n+' observaciones · variación de línea '+fmt(movement.line_span)+' pts</p><small>Variación de cuotas en la misma línea: '+(movement.price_span?movement.price_span.map(fmt).join(" / "):"muestra insuficiente")+'</small>'
+      : '<p>Sin dos observaciones temporales comparables.</p>';
+    const quotes=(q.comparables||[]).map(o=>'<p>'+esc(o.book)+' · '+(o.point==null?"":fmt(o.point)+" · ")+o.prices.map(v=>esc(v)).join(" / ")+'</p>').join("");
+    return ['<details><summary>'+kinds[k]+' · '+esc(q.book)+'</summary>'+summary+quotes+'<small>Observaciones del proveedor; no implican un resultado ni una ventaja económica.</small></details>'];
   });
-  return '<section class="panel"><h2>Historial de referencias</h2>'+(items.join("")||'<p>Sin dos observaciones comparables verificadas.</p>')+'<small>No se infieren movimientos cuando falta una fuente.</small></section>';
+  return '<section class="panel"><h2>Historial de referencias</h2>'+(items.join("")||'<p>Sin referencias externas verificadas.</p>')+'<small>Las cuotas son decimales. La muestra no incluye operadores venezolanos verificados ni constituye un registro continuo.</small></section>';
 }

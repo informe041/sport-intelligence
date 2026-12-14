@@ -70,7 +70,10 @@ let data = { games: [], sources: {} },
   page = "dashboard",
   sport = "NBA",
   stale = false,
-  contextData = {games:{}, sources:{}};
+  contextData = {games:{}, sources:{}},
+  serverContext = {games:{}, sources:{}},
+  manualContext = {games:{}},
+  manualStatus = null;
 const tabs = ["Resumen", "Métricas", "Jugadores", "Líneas"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -208,7 +211,7 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? contextAudit(data.games, contextData, data.updated) + performance(a)
+        ? manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
         : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )
@@ -269,7 +272,7 @@ function draw() {
           ? g.home
           : g.away,
     p = lead == null ? null : lead === g.home ? h : a;
-  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && reviewRequired(g) ? "Proyección en revisión" : "Ganador proyectado"}</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. estimada</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
+  let hero = `<section class="hero"><div class="hero-label"><i class="art nba"></i> NBA ${!data.demo && g.tip ? esc(new Date(g.tip).toLocaleTimeString("es", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })) + " ET" : ""}</div><div class="matchup"><div class="team">${logo(g.away)}<b>${esc(short(g.away))}</b><small>${esc(g.away_record)}</small></div><div class="versus">VS</div><div class="team">${logo(g.home)}<b>${esc(short(g.home))}</b><small>${esc(g.home_record)}</small></div></div><div class="hero-stats"><div><small>Marcador<br>proyectado</small><div class="hero-score"><${lead === g.away ? "em" : "span"}>${fmt(g.away_points == null ? null : Math.round(g.away_points))}</${lead === g.away ? "em" : "span"}>–<${lead === g.home ? "em" : "span"}>${fmt(g.home_points == null ? null : Math.round(g.home_points))}</${lead === g.home ? "em" : "span"}></div></div><div><small>${!archived && reviewRequired(g) ? "Proyección en revisión" : "Ganador proyectado"}</small><div class="winner">${lead ? "🏆 " + esc(short(lead)) : "Sin señal"}</div></div><div><small>Prob. prepartido</small><div class="ring" style="--p:${clamp(p)}%"><span>${pct(p == null ? null : Math.round(p))}</span></div></div></div><div class="hero-footer"><span>Total: <strong>${g.total == null ? "—" : numberES(g.total)}</strong></span><span>${m.total != null ? "Línea: <strong>" + numberES(m.total) + "</strong>" : "Proyección SI"}</span><span>${lead ? esc(code(lead)) + " por <b>" + numberES(Math.abs(g.margin)) + "</b>" : "Sin margen"}</span></div></section>`;
   let content = "";
   if (tab === 0) {
     let af = g.away_form || {},
@@ -291,7 +294,7 @@ function draw() {
   if (tab === 2) content += contextPanel(g, true) + playersPanel(g) + rotation(g);
   if (tab === 3) content = marketsPanel(g) + marketHistoryPanel(g);
   $("game").innerHTML =
-    hero + (archived ? resultPanel(g) : "") +
+    hero + (archived ? resultPanel(g) : "") + manualSlatePanel(manualStatus,day) +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
     content;
 }
@@ -335,14 +338,17 @@ $("sources").onclick = () => {
   page = "sources";
   draw();
 };
-async function load() {
+async function load(manual=false) {
   if ($("refresh").disabled) return;
   $("refresh").disabled = true;
+  const requestedDay = data.games[selected]?.date;
+  if (manual) $("status").textContent = "Consultando resultados…";
   try {
     const cr = fetch("context.json", {cache:"no-store"}).then(async r => {
       if (!r.ok) return;
       const c = await r.json();
-      if (c.schema === 1 && c.games && typeof c.games === "object") contextData = c;
+      if (c.schema === 1 && c.games && typeof c.games === "object") serverContext = c;
+      contextData = mergeSlate(serverContext,manualContext);
     }).catch(()=>{});
     let r = await fetch("data.json", { cache: "no-store" });
     await cr;
@@ -370,11 +376,33 @@ async function load() {
   } catch (e) {
     stale = true;
   } finally {
+    if (manual && sport === "NBA") {
+      const day=requestedDay || data.games[selected]?.date;
+      if(day) {
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),12000);
+        try {
+          const response=await fetch(slateUrl(day),{cache:"no-store",signal:controller.signal,credentials:"omit"});
+          if(!response.ok) throw Error("Fuente no disponible");
+          const records=slateRecords(await response.json(),data.games,day);
+          const values=Object.values(records), finals=values.filter(x=>x.result).length;
+          for(const [id,record] of Object.entries(records)) {
+            const prior=manualContext.games[id];
+            if(prior?.result && !record.result) continue;
+            manualContext.games[id]=record;
+          }
+          contextData=mergeSlate(serverContext,manualContext);
+          manualStatus={day,at:Date.now(),message:values.length?`${finals} finales y ${values.length-finals} estados programados/en juego recibidos; ${data.games.filter(g=>g.date===day).length} fichas en esta jornada.`:"No hubo coincidencias verificables. Se conserva el último registro."};
+        } catch(e) {
+          manualStatus={day,at:Date.now(),message:"No se pudo consultar la fuente directa. Se conserva el último resultado registrado; puedes comprobarlo en Google."};
+        } finally { clearTimeout(timeout); }
+      }
+    }
     $("refresh").disabled = false;
     draw();
   }
 }
-$("refresh").onclick = load;
+$("refresh").onclick = () => load(true);
 draw();
 load();
 document.addEventListener("visibilitychange", () => {

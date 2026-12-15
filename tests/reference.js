@@ -140,3 +140,12 @@ assert.match(ctx.playerChart(sampleProfile,"ast"),/no disponible/);
 assert.match(ctx.compactSection("example","Detalle","<p>Prueba</p>"),/data-keep="example"/);
 assert.match(ctx.keyPlayerCards({...qGame,home_profiles:[sampleProfile]},qNow),/Ver plantillas completas/);
 assert.match(ctx.explainPanel(qGame,mem,qNow),/Ver fundamento y análisis completo/);
+
+const auditFixture={...historical,snapshot_at:"2026-12-13T19:00:00Z",tip:"2026-12-13T20:00:00Z"};
+const summaryAudit=ctx.siFinalAudit(auditFixture);
+assert.equal(summaryAudit.rows[0].status,"Acertado");
+assert.equal(summaryAudit.hit+summaryAudit.miss+summaryAudit.neutral,summaryAudit.rows.length);
+assert.match(ctx.siAuditSummary(summaryAudit),/% de error/);
+assert.equal(ctx.siFinalAudit({...auditFixture,contextConflict:true}),null);
+assert.equal(ctx.siFinalAudit({...auditFixture,snapshot_at:undefined}).rows.length,0);
+assert.equal(ctx.siFinalAudit({...auditFixture,result:{status:"live",home:1,away:2}}),null);

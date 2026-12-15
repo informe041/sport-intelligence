@@ -174,6 +174,49 @@ function projectedMarginError(projected, actual) {
     styleClass: "margin-error-" + (direction > 0 ? "positive" : direction < 0 ? "negative" : "neutral"),
   };
 }
+
+/* Shared final-game audit: use only a time-stamped pregame forecast. */
+function siFinalAudit(g){
+ const r=g.result,tip=Date.parse(g.tip),snap=Date.parse(g.snapshot_at);
+ if(g.contextConflict||r?.status!=="final"||!Number.isInteger(r.home)||!Number.isInteger(r.away)||r.home<=0||r.away<=0||r.home===r.away)return null;
+ const valid=Number.isFinite(snap)&&Number.isFinite(tip)&&snap<tip;
+ const total=r.home+r.away,margin=r.home-r.away,rows=[];
+ const add=(name,detail,status)=>rows.push({name,detail,status});
+ const favorite=g.margin>0?g.home:g.margin<0?g.away:null;
+ if(valid&&Number.isFinite(g.margin)&&Number.isFinite(g.total)){
+  const winner=margin>0?g.home:g.away;
+  add("Ganador", (favorite||"Sin señal")+" · Real: "+winner,favorite?(favorite===winner?"Acertado":"Fallado"):"Sin señal");
+  const m=freshMarkets(g);
+  if(Array.isArray(g.hist?.total)&&g.hist.total.length){
+   const line=Number.isFinite(m.total)?m.total:g.total,[a,,b]=scenarioRates(g.hist.total,line);
+   add("Puntos totales",(a>b?"Más de ":a<b?"Menos de ":"Sin señal · ")+numberES(line)+" · Real: "+total,resultDirection(a,b,total-line));
+  }
+  if(Number.isFinite(m.home_spread)&&g.hist?.margin?.length){
+   const [a,,b]=scenarioRates(g.hist.margin,-m.home_spread);
+   add("Hándicap histórico",(a>b?g.home:a<b?g.away:"Sin señal")+" · Línea local "+signed(m.home_spread),resultDirection(a,b,margin+m.home_spread));
+  }else if(favorite){
+   const target=Math.floor(Math.abs(g.margin))+1;
+   add("Margen de referencia SI",favorite+" por "+target+" o más · Real: "+winner+" por "+Math.abs(margin),margin*Math.sign(g.margin)>=target?"Cumplido":"No cumplido");
+  }
+ }
+ const hit=rows.filter(x=>["Acertado","Cumplido"].includes(x.status)).length,miss=rows.filter(x=>["Fallado","No cumplido"].includes(x.status)).length;
+ return {valid,rows,hit,miss,neutral:rows.length-hit-miss,total,margin,totalError:valid&&Number.isFinite(g.total)?Math.abs(total-g.total):null,marginError:valid&&Number.isFinite(g.margin)?Math.abs(margin-g.margin):null};
+}
+function siAuditSummary(a){
+ if(!a)return "";
+ const n=a.hit+a.miss;
+ return '<div class="si-audit-count"><div><small>Acertados</small><b class="si-positive">'+a.hit+'</b></div><div><small>Fallados</small><b class="si-negative">'+a.miss+'</b></div><div><small>% de error</small><b class="si-negative">'+(n?numberES(100*a.miss/n)+"%":"—")+'</b></div></div><small>'+n+' indicadores evaluables · '+a.neutral+' sin señal / empate. No incluye rangos ni errores de puntos.</small>';
+}
+function siMemoryContext(memory){
+ const games={};
+ for(const [id,g] of Object.entries(memory?.games||{})){
+  const r=g.result;
+  if(g.conflict||r?.status!=="final"||!Number.isInteger(r.home)||!Number.isInteger(r.away)||r.home<=0||r.away<=0||r.home===r.away||!(Date.parse(r.verified_at)>=Date.parse(g.tip)))continue;
+  games[id]={tip:g.tip,home:g.home,away:g.away,date:g.date,result:r,details:g.details};
+ }
+ return {games};
+}
+
 function resultPanel(g) {
   const valid = Date.parse(g.snapshot_at) < Date.parse(g.tip);
   const stamp = valid ? new Date(g.snapshot_at).toLocaleString("es-ES", {
@@ -228,6 +271,7 @@ function resultPanel(g) {
     <p>Total real: <b>${total}</b>${valid && Number.isFinite(g.total) ? " · Proyección: " + numberES(g.total) + " · Error: " + numberES(Math.abs(total-g.total)) : ""}</p>
     ${valid && Number.isFinite(g.margin) ? `<p>Margen local real: <b>${signed(margin)}</b> · Proyección: ${signed(g.margin)} · Error: ${numberES(Math.abs(margin-g.margin))}</p>` : ""}
     ${valid && pregameProbability(g)!=null ? `<p>Probabilidad prepartido del ganador proyectado: <b>${pct(pregameProbability(g))}</b> (estimación sin calibrar).</p>` : ""}
+    ${siAuditSummary(siFinalAudit(g))}
     ${rows || "<p>No hay un pronóstico anterior al inicio verificable para evaluar.</p>"}
     ${valid ? teamErrorPanel(g,r) : ""}
     ${!freshMarkets(g).spreads ? '<small>Hándicap externo: no se archivó una línea antes del partido. El margen SI es una referencia estadística propia, no una cuota ni una línea de mercado.</small>' : ""}

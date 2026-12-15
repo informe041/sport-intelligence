@@ -338,7 +338,7 @@ function draw() {
       '<section class="panel empty">No hay partidos disponibles en el registro. <button onclick="document.getElementById(\'refresh\').click()">Reintentar carga</button></section>';
     return;
   }
-  if(!showMatch){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery); return; }
+  if(!showMatch){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery)+(manualStatus?'<section class="panel"><small>Última consulta de resultados: '+esc(new Date(manualStatus.at).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET · '+esc(manualStatus.message)+'</small></section>':""); return; }
   const archived = Date.parse(g.tip) <= now;
   if (archived) g = { ...g, snapshot_at: g.snapshot_at || data.updated };
   g = overlayContext(g, contextData);
@@ -520,6 +520,26 @@ async function siLoadJson(path, timeout=25000) {
     return await response.json();
   } finally {clearTimeout(timer);}
 }
+let siLastResultsAt=0;
+async function siRefreshResults(days,now=Date.now()){
+ const unique=[...new Set(days.filter(Boolean))].slice(0,3);
+ let received=0,failed=0;
+ await Promise.all(unique.map(async day=>{
+  try{
+   const payload=await siLoadJson(slateUrl(day),12000);
+   const records=slateRecords(payload,data.games,day);
+   for(const [id,record] of Object.entries(records)){
+    const prior=manualContext.games[id];
+    if(prior?.result&&!record.result)continue;
+    manualContext.games[id]=mergeSlate({games:{[id]:prior||record}},{games:{[id]:record}}).games[id];
+   }
+   received+=Object.keys(records).length;
+  }catch(e){failed++;}
+ }));
+ contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
+ siLastResultsAt=now;
+ manualStatus={day:unique.join(", "),at:now,message:received+" registros recibidos · "+failed+" consultas fallidas. Los finales requieren marcador verificable."};
+}
 async function load(manual=false) {
   if ($("refresh").disabled) return;
   $("refresh").disabled = true;
@@ -528,7 +548,7 @@ async function load(manual=false) {
   try {
     const cr = siLoadJson("context.json",12000).then(c => {
       if (c.schema === 1 && c.games && typeof c.games === "object" && (!serverContext.updated || Date.parse(c.updated)>=Date.parse(serverContext.updated))) serverContext = c;
-      contextData = mergeSlate(serverContext,manualContext);
+      contextData = mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
     }).catch(()=>{});
     const mr = siLoadJson("memory.json",12000).then(m=>{if(m.schema===1&&m.games)memoryData=m;}).catch(()=>{});
     const nr=siLoadJson("news.json",12000).then(x=>{if(x.schema===1&&Array.isArray(x.items))newsData=x;}).catch(()=>{});
@@ -555,33 +575,17 @@ async function load(manual=false) {
     selected = Math.min(selected, Math.max(0, data.games.length - 1));
     draw();
     await Promise.allSettled([cr,mr,nr]);
+    contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
   } catch (e) {
     stale = true;
   } finally {
-    if (manual && sport === "NBA") {
-      const day=requestedDay || data.games[selected]?.date;
-      if(day) {
-        const future=data.games.filter(g=>g.date===day&&Date.parse(g.tip)>Date.now());
-        const pregameTask=future.length?refreshPregame(future,day):Promise.resolve();
-        const controller=new AbortController();
-        const timeout=setTimeout(()=>controller.abort(),12000);
-        try {
-          const response=await fetch(slateUrl(day),{cache:"no-store",signal:controller.signal,credentials:"omit"});
-          if(!response.ok) throw Error("Fuente no disponible");
-          const records=slateRecords(await response.json(),data.games,day);
-          const values=Object.values(records), finals=values.filter(x=>x.result).length;
-          for(const [id,record] of Object.entries(records)) {
-            const prior=manualContext.games[id];
-            if(prior?.result && !record.result) continue;
-            manualContext.games[id]={...prior,...record};
-          }
-          contextData=mergeSlate(serverContext,manualContext);
-          manualStatus={day,at:Date.now(),message:values.length?`${finals} finales y ${values.length-finals} estados programados/en juego recibidos; ${data.games.filter(g=>g.date===day).length} fichas en esta jornada.`:"No hubo coincidencias verificables. Se conserva el último registro."};
-        } catch(e) {
-          manualStatus={day,at:Date.now(),message:"No se pudo consultar la fuente directa. Se conserva el último resultado registrado; puedes comprobarlo en Google."};
-        } finally { clearTimeout(timeout); }
-        await pregameTask;
-      }
+    if (sport==="NBA"&&data.games.length&&(manual||Date.now()-siLastResultsAt>=5*60000)) {
+      const day=requestedDay||data.games[selected]?.date, today=nbaDay.format(Date.now());
+      const yesterday=new Date(Date.parse(today+"T12:00:00Z")-86400000).toISOString().slice(0,10);
+      const dates=[day,today,yesterday].filter(d=>data.games.some(g=>g.date===d));
+      const future=data.games.filter(g=>g.date===day&&Date.parse(g.tip)>Date.now());
+      await Promise.allSettled([siRefreshResults(dates),manual&&future.length?refreshPregame(future,day):Promise.resolve()]);
+      contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
     }
     $("refresh").disabled = false;
     draw();
@@ -593,11 +597,11 @@ draw();
 window.siBooted = true;
 load();
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && !document.activeElement.matches("input,select"))
+  if (!document.hidden && !document.activeElement?.matches("input,select"))
     load();
 });
 setInterval(() => {
-  if (!document.hidden && !document.activeElement.matches("input,select"))
+  if (!document.hidden && !document.activeElement?.matches("input,select"))
     load();
 }, 5 * 60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))

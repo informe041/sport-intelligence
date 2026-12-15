@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated": "2026-12-14T23:43:07.133479+00:00",
+  "updated": "2026-12-15T06:15:37.137298+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
-    "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. . Sin marcador confirmado se conserva pendiente.",
-    "periods": "0 fichas por períodos verificadas; 1 consultas; 1 incidencias."
+    "results": "NBA: 0 finales nuevos; 11 consultas. Alternativa: 10 finales nuevos. 2026-12-14: 10 finales. Sin marcador confirmado se conserva pendiente.",
+    "periods": "10 fichas por períodos verificadas; 11 consultas; 1 incidencias."
   },
   "games": {
     "22600349": {
@@ -1013,7 +1013,45 @@
           "after": "Out",
           "observed": "2026-12-14T22:50:58.829897+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 110,
+        "away": 99,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910104"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 28,
+            "home": 23
+          },
+          {
+            "period": 2,
+            "away": 21,
+            "home": 30
+          },
+          {
+            "period": 3,
+            "away": 29,
+            "home": 29
+          },
+          {
+            "period": 4,
+            "away": 21,
+            "home": 28
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910104&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910104",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600356": {
       "date": "2026-12-14",
@@ -1703,7 +1741,45 @@
           "after": "Out",
           "observed": "2026-12-14T22:39:20.255662+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 106,
+        "away": 108,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910105"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 22,
+            "home": 28
+          },
+          {
+            "period": 2,
+            "away": 30,
+            "home": 24
+          },
+          {
+            "period": 3,
+            "away": 25,
+            "home": 29
+          },
+          {
+            "period": 4,
+            "away": 31,
+            "home": 25
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910105&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910105",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600357": {
       "date": "2026-12-14",
@@ -2684,7 +2760,45 @@
           "after": "Available",
           "observed": "2026-12-14T23:34:13.820371+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 133,
+        "away": 101,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910106"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 29,
+            "home": 34
+          },
+          {
+            "period": 2,
+            "away": 23,
+            "home": 34
+          },
+          {
+            "period": 3,
+            "away": 23,
+            "home": 33
+          },
+          {
+            "period": 4,
+            "away": 26,
+            "home": 32
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910106&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910106",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600358": {
       "date": "2026-12-14",
@@ -3376,7 +3490,45 @@
           "after": "Available",
           "observed": "2026-12-14T23:22:36.251846+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 134,
+        "away": 103,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910107"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 22,
+            "home": 40
+          },
+          {
+            "period": 2,
+            "away": 25,
+            "home": 31
+          },
+          {
+            "period": 3,
+            "away": 29,
+            "home": 33
+          },
+          {
+            "period": 4,
+            "away": 27,
+            "home": 30
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910107&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910107",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600359": {
       "date": "2026-12-14",
@@ -3844,7 +3996,45 @@
           "after": "Out",
           "observed": "2026-12-14T22:39:20.255662+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 120,
+        "away": 125,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910108"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 27,
+            "home": 33
+          },
+          {
+            "period": 2,
+            "away": 47,
+            "home": 24
+          },
+          {
+            "period": 3,
+            "away": 28,
+            "home": 34
+          },
+          {
+            "period": 4,
+            "away": 23,
+            "home": 29
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910108&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910108",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600360": {
       "date": "2026-12-14",
@@ -5024,7 +5214,45 @@
           "after": "Doubtful",
           "observed": "2026-12-14T22:39:20.255662+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 119,
+        "away": 104,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910109"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 26,
+            "home": 20
+          },
+          {
+            "period": 2,
+            "away": 26,
+            "home": 28
+          },
+          {
+            "period": 3,
+            "away": 24,
+            "home": 40
+          },
+          {
+            "period": 4,
+            "away": 28,
+            "home": 31
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910109&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910109",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600361": {
       "date": "2026-12-14",
@@ -5780,7 +6008,45 @@
           },
           "key_players": []
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 135,
+        "away": 129,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910110"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 34,
+            "home": 43
+          },
+          {
+            "period": 2,
+            "away": 29,
+            "home": 24
+          },
+          {
+            "period": 3,
+            "away": 35,
+            "home": 34
+          },
+          {
+            "period": 4,
+            "away": 31,
+            "home": 34
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910110&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910110",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600362": {
       "date": "2026-12-14",
@@ -6505,7 +6771,45 @@
           "after": "Out",
           "observed": "2026-12-14T22:39:20.255662+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 107,
+        "away": 113,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910111"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 31,
+            "home": 24
+          },
+          {
+            "period": 2,
+            "away": 24,
+            "home": 32
+          },
+          {
+            "period": 3,
+            "away": 37,
+            "home": 23
+          },
+          {
+            "period": 4,
+            "away": 21,
+            "home": 28
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910111&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910111",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600363": {
       "date": "2026-12-14",
@@ -7426,7 +7730,45 @@
             }
           ]
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 124,
+        "away": 106,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910112"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 31,
+            "home": 29
+          },
+          {
+            "period": 2,
+            "away": 27,
+            "home": 35
+          },
+          {
+            "period": 3,
+            "away": 23,
+            "home": 37
+          },
+          {
+            "period": 4,
+            "away": 25,
+            "home": 23
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910112&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910112",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600364": {
       "date": "2026-12-14",
@@ -9067,7 +9409,45 @@
           "after": "Out",
           "observed": "2026-12-14T22:39:20.255662+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 111,
+        "away": 103,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-15T06:12:22+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261214",
+        "verified_at": "2026-12-15T06:15:39.092578+00:00",
+        "event_id": "401910114"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 30,
+            "home": 28
+          },
+          {
+            "period": 2,
+            "away": 25,
+            "home": 29
+          },
+          {
+            "period": 3,
+            "away": 26,
+            "home": 22
+          },
+          {
+            "period": 4,
+            "away": 22,
+            "home": 32
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910114&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910114",
+        "observed": "2026-12-15T06:15:39.093053+00:00"
+      }
     },
     "22600366": {
       "date": "2026-12-15",
@@ -9075,9 +9455,9 @@
       "home": "Cleveland Cavaliers",
       "away": "San Antonio Spurs",
       "injuries": {
-        "report": "2026-12-14T18:30:00-05:00",
-        "observed": "2026-12-14T23:34:13.820371+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_30PM.pdf",
+        "report": "2026-12-15T01:00:00-05:00",
+        "observed": "2026-12-15T06:15:37.613753+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -9438,6 +9818,64 @@
             }
           },
           "key_players": []
+        },
+        {
+          "report": "2026-12-15T01:00:00-05:00",
+          "observed": "2026-12-15T06:15:37.613753+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
         }
       ],
       "changes": [
@@ -9505,20 +9943,80 @@
       "home": "Portland Trail Blazers",
       "away": "Denver Nuggets",
       "injuries": {
-        "report": "2026-12-14T18:30:00-05:00",
-        "observed": "2026-12-14T23:34:13.820371+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_30PM.pdf",
+        "report": "2026-12-15T01:00:00-05:00",
+        "observed": "2026-12-15T06:15:37.613753+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
         "clubs": {
           "away": {
-            "status": "not_submitted",
-            "players": []
+            "status": "listed",
+            "players": [
+              {
+                "name": "Holmes II, DaRon",
+                "status": "Out",
+                "reason": "G League - On Assignment"
+              },
+              {
+                "name": "Hopkins, Bryce",
+                "status": "Out",
+                "reason": "G League - Two-Way"
+              },
+              {
+                "name": "Jones, Spencer",
+                "status": "Out",
+                "reason": "Injury/Illness - Left Thumb Sprain"
+              },
+              {
+                "name": "Whitmore, Cam",
+                "status": "Out",
+                "reason": "G League - Two-Way"
+              }
+            ]
           },
           "home": {
-            "status": "not_submitted",
-            "players": []
+            "status": "listed",
+            "players": [
+              {
+                "name": "Camara, Toumani",
+                "status": "Questionable",
+                "reason": "Injury/Illness - Illness"
+              },
+              {
+                "name": "Holiday, Jrue",
+                "status": "Out",
+                "reason": "Injury/Illness - Left Shoulder Strain"
+              },
+              {
+                "name": "Krejci, Vit",
+                "status": "Out",
+                "reason": "Injury/Illness - Left Ankle Fracture"
+              },
+              {
+                "name": "Lillard, Damian",
+                "status": "Doubtful",
+                "reason": ""
+              },
+              {
+                "name": "Sharpe, Shaedon",
+                "status": "Out",
+                "reason": ""
+              },
+              {
+                "name": "Yang, Hansen",
+                "status": "Out",
+                "reason": "Injury/Illness - Left Ankle Sprain"
+              }
+            ]
           }
         },
-        "key_players": []
+        "key_players": [
+          {
+            "name": "Camara, Toumani",
+            "status": "Questionable",
+            "side": "home",
+            "minutes": 37.1,
+            "split": null
+          }
+        ]
       },
       "injury_history": [
         {
@@ -9600,6 +10098,154 @@
             }
           },
           "key_players": []
+        },
+        {
+          "report": "2026-12-15T01:00:00-05:00",
+          "observed": "2026-12-15T06:15:37.613753+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holmes II, DaRon",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Hopkins, Bryce",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jones, Spencer",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Thumb Sprain"
+                },
+                {
+                  "name": "Whitmore, Cam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Camara, Toumani",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Holiday, Jrue",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Shoulder Strain"
+                },
+                {
+                  "name": "Krejci, Vit",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Fracture"
+                },
+                {
+                  "name": "Lillard, Damian",
+                  "status": "Doubtful",
+                  "reason": ""
+                },
+                {
+                  "name": "Sharpe, Shaedon",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Yang, Hansen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Camara, Toumani",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 37.1,
+              "split": null
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "name": "Holmes II, DaRon",
+          "side": "away",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Hopkins, Bryce",
+          "side": "away",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Jones, Spencer",
+          "side": "away",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Whitmore, Cam",
+          "side": "away",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Camara, Toumani",
+          "side": "home",
+          "before": "No listado",
+          "after": "Questionable",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Holiday, Jrue",
+          "side": "home",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Krejci, Vit",
+          "side": "home",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Lillard, Damian",
+          "side": "home",
+          "before": "No listado",
+          "after": "Doubtful",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Sharpe, Shaedon",
+          "side": "home",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
+        },
+        {
+          "name": "Yang, Hansen",
+          "side": "home",
+          "before": "No listado",
+          "after": "Out",
+          "observed": "2026-12-15T06:15:37.613753+00:00"
         }
       ]
     }

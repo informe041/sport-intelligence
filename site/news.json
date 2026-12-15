@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked": "2026-12-15T06:16:03.698346+00:00",
+  "checked": "2026-12-15T10:05:46.616658+00:00",
   "updated": "2026-12-14T23:37:53.283477+00:00",
-  "status": "Fuente no disponible: URLError",
+  "status": "Fuente no disponible: HTTPError",
   "items": []
 }

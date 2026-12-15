@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated": "2026-12-15T06:15:37.137298+00:00",
+  "updated": "2026-12-15T10:05:42.498783+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
-    "results": "NBA: 0 finales nuevos; 11 consultas. Alternativa: 10 finales nuevos. 2026-12-14: 10 finales. Sin marcador confirmado se conserva pendiente.",
-    "periods": "10 fichas por períodos verificadas; 11 consultas; 1 incidencias."
+    "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. . Sin marcador confirmado se conserva pendiente.",
+    "periods": "0 fichas por períodos verificadas; 1 consultas; 1 incidencias."
   },
   "games": {
     "22600349": {
@@ -9455,9 +9455,9 @@
       "home": "Cleveland Cavaliers",
       "away": "San Antonio Spurs",
       "injuries": {
-        "report": "2026-12-15T01:00:00-05:00",
-        "observed": "2026-12-15T06:15:37.613753+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+        "report": "2026-12-15T05:00:00-05:00",
+        "observed": "2026-12-15T10:05:43.088887+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -9876,6 +9876,64 @@
             }
           },
           "key_players": []
+        },
+        {
+          "report": "2026-12-15T05:00:00-05:00",
+          "observed": "2026-12-15T10:05:43.088887+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
         }
       ],
       "changes": [
@@ -9943,9 +10001,9 @@
       "home": "Portland Trail Blazers",
       "away": "Denver Nuggets",
       "injuries": {
-        "report": "2026-12-15T01:00:00-05:00",
-        "observed": "2026-12-15T06:15:37.613753+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+        "report": "2026-12-15T05:00:00-05:00",
+        "observed": "2026-12-15T10:05:43.088887+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -10103,6 +10161,82 @@
           "report": "2026-12-15T01:00:00-05:00",
           "observed": "2026-12-15T06:15:37.613753+00:00",
           "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holmes II, DaRon",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Hopkins, Bryce",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jones, Spencer",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Thumb Sprain"
+                },
+                {
+                  "name": "Whitmore, Cam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Camara, Toumani",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Holiday, Jrue",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Shoulder Strain"
+                },
+                {
+                  "name": "Krejci, Vit",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Fracture"
+                },
+                {
+                  "name": "Lillard, Damian",
+                  "status": "Doubtful",
+                  "reason": ""
+                },
+                {
+                  "name": "Sharpe, Shaedon",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Yang, Hansen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Camara, Toumani",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 37.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-15T05:00:00-05:00",
+          "observed": "2026-12-15T10:05:43.088887+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00AM.pdf",
           "clubs": {
             "away": {
               "status": "listed",

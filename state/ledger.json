@@ -12509,6 +12509,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 225.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-15T10:05:24.018374+00:00"
             }
           },
           "home_spread": 4.5,
@@ -12642,6 +12650,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 4.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-15T10:05:24.018374+00:00"
             }
           },
           "h2h": {
@@ -12759,6 +12775,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                2.6,
+                1.54
+              ],
+              "observed": "2026-12-15T10:05:24.018374+00:00"
             }
           }
         },
@@ -13378,6 +13402,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 232.0,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-15T10:05:24.018374+00:00"
             }
           },
           "home_spread": 1.5,
@@ -13511,6 +13543,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 1.5,
+              "prices": [
+                1.93,
+                1.89
+              ],
+              "observed": "2026-12-15T10:05:24.018374+00:00"
             }
           },
           "h2h": {
@@ -13628,6 +13668,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                2.05,
+                1.8
+              ],
+              "observed": "2026-12-15T10:05:24.018374+00:00"
             }
           }
         },

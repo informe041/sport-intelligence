@@ -38,10 +38,6 @@
           </button>
         </div>
       </header>
-      <nav aria-label="Inteligencia deportiva" class="si-tools">
-        <button data-page="assistant" class="si-tool">◉ Asistente virtual</button>
-        <button data-page="generator" class="si-tool">✦ Generador NBA</button>
-        </nav>
       <nav class="sports" aria-label="Deportes">
         <button class="active" data-sport="NBA">
           <i class="art nba"></i> NBA</button
@@ -49,9 +45,11 @@
         ><button data-sport="NFL"><i class="art nfl"></i> NFL</button
         ><button data-sport="MLB"><i class="art mlb"></i> MLB</button>
       </nav>
+      <section id="si-live-strip" aria-label="Marcadores de hoy" hidden></section>
+      <nav aria-label="Herramientas" class="si-tools"><button data-page="generator" class="si-tool">✦ Generador</button></nav>
       <div class="toolbar">
         <div class="status">
-          <span id="status" role="status">Cargando…</span><small class="si-release" title="Versión de la interfaz">SI 30</small>
+          <span id="status" role="status">Cargando…</span><small class="si-release" title="Versión de la interfaz">SI 31</small>
         </div>
         <div id="schedule">
           <select id="day" aria-label="Fecha de jornada"></select

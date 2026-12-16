@@ -1568,3 +1568,22 @@ header .brand{flex:0 1 auto;min-width:0}
 .head-actions .si-profile-placeholder:disabled{opacity:1;color:#465b78;cursor:default}
 @media(max-width:440px){.si-ring{width:52px;height:52px;flex-basis:52px}.si-ring b{font-size:10px}.si-highlight-body{gap:4px}.si-highlight-body>span:last-child{overflow-wrap:anywhere}}
 @media(max-width:350px){header .brand .wordmark{transform:scale(.84);transform-origin:left center;margin-right:-30px}.head-actions{gap:3px}}
+
+/* SI 39 — clean statistical workspace, compact team marks and leaderboards */
+.toolbar[hidden]{display:none!important}
+.si-explorer{margin-top:4px;padding:8px}
+.si-explorer-title{padding:4px 2px 7px}
+.si-stat-controls{display:flex;flex-wrap:wrap;align-items:end;gap:7px;margin:8px 0}
+.si-stat-controls label{display:flex;align-items:center;gap:6px;font-size:12px;color:#465b78;flex:1 1 180px}
+.si-stat-controls select{width:100%;max-width:none;min-width:0;height:34px}
+.si-stat-controls .si-search{flex:1 1 140px;width:auto;min-width:0;min-height:34px}
+.si-explorer .si-group>summary>img,.si-explorer .si-group>summary>.crest{width:20px!important;height:20px!important;object-fit:contain;vertical-align:middle;margin-right:5px;flex:none}
+.si-explorer .si-team-grid img,.si-explorer .si-team-grid .crest{width:23px!important;height:23px!important;object-fit:contain}
+.si-explorer .si-stat-leaders>summary{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;font-size:13px}
+.si-stat-leaders>summary small{margin-left:auto;color:#52627c;font-size:11px}
+.si-stat-leaders>summary:after{float:none;margin-left:3px}
+.si-explorer .si-explorer-row>img,.si-explorer .si-explorer-row>.crest{width:29px!important;height:29px!important;object-fit:contain}
+.si-explorer .si-explorer-row{min-height:44px}
+.si-explorer .si-profile-banner>img,.si-explorer .si-profile-banner>.crest{width:48px!important;height:48px!important;object-fit:contain}
+.si-explorer .si-versus-profile img,.si-explorer .si-versus-profile .crest{width:44px!important;height:44px!important;object-fit:contain}
+@media(max-width:440px){.si-explorer{padding:5px}.si-stat-controls label{flex-basis:100%}.si-stat-controls .si-search{flex-basis:100%}.si-explorer .si-explorer-row>img,.si-explorer .si-explorer-row>.crest{width:26px!important;height:26px!important}}

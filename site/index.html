@@ -20,7 +20,7 @@
         <a class="brand" href="./" aria-label="Sport Intelligence, inicio"
           ><i class="art wordmark"></i
         ></a>
-        <div class="head-actions">
+        <div class="head-actions"><input id="slate-query" class="si-header-search" type="search" aria-label="Buscar equipo" placeholder="Buscar equipo…">
           <button
             id="refresh"
             class="icon-btn"
@@ -46,15 +46,16 @@
         ><button data-sport="MLB"><i class="art mlb"></i> MLB</button>
       </nav>
       <section id="si-live-strip" aria-label="Marcadores de hoy" hidden></section>
-      <nav aria-label="Herramientas" class="si-tools"><button data-page="generator" class="si-tool">✦ Generador</button></nav>
+      <section id="si-highlights" aria-label="Proyecciones destacadas" hidden></section>
       <div class="toolbar">
-        <div class="status">
-          <span id="status" role="status">Cargando…</span><small class="si-release" title="Versión de la interfaz">SI 35</small>
+        <div class="status"><strong id="si-day-title">Jornada NBA</strong><small id="si-day-label"></small>
+          <span id="status" role="status">Cargando…</span><small class="si-release" title="Versión de la interfaz">SI 36</small>
         </div>
         <div id="schedule">
           <select id="day" aria-label="Fecha de jornada"></select
           ><select id="fixture" aria-label="Partido" hidden tabindex="-1"></select>
         </div>
+        <button data-page="generator" class="si-tool si-toolbar-generator">✦ Generador</button>
       </div>
       <section id="dashboard"><div id="game"><section class="panel">Cargando el registro NBA…</section></div></section>
       <section id="other" hidden></section>

@@ -277,6 +277,12 @@ function draw() {
   $("si-day-label").textContent=page==="dashboard"&&sport==="NBA"&&date?new Date(date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
   const highlights=$("si-highlights");highlights.hidden=sport!=="NBA"||page!=="dashboard"||showMatch;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
 
+  const railsVisible=page==="dashboard"&&sport==="NBA"&&!showMatch&&!!date&&window.matchMedia("(min-width: 1280px)").matches;
+  document.querySelector(".app").classList.toggle("si-wide-dashboard",railsVisible);
+  const leftRail=$("si-desktop-left"),rightRail=$("si-desktop-right");
+  leftRail.hidden=rightRail.hidden=!railsVisible;
+  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;}catch(e){leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
+  else{leftRail.innerHTML=rightRail.innerHTML="";}
   const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
   const bell=$("alert-bell"), countBadge=$("bell-count");
   if(bell&&countBadge){countBadge.hidden=!unread;countBadge.textContent=unread>99?"99+":String(unread);bell.setAttribute("aria-label",unread?"Alertas: "+unread+" sin leer":"Alertas: ninguna sin leer");bell.title=bell.getAttribute("aria-label");}
@@ -631,3 +637,5 @@ setInterval(() => {
 setInterval(siLiveTick,60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+window.matchMedia("(min-width: 1280px)").addEventListener("change",()=>{if(window.siBooted)draw();});

@@ -443,9 +443,10 @@ function siExplorer(data,state){
   };
   let body="";
   if(profileTab==="overview")body='<div class="si-profile-grid">'+cols.map(k=>'<div><strong>'+siValue(metric(selected,k),k)+'</strong><small>'+esc(labels[k]||k)+'</small></div>').join("")+'</div>'+(mode==="players"?chart("pts")+chart("reb")+chart("ast"):"");
+  else if(profileTab==="players"&&mode==="teams"){const ks=[["pts","Puntos"],["reb","Rebotes"],["ast","Asistencias"],["stl","Robos"],["blk","Bloqueos"],["threes","Triples"]];body=ks.map(([k,label])=>group(label,d.players.filter(p=>p.team===selected.name&&Number.isFinite(siStatRows(p,k,window,d.limited))).sort((a,b)=>siStatRows(b,k,window,d.limited)-siStatRows(a,k,window,d.limited)).slice(0,10).map((p,i)=>'<button class="si-explorer-row" data-team-player="'+esc(p.id)+'"><small class="si-rank-index">'+(i+1)+'</small>'+centerPortrait(p)+'<span class="si-explorer-name"><b>'+esc(p.name)+'</b></span><span class="si-explorer-num"><b>'+siValue(siStatRows(p,k,window,d.limited),k)+'</b></span></button>').join("")||'<p class="si-footnote">Sin datos disponibles.</p>',k==="pts")).join("");}
   else if(profileTab==="games")body=series.length?'<div class="si-game-log"><div class="si-stat-head"><small>Rival · fecha</small><small>PTS</small><small>REB</small><small>AST</small></div>'+series.slice().reverse().map(r=>'<div class="si-stat-line"><b>'+esc(code(r.opponent||""))+' · '+esc(r.date.slice(5))+'</b><span>'+siValue(r.pts)+'</span><span>'+siValue(r.reb)+'</span><span>'+siValue(r.ast)+'</span></div>').join("")+'</div>':'<p class="si-footnote">Sin registro individual por partido publicado.</p>';
   else body=groups.filter(([name])=>profileTab==="stats"||name==="Tiro"&&profileTab==="shooting"||name==="Avanzado y otros"&&profileTab==="advanced"||name==="Métricas avanzadas"&&profileTab==="advanced").map(([name,ks])=>group(name,statTable(ks),true)).join("");
-  return top+'<button class="si-back" data-center-back="1">‹ Atrás</button><div class="si-profile-banner">'+portrait(selected)+'<div><b>'+esc(selected.name)+'</b><small>'+esc(desc(selected))+'</small></div></div><div class="si-filters">'+[["overview","General"],["stats","Estadísticas"],...(mode==="players"?[["shooting","Tiro"],["advanced","Avanzado"],["games","Juegos"]]:[["advanced","Avanzado"]])].map(([k,v])=>tab(k,v,profileTab,"center-profile-tab")).join("")+'</div>'+body+'<small class="si-footnote">Promedios del corte seleccionado. Local/visita solo se presenta cuando el proveedor de SI ha generado esa desagregación.</small></section>';
+  return top+'<button class="si-back" data-center-back="1">‹ Atrás</button><div class="si-profile-banner">'+portrait(selected)+'<div><b>'+esc(selected.name)+'</b><small>'+esc(desc(selected))+'</small></div></div><div class="si-filters">'+[["overview","General"],["stats","Estadísticas"],...(mode==="players"?[["shooting","Tiro"],["advanced","Avanzado"],["games","Juegos"]]:[["players","Jugadores"],["advanced","Avanzado"]])].map(([k,v])=>tab(k,v,profileTab,"center-profile-tab")).join("")+'</div>'+body+'<small class="si-footnote">Promedios del corte seleccionado. Local/visita solo se presenta cuando el proveedor de SI ha generado esa desagregación.</small></section>';
  }
  if(view==="compare"){
   const choices=list.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[key(p),p.name]);
@@ -464,19 +465,17 @@ function siExplorer(data,state){
   return top+ranks+'<small class="si-footnote">Top 10 por indicador. Jugadores: mínimo cinco apariciones registradas; no equivale a criterios oficiales NBA.</small></section>';
  }
  const chosen=state.metric||"pts";
- const sorted=list.filter(p=>!query||p.name.toLowerCase().includes(query)||desc(p).toLowerCase().includes(query)).sort((a,b)=>mode==="players"?(metric(b,chosen)??-Infinity)-(metric(a,chosen)??-Infinity):a.name.localeCompare(b.name));
+ const sorted=list.filter(p=>!query||p.name.toLowerCase().includes(query)||desc(p).toLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name));
  if(mode==="players"){
   const clubs=[...new Set(d.players.map(p=>p.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const club=clubs.includes(state.club)?state.club:"";
-  const eligible=sorted.filter(p=>(!club||p.team===club)&&Number.isFinite(metric(p,chosen)));
-  const groupsByTeam=club?[club]:clubs;
-  const body=groupsByTeam.map(c=>{
-   const leaders=eligible.filter(p=>p.team===c).slice(0,10);
-   if(!leaders.length)return "";
-   const cols=[...new Set([chosen,"pts","reb","ast"])].slice(0,3);
-   return '<details class="si-group si-team-leaders" '+((club||query||c===groupsByTeam[0])?"open":"")+'><summary>'+logo(c)+' '+esc(c)+' · '+leaders.length+' líderes</summary>'+leaders.map((p,i)=>row(p,cols,i+1)).join("")+'</details>';
+  const eligible=sorted.filter(p=>!club||p.team===club);
+  const categories=[["pts","Puntos"],["reb","Rebotes"],["ast","Asistencias"],["stl","Robos"],["blk","Bloqueos"],["stocks","Robos + bloqueos"],["threes","Triples"],["minutes","Minutos"],["fg_pct","Efectividad de tiro"],["pra","Puntos + rebotes + asistencias"]];
+  const body=categories.map(([k,label])=>{
+   const leaders=eligible.filter(p=>Number.isFinite(metric(p,k))).sort((a,b)=>metric(b,k)-metric(a,k)).slice(0,10);
+   return '<details class="si-group si-stat-leaders" '+(k===chosen?'open':'')+'><summary><span>'+label+'</span><small>Top '+leaders.length+'</small></summary>'+ (leaders.map((p,i)=>row(p,[k],i+1)).join("")||'<p class="si-footnote">Sin datos suficientes.</p>')+'</details>';
   }).join("");
-  return top+'<div class="si-stat-controls"><label>Equipo '+selector("center-club",[["","Todos los equipos"],...clubs.map(c=>[c,c])],club,"Filtrar equipo")+'</label><label>Indicador '+selector("center-metric",Object.entries(siStatLabels),chosen,"Ordenar por indicador")+'</label><input class="si-search" id="center-query" type="search" placeholder="Buscar jugador…" value="'+esc(state.query||"")+'"></div><div class="si-results-count">Top 10 por equipo · '+esc(siStatLabels[chosen]||chosen)+'</div>'+(body||'<p class="si-footnote">Sin jugadores con datos para este filtro.</p>')+'</section>';
+  return top+'<div class="si-stat-controls"><label>Equipo '+selector("center-club",[["","Toda la NBA"],...clubs.map(c=>[c,c])],club,"Filtrar equipo")+'</label><input class="si-search" id="center-query" type="search" placeholder="Buscar jugador…" value="'+esc(state.query||"")+'"></div><div class="si-results-count">Líderes · '+esc(club||"Toda la NBA")+' · hasta 10 por indicador</div>'+body+'</section>';
  }
  return top+'<input class="si-search" id="center-query" type="search" placeholder="Buscar equipo…" value="'+esc(state.query||"")+'"><div class="si-team-grid">'+sorted.map(p=>'<button data-center-profile="'+esc(key(p))+'">'+portrait(p)+'<span><b>'+esc(p.name)+'</b><small>'+esc(desc(p))+'</small></span></button>').join("")+'</div>'+(sorted.length?"":'<p class="si-footnote">No se encontraron coincidencias.</p>')+'</section>';
 }

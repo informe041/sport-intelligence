@@ -272,6 +272,7 @@ function draw() {
   const today = nbaDay.format(now);
   const date = data.games[selected]?.date;
   const count = data.games.filter((g) => g.date === date).length;
+  document.querySelector(".toolbar").hidden=page!=="dashboard";
   $("si-day-title").textContent=page==="dashboard"?"Jornada "+sport:"";
   $("si-day-label").textContent=page==="dashboard"&&sport==="NBA"&&date?new Date(date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
   const highlights=$("si-highlights");highlights.hidden=sport!=="NBA"||page!=="dashboard"||showMatch;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
@@ -431,6 +432,7 @@ document.addEventListener("click", (e) => {
   if(b.dataset.siAsk){siGen.question=$("si-question").value;siGen.asked=true;draw();return;}
   if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;centerState.profile="";centerState.query="";centerState.compareA="";centerState.compareB="";draw();return;}
   if(b.dataset.centerView){centerState.view=b.dataset.centerView;centerState.profile="";draw();return;}
+  if(b.dataset.teamPlayer){centerState.club=centerState.profile;centerState.mode="players";centerState.view="search";centerState.profile=b.dataset.teamPlayer;centerState.profileTab="overview";draw();window.scrollTo(0,0);return;}
   if(b.dataset.centerProfile){centerState.profile=b.dataset.centerProfile;centerState.profileTab="overview";draw();window.scrollTo(0,0);return;}
   if(b.dataset.centerBack){centerState.profile="";draw();return;}
   if(b.dataset.centerProfileTab){centerState.profileTab=b.dataset.centerProfileTab;draw();return;}

@@ -494,3 +494,27 @@ function siMatchTeamStats(g){
  return '<div class="si-compare-stat"><div><b>'+val(x)+'</b><small>'+label+'</small><b>'+val(y)+'</b></div><div class="si-compare-bars"><span><i style="width:'+(Number.isFinite(x)?100*Math.abs(x)/den:0)+'%"></i></span><span><i style="width:'+(Number.isFinite(y)?100*Math.abs(y)/den:0)+'%"></i></span></div></div>';
  }).join("")+'</details>').join("")+'<small class="si-footnote">Promedios históricos y eficiencia por 100 posesiones estimadas; no son proyecciones de eventos del partido.</small></section>';
 }
+
+/* Desktop intelligence rails; only data from the existing SI sources. */
+function siDesktopRails(data,context,news,day,now,offline){
+ const rows=siSlateRows(data,context,day,now,offline);
+ const valid=offline||!data.origin?[]:rows.filter(x=>x.state==="next"&&x.p.valid&&x.p.probability!=null&&!reviewRequired(x.g));
+ const count=(test)=>valid.filter(test).length;
+ const pct=n=>valid.length?Math.round(100*n/valid.length):null;
+ const strong=count(x=>x.p.probability>=65),high=count(x=>x.g.total>=230),close=count(x=>x.p.probability<52);
+ const card=(title,body)=>'<section class="si-rail-card"><h3>'+title+'</h3><div class="si-rail-content">'+body+'</div></section>';
+ const d=centerData(data),w=d.limited?"10":"season",clubs=new Set(rows.flatMap(x=>[code(x.g.home),code(x.g.away)]));
+ const players=d.players.filter(p=>clubs.has(code(p.team))&&Number.isFinite(centerMetric(p,"pts",w,d.limited))&&p.n>=5).sort((a,b)=>centerMetric(b,"pts",w,d.limited)-centerMetric(a,"pts",w,d.limited));
+ const p=players[0];
+ const player=p?'<section class="si-rail-star"><small>★ Jugador destacado</small><div class="si-star-photo">'+centerPortrait(p)+'</div><b>'+esc(p.name)+'</b><span>'+esc(p.team)+'</span><div class="si-star-stats">'+[["pts","PTS"],["reb","REB"],["ast","AST"]].map(([k,l])=>'<div><strong>'+siValue(centerMetric(p,k,w,d.limited),k)+'</strong><small>'+l+'</small></div>').join("")+'</div><small>Mayor promedio de puntos entre jugadores de la jornada · '+(d.limited?"últimas 10 apariciones":"temporada")+'</small></section>':card("★ Jugador destacado","<small>Sin registros suficientes para esta jornada.</small>");
+ const bars=[["Favoritos ≥ 65%",pct(strong)],["Total ≥ 230 puntos",pct(high)],["Partidos parejos < 52%",pct(close)]].map(([l,v])=>'<div class="si-rail-bar"><span>'+l+'<b>'+(v===null?"—":v+"%")+'</b></span><i><em style="width:'+(v||0)+'%"></em></i></div>').join("");
+ const ids=new Set(rows.map(x=>x.g.id));
+ const articles=(news?.items||[]).filter(x=>/^https?:\/\//i.test(x.url||"")&&Date.parse(x.observed)<=now&&x.matches?.some(m=>ids.has(m.id))).sort((a,b)=>Date.parse(b.observed)-Date.parse(a.observed)).slice(0,3);
+ const newsBody=articles.map(x=>'<a class="si-rail-news" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span>▤</span><div><b>'+esc(x.title||[...new Set(x.matches.filter(m=>ids.has(m.id)).map(m=>m.mention))].join(", ")||"Referencia deportiva")+'</b><small>'+esc(x.domain||"Fuente externa")+' · '+esc(new Date(x.observed).toLocaleDateString("es-ES"))+'</small></div></a>').join("")||'<p class="si-rail-muted">Sin referencias recientes vinculadas a esta jornada.</p>';
+ const left=player+card("▥ Tendencias del modelo",bars+'<small class="si-rail-muted">Proporción de '+valid.length+' proyecciones disponibles; no son cuotas ni apuestas del público.</small>')+card("▤ Noticias NBA",newsBody+'<a class="si-rail-link" href="https://www.nba.com/news" target="_blank" rel="noopener noreferrer">Ver noticias NBA →</a>');
+ const summary=[["▦","Partidos de la jornada",rows.length],["✓","Favoritos fuertes (≥65%)",valid.length?strong:"—"],["▲","Total alto (≥230)",valid.length?high:"—"],["◇","Partidos parejos (<52%)",valid.length?close:"—"]].map(([ic,l,n])=>'<div class="si-rail-summary"><i>'+ic+'</i><strong>'+n+'</strong><span>'+l+'</span></div>').join("");
+ const standings=(data.standings||[]).filter(t=>t.n>0&&Number.isFinite(t.wins)).slice().sort((a,b)=>b.wins/b.n-a.wins/a.n).slice(0,5);
+ const table='<table class="si-rail-table"><thead><tr><th>Equipo</th><th>G</th><th>P</th><th>%</th></tr></thead><tbody>'+standings.map((t,i)=>'<tr><td><span>'+ (i+1)+'. '+logo(t.name)+esc(short(t.name))+'</span></td><td>'+t.wins+'</td><td>'+(t.n-t.wins)+'</td><td>'+numberES(100*t.wins/t.n)+'</td></tr>').join("")+'</tbody></table>';
+ const right=card("▥ Resumen de la jornada",summary)+card("♜ Tabla de posiciones", (standings.length?table:'<p class="si-rail-muted">Sin clasificación disponible.</p>')+'<button class="si-rail-link" data-page="standings">Ver tabla completa →</button>')+'<section class="si-rail-promo"><small>SPORT INTELLIGENCE</small><h3>Análisis<br>Avanzado NBA</h3><p>✓ Probabilidades<br>✓ Tendencias<br>✓ Proyecciones<br>✓ Alertas</p><button data-page="generator">Abrir Generador →</button></section>';
+ return {left,right};
+}

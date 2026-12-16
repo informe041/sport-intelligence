@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v27-briefing";
+const CACHE = "sport-intel-v32-compact";
 const SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const SHELL = [
   "./manifest.json",
 ];
 self.addEventListener("install", (e) =>
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(()=>self.skipWaiting())),
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())),
 );
 self.addEventListener("activate", (e) =>
   e.waitUntil(
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (e) => {
   )
     return;
   e.respondWith(
-    fetch(e.request).then(response=>{if(response.ok && /\.[0-9a-f]{12}\.(js|css)$/.test(u.pathname)){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return response;}).catch(() =>
+    fetch(e.request,{cache:e.request.mode==="navigate"?"no-store":"default"}).then(response=>{if(response.ok && /\.[0-9a-f]{12}\.(js|css)$/.test(u.pathname)){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return response;}).catch(() =>
       caches.match(e.request).then((r) => r || Response.error()),
     ),
   );

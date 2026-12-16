@@ -124,3 +124,6 @@ Los avisos locales son opcionales, solo mientras la aplicación está abierta, r
 - Resumen conciso visible y análisis completo desplegable. Comparativas, memoria, lesiones, noticias, rotaciones, historial y resto de la jornada se organizan en secciones que se abren bajo demanda.
 - Fichas de jugadores con retratos NBA por identificador, promedios de puntos, rebotes, asistencias y minutos a primera vista. Detalles ampliados y gráficos de barras seleccionables por PTS/REB/AST/3P/MIN, basados en las actuaciones observadas de los últimos diez partidos del equipo; sin inventar series. Fichas históricas anteriores sin series muestran la limitación.
 - Las fichas abiertas y el indicador de gráfico seleccionado se conservan al redibujar la misma vista. No se modifica el motor predictivo, los permisos de avisos ni la conexión segura de datos.
+
+## SI 26 · Interfaz clara y resumen
+Se recupera el fondo blanco y la tarjeta azul/fucsia de la identidad inicial. Jornada con fechas y estados, marcadores reales diferenciados de pronósticos, auditoría breve y detalles ampliables, perfiles con foto y cuatro métricas básicas. Navegación inferior de cinco opciones y espacio reservado. No cambia el modelo ni los registros históricos. Los pronósticos sin captura prepartido verificable no se califican.

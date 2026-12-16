@@ -217,6 +217,13 @@ function siMemoryContext(memory){
  return {games};
 }
 
+function siSimpleFinal(g){
+ const a=siFinalAudit(g);
+ if(!a)return resultPanel(g);
+ const r=g.result;
+ const winner=r.home>r.away?g.home:g.away;
+ return '<section class="panel result-card si-simple-final"><h2>✓ Partido finalizado</h2><div class="result-score"><span>'+esc(g.away)+'</span><strong>'+r.away+' – '+r.home+'</strong><span>'+esc(g.home)+'</span></div><p>Ganador real: <b>'+esc(winner)+'</b> · Total real: <b>'+a.total+'</b></p>'+siAuditSummary(a)+(a.rows.length?a.rows.map(x=>resultRow(x.name,x.detail,x.status)).join(""):'<p>Sin pronóstico previo verificable.</p>')+(a.marginError!==null?'<p>Desviación del margen: <b>'+numberES(a.marginError)+' puntos</b> · Error del total: <b>'+numberES(a.totalError)+' puntos</b></p>':"")+'<small>Fuente: '+esc(r.source||"Registro verificado")+'</small></section>'+compactSection(g.id+"-audit-full","Ver auditoría completa",resultPanel(g));
+}
 function resultPanel(g) {
   const valid = Date.parse(g.snapshot_at) < Date.parse(g.tip);
   const stamp = valid ? new Date(g.snapshot_at).toLocaleString("es-ES", {

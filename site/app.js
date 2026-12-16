@@ -266,14 +266,14 @@ function draw() {
   const chartChoices=new Map([...document.querySelectorAll(".profile-card[data-keep] .player-chart-select")].map(x=>[x.closest(".profile-card").dataset.keep,x.value]));
   const now = Date.now();
   upcoming(now);
-  const liveStrip=$("si-live-strip");if(liveStrip){const markup=sport==="NBA"?siLiveStrip(data,contextData,now,stale):"";const sc=liveStrip.querySelector(".si-live-scroll")?.scrollLeft||0;liveStrip.hidden=!markup;liveStrip.innerHTML=markup;if(liveStrip.querySelector(".si-live-scroll"))liveStrip.querySelector(".si-live-scroll").scrollLeft=sc;}
+  const liveStrip=$("si-live-strip");if(liveStrip){const markup=sport==="NBA"&&page==="dashboard"?siLiveStrip(data,contextData,now,stale):"";const sc=liveStrip.querySelector(".si-live-scroll")?.scrollLeft||0;liveStrip.hidden=!markup;liveStrip.innerHTML=markup;if(liveStrip.querySelector(".si-live-scroll"))liveStrip.querySelector(".si-live-scroll").scrollLeft=sc;}
   const expired =
     data.origin && now - Date.parse(data.origin.published) > 48 * 3600000;
   const today = nbaDay.format(now);
   const date = data.games[selected]?.date;
   const count = data.games.filter((g) => g.date === date).length;
-  $("si-day-title").textContent="Jornada "+sport;
-  $("si-day-label").textContent=sport==="NBA"&&date?new Date(date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
+  $("si-day-title").textContent=page==="dashboard"?"Jornada "+sport:"";
+  $("si-day-label").textContent=page==="dashboard"&&sport==="NBA"&&date?new Date(date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
   const highlights=$("si-highlights");highlights.hidden=sport!=="NBA"||page!=="dashboard"||showMatch;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
 
   const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
@@ -560,7 +560,7 @@ async function siLiveTick(){
  const active=data.games.some(g=>g.date===today&&Date.parse(g.tip)<=now&&now-Date.parse(g.tip)<6*3600000&&overlayContext(g,contextData).result?.status!=="final");
  if(!active)return;
  siLiveBusy=true;
- try{await siRefreshResults([today]);if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();}else{const el=$("si-live-strip");if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=siLiveStrip(data,contextData,Date.now(),stale);el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}}}finally{siLiveBusy=false;}
+ try{await siRefreshResults([today]);if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();}else{const el=$("si-live-strip");if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=page==="dashboard"&&sport==="NBA"?siLiveStrip(data,contextData,Date.now(),stale):"";el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}}}finally{siLiveBusy=false;}
 }
 async function load(manual=false) {
   if ($("refresh").disabled || siLiveBusy) return;

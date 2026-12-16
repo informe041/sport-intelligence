@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-16T05:57:05.654655+00:00",
+  "updated": "2026-12-16T08:00:48.781133+00:00",
   "through": "2026-12-14",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -1153,7 +1153,7 @@
         "away": 115,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       },
       "head_to_head": [
         {
@@ -2320,7 +2320,7 @@
         "away": 110,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       },
       "head_to_head": []
     },
@@ -3442,7 +3442,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       },
       "head_to_head": []
     },
@@ -4580,7 +4580,7 @@
         "away": 107,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       },
       "head_to_head": []
     },
@@ -5713,7 +5713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       },
       "head_to_head": [
         {
@@ -6866,7 +6866,7 @@
         "away": 122,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       },
       "head_to_head": [
         {
@@ -12584,7 +12584,7 @@
         "away": 99,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -18453,7 +18453,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -24404,7 +24404,7 @@
         "away": 101,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -30502,7 +30502,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -36459,7 +36459,7 @@
         "away": 125,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -42462,7 +42462,7 @@
         "away": 104,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -48497,7 +48497,7 @@
         "away": 129,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -54375,7 +54375,7 @@
         "away": 113,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -60166,7 +60166,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -65829,7 +65829,7 @@
         "away": 119,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -71437,7 +71437,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-16T05:57:05.654655+00:00"
+        "verified_at": "2026-12-16T08:00:48.781133+00:00"
       }
     },
     {
@@ -82856,7 +82856,14 @@
           "source": "Kaggle / Eoin A. Moore · CC0"
         }
       ],
-      "snapshot_at": "2026-12-15T17:02:36.337409+00:00"
+      "snapshot_at": "2026-12-15T17:02:36.337409+00:00",
+      "result": {
+        "home": 111,
+        "away": 120,
+        "status": "final",
+        "source": "Ball Exclusives · Data API",
+        "verified_at": "2026-12-16T08:00:46.567056+00:00"
+      }
     },
     {
       "id": "22600368",
@@ -82949,7 +82956,7 @@
             "pa": 103.7,
             "diff": 12.4
           },
-          "opposition": 0.4699,
+          "opposition": 0.4706,
           "trend": 11.8
         },
         {
@@ -95222,7 +95229,7 @@
             "pa": 105.83,
             "diff": 2.17
           },
-          "opposition": 0.522,
+          "opposition": 0.5227,
           "trend": -6.8
         },
         {
@@ -95270,7 +95277,7 @@
             "pa": 114.6,
             "diff": -3.8
           },
-          "opposition": 0.4999,
+          "opposition": 0.4995,
           "trend": 4.0
         }
       ],
@@ -101129,7 +101136,7 @@
             "pa": 110.67,
             "diff": -1.83
           },
-          "opposition": 0.518,
+          "opposition": 0.5187,
           "trend": 20.4
         },
         {
@@ -101177,7 +101184,7 @@
             "pa": 119.77,
             "diff": -10.69
           },
-          "opposition": 0.5195,
+          "opposition": 0.5201,
           "trend": 10.8
         }
       ],
@@ -112416,7 +112423,7 @@
             "pa": 116.9,
             "diff": -6.0
           },
-          "opposition": 0.5217,
+          "opposition": 0.5215,
           "trend": -9.4
         }
       ],
@@ -118349,7 +118356,7 @@
             "pa": 107.17,
             "diff": 5.5
           },
-          "opposition": 0.4913,
+          "opposition": 0.4927,
           "trend": -8.2
         },
         {
@@ -118397,7 +118404,7 @@
             "pa": 109.77,
             "diff": 10.08
           },
-          "opposition": 0.4406,
+          "opposition": 0.4389,
           "trend": 3.4
         }
       ],
@@ -123681,7 +123688,7 @@
             "pa": 119.43,
             "diff": -2.71
           },
-          "opposition": 0.514,
+          "opposition": 0.5147,
           "trend": -9.6
         },
         {
@@ -123729,7 +123736,7 @@
             "pa": 114.5,
             "diff": -5.42
           },
-          "opposition": 0.5991,
+          "opposition": 0.5987,
           "trend": 4.0
         }
       ],
@@ -129289,7 +129296,7 @@
             "pa": 111.54,
             "diff": 6.77
           },
-          "opposition": 0.4528,
+          "opposition": 0.4517,
           "trend": 2.4
         },
         {
@@ -135184,7 +135191,7 @@
             "pa": 118.93,
             "diff": -4.07
           },
-          "opposition": 0.4805,
+          "opposition": 0.4817,
           "trend": 2.6
         },
         {
@@ -135232,7 +135239,7 @@
             "pa": 107.31,
             "diff": 1.31
           },
-          "opposition": 0.4816,
+          "opposition": 0.4807,
           "trend": 0.8
         }
       ],
@@ -139755,7 +139762,7 @@
             "pa": 107.82,
             "diff": 5.91
           },
-          "opposition": 0.4752,
+          "opposition": 0.4741,
           "trend": 9.0
         },
         {
@@ -139803,7 +139810,7 @@
             "pa": 120.56,
             "diff": -14.33
           },
-          "opposition": 0.5875,
+          "opposition": 0.5863,
           "trend": 1.8
         }
       ],
@@ -145246,7 +145253,7 @@
             "pa": 106.47,
             "diff": 10.4
           },
-          "opposition": 0.5076,
+          "opposition": 0.509,
           "trend": -8.4
         },
         {
@@ -145294,7 +145301,7 @@
             "pa": 121.85,
             "diff": -13.62
           },
-          "opposition": 0.5549,
+          "opposition": 0.5541,
           "trend": -14.6
         }
       ],
@@ -151329,7 +151336,7 @@
             "pa": 104.21,
             "diff": 9.71
           },
-          "opposition": 0.443,
+          "opposition": 0.4405,
           "trend": -7.8
         },
         {
@@ -151377,7 +151384,7 @@
             "pa": 110,
             "diff": 5
           },
-          "opposition": 0.4218,
+          "opposition": 0.42,
           "trend": 0.4
         }
       ],
@@ -156288,7 +156295,7 @@
             "pa": 110.67,
             "diff": -1.83
           },
-          "opposition": 0.518,
+          "opposition": 0.5187,
           "trend": 20.4
         },
         {
@@ -156297,37 +156304,37 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 103.8,
-              "pa": 114.8,
+              "pf": 105.2,
+              "pa": 116.2,
               "diff": -11.0
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 108.7,
-              "pa": 109.6,
-              "diff": -0.9
+              "pf": 110.2,
+              "pa": 111.9,
+              "diff": -1.7
             },
             {
               "n": 20,
-              "wins": 11,
-              "pf": 112.3,
-              "pa": 110.9,
-              "diff": 1.4
+              "wins": 10,
+              "pf": 111.95,
+              "pa": 111.4,
+              "diff": 0.55
             }
           ],
           "ratings": {
-            "off": 108.26,
-            "defense": 109.16,
-            "net": -0.9,
-            "pace": 100.4,
-            "pace_n": 10,
+            "off": 108.55,
+            "defense": 110.22,
+            "net": -1.67,
+            "pace": 101.44,
+            "pace_n": 9,
             "n": 10,
-            "efg": 49.89,
-            "tov": 12.7,
-            "orb": 31.95,
-            "ts": 53.42,
-            "three": 31.93
+            "efg": 50.0,
+            "tov": 13.01,
+            "orb": 32.02,
+            "ts": 53.87,
+            "three": 32.16
           },
           "venue": {
             "n": 13,
@@ -156336,8 +156343,8 @@
             "pa": 112.46,
             "diff": 3.69
           },
-          "opposition": 0.5356,
-          "trend": -20.2
+          "opposition": 0.5381,
+          "trend": -18.6
         }
       ],
       "home": "Indiana Pacers",
@@ -158571,27 +158578,27 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 108.7,
-        "pa": 109.6,
-        "diff": -0.9,
+        "pf": 110.2,
+        "pa": 111.9,
+        "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false
       },
       "away_advanced": {
-        "off": 108.26,
-        "defense": 109.16,
-        "net": -0.9,
-        "pace": 100.4,
-        "pace_n": 10,
+        "off": 108.55,
+        "defense": 110.22,
+        "net": -1.67,
+        "pace": 101.44,
+        "pace_n": 9,
         "n": 10,
-        "efg": 49.89,
-        "tov": 12.7,
-        "orb": 31.95,
-        "ts": 53.42,
-        "three": 31.93
+        "efg": 50.0,
+        "tov": 13.01,
+        "orb": 32.02,
+        "ts": 53.87,
+        "three": 32.16
       },
-      "away_record": "15 - 10",
+      "away_record": "15 - 11",
       "away_rotation": {
         "date": "2026-12-12",
         "players": [
@@ -160772,7 +160779,7 @@
           }
         }
       ],
-      "summary": "Gainbridge Fieldhouse · Últimos 10: Blazers 5-5, Pacers 5-5. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Pacers · +6.2 puntos en ataque por 100 posesiones. Blazers · 2.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Gainbridge Fieldhouse · Últimos 10: Blazers 5-5, Pacers 5-5. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Pacers · +5.9 puntos en ataque por 100 posesiones. Blazers · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -160870,7 +160877,7 @@
             "pa": 111.73,
             "diff": 0.4
           },
-          "opposition": 0.4899,
+          "opposition": 0.4897,
           "trend": -8.4
         },
         {
@@ -160918,7 +160925,7 @@
             "pa": 116.9,
             "diff": -6.0
           },
-          "opposition": 0.5217,
+          "opposition": 0.5215,
           "trend": -9.4
         }
       ],
@@ -165473,38 +165480,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 2,
-              "pf": 114.2,
-              "pa": 119.6,
-              "diff": -5.4
+              "wins": 3,
+              "pf": 118.4,
+              "pa": 119.4,
+              "diff": -1.0
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 118.1,
-              "pa": 121.2,
+              "pf": 116.8,
+              "pa": 119.9,
               "diff": -3.1
             },
             {
               "n": 20,
               "wins": 12,
-              "pf": 115.65,
-              "pa": 115.3,
-              "diff": 0.35
+              "pf": 116.45,
+              "pa": 116.3,
+              "diff": 0.15
             }
           ],
           "ratings": {
-            "off": 114.97,
-            "defense": 117.99,
+            "off": 113.72,
+            "defense": 116.74,
             "net": -3.02,
-            "pace": 101.66,
-            "pace_n": 10,
+            "pace": 101.59,
+            "pace_n": 9,
             "n": 10,
-            "efg": 55.33,
-            "tov": 11.16,
-            "orb": 21.71,
-            "ts": 59.84,
-            "three": 35.82
+            "efg": 54.76,
+            "tov": 11.69,
+            "orb": 21.52,
+            "ts": 59.48,
+            "three": 35.26
           },
           "venue": {
             "n": 9,
@@ -165513,8 +165520,8 @@
             "pa": 117.78,
             "diff": -0.89
           },
-          "opposition": 0.4749,
-          "trend": -4.6
+          "opposition": 0.4782,
+          "trend": 4.2
         },
         {
           "team": "Atlanta Hawks",
@@ -165561,7 +165568,7 @@
             "pa": 109.71,
             "diff": 3.86
           },
-          "opposition": 0.503,
+          "opposition": 0.5021,
           "trend": -13.6
         }
       ],
@@ -165569,27 +165576,27 @@
       "home_form": {
         "n": 10,
         "wins": 5,
-        "pf": 118.1,
-        "pa": 121.2,
+        "pf": 116.8,
+        "pa": 119.9,
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false
       },
       "home_advanced": {
-        "off": 114.97,
-        "defense": 117.99,
+        "off": 113.72,
+        "defense": 116.74,
         "net": -3.02,
-        "pace": 101.66,
-        "pace_n": 10,
+        "pace": 101.59,
+        "pace_n": 9,
         "n": 10,
-        "efg": 55.33,
-        "tov": 11.16,
-        "orb": 21.71,
-        "ts": 59.84,
-        "three": 35.82
+        "efg": 54.76,
+        "tov": 11.69,
+        "orb": 21.52,
+        "ts": 59.48,
+        "three": 35.26
       },
-      "home_record": "13 - 10",
+      "home_record": "14 - 10",
       "home_rotation": {
         "date": "2026-12-12",
         "players": [
@@ -170138,7 +170145,7 @@
           }
         }
       ],
-      "summary": "Ball Arena · Últimos 10: Hawks 6-4, Nuggets 5-5. Descanso previsto: 2 y 1 días. Resultados recientes incorporados desde memoria SI. Nuggets · +5.4 puntos en ataque por 100 posesiones. Hawks · 10.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Ball Arena · Últimos 10: Hawks 6-4, Nuggets 5-5. Descanso previsto: 2 y 1 días. Resultados recientes incorporados desde memoria SI. Nuggets · +4.2 puntos en ataque por 100 posesiones. Hawks · 9.2 puntos menos permitidos por 100 posesiones. Proyección en las 36 h previas si hay datos recientes.",
       "load": {
         "home": 2,
         "away": 2
@@ -170284,7 +170291,7 @@
             "pa": 112.93,
             "diff": -0.14
           },
-          "opposition": 0.4752,
+          "opposition": 0.4741,
           "trend": 9.0
         }
       ],
@@ -174654,7 +174661,7 @@
             "pa": 107.31,
             "diff": 1.31
           },
-          "opposition": 0.4816,
+          "opposition": 0.4807,
           "trend": 0.8
         }
       ],
@@ -179203,7 +179210,7 @@
             "pa": 107.17,
             "diff": 5.5
           },
-          "opposition": 0.4913,
+          "opposition": 0.4927,
           "trend": -8.2
         },
         {
@@ -179251,7 +179258,7 @@
             "pa": 119.77,
             "diff": -10.69
           },
-          "opposition": 0.5195,
+          "opposition": 0.5201,
           "trend": 10.8
         }
       ],
@@ -183735,7 +183742,7 @@
             "pa": 103.7,
             "diff": 12.4
           },
-          "opposition": 0.4699,
+          "opposition": 0.4706,
           "trend": 11.8
         },
         {
@@ -183783,7 +183790,7 @@
             "pa": 114.5,
             "diff": -5.42
           },
-          "opposition": 0.5991,
+          "opposition": 0.5987,
           "trend": 4.0
         }
       ],
@@ -192718,7 +192725,7 @@
             "pa": 105.83,
             "diff": 2.17
           },
-          "opposition": 0.522,
+          "opposition": 0.5227,
           "trend": -6.8
         },
         {
@@ -201806,7 +201813,7 @@
             "pa": 111.54,
             "diff": 6.77
           },
-          "opposition": 0.4528,
+          "opposition": 0.4517,
           "trend": 2.4
         },
         {
@@ -201854,7 +201861,7 @@
             "pa": 114,
             "diff": 5.18
           },
-          "opposition": 0.5076,
+          "opposition": 0.509,
           "trend": -8.4
         }
       ],
@@ -206287,7 +206294,7 @@
             "pa": 119.5,
             "diff": -7.86
           },
-          "opposition": 0.5549,
+          "opposition": 0.5541,
           "trend": -14.6
         },
         {
@@ -206335,7 +206342,7 @@
             "pa": 114.6,
             "diff": -3.8
           },
-          "opposition": 0.4999,
+          "opposition": 0.4995,
           "trend": 4.0
         }
       ],
@@ -210842,7 +210849,7 @@
             "pa": 104.21,
             "diff": 9.71
           },
-          "opposition": 0.443,
+          "opposition": 0.4405,
           "trend": -7.8
         },
         {
@@ -210890,7 +210897,7 @@
             "pa": 110,
             "diff": 5
           },
-          "opposition": 0.4218,
+          "opposition": 0.42,
           "trend": 0.4
         }
       ],
@@ -214438,7 +214445,7 @@
             "pa": 118.93,
             "diff": -4.07
           },
-          "opposition": 0.4805,
+          "opposition": 0.4817,
           "trend": 2.6
         },
         {
@@ -214486,7 +214493,7 @@
             "pa": 120.56,
             "diff": -14.33
           },
-          "opposition": 0.5875,
+          "opposition": 0.5863,
           "trend": 1.8
         }
       ],
@@ -217556,7 +217563,7 @@
             "pa": 104.36,
             "diff": 10.36
           },
-          "opposition": 0.4406,
+          "opposition": 0.4389,
           "trend": 3.4
         },
         {
@@ -217604,7 +217611,7 @@
             "pa": 120.45,
             "diff": -8.82
           },
-          "opposition": 0.514,
+          "opposition": 0.5147,
           "trend": -9.6
         }
       ],
@@ -221664,37 +221671,37 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 103.8,
-              "pa": 114.8,
+              "pf": 105.2,
+              "pa": 116.2,
               "diff": -11.0
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 108.7,
-              "pa": 109.6,
-              "diff": -0.9
+              "pf": 110.2,
+              "pa": 111.9,
+              "diff": -1.7
             },
             {
               "n": 20,
-              "wins": 11,
-              "pf": 112.3,
-              "pa": 110.9,
-              "diff": 1.4
+              "wins": 10,
+              "pf": 111.95,
+              "pa": 111.4,
+              "diff": 0.55
             }
           ],
           "ratings": {
-            "off": 108.26,
-            "defense": 109.16,
-            "net": -0.9,
-            "pace": 100.4,
-            "pace_n": 10,
+            "off": 108.55,
+            "defense": 110.22,
+            "net": -1.67,
+            "pace": 101.44,
+            "pace_n": 9,
             "n": 10,
-            "efg": 49.89,
-            "tov": 12.7,
-            "orb": 31.95,
-            "ts": 53.42,
-            "three": 31.93
+            "efg": 50.0,
+            "tov": 13.01,
+            "orb": 32.02,
+            "ts": 53.87,
+            "three": 32.16
           },
           "venue": {
             "n": 13,
@@ -221703,8 +221710,8 @@
             "pa": 112.46,
             "diff": 3.69
           },
-          "opposition": 0.5356,
-          "trend": -20.2
+          "opposition": 0.5381,
+          "trend": -18.6
         }
       ],
       "home": "Charlotte Hornets",
@@ -223950,27 +223957,27 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 108.7,
-        "pa": 109.6,
-        "diff": -0.9,
+        "pf": 110.2,
+        "pa": 111.9,
+        "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false
       },
       "away_advanced": {
-        "off": 108.26,
-        "defense": 109.16,
-        "net": -0.9,
-        "pace": 100.4,
-        "pace_n": 10,
+        "off": 108.55,
+        "defense": 110.22,
+        "net": -1.67,
+        "pace": 101.44,
+        "pace_n": 9,
         "n": 10,
-        "efg": 49.89,
-        "tov": 12.7,
-        "orb": 31.95,
-        "ts": 53.42,
-        "three": 31.93
+        "efg": 50.0,
+        "tov": 13.01,
+        "orb": 32.02,
+        "ts": 53.87,
+        "three": 32.16
       },
-      "away_record": "15 - 10",
+      "away_record": "15 - 11",
       "away_rotation": {
         "date": "2026-12-12",
         "players": [
@@ -226151,7 +226158,7 @@
           }
         }
       ],
-      "summary": "Spectrum Center · Últimos 10: Blazers 5-5, Hornets 3-7. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Hornets · +4.3 puntos en ataque por 100 posesiones. Blazers · 5.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Spectrum Center · Últimos 10: Blazers 5-5, Hornets 3-7. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Hornets · +4.1 puntos en ataque por 100 posesiones. Blazers · 4.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -226249,7 +226256,7 @@
             "pa": 115.27,
             "diff": -0.45
           },
-          "opposition": 0.503,
+          "opposition": 0.5021,
           "trend": -13.6
         },
         {
@@ -230999,7 +231006,7 @@
             "pa": 107.86,
             "diff": 6.57
           },
-          "opposition": 0.5217,
+          "opposition": 0.5215,
           "trend": -9.4
         },
         {
@@ -231047,7 +231054,7 @@
             "pa": 120.45,
             "diff": -8.82
           },
-          "opposition": 0.514,
+          "opposition": 0.5147,
           "trend": -9.6
         }
       ],
@@ -235454,38 +235461,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 2,
-              "pf": 114.2,
-              "pa": 119.6,
-              "diff": -5.4
+              "wins": 3,
+              "pf": 118.4,
+              "pa": 119.4,
+              "diff": -1.0
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 118.1,
-              "pa": 121.2,
+              "pf": 116.8,
+              "pa": 119.9,
               "diff": -3.1
             },
             {
               "n": 20,
               "wins": 12,
-              "pf": 115.65,
-              "pa": 115.3,
-              "diff": 0.35
+              "pf": 116.45,
+              "pa": 116.3,
+              "diff": 0.15
             }
           ],
           "ratings": {
-            "off": 114.97,
-            "defense": 117.99,
+            "off": 113.72,
+            "defense": 116.74,
             "net": -3.02,
-            "pace": 101.66,
-            "pace_n": 10,
+            "pace": 101.59,
+            "pace_n": 9,
             "n": 10,
-            "efg": 55.33,
-            "tov": 11.16,
-            "orb": 21.71,
-            "ts": 59.84,
-            "three": 35.82
+            "efg": 54.76,
+            "tov": 11.69,
+            "orb": 21.52,
+            "ts": 59.48,
+            "three": 35.26
           },
           "venue": {
             "n": 9,
@@ -235494,8 +235501,8 @@
             "pa": 117.78,
             "diff": -0.89
           },
-          "opposition": 0.4749,
-          "trend": -4.6
+          "opposition": 0.4782,
+          "trend": 4.2
         },
         {
           "team": "Los Angeles Lakers",
@@ -235542,7 +235549,7 @@
             "pa": 110,
             "diff": 5
           },
-          "opposition": 0.4218,
+          "opposition": 0.42,
           "trend": 0.4
         }
       ],
@@ -235550,27 +235557,27 @@
       "home_form": {
         "n": 10,
         "wins": 5,
-        "pf": 118.1,
-        "pa": 121.2,
+        "pf": 116.8,
+        "pa": 119.9,
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false
       },
       "home_advanced": {
-        "off": 114.97,
-        "defense": 117.99,
+        "off": 113.72,
+        "defense": 116.74,
         "net": -3.02,
-        "pace": 101.66,
-        "pace_n": 10,
+        "pace": 101.59,
+        "pace_n": 9,
         "n": 10,
-        "efg": 55.33,
-        "tov": 11.16,
-        "orb": 21.71,
-        "ts": 59.84,
-        "three": 35.82
+        "efg": 54.76,
+        "tov": 11.69,
+        "orb": 21.52,
+        "ts": 59.48,
+        "three": 35.26
       },
-      "home_record": "13 - 10",
+      "home_record": "14 - 10",
       "home_rotation": {
         "date": "2026-12-12",
         "players": [
@@ -239152,7 +239159,7 @@
           }
         }
       ],
-      "summary": "Ball Arena · Últimos 10: Lakers 6-4, Nuggets 5-5. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Nuggets · +5.2 puntos en ataque por 100 posesiones. Lakers · 10.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Ball Arena · Últimos 10: Lakers 6-4, Nuggets 5-5. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Nuggets · +4.0 puntos en ataque por 100 posesiones. Lakers · 9.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 3
@@ -243802,7 +243809,7 @@
             "pa": 107.17,
             "diff": 5.5
           },
-          "opposition": 0.4913,
+          "opposition": 0.4927,
           "trend": -8.2
         },
         {
@@ -243850,7 +243857,7 @@
             "pa": 114,
             "diff": 5.18
           },
-          "opposition": 0.5076,
+          "opposition": 0.509,
           "trend": -8.4
         }
       ],
@@ -248540,7 +248547,7 @@
             "pa": 111.54,
             "diff": 6.77
           },
-          "opposition": 0.4528,
+          "opposition": 0.4517,
           "trend": 2.4
         },
         {
@@ -248588,7 +248595,7 @@
             "pa": 114.6,
             "diff": -3.8
           },
-          "opposition": 0.4999,
+          "opposition": 0.4995,
           "trend": 4.0
         }
       ],
@@ -252971,7 +252978,7 @@
             "pa": 114.5,
             "diff": -5.42
           },
-          "opposition": 0.5991,
+          "opposition": 0.5987,
           "trend": 4.0
         }
       ],
@@ -257124,7 +257131,7 @@
             "pa": 120.56,
             "diff": -14.33
           },
-          "opposition": 0.5875,
+          "opposition": 0.5863,
           "trend": 1.8
         }
       ],
@@ -261473,7 +261480,7 @@
             "pa": 115.27,
             "diff": -0.45
           },
-          "opposition": 0.503,
+          "opposition": 0.5021,
           "trend": -13.6
         },
         {
@@ -261521,7 +261528,7 @@
             "pa": 112.93,
             "diff": -0.14
           },
-          "opposition": 0.4752,
+          "opposition": 0.4741,
           "trend": 9.0
         }
       ],
@@ -265947,7 +265954,7 @@
             "pa": 118.93,
             "diff": -4.07
           },
-          "opposition": 0.4805,
+          "opposition": 0.4817,
           "trend": 2.6
         },
         {
@@ -265995,7 +266002,7 @@
             "pa": 109.77,
             "diff": 10.08
           },
-          "opposition": 0.4406,
+          "opposition": 0.4389,
           "trend": 3.4
         }
       ],
@@ -268912,7 +268919,7 @@
             "pa": 103.7,
             "diff": 12.4
           },
-          "opposition": 0.4699,
+          "opposition": 0.4706,
           "trend": 11.8
         },
         {
@@ -268960,7 +268967,7 @@
             "pa": 106.69,
             "diff": 6.54
           },
-          "opposition": 0.522,
+          "opposition": 0.5227,
           "trend": -6.8
         }
       ],
@@ -273574,7 +273581,7 @@
             "pa": 119.5,
             "diff": -7.86
           },
-          "opposition": 0.5549,
+          "opposition": 0.5541,
           "trend": -14.6
         },
         {
@@ -273622,7 +273629,7 @@
             "pa": 119.77,
             "diff": -10.69
           },
-          "opposition": 0.5195,
+          "opposition": 0.5201,
           "trend": 10.8
         }
       ],
@@ -278096,7 +278103,7 @@
             "pa": 117.23,
             "diff": 0.23
           },
-          "opposition": 0.518,
+          "opposition": 0.5187,
           "trend": 20.4
         }
       ],
@@ -282784,7 +282791,7 @@
             "pa": 113,
             "diff": -2.83
           },
-          "opposition": 0.4899,
+          "opposition": 0.4897,
           "trend": -8.4
         }
       ],
@@ -287409,7 +287416,7 @@
             "pa": 107.31,
             "diff": 1.31
           },
-          "opposition": 0.4816,
+          "opposition": 0.4807,
           "trend": 0.8
         }
       ],
@@ -291770,7 +291777,7 @@
             "pa": 120.56,
             "diff": -14.33
           },
-          "opposition": 0.5875,
+          "opposition": 0.5863,
           "trend": 1.8
         }
       ],
@@ -296127,37 +296134,37 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 103.8,
-              "pa": 114.8,
+              "pf": 105.2,
+              "pa": 116.2,
               "diff": -11.0
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 108.7,
-              "pa": 109.6,
-              "diff": -0.9
+              "pf": 110.2,
+              "pa": 111.9,
+              "diff": -1.7
             },
             {
               "n": 20,
-              "wins": 11,
-              "pf": 112.3,
-              "pa": 110.9,
-              "diff": 1.4
+              "wins": 10,
+              "pf": 111.95,
+              "pa": 111.4,
+              "diff": 0.55
             }
           ],
           "ratings": {
-            "off": 108.26,
-            "defense": 109.16,
-            "net": -0.9,
-            "pace": 100.4,
-            "pace_n": 10,
+            "off": 108.55,
+            "defense": 110.22,
+            "net": -1.67,
+            "pace": 101.44,
+            "pace_n": 9,
             "n": 10,
-            "efg": 49.89,
-            "tov": 12.7,
-            "orb": 31.95,
-            "ts": 53.42,
-            "three": 31.93
+            "efg": 50.0,
+            "tov": 13.01,
+            "orb": 32.02,
+            "ts": 53.87,
+            "three": 32.16
           },
           "venue": {
             "n": 13,
@@ -296166,8 +296173,8 @@
             "pa": 112.46,
             "diff": 3.69
           },
-          "opposition": 0.5356,
-          "trend": -20.2
+          "opposition": 0.5381,
+          "trend": -18.6
         }
       ],
       "home": "Brooklyn Nets",
@@ -298303,27 +298310,27 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 108.7,
-        "pa": 109.6,
-        "diff": -0.9,
+        "pf": 110.2,
+        "pa": 111.9,
+        "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false
       },
       "away_advanced": {
-        "off": 108.26,
-        "defense": 109.16,
-        "net": -0.9,
-        "pace": 100.4,
-        "pace_n": 10,
+        "off": 108.55,
+        "defense": 110.22,
+        "net": -1.67,
+        "pace": 101.44,
+        "pace_n": 9,
         "n": 10,
-        "efg": 49.89,
-        "tov": 12.7,
-        "orb": 31.95,
-        "ts": 53.42,
-        "three": 31.93
+        "efg": 50.0,
+        "tov": 13.01,
+        "orb": 32.02,
+        "ts": 53.87,
+        "three": 32.16
       },
-      "away_record": "15 - 10",
+      "away_record": "15 - 11",
       "away_rotation": {
         "date": "2026-12-12",
         "players": [
@@ -300504,7 +300511,7 @@
           }
         }
       ],
-      "summary": "Barclays Center · Últimos 10: Blazers 5-5, Nets 6-4. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Nets · +5.2 puntos en ataque por 100 posesiones. Blazers · 6.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Barclays Center · Últimos 10: Blazers 5-5, Nets 6-4. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Nets · +4.9 puntos en ataque por 100 posesiones. Blazers · 5.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -300650,7 +300657,7 @@
             "pa": 120.45,
             "diff": -8.82
           },
-          "opposition": 0.514,
+          "opposition": 0.5147,
           "trend": -9.6
         }
       ],
@@ -305098,7 +305105,7 @@
             "pa": 104.21,
             "diff": 9.71
           },
-          "opposition": 0.443,
+          "opposition": 0.4405,
           "trend": -7.8
         },
         {
@@ -305146,7 +305153,7 @@
             "pa": 114.6,
             "diff": -3.8
           },
-          "opposition": 0.4999,
+          "opposition": 0.4995,
           "trend": 4.0
         }
       ],
@@ -309523,7 +309530,7 @@
             "pa": 118.93,
             "diff": -4.07
           },
-          "opposition": 0.4805,
+          "opposition": 0.4817,
           "trend": 2.6
         },
         {
@@ -309571,7 +309578,7 @@
             "pa": 106.71,
             "diff": 7.71
           },
-          "opposition": 0.4528,
+          "opposition": 0.4517,
           "trend": 2.4
         }
       ],
@@ -312735,7 +312742,7 @@
             "pa": 104.36,
             "diff": 10.36
           },
-          "opposition": 0.4406,
+          "opposition": 0.4389,
           "trend": 3.4
         },
         {
@@ -312783,7 +312790,7 @@
             "pa": 121.85,
             "diff": -13.62
           },
-          "opposition": 0.5549,
+          "opposition": 0.5541,
           "trend": -14.6
         }
       ],
@@ -317027,7 +317034,7 @@
             "pa": 113.5,
             "diff": 6.0
           },
-          "opposition": 0.4218,
+          "opposition": 0.42,
           "trend": 0.4
         },
         {
@@ -317075,7 +317082,7 @@
             "pa": 117.23,
             "diff": 0.23
           },
-          "opposition": 0.518,
+          "opposition": 0.5187,
           "trend": 20.4
         }
       ],
@@ -320761,48 +320768,48 @@
           "windows": [
             {
               "n": 5,
-              "wins": 2,
-              "pf": 114.2,
-              "pa": 119.6,
-              "diff": -5.4
+              "wins": 3,
+              "pf": 118.4,
+              "pa": 119.4,
+              "diff": -1.0
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 118.1,
-              "pa": 121.2,
+              "pf": 116.8,
+              "pa": 119.9,
               "diff": -3.1
             },
             {
               "n": 20,
               "wins": 12,
-              "pf": 115.65,
-              "pa": 115.3,
-              "diff": 0.35
+              "pf": 116.45,
+              "pa": 116.3,
+              "diff": 0.15
             }
           ],
           "ratings": {
-            "off": 114.97,
-            "defense": 117.99,
+            "off": 113.72,
+            "defense": 116.74,
             "net": -3.02,
-            "pace": 101.66,
-            "pace_n": 10,
+            "pace": 101.59,
+            "pace_n": 9,
             "n": 10,
-            "efg": 55.33,
-            "tov": 11.16,
-            "orb": 21.71,
-            "ts": 59.84,
-            "three": 35.82
+            "efg": 54.76,
+            "tov": 11.69,
+            "orb": 21.52,
+            "ts": 59.48,
+            "three": 35.26
           },
           "venue": {
-            "n": 14,
-            "wins": 8,
-            "pf": 114.29,
-            "pa": 115.07,
-            "diff": -0.79
+            "n": 15,
+            "wins": 9,
+            "pf": 114.67,
+            "pa": 114.8,
+            "diff": -0.13
           },
-          "opposition": 0.4749,
-          "trend": -4.6
+          "opposition": 0.4782,
+          "trend": 4.2
         }
       ],
       "home": "LA Clippers",
@@ -323120,27 +323127,27 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 118.1,
-        "pa": 121.2,
+        "pf": 116.8,
+        "pa": 119.9,
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false
       },
       "away_advanced": {
-        "off": 114.97,
-        "defense": 117.99,
+        "off": 113.72,
+        "defense": 116.74,
         "net": -3.02,
-        "pace": 101.66,
-        "pace_n": 10,
+        "pace": 101.59,
+        "pace_n": 9,
         "n": 10,
-        "efg": 55.33,
-        "tov": 11.16,
-        "orb": 21.71,
-        "ts": 59.84,
-        "three": 35.82
+        "efg": 54.76,
+        "tov": 11.69,
+        "orb": 21.52,
+        "ts": 59.48,
+        "three": 35.26
       },
-      "away_record": "13 - 10",
+      "away_record": "14 - 10",
       "away_rotation": {
         "date": "2026-12-12",
         "players": [
@@ -325373,7 +325380,7 @@
           }
         }
       ],
-      "summary": "Intuit Dome · Últimos 10: Nuggets 5-5, Clippers 1-9. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Nuggets · +8.8 puntos en ataque por 100 posesiones. Clippers · 6.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Intuit Dome · Últimos 10: Nuggets 5-5, Clippers 1-9. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Nuggets · +7.5 puntos en ataque por 100 posesiones. Clippers · 5.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -325519,7 +325526,7 @@
             "pa": 116.31,
             "diff": -3.62
           },
-          "opposition": 0.4913,
+          "opposition": 0.4927,
           "trend": -8.2
         }
       ],
@@ -330259,7 +330266,7 @@
             "pa": 107.82,
             "diff": 5.91
           },
-          "opposition": 0.4752,
+          "opposition": 0.4741,
           "trend": 9.0
         },
         {
@@ -330307,7 +330314,7 @@
             "pa": 106.69,
             "diff": 6.54
           },
-          "opposition": 0.522,
+          "opposition": 0.5227,
           "trend": -6.8
         }
       ],
@@ -334597,7 +334604,7 @@
             "pa": 105.67,
             "diff": 12.5
           },
-          "opposition": 0.5195,
+          "opposition": 0.5201,
           "trend": 10.8
         },
         {
@@ -334645,7 +334652,7 @@
             "pa": 116.9,
             "diff": -6.0
           },
-          "opposition": 0.5217,
+          "opposition": 0.5215,
           "trend": -9.4
         }
       ],
@@ -339039,8 +339046,45 @@
     }
   ],
   "audit": {
-    "n": 18,
+    "n": 19,
     "history": [
+      {
+        "id": "22600367",
+        "tip": "2026-12-15T23:00:00-05:00",
+        "observed": "2026-12-14T22:39:20.858843+00:00",
+        "versions": 2,
+        "teams": [
+          "Denver Nuggets",
+          "Portland Trail Blazers"
+        ],
+        "projected": [
+          113.4,
+          115.1
+        ],
+        "actual": [
+          120,
+          111
+        ],
+        "markets": {
+          "totals": {
+            "point": 232.0,
+            "actual": "second",
+            "hit": true
+          },
+          "spreads": {
+            "point": 1.5,
+            "actual": "second",
+            "hit": false
+          }
+        },
+        "agreement": 4,
+        "hit": false,
+        "favorite_probability": 56.1,
+        "favorite_hit": false,
+        "total": 2.5,
+        "margin": 10.7,
+        "brier": 0.3147210000000001
+      },
       {
         "id": "22600366",
         "tip": "2026-12-15T20:00:00-05:00",
@@ -339642,19 +339686,19 @@
         "brier": 0.08008900000000002
       }
     ],
-    "winner_accuracy": 61.1,
-    "total_mae": 10.98,
-    "margin_mae": 9.8,
-    "brier": 0.2031,
+    "winner_accuracy": 57.9,
+    "total_mae": 10.53,
+    "margin_mae": 9.85,
+    "brier": 0.2089,
     "live_calibration": [
       {
         "low": 50,
-        "n": 6,
+        "n": 7,
         "expected": 56.3,
-        "actual": 16.7,
+        "actual": 14.3,
         "interval": [
-          3.0,
-          56.4
+          2.6,
+          51.3
         ]
       },
       {
@@ -339711,7 +339755,7 @@
           "mae": 7.21
         }
       },
-      "missing_appearances": 41,
+      "missing_appearances": 57,
       "shadow": {
         "n": 0,
         "base_mae": null,
@@ -339751,12 +339795,12 @@
       }
     },
     "validation": {
-      "n": 224,
+      "n": 225,
       "training": 1075,
       "bins": [
         {
           "low": 50,
-          "n": 80,
+          "n": 81,
           "wins": 43,
           "expected": 55.0
         },
@@ -339780,16 +339824,16 @@
         }
       ],
       "raw": {
-        "brier": 0.2251,
-        "loss": 0.6415
+        "brier": 0.2255,
+        "loss": 0.6423
       },
       "scale": {
-        "brier": 0.2251,
-        "loss": 0.6416
+        "brier": 0.2255,
+        "loss": 0.6424
       },
       "joint": {
-        "brier": 0.2268,
-        "loss": 0.6445
+        "brier": 0.2273,
+        "loss": 0.6455
       }
     },
     "residual_n": 1075,
@@ -339920,14 +339964,6 @@
       "diff": 1.96
     },
     {
-      "name": "Portland Trail Blazers",
-      "n": 25,
-      "wins": 15,
-      "pf": 113.96,
-      "pa": 110.56,
-      "diff": 3.4
-    },
-    {
       "name": "Detroit Pistons",
       "n": 25,
       "wins": 15,
@@ -339945,11 +339981,19 @@
     },
     {
       "name": "Denver Nuggets",
-      "n": 23,
-      "wins": 13,
-      "pf": 115.3,
-      "pa": 116.13,
-      "diff": -0.83
+      "n": 24,
+      "wins": 14,
+      "pf": 115.5,
+      "pa": 115.92,
+      "diff": -0.42
+    },
+    {
+      "name": "Portland Trail Blazers",
+      "n": 26,
+      "wins": 15,
+      "pf": 113.85,
+      "pa": 110.92,
+      "diff": 2.92
     },
     {
       "name": "Golden State Warriors",
@@ -340090,7 +340134,7 @@
   ],
   "sources": {
     "Calendario y estadísticas": "Kaggle · Eoin A. Moore · CC0 · versión 577. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
-    "Actualización": "Fuente: 2026-12-15T05:46:55.423Z. Corte base: 2026-12-14. 381 finales y 1 inicios previos sin resultado. Memoria SI: 1 finales adicionales incorporados al cálculo.",
+    "Actualización": "Fuente: 2026-12-15T05:46:55.423Z. Corte base: 2026-12-14. 382 finales y 0 inicios previos sin resultado. Memoria SI: 2 finales adicionales incorporados al cálculo.",
     "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
     "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
     "Mercado": "Contexto: sin consultas externas nuevas."
@@ -670594,11 +670638,11 @@
       },
       {
         "name": "Portland Trail Blazers",
-        "n": 25,
+        "n": 26,
         "wins": 15,
-        "pf": 113.96,
-        "pa": 110.56,
-        "diff": 3.4,
+        "pf": 113.85,
+        "pa": 110.92,
+        "diff": 2.92,
         "ratings": {
           "off": 112.2,
           "defense": 108.86,
@@ -670954,11 +670998,11 @@
       },
       {
         "name": "Denver Nuggets",
-        "n": 23,
-        "wins": 13,
-        "pf": 115.3,
-        "pa": 116.13,
-        "diff": -0.83,
+        "n": 24,
+        "wins": 14,
+        "pf": 115.5,
+        "pa": 115.92,
+        "diff": -0.42,
         "ratings": {
           "off": 114.28,
           "defense": 115.1,
@@ -670995,6 +671039,7 @@
     ]
   },
   "memory_added": [
-    "22600366"
+    "22600366",
+    "22600367"
   ]
 }

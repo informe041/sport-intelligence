@@ -8918,13 +8918,397 @@
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910115",
         "observed": "2026-12-16T05:57:04.555228+00:00"
       }
+    },
+    "22600367": {
+      "id": "22600367",
+      "date": "2026-12-15",
+      "tip": "2026-12-15T23:00:00-05:00",
+      "home": "Portland Trail Blazers",
+      "away": "Denver Nuggets",
+      "result": {
+        "status": "final",
+        "home": 111,
+        "away": 120,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-16T07:58:04+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261215",
+        "verified_at": "2026-12-16T08:00:46.567056+00:00",
+        "event_id": "401910116"
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T17:30:00-05:00",
+          "observed": "2026-12-14T22:39:20.255662+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T17:45:00-05:00",
+          "observed": "2026-12-14T22:50:58.829897+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T18:00:00-05:00",
+          "observed": "2026-12-14T23:11:59.884677+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T18:15:00-05:00",
+          "observed": "2026-12-14T23:22:36.251846+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T18:30:00-05:00",
+          "observed": "2026-12-14T23:34:13.820371+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-15T01:00:00-05:00",
+          "observed": "2026-12-15T06:15:37.613753+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holmes II, DaRon",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Hopkins, Bryce",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jones, Spencer",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Thumb Sprain"
+                },
+                {
+                  "name": "Whitmore, Cam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Camara, Toumani",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Holiday, Jrue",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Shoulder Strain"
+                },
+                {
+                  "name": "Krejci, Vit",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Fracture"
+                },
+                {
+                  "name": "Lillard, Damian",
+                  "status": "Doubtful",
+                  "reason": ""
+                },
+                {
+                  "name": "Sharpe, Shaedon",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Yang, Hansen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Camara, Toumani",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 37.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-15T05:00:00-05:00",
+          "observed": "2026-12-15T10:05:43.088887+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holmes II, DaRon",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Hopkins, Bryce",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jones, Spencer",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Thumb Sprain"
+                },
+                {
+                  "name": "Whitmore, Cam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Camara, Toumani",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Holiday, Jrue",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Shoulder Strain"
+                },
+                {
+                  "name": "Krejci, Vit",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Fracture"
+                },
+                {
+                  "name": "Lillard, Damian",
+                  "status": "Doubtful",
+                  "reason": ""
+                },
+                {
+                  "name": "Sharpe, Shaedon",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Yang, Hansen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Camara, Toumani",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 37.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-15T12:00:00-05:00",
+          "observed": "2026-12-15T17:02:35.744947+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_12_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holmes II, DaRon",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Hopkins, Bryce",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jones, Spencer",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Thumb Sprain"
+                },
+                {
+                  "name": "Whitmore, Cam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Camara, Toumani",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Holiday, Jrue",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Shoulder Strain"
+                },
+                {
+                  "name": "Krejci, Vit",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Fracture"
+                },
+                {
+                  "name": "Lillard, Damian",
+                  "status": "Doubtful",
+                  "reason": ""
+                },
+                {
+                  "name": "Sharpe, Shaedon",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Yang, Hansen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Camara, Toumani",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 37.1,
+              "split": null
+            }
+          ]
+        }
+      ],
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 24,
+            "home": 26
+          },
+          {
+            "period": 2,
+            "away": 32,
+            "home": 19
+          },
+          {
+            "period": 3,
+            "away": 34,
+            "home": 28
+          },
+          {
+            "period": 4,
+            "away": 30,
+            "home": 38
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910116&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910116",
+        "observed": "2026-12-16T08:00:46.567306+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 38,
+            "fga": 75,
+            "threes": 9,
+            "tpa": 24,
+            "ftm": 35,
+            "fta": 42,
+            "orb": 6,
+            "drb": 32,
+            "tov": 16
+          },
+          "home": {
+            "fgm": 35,
+            "fga": 83,
+            "threes": 13,
+            "tpa": 41,
+            "ftm": 28,
+            "fta": 34,
+            "orb": 15,
+            "drb": 30,
+            "tov": 18
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910116",
+        "observed": "2026-12-16T08:00:47.787908+00:00"
+      }
     }
   },
-  "updated": "2026-12-16T05:57:04.555228+00:00",
+  "updated": "2026-12-16T08:00:47.787908+00:00",
   "coverage": {
-    "finals": 17,
-    "periods": 16,
-    "boxes": 17,
+    "finals": 18,
+    "periods": 17,
+    "boxes": 18,
     "conflicts": 0
   }
 }

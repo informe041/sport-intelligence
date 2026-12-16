@@ -83,10 +83,13 @@ let data = { games: [], sources: {} },
   minimumQuality = 1,
   alertFilter = "all",
   readAlerts = [],
+  deletedAlerts = [],
   localNoticeIds = [],
   localNotices = false;
 try { const saved=JSON.parse(localStorage.getItem("si-read-alerts")||"[]"); if(Array.isArray(saved))readAlerts=saved.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
 try { localNotices=localStorage.getItem("si-local-notices")==="yes"; const v=JSON.parse(localStorage.getItem("si-notified")||"[]"); if(Array.isArray(v))localNoticeIds=v.filter(x=>typeof x==="string").slice(-500); } catch(e) {}
+try {const v=JSON.parse(localStorage.getItem("si-deleted-alerts")||"[]");if(Array.isArray(v))deletedAlerts=v.filter(x=>typeof x==="string");}catch(e){}
+function activeAlerts(context,games,now=Date.now()){return verifiedAlerts(context,games,now).filter(x=>!deletedAlerts.includes(x.id));}
 const tabs = ["Resumen", "Cuartos", "Jugadores", "Equipos", "Líderes"];
 function player(p) {
   return `<div class="player">${p.nba_id && /^\d+$/.test(String(p.nba_id)) ? `<img src="https://cdn.nba.com/headshots/nba/latest/260x190/${esc(p.nba_id)}.png" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='assets/logo.svg'">` : '<div class="avatar">♙</div>'}<div><b>${esc(p.name)}</b><small>${esc(p.description || "Impacto no cuantificado")}</small><small>${esc(p.status || "No evaluado")}</small></div></div>`;
@@ -200,7 +203,7 @@ async function toggleNotices(){
   else if("Notification" in window && "serviceWorker" in navigator){
     try {
       localNotices=(await Notification.requestPermission())==="granted";
-      if(localNotices)localNoticeIds=verifiedAlerts(contextData,data.games).map(r=>r.id);
+      if(localNotices)localNoticeIds=activeAlerts(contextData,data.games).map(r=>r.id);
     }catch(e){localNotices=false;}
   }
   try {localStorage.setItem("si-local-notices",localNotices?"yes":"no");localStorage.setItem("si-notified",JSON.stringify(localNoticeIds));}catch(e){}
@@ -211,7 +214,7 @@ async function notifyNew(){
   try {
     const reg=await navigator.serviceWorker.getRegistration();
     if(!reg)return;
-    const rows=verifiedAlerts(contextData,data.games);
+    const rows=activeAlerts(contextData,data.games);
     const fresh=rows.filter(r=>!localNoticeIds.includes(r.id)&&Date.now()-r.stamp<=60*60000);
     if(fresh.length)await reg.showNotification("Sport Intelligence · "+fresh.length+" novedad"+(fresh.length===1?"":"es"),{body:fresh.length===1?fresh[0].title+" · "+fresh[0].message:"Consulta el centro de alertas para ver los cambios de disponibilidad y resultados.",tag:"si-sports-update"});
     localNoticeIds=[...new Set([...localNoticeIds,...rows.map(r=>r.id)])].slice(-500);
@@ -268,7 +271,7 @@ function draw() {
   const today = nbaDay.format(now);
   const date = data.games[selected]?.date;
   const count = data.games.filter((g) => g.date === date).length;
-  const unread=verifiedAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
+  const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
   const bell=$("alert-bell"), countBadge=$("bell-count");
   if(bell&&countBadge){countBadge.hidden=!unread;countBadge.textContent=unread>99?"99+":String(unread);bell.setAttribute("aria-label",unread?"Alertas: "+unread+" sin leer":"Alertas: ninguna sin leer");bell.title=bell.getAttribute("aria-label");}
   $("status").textContent = stale
@@ -298,7 +301,7 @@ function draw() {
     if(page==="assistant"){ $("other").innerHTML=siAssistant(now,expired); return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }
-    if(page==="alerts") { $("other").innerHTML=alertPanel(verifiedAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
+    if(page==="alerts") { $("other").innerHTML=alertPanel(activeAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
@@ -434,8 +437,17 @@ document.addEventListener("click", (e) => {
   if(b.dataset.backSlate){showMatch=false;tab=0;draw();window.scrollTo(0,0);return;}
   if(b.dataset.slateDay){const i=data.games.findIndex(g=>g.date===b.dataset.slateDay);if(i>=0){selected=i;showMatch=false;tab=0;slateFilter="all";slateQuery="";draw();}return;}
   if(b.dataset.openMatch!=null){const i=Number(b.dataset.openMatch);if(data.games[i]){selected=i;showMatch=true;page="dashboard";tab=0;siView="summary";draw();window.scrollTo(0,0);}return;}
+  if(b.dataset.selectAlerts){document.querySelectorAll("[data-alert-check]").forEach(x=>x.checked=true);return;}
+  if(b.dataset.deleteAlert||b.dataset.deleteSelected||b.dataset.deleteAll){
+    const ids=b.dataset.deleteAll?activeAlerts(contextData,data.games).map(x=>x.id):b.dataset.deleteAlert?[b.dataset.deleteAlert]:[...document.querySelectorAll("[data-alert-check]:checked")].map(x=>x.value);
+    if(!ids.length)return;
+    if(b.dataset.deleteAll&&!confirm("¿Borrar todas las alertas actuales?"))return;
+    deletedAlerts=[...new Set([...deletedAlerts,...ids])];
+    try{localStorage.setItem("si-deleted-alerts",JSON.stringify(deletedAlerts));}catch(e){alert("No se pudo conservar el borrado en este navegador.");}
+    draw();return;
+  }
   if(b.dataset.notices) { toggleNotices(); } else if(b.dataset.readAlert || b.dataset.readAll) {
-    const ids=b.dataset.readAll?verifiedAlerts(contextData,data.games).map(x=>x.id):[b.dataset.readAlert];
+    const ids=b.dataset.readAll?activeAlerts(contextData,data.games).map(x=>x.id):[b.dataset.readAlert];
     readAlerts=[...new Set([...readAlerts,...ids])].slice(-500);
     try {localStorage.setItem("si-read-alerts",JSON.stringify(readAlerts));} catch(e) {}
     draw();

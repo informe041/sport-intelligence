@@ -1557,3 +1557,14 @@ header{background:#fff;border-color:#e0e7f1;box-shadow:var(--shadow)}.brand{back
 .si-compact-slate .si-filters{justify-content:flex-start}
 @media(max-width:740px){.si-highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-header-search{width:100px;font-size:11px}.toolbar .status{flex-basis:100%}.toolbar .si-toolbar-generator{margin-left:auto}}
 @media(max-width:440px){header{flex-wrap:wrap;gap:4px}.head-actions{margin-left:auto;flex-wrap:nowrap}.si-header-search{width:100px}.si-highlight{padding:5px}.si-ring{width:43px;height:43px}.si-highlight-body small{font-size:9px}}
+
+/* SI 38: keep decimal percentages entirely inside the chart and restore single-row mobile header. */
+.si-ring{width:56px;height:56px;flex:0 0 56px;aspect-ratio:1}
+.si-ring:before{inset:4px}
+.si-ring b{display:block;position:relative;z-index:1;max-width:100%;font-size:11px;line-height:1;letter-spacing:-.45px;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
+header{flex-wrap:nowrap;align-items:center}
+header .brand{flex:0 1 auto;min-width:0}
+.head-actions{flex:0 0 auto;flex-wrap:nowrap;margin-left:auto}
+.head-actions .si-profile-placeholder:disabled{opacity:1;color:#465b78;cursor:default}
+@media(max-width:440px){.si-ring{width:52px;height:52px;flex-basis:52px}.si-ring b{font-size:10px}.si-highlight-body{gap:4px}.si-highlight-body>span:last-child{overflow-wrap:anywhere}}
+@media(max-width:350px){header .brand .wordmark{transform:scale(.84);transform-origin:left center;margin-right:-30px}.head-actions{gap:3px}}

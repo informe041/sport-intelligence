@@ -1499,3 +1499,12 @@ header{background:#fff;border-color:#e0e7f1;box-shadow:var(--shadow)}.brand{back
 .si-mini-team{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:5px;align-items:center;min-height:24px}.si-mini-team img,.si-mini-team .crest{width:22px;height:22px;object-fit:contain}.si-mini-team b{font-size:12px;overflow-wrap:anywhere}.si-mini-team strong{font-size:16px;font-variant-numeric:tabular-nums}.si-mini-caption{font-size:10px;color:#145caf;display:flex;justify-content:space-between;gap:3px;border-top:1px solid #edf2f8;padding-top:4px}.si-mini-grid .si-empty{grid-column:1/-1}
 @media(max-width:740px){.si-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-compact-slate .si-filters button{padding:4px 7px}.si-mini-team b{font-size:11px}}
 @media(max-width:350px){.si-mini-card{padding:6px}.si-mini-team{grid-template-columns:18px minmax(0,1fr) auto;gap:3px}.si-mini-team img,.si-mini-team .crest{width:18px;height:18px}}
+
+/* Match header: reserve a dedicated center column and crop NBA sprite exactly. */
+.si-match-header .si-clubs{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:stretch}
+.si-match-header .si-club{min-width:0;padding-inline:6px}
+.si-match-header .si-club b{overflow-wrap:anywhere}
+.si-match-header .si-vs{position:static;transform:none;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;background:transparent;border:0;border-radius:0;color:#fff;box-shadow:none}
+.si-match-header .si-vs .art.nba{display:block;box-sizing:content-box;width:12px;height:19px;background-size:321px 570px;background-position:-29px -70px;background-repeat:no-repeat;border:1px solid #ffffffdf;border-radius:3px;transform:scale(1.55);transform-origin:center;margin:7px 0 3px}
+.si-match-header .si-vs small{display:block;font-size:14px;font-weight:850;letter-spacing:.08em;line-height:1;color:#fff;text-shadow:0 1px 4px #10152c}
+@media(max-width:350px){.si-match-header .si-clubs{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}.si-match-header .si-club b{font-size:13px}}

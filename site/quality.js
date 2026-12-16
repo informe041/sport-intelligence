@@ -298,7 +298,7 @@ function compactSlate(data,context,day,now,offline,filter="all",query=""){
 function siMatchHeader(g,now){
  const colors={BOS:"#087c43",WAS:"#0d3666",LAL:"#69439b",GSW:"#174f96",CHI:"#a7203b",HOU:"#a51d39",NYK:"#2256a0",PHX:"#69439b",MIA:"#941f3f",MIL:"#176344",SAS:"#343c4a",OKC:"#155c9c",BKN:"#323743",CLE:"#752940",DEN:"#243b6a",DAL:"#15538a",MIN:"#20496e",ATL:"#a8223c",TOR:"#9b233a",NOP:"#243c66",LAC:"#a32339",SAC:"#633c99",MEM:"#395b8b",DET:"#194c92",ORL:"#1469a4",IND:"#785900",POR:"#a4243e",UTA:"#554199",CHA:"#186d83",PHI:"#175d9b"};
  const side=s=>'<div class="si-club" style="--club:'+ (colors[code(g[s])]||"#253c66")+'">'+(s==="home"?'<small class="si-home-tag">LOCAL</small>':"")+logo(g[s])+'<b>'+esc(g[s])+'</b><small>'+esc(g[s+"_record"]||"")+'</small></div>';
- return '<section class="si-match-header"><div class="si-match-time">'+esc(new Date(g.tip).toLocaleString("es-ES",{timeZone:"America/New_York",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))+' ET</div><div class="si-clubs">'+side("away")+'<div class="si-vs"><i class="art nba"></i><small>VS</small></div>'+side("home")+'</div></section>';
+ return '<section class="si-match-header"><div class="si-match-time">'+esc(new Date(g.tip).toLocaleString("es-ES",{timeZone:"America/New_York",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))+' ET</div><div class="si-clubs si-clubs-pair">'+side("away")+''+side("home")+'</div></section>';
 }
 
 /* One concise, evidence-grounded editorial view; never uses a later final to explain a forecast. */

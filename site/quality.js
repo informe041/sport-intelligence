@@ -265,25 +265,35 @@ function siKeyPlayers(g,now){
  return cards?'<section class="panel si-key-players"><h2>Jugadores destacados</h2><small>Promedios de sus actuaciones recientes, no quinteto confirmado.</small><div class="si-key-grid">'+cards+'</div><button class="si-link-button" data-tab="2">Ver todos los jugadores ›</button></section>':"";
 }
 function nbaDateLabel(now){return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
-function compactSlate(data,context,day,now,offline,filter="all",query=""){
- const dates=[...new Set(data.games.map(g=>g.date))].sort(),at=dates.indexOf(day);
- const label=day?new Date(day+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"Sin jornada";
- const rows=data.games.map((base,index)=>({g:overlayContext(base,context),index})).filter(x=>x.g.date===day).map(x=>{
+function siSlateRows(data,context,day,now,offline){
+ return data.games.map((base,index)=>({g:overlayContext(base,context),index})).filter(x=>x.g.date===day).map(x=>{
   const {g}=x,p=slateProjection(g,now,offline),r=g.result,l=g.context?.live;
-  const final=!!siFinalAudit(g),live=!g.contextConflict&&!final&&l?.status==="live"&&now-Date.parse(l.source_updated)<=900000;
+  const final=!!siFinalAudit(g),live=!g.contextConflict&&!final&&l?.status==="live"&&now-Date.parse(l.source_updated)<=900000&&Date.parse(l.source_updated)<=now+60000;
   const state=final?"final":live?"live":p.archived||g.contextConflict?"pending":"next";
   return {...x,p,state,audit:final?siFinalAudit(g):null,score:final?[r.away,r.home]:live?[l.away,l.home]:["—","—"]};
  });
- const finals=rows.filter(x=>x.state==="final"),audits=finals.map(x=>x.audit),sum=k=>audits.reduce((n,a)=>n+(a[k]||0),0);
- const daily='<section class="panel si-day-audit"><h2>Resumen de la jornada</h2><div class="si-day-counts"><div><b>'+rows.length+'</b><small>Partidos</small></div><div><b>'+rows.filter(x=>x.state==="next").length+'</b><small>Programados</small></div><div><b>'+finals.length+'</b><small>Finalizados</small></div><div><b>'+rows.filter(x=>x.state==="live").length+'</b><small>En vivo</small></div></div>'+(rows.some(x=>x.state==="pending")?'<p>'+rows.filter(x=>x.state==="pending").length+' por verificar</p>':"")+(finals.length?siAuditSummary({hit:sum("hit"),miss:sum("miss"),neutral:sum("neutral")}):"")+'<small>Último contexto publicado: '+esc(context.updated?new Date(context.updated).toLocaleString("es-ES",{timeZone:"America/New_York"})+" ET":"sin corte")+'</small></section>';
- const term=query.toLowerCase().trim(),visible=rows.filter(({g,state})=>(filter==="all"||state===filter)&&(!term||(g.away+" "+g.home+" "+code(g.away)+" "+code(g.home)).toLowerCase().includes(term)));
- const today=nbaDateLabel(now), upcoming=dates.filter(d=>d>=today&&d!==day).map(d=>{const n=data.games.filter(g=>g.date===d&&Date.parse(g.tip)>now).length;return n?'<button class="si-day-chip" data-slate-day="'+esc(d)+'">'+esc(d.slice(8)+"/"+d.slice(5,7))+' · '+n+'</button>':""}).join("");
- const arrow=(text,date,aria)=>'<button class="si-arrow" '+(date?'data-slate-day="'+esc(date)+'"':'disabled')+' aria-label="'+aria+'">'+text+'</button>';
- return '<section class="si-slate"><div class="si-segment"><b>Jornada NBA</b><small>Calendario y resultados</small></div><div class="si-date">'+arrow("‹",dates[at-1],"Anterior")+'<b>'+esc(label)+'</b>'+arrow("›",dates[at+1],"Siguiente")+'</div>'+daily+(upcoming?'<div class="si-upcoming"><small>Próximas jornadas disponibles</small><div>'+upcoming+'</div></div>':'')+'<input class="si-search" id="slate-query" type="search" placeholder="Buscar equipo…" value="'+esc(query)+'"><div class="si-filters">'+[["all","Todos"],["live","En vivo"],["next","Próximos"],["final","Finalizados"],["pending","Pendientes"]].map(([k,v])=>'<button data-slate-filter="'+k+'" class="'+(filter===k?"active":"")+'">'+v+'</button>').join("")+'</div><div class="si-league"><span>NBA · Temporada regular</span><small>'+rows.length+' partidos</small></div><div class="si-list">'+visible.map(({g,index,p,state,score,audit})=>{
+}
+function siCompactCard({g,index,p,state,score,audit},ticker=false){
  const time=new Date(g.tip).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"});
- const team=(s,i)=>'<span class="si-teamline">'+logo(g[s])+'<b>'+esc(g[s])+'</b>'+(s==="home"?'<small>LOCAL</small>':"")+'<strong>'+esc(score[i])+'</strong></span>';
- return '<button class="si-game-row" data-open-match="'+index+'"><span class="si-game-time"><b>'+esc(time)+'</b><small>'+({final:"FINAL",live:"VIVO",next:"PROGRAMADO",pending:"PENDIENTE"})[state]+'</small></span><span class="si-game-teams">'+team("away",0)+team("home",1)+'</span><span class="si-game-info">'+(state==="next"&&p.probability!=null?'<b>'+numberES(p.probability)+'%</b><small>'+esc(code(p.favorite))+' · SI</small>':state==="final"?'<small>Marcador real</small><small class="si-positive">✓ '+audit.hit+'</small><small class="si-negative">✗ '+audit.miss+'</small>':state==="live"?'<small>Provisional</small>':'<small>Ver ficha</small>')+'<span aria-hidden="true">›</span></span></button>';
- }).join("")+(visible.length?"":'<p class="si-empty">No hay partidos en este filtro.</p>')+'</div><small class="si-footnote">Los marcadores de esta lista son reales o provisionales. Los pronósticos se consultan en la ficha de cada partido.</small></section>';
+ const l=g.context?.live;
+ const status=state==="live"?(l.detail||"En vivo"):state==="final"?"Final":state==="next"?time+" ET":"Por verificar";
+ const team=(side,i)=>'<span class="si-mini-team">'+logo(g[side])+'<b>'+esc(ticker?code(g[side]):short(g[side]))+'</b><strong>'+esc(score[i])+'</strong></span>';
+ return '<button class="si-mini-card si-mini-'+state+'" data-open-match="'+index+'" aria-label="'+esc(g.away+" contra "+g.home+" · "+status)+'"><span class="si-mini-status">'+(state==="live"?'<i></i>':'')+esc(status)+'</span>'+team("away",0)+team("home",1)+(ticker?'':'<span class="si-mini-caption">'+(state==="final"?'✓ '+audit.hit+' · ✗ '+audit.miss:state==="next"&&p.probability!=null?'SI · '+esc(code(p.favorite))+' '+numberES(p.probability)+'%':state==="live"?"Marcador provisional":"Ver análisis")+' <b aria-hidden="true">›</b></span>')+'</button>';
+}
+function siLiveStrip(data,context,now,offline){
+ const rows=siSlateRows(data,context,nbaDateLabel(now),now,offline);
+ const order={live:0,next:1,pending:2,final:3};
+ rows.sort((a,b)=>order[a.state]-order[b.state]||Date.parse(a.g.tip)-Date.parse(b.g.tip));
+ if(!rows.length)return "";
+ const stamps=rows.filter(x=>x.state==="live").map(x=>Date.parse(x.g.context.live.source_updated)).filter(Number.isFinite);
+ const updated=stamps.length?new Date(Math.max(...stamps)).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"America/New_York"})+" ET":"";
+ return '<div class="si-live-heading"><b>SI LIVE · NBA</b><small>'+esc(updated?"Actualizado "+updated:"Marcadores de hoy · ET")+'</small></div><div class="si-live-scroll">'+rows.map(x=>siCompactCard(x,true)).join("")+'</div><small class="si-live-note">Fuente: Ball Exclusives · actualización sujeta a disponibilidad</small>';
+}
+function compactSlate(data,context,day,now,offline,filter="all",query=""){
+ const label=day?new Date(day+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"Sin jornada";
+ const rows=siSlateRows(data,context,day,now,offline);
+ const term=query.toLowerCase().trim(),visible=rows.filter(({g,state})=>(filter==="all"||state===filter)&&(!term||(g.away+" "+g.home+" "+code(g.away)+" "+code(g.home)).toLowerCase().includes(term)));
+ return '<section class="si-slate si-compact-slate"><div class="si-jornada-title"><h2>Jornada NBA</h2><small>'+esc(label)+'</small></div><input class="si-search" id="slate-query" type="search" aria-label="Buscar equipo" placeholder="Buscar equipo…" value="'+esc(query)+'"><div class="si-filters">'+[["all","Todos"],["live","En vivo"],["next","Próximos"],["final","Finalizados"],["pending","Pendientes"]].map(([k,v])=>'<button data-slate-filter="'+k+'" aria-pressed="'+(filter===k)+'" class="'+(filter===k?"active":"")+'">'+v+'</button>').join("")+'</div><div class="si-league"><span>NBA · Temporada regular</span><small>'+visible.length+' / '+rows.length+' partidos</small></div><div class="si-mini-grid">'+visible.map(x=>siCompactCard(x)).join("")+(visible.length?"":'<p class="si-empty">No hay partidos en este filtro.</p>')+'</div><small class="si-footnote">Marcadores reales o provisionales · Selecciona un partido para ver su análisis.</small></section>';
 }
 function siMatchHeader(g,now){
  const colors={BOS:"#087c43",WAS:"#0d3666",LAL:"#69439b",GSW:"#174f96",CHI:"#a7203b",HOU:"#a51d39",NYK:"#2256a0",PHX:"#69439b",MIA:"#941f3f",MIL:"#176344",SAS:"#343c4a",OKC:"#155c9c",BKN:"#323743",CLE:"#752940",DEN:"#243b6a",DAL:"#15538a",MIN:"#20496e",ATL:"#a8223c",TOR:"#9b233a",NOP:"#243c66",LAC:"#a32339",SAC:"#633c99",MEM:"#395b8b",DET:"#194c92",ORL:"#1469a4",IND:"#785900",POR:"#a4243e",UTA:"#554199",CHA:"#186d83",PHI:"#175d9b"};

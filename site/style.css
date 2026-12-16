@@ -1511,3 +1511,23 @@ header{background:#fff;border-color:#e0e7f1;box-shadow:var(--shadow)}.brand{back
 
 /* Match header without center logo: two equally sized team columns. */
 .si-match-header .si-clubs.si-clubs-pair{grid-template-columns:repeat(2,minmax(0,1fr));}
+
+/* SI 35: full-width wrapped live scores and compact date toolbar. */
+#si-live-strip{padding:5px 6px;margin:5px 0 3px;border-radius:10px}
+.si-live-heading{font-size:10px;line-height:1.2}.si-live-heading small,.si-live-note{font-size:9px;line-height:1.2}
+.si-live-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px;overflow:visible;padding:4px 0}
+.si-live-scroll .si-mini-card{min-height:0;gap:2px;padding:4px;border-radius:6px;box-shadow:none}
+.si-live-scroll .si-mini-status{font-size:9px;line-height:1.15;min-height:10px}
+.si-live-scroll .si-mini-team{grid-template-columns:14px minmax(0,1fr) auto;gap:2px;min-height:16px}
+.si-live-scroll .si-mini-team img,.si-live-scroll .si-mini-team .crest{width:14px;height:14px}
+.si-live-scroll .si-mini-team b{font-size:10px;line-height:1.1}.si-live-scroll .si-mini-team strong{font-size:11px;line-height:1.1}
+.toolbar{display:flex;justify-content:flex-start;align-items:center;flex-wrap:nowrap;gap:8px;margin:2px 0}
+.toolbar .status{min-height:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#schedule:not([hidden]){display:flex;flex:0 0 auto;justify-content:flex-start;padding:0}
+#schedule #fixture{display:none!important}
+#schedule #day{max-width:none;width:auto;min-width:82px;height:29px;font-size:11px;padding:2px 5px}
+.si-compact-slate{padding:5px 7px}.si-jornada-title{margin:0 0 5px}.si-jornada-title h2{font-size:16px;line-height:1.2;margin:0 0 1px}.si-jornada-title small{font-size:11px;line-height:1.2}
+.si-compact-slate .si-search{min-height:30px;height:30px}.si-compact-slate .si-filters{margin:4px 0;gap:4px}.si-compact-slate .si-filters button{min-height:27px;padding:3px 7px}
+.si-compact-slate .si-league{padding:4px 7px}.si-mini-grid{gap:5px;margin:5px 0}
+@media(max-width:420px){.si-live-scroll{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:320px){.si-live-scroll{grid-template-columns:repeat(3,minmax(0,1fr))}}

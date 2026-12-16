@@ -272,6 +272,10 @@ function draw() {
   const today = nbaDay.format(now);
   const date = data.games[selected]?.date;
   const count = data.games.filter((g) => g.date === date).length;
+  $("si-day-title").textContent="Jornada "+sport;
+  $("si-day-label").textContent=sport==="NBA"&&date?new Date(date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
+  const highlights=$("si-highlights");highlights.hidden=sport!=="NBA"||page!=="dashboard"||showMatch;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
+  const search=$("slate-query");search.disabled=sport!=="NBA";if(search.value!==slateQuery)search.value=slateQuery;
   const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
   const bell=$("alert-bell"), countBadge=$("bell-count");
   if(bell&&countBadge){countBadge.hidden=!unread;countBadge.textContent=unread>99?"99+":String(unread);bell.setAttribute("aria-label",unread?"Alertas: "+unread+" sin leer":"Alertas: ninguna sin leer");bell.title=bell.getAttribute("aria-label");}
@@ -479,6 +483,7 @@ document.addEventListener("click", (e) => {
   }
 });
 function setPlayerChart(el){el.closest(".profile-chart").querySelectorAll("[data-series]").forEach(x=>x.hidden=x.dataset.series!==el.value);}
+document.addEventListener("input",e=>{if(e.target.id==="slate-query"){slateQuery=e.target.value;page="dashboard";showMatch=false;slateFilter="all";draw();}});
 document.addEventListener("change",e=>{if(e.target.id==="gen-count"){siGen.count=Number(e.target.value);draw();return;}if(e.target.id==="gen-kind"){siGen.kind=e.target.value;draw();return;}if(e.target.id==="gen-one"){siGen.one=e.target.checked;draw();return;}if(e.target.dataset.genDay){const d=e.target.dataset.genDay;siGen.days=e.target.checked?[...new Set([...siGen.days,d])]:siGen.days.filter(x=>x!==d);draw();return;}if(e.target.id==="slate-query"){slateQuery=e.target.value;draw();return;}const fields={"center-window":"window","center-club":"club","center-metric":"metric","center-team-metric":"teamMetric","center-query":"query","center-compare-a":"compareA","center-compare-b":"compareB"};if(fields[e.target.id]){centerState[fields[e.target.id]]=e.target.value;draw();return;}if(e.target.matches(".player-chart-select")){setPlayerChart(e.target);}else if(e.target.id==="quality-filter"){minimumQuality=Number(e.target.value)||1;draw();}else if(e.target.id==="alert-filter"){alertFilter=e.target.value;draw();}});
 $("sources").onclick = () => {
   page = "sources";

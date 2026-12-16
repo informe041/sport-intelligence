@@ -1469,3 +1469,22 @@ header{background:#fff;border-color:#e0e7f1;box-shadow:var(--shadow)}.brand{back
 .center-panel small,.center-panel label,.center-note,.rank-number{color:#52627c}.center-kicker,.center-rank strong,.center-compare-row b{color:#155caf}.center-switch,.center-compare,.center-panel select,.center-panel input{background:#f0f5fc;color:#17223b;border-color:#dce5f1}.center-switch button,.center-add,.center-compare button{color:#155caf;background:#e7f1ff;border-color:#cbdcf1}.center-rank,.center-compare-row{border-color:#dce5f1}.center-portrait{background:#edf3fb;border-color:#dce5f1}
 @media(max-width:740px){.app{padding:9px 8px calc(90px + env(safe-area-inset-bottom))}.si-list,.si-key-grid{grid-template-columns:1fr}.bottom button{font-size:10px;min-height:48px}.si-slate{padding:8px}.si-game-row{grid-template-columns:58px minmax(0,1fr) 64px;min-height:88px}.si-clubs{min-height:135px}.si-club img,.si-club .crest{width:52px;height:52px}.si-club b{font-size:15px}.si-proj-row b{font-size:14px}.si-proj-row>strong{font-size:15px}.si-row-meter{width:28px}#game .tabs button,.sports button{font-size:11px}.si-date b{font-size:14px}.si-day-counts small{font-size:10px}.si-segment small{font-size:11px}}
 @media(max-width:350px){.app{padding-left:6px;padding-right:6px}.si-game-row{grid-template-columns:48px minmax(0,1fr) 58px;padding:8px 4px;gap:4px}.si-teamline{grid-template-columns:22px minmax(0,1fr) auto}.si-teamline img,.si-teamline .crest{width:20px;height:20px}.si-teamline b{font-size:12px}.bottom button{font-size:9px}.si-tool{font-size:12px}}
+
+/* SI 27: readable editorial summary and large, aligned analytical indicators. */
+.si-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:12px;margin:10px 0}
+.si-briefing{min-width:0;background:#fff8dc;color:#332c1e;border:1px solid #ead797;border-left:4px solid #d4a72c;border-radius:14px;padding:15px;margin:8px 0;box-shadow:0 3px 12px #8c6d1710}
+.si-overview .si-briefing,.si-overview .si-main-prediction{margin:0}
+.si-brief-label{display:flex;align-items:center;gap:9px;margin-bottom:8px}.si-brief-label span{display:grid;place-items:center;width:32px;height:32px;flex:none;background:linear-gradient(135deg,#0789ce,#7545c6);border-radius:9px;color:#fff;font-size:13px;font-weight:900}
+.si-brief-label h2{margin:0;color:#44340d;font-size:17px;line-height:1.25}
+.si-briefing p{font-size:13px;line-height:1.55;margin:8px 0;color:#3b3424;overflow-wrap:anywhere}
+.si-briefing .si-brief-lead{font-size:15px;font-weight:750;color:#3c310e}
+.si-briefing .si-brief-risk{background:#fffdf3;border:1px solid #ecdfb2;border-radius:8px;padding:9px}
+.si-briefing>small{display:block;color:#665b40;font-size:11px;line-height:1.45}
+.si-main-prediction{padding:14px 12px;border-color:#d5e4f4}
+.si-main-prediction h2{font-size:16px;color:#17223b;margin:2px 0 9px}
+.si-main-prediction .si-proj-row{min-height:82px;grid-template-columns:minmax(0,1fr) minmax(65px,auto);padding:12px 3px}
+.si-main-prediction .si-proj-row b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.si-main-prediction .si-proj-row>strong{font-size:clamp(23px,3vw,32px);font-weight:850;flex-direction:column-reverse;align-items:flex-end;gap:4px;line-height:1.1;font-variant-numeric:tabular-nums;color:#125ab0}
+.si-main-prediction .si-row-meter{width:65px;height:6px}
+.si-main-prediction>small{display:block;font-size:11px;line-height:1.4;margin:8px 0 1px}
+@media(max-width:740px){.si-overview{grid-template-columns:1fr;gap:9px}.si-briefing{padding:12px}.si-briefing p{font-size:13px}.si-main-prediction .si-proj-row>strong{font-size:26px}.si-main-prediction .si-proj-row b{font-size:15px}}

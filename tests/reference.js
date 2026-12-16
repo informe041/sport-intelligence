@@ -149,3 +149,17 @@ assert.match(ctx.siAuditSummary(summaryAudit),/% de error/);
 assert.equal(ctx.siFinalAudit({...auditFixture,contextConflict:true}),null);
 assert.equal(ctx.siFinalAudit({...auditFixture,snapshot_at:undefined}).rows.length,0);
 assert.equal(ctx.siFinalAudit({...auditFixture,result:{status:"live",home:1,away:2}}),null);
+
+const briefFixture={...qGame,away_points:109,home_points:111,hist:{total:[[219,1],[221,2]],margin:[[-1,1],[2,2]]}};
+const brief=ctx.siBriefing(briefFixture,{games:[]},mem,{games:{}},null,qNow);
+assert.match(brief,/Resumen del análisis/);
+assert.match(brief,/Spurs/);
+assert.match(brief,/51,9%/);
+assert.match(brief,/ganó 8 de sus últimos 10/);
+assert.match(brief,/no calibradas/);
+assert.doesNotMatch(brief,/resultado posterior/);
+const oldBrief=ctx.siBriefing({...briefFixture,snapshot_at:undefined},{games:[]},mem,{games:{}},null,Date.parse("2026-12-15T05:00:00Z"));
+assert.match(oldBrief,/No hay una proyección verificable/);
+const archivedBrief=ctx.siBriefing({...briefFixture,snapshot_at:qStamp,result:{status:"final",home:200,away:50}},{games:[]},mem,{games:{}},{items:[{domain:"FUTURE_NEWS",observed:"2026-12-15T03:00:00Z",matches:[{id:"q"}]}]},Date.parse("2026-12-15T05:00:00Z"));
+assert.match(archivedBrief,/Resumen del pronóstico original/);
+assert.doesNotMatch(archivedBrief,/FUTURE_NEWS|200/);

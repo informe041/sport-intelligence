@@ -127,3 +127,6 @@ Los avisos locales son opcionales, solo mientras la aplicación está abierta, r
 
 ## SI 26 · Interfaz clara y resumen
 Se recupera el fondo blanco y la tarjeta azul/fucsia de la identidad inicial. Jornada con fechas y estados, marcadores reales diferenciados de pronósticos, auditoría breve y detalles ampliables, perfiles con foto y cuatro métricas básicas. Navegación inferior de cinco opciones y espacio reservado. No cambia el modelo ni los registros históricos. Los pronósticos sin captura prepartido verificable no se califican.
+
+## SI 27 · Resumen editorial visible
+El resumen prepartido aparece junto a ganador, total y margen/hándicap con porcentajes grandes. En móviles se apilan. Los fundamentos describen forma, eficiencia, descanso, cruces, referencias y cautelas sobre disponibilidad y noticias, sin alterar probabilidades. Los partidos finalizados conservan el análisis original visible y su auditoría separada. Se excluyen los hechos posteriores al corte; noticias indexadas no equivalen a hechos verificados. Sin nuevos servicios ni cambios del motor.

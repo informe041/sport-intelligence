@@ -369,7 +369,7 @@ function draw() {
   let content = "";
   const wrap=(key,label,html)=>compactSection(g.id+"-"+key,label,html);
   if(tab===0){
-    content=(archived?wrap("original","Ver pronóstico original",siProjection(g,now,stale||expired,siView)):siProjection(g,now,stale||expired,siView))+(!archived?siKeyPlayers(g,now):"")+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
+    content=siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired))+(archived?siSimpleFinal(g):siKeyPlayers(g,now))+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
       +wrap("context","Disponibilidad y actualización",scanPanel(g,scanStatus)+contextPanel(g))
       +wrap("impact","Impacto de bajas",injuryStudyPanel(g,now))
       +wrap("news","Noticias y fuentes externas",newsPanel(g,newsData,now))
@@ -393,7 +393,7 @@ function draw() {
   }
   if(tab===4)content=siLeaders(g);
   $("game").innerHTML =
-    '<button class="match-back" data-back-slate="1">‹ Volver a la jornada</button>' + siMatchHeader(g,now) + (archived && tab===0 ? siSimpleFinal(g) : "") +
+    '<button class="match-back" data-back-slate="1">‹ Volver a la jornada</button>' + siMatchHeader(g,now) +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
     content + (archived || tab!==0 ? "" : wrap("quality","Calidad y límites del análisis",qualityPanel(evidenceQuality(g,data.updated,now,stale||expired)))) + (archived ? wrap("manual","Verificación del marcador",manualSlatePanel(manualStatus,day)) : tab!==0 ? wrap("scan","Actualización de fuentes",scanPanel(g,scanStatus)) : "") + (tab===0 ? wrap("day","Otros partidos de la jornada",qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired)) : "");
   document.querySelectorAll("details[data-keep]").forEach(el=>{if(openKeys.has(el.dataset.keep))el.open=true;});

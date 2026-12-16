@@ -290,17 +290,62 @@ function siMatchHeader(g,now){
  const side=s=>'<div class="si-club" style="--club:'+ (colors[code(g[s])]||"#253c66")+'">'+(s==="home"?'<small class="si-home-tag">LOCAL</small>':"")+logo(g[s])+'<b>'+esc(g[s])+'</b><small>'+esc(g[s+"_record"]||"")+'</small></div>';
  return '<section class="si-match-header"><div class="si-match-time">'+esc(new Date(g.tip).toLocaleString("es-ES",{timeZone:"America/New_York",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))+' ET</div><div class="si-clubs">'+side("away")+'<div class="si-vs"><i class="art nba"></i><small>VS</small></div>'+side("home")+'</div></section>';
 }
-function siProjection(g,now,offline,view){
+
+/* One concise, evidence-grounded editorial view; never uses a later final to explain a forecast. */
+function siBriefing(g,data,memory,context,news,now=Date.now(),offline=false){
+ const p=slateProjection(g,now,offline),historical=p.archived,cutoff=historical?Date.parse(g.snapshot_at):now;
+ const title=historical?"Resumen del pronóstico original":"Resumen del análisis";
+ const shell=(body)=>'<section class="si-briefing" aria-label="'+title+'"><div class="si-brief-label"><span>SI</span><h2>'+title+'</h2></div>'+body+'</section>';
+ const paragraph=t=>'<p>'+esc(t)+'</p>';
+ if(!p.valid||!Number.isFinite(cutoff)||g.contextConflict)return shell(paragraph("No hay una proyección verificable para explicar este partido. Consulta los registros disponibles; no se generan cifras nuevas."));
+ const favorite=p.favorite,lead=g.margin>0?"home":"away",other=lead==="home"?"away":"home";
+ const a=g[lead+"_form"]||{},b=g[other+"_form"]||{},ar=g[lead+"_advanced"],br=g[other+"_advanced"];
+ const fmt=n=>numberES(n),valid=(...x)=>x.every(Number.isFinite);
+ let conclusion=favorite&&p.probability!==null?"El modelo señala a "+favorite+" como favorito, con una probabilidad estimada del "+fmt(p.probability)+"%.":favorite?"El modelo da una ventaja de marcador a "+favorite+", sin porcentaje verificable.":"El modelo no identifica un favorito claro.";
+ if(favorite&&(Math.abs(g.margin)<3||(p.probability!==null&&p.probability<55)))conclusion+=" La ventaja es estrecha; el partido se perfila equilibrado.";
+ const facts=[];
+ if(favorite&&valid(a.n,a.wins,b.n,b.wins)&&a.n>0&&b.n>0){
+  const x=a.wins/a.n,y=b.wins/b.n;
+  facts.push(favorite+" ganó "+a.wins+" de sus últimos "+a.n+" encuentros registrados, frente a "+b.wins+" de "+b.n+" de "+g[other]+". "+(x>y?"La forma reciente favorece al favorito.":x<y?"La forma reciente favorece al rival, lo que reduce la solidez de la conclusión.":"Ambos tienen una proporción de victorias similar."));
+ }
+ if(favorite&&valid(a.pf,b.pf,a.pa,b.pa)){
+  facts.push("En anotación reciente, "+favorite+" promedia "+fmt(a.pf)+" puntos y recibe "+fmt(a.pa)+", frente a "+fmt(b.pf)+" y "+fmt(b.pa)+" del rival. "+(a.pa<b.pa?"El favorito ha concedido menos puntos.":a.pa>b.pa?"El rival ha concedido menos puntos.":"Ambos han concedido una media similar."));
+ }
+ if(favorite&&!g[lead+"_advanced_stale"]&&!g[other+"_advanced_stale"]&&valid(ar?.off,br?.off,ar?.defense,br?.defense)){
+  const attack=ar.off>br.off?"mejor":ar.off<br.off?"peor":"igual",defense=ar.defense<br.defense?"mejor":ar.defense>br.defense?"peor":"igual";
+  facts.push("Por cada 100 posesiones, "+favorite+" muestra "+attack+" eficiencia ofensiva y "+defense+" eficiencia defensiva que su rival.");
+ }
+ const head=headToHeadRows(g,data,memory,context,cutoff);
+ if(head.length){const wins=head.filter(x=>(x.home_score>x.away_score?x.home:x.away)===favorite).length;
+  if(favorite)facts.push("En los "+head.length+" enfrentamientos directos disponibles, "+favorite+" ganó "+wins+". "+(head.length===1?"Es un antecedente aislado, no una tendencia.":"El historial sirve de contexto, no garantiza el resultado."));
+ }
+ if(favorite&&valid(a.rest,b.rest)&&a.rest!==b.rest)facts.push((a.rest>b.rest?favorite:g[other])+" cuenta con más días libres antes del partido ("+Math.max(a.rest,b.rest)+" frente a "+Math.min(a.rest,b.rest)+").");
+ const m=freshMarkets(g);
+ const lines=[Number.isFinite(m.total)?"total de mercado de "+fmt(m.total)+" puntos":null,Number.isFinite(m.home_spread)?"hándicap local de "+signed(m.home_spread):null].filter(Boolean);
+ let references=lines.length?"Se dispone de "+lines.join(" y ")+" en el corte de referencia.":"No hay líneas de mercado vigentes para el corte; se utilizan referencias estadísticas propias SI.";
+ const e=explainGame(g,memory,now);
+ const risk=e.risks.filter(t=>/Disponibilidad:|reporte oficial|reporte de disponibilidad|no es unánime|corte anterior/.test(t));
+ if(!risk.some(t=>/Disponibilidad:|reporte/.test(t)))risk.push("El reporte disponible no confirma el quinteto titular ni garantiza la participación.");
+ const shadow=g.absence_shadow;
+ if(!historical&&shadow?.player&&valid(shadow.base,shadow.margin))risk.push("Existe un escenario experimental de ausencia para "+shadow.player+"; no modifica la proyección principal.");
+ const items=!historical?(news?.items||[]).filter(x=>Date.parse(x.observed)<=cutoff&&Date.parse(x.observed)<Date.parse(g.tip)&&x.matches?.some(y=>y.id===g.id)):[];
+ const domains=[...new Set(items.map(x=>x.domain).filter(Boolean))].slice(0,3);
+ const press=historical?"Las noticias posteriores no se utilizan para explicar este pronóstico.":domains.length?"Se detectaron referencias periodísticas en "+domains.join(", ")+". Son menciones pendientes de corroboración, no hechos confirmados ni ajustes del modelo.":"No hay menciones periodísticas verificadas para incorporar al análisis.";
+ const basis=facts.length?facts.join(" "):"No hay comparaciones recientes suficientes para explicar una ventaja específica.";
+ return shell('<p class="si-brief-lead">'+esc(conclusion)+'</p>'+paragraph(basis)+paragraph(references)+'<p class="si-brief-risk"><b>Factores de cautela:</b> '+esc(risk.join(" ")+" "+press)+'</p><small>Explicación automática del registro'+(historical?" prepartido archivado":" disponible")+'. Probabilidades experimentales, no calibradas. Las bajas, las noticias y el historial se presentan como contexto; no son nuevos ajustes al modelo.</small>');
+}
+
+function siProjection(g,now,offline,view,briefing=""){
  const p=slateProjection(g,now,offline),d=g.distribution||{};
  const segment='<div class="si-filters si-mode"><button data-si-view="summary" class="'+(view==="summary"?"active":"")+'">Sugerido</button><button data-si-view="analytic" class="'+(view==="analytic"?"active":"")+'">Analítico</button></div>';
- if(!p.valid)return segment+'<section class="si-section"><p>Proyección no disponible. Consulta los datos históricos de este partido.</p></section>';
+ if(!p.valid)return segment+briefing+'<section class="si-section"><p>Proyección no disponible. Consulta los datos históricos de este partido.</p></section>';
  const fmt=n=>Number.isFinite(n)?numberES(n):"—",pct=n=>Number.isFinite(n)?numberES(n)+"%":"—";
  const bar=(a,b)=>'<div class="si-bar" role="img" aria-label="'+esc(pct(a)+" / "+pct(b))+'"><span style="width:'+clamp(a)+'%"></span><i style="width:'+clamp(b)+'%"></i></div>';
  const row=(label,val,extra="")=>{const n=/^([\d.,]+)%$/.exec(extra);const meter=n?'<span class="si-row-meter" aria-hidden="true"><i style="width:'+clamp(Number(n[1].replace(",",".")))+'%"></i></span>':"";return '<div class="si-proj-row"><span><small>'+label+'</small><b>'+val+'</b></span><strong>'+meter+extra+'</strong></div>';};
  if(view==="analytic"){
  const lines=(hist,center,title)=>{if(!Array.isArray(hist)||!hist.length||!Number.isFinite(center))return "";
  return '<details class="si-group" open><summary>'+title+' · esperado '+fmt(center)+'</summary>'+[-6,-4,-2,0,2,4,6].map(delta=>{const line=Math.floor(center)+0.5+delta,[a,,b]=scenarioRates(hist,line);return '<div class="si-analysis-row"><b>'+fmt(line)+'</b><div>'+bar(a*100,b*100)+'<small>Superior '+pct(a*100)+' · Inferior '+pct(b*100)+'</small></div></div>';}).join("")+'</details>';};
- return segment+'<div class="si-section">'+row("Victoria visitante / local",esc(code(g.away))+' / '+esc(code(g.home)),pct(d.away_win)+' / '+pct(d.home_win))+bar(d.away_win,d.home_win)+'</div>'+lines(g.hist?.total,g.total,"Total de puntos")+lines(g.hist?.margin,g.margin,"Margen local (local − visitante)")+'<small class="si-footnote">Distribución de simulaciones SI, no cuotas ni probabilidades calibradas. Las referencias son umbrales estadísticos.</small>';
+ return segment+briefing+'<div class="si-section">'+row("Victoria visitante / local",esc(code(g.away))+' / '+esc(code(g.home)),pct(d.away_win)+' / '+pct(d.home_win))+bar(d.away_win,d.home_win)+'</div>'+lines(g.hist?.total,g.total,"Total de puntos")+lines(g.hist?.margin,g.margin,"Margen local (local − visitante)")+'<small class="si-footnote">Distribución de simulaciones SI, no cuotas ni probabilidades calibradas. Las referencias son umbrales estadísticos.</small>';
  }
 
  const m=freshMarkets(g);
@@ -316,7 +361,7 @@ function siProjection(g,now,offline,view){
  const marginRates=directional(g.hist?.margin,marginLine);
  const marginRow=marginRates?(()=>{if(spread===null){const home=g.margin>0;return g.margin===0?row("Margen SI","Sin señal"):row("Margen de referencia SI",esc(home?g.home:g.away)+" por "+(Math.floor(Math.abs(g.margin))+1)+" o más",pct(100*(home?marginRates.over:marginRates.under)));}if(marginRates.over===marginRates.under)return row("Hándicap","Sin señal");const home=marginRates.over>marginRates.under,adj=home?-marginLine:marginLine;return row("Hándicap",esc(home?g.home:g.away)+" "+(adj>0?"+":"")+fmt(adj),pct(100*Math.max(marginRates.over,marginRates.under)));})():row("Hándicap","Sin distribución suficiente");
  const teamRow=side=>{const label="Puntos "+esc(g[side]),center=g[side+"_points"],hist=g.hist?.[side];const line=Math.floor(center)+0.5,r=directional(hist,line);return r?row(label,(r.over>=r.under?"Más de ":"Menos de ")+fmt(line),pct(100*Math.max(r.over,r.under))):row(label,"Proyección: "+fmt(center)+" puntos");};
- return segment+'<section class="si-section si-main-prediction">'+row("Ganador proyectado",esc(p.favorite||"Sin favorito"),pct(p.probability))+totalRow+marginRow+'</section><details class="si-group"><summary>Otros indicadores del partido</summary>'+teamRow("away")+teamRow("home")+row("Doble oportunidad (reglamento)","Sin distribución de tiempo reglamentario")+ '</details><small class="si-footnote">'+(m.totals?"Total: referencia de mercado archivada. ":"Total: umbral estadístico SI, no línea de mercado. ")+(spread!==null?"Hándicap: referencia de mercado archivada. ":"Hándicap: umbral estadístico SI. ")+'Porcentajes de simulación experimental; no son cuotas ni garantías. '+(totalRates?.push>0?"Igualdad en total: "+pct(100*totalRates.push)+". ":"")+(marginRates?.push>0?"Igualdad en hándicap: "+pct(100*marginRates.push)+". ":"")+'Los puntos de cada equipo sin distribución se muestran solo como marcador previsto.</small>';
+ return segment+'<div class="si-overview">'+briefing+'<section class="si-section si-main-prediction"><h2>Indicadores principales</h2>'+row("Ganador proyectado",esc(p.favorite||"Sin favorito"),pct(p.probability))+totalRow+marginRow+'<small>Probabilidades del modelo · No equivalen a aciertos garantizados.</small></section></div><details class="si-group"><summary>Otros indicadores del partido</summary>'+teamRow("away")+teamRow("home")+row("Doble oportunidad (reglamento)","Sin distribución de tiempo reglamentario")+ '</details><small class="si-footnote">'+(m.totals?"Total: referencia de mercado archivada. ":"Total: umbral estadístico SI, no línea de mercado. ")+(spread!==null?"Hándicap: referencia de mercado archivada. ":"Hándicap: umbral estadístico SI. ")+'Porcentajes de simulación experimental; no son cuotas ni garantías. '+(totalRates?.push>0?"Igualdad en total: "+pct(100*totalRates.push)+". ":"")+(marginRates?.push>0?"Igualdad en hándicap: "+pct(100*marginRates.push)+". ":"")+'Los puntos de cada equipo sin distribución se muestran solo como marcador previsto.</small>';
 
 }
 function siLineup(g){

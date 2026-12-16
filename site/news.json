@@ -1,7 +1,59 @@
 {
   "schema": 1,
-  "checked": "2026-12-16T20:45:45.344940+00:00",
-  "updated": "2026-12-15T17:02:39.344410+00:00",
-  "status": "Fuente no disponible: HTTPError",
-  "items": []
+  "checked": "2026-12-16T21:18:08.287953+00:00",
+  "updated": "2026-12-16T21:18:08.287953+00:00",
+  "status": "Consulta completada; coincidencias de texto, no hechos confirmados.",
+  "items": [
+    {
+      "url": "https://www.yardbarker.com/nba/articles/shams_charania_says_nuggets_could_trade_jamal_murray_at_sky_high_price/s1_127_44717716",
+      "domain": "www.yardbarker.com",
+      "seen": "2026-12-16T07:30:00+00:00",
+      "observed": "2026-12-16T21:18:08.287953+00:00",
+      "matches": [
+        {
+          "id": "22600383",
+          "team": "Denver Nuggets",
+          "mention": "Jamal Murray"
+        },
+        {
+          "id": "22600399",
+          "team": "Denver Nuggets",
+          "mention": "Jamal Murray"
+        },
+        {
+          "id": "22600419",
+          "team": "Denver Nuggets",
+          "mention": "Jamal Murray"
+        }
+      ]
+    },
+    {
+      "url": "https://www.yardbarker.com/nba/articles/julius_randle_saves_new_look_nets_from_ugly_collapse/s1_13132_44713747",
+      "domain": "www.yardbarker.com",
+      "seen": "2026-12-16T07:30:00+00:00",
+      "observed": "2026-12-16T21:18:08.287953+00:00",
+      "matches": [
+        {
+          "id": "22600373",
+          "team": "Brooklyn Nets",
+          "mention": "Julius Randle"
+        },
+        {
+          "id": "22600388",
+          "team": "Brooklyn Nets",
+          "mention": "Julius Randle"
+        },
+        {
+          "id": "22600400",
+          "team": "Brooklyn Nets",
+          "mention": "Julius Randle"
+        },
+        {
+          "id": "22600413",
+          "team": "Brooklyn Nets",
+          "mention": "Julius Randle"
+        }
+      ]
+    }
+  ]
 }

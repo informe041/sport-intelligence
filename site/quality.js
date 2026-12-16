@@ -293,7 +293,7 @@ function siHighlights(data,context,day,now,offline){
  if(offline||!data.origin)return '<div class="si-highlights-empty">Proyecciones destacadas · Sin datos recientes verificables</div>';
  const rows=siSlateRows(data,context,day,now,false).filter(x=>x.state==="next"&&x.p.valid&&x.p.favorite&&x.p.probability!=null&&!x.g.contextConflict&&!reviewRequired(x.g)).sort((a,b)=>b.p.probability-a.p.probability).slice(0,4);
  if(!rows.length)return '<div class="si-highlights-empty">Proyecciones destacadas · No hay favoritos prepartido verificables para esta fecha.</div>';
- return '<div class="si-highlights-heading"><b>Favoritos del modelo</b><small>Probabilidad estimada · No es garantía</small></div><div class="si-highlights-grid">'+rows.map(({g,index,p})=>'<button class="si-highlight" data-open-match="'+index+'"><span class="si-highlight-match">'+logo(g.away)+esc(code(g.away))+' · '+esc(code(g.home))+logo(g.home)+'</span><span class="si-highlight-body"><span class="si-ring" style="--prob:'+p.probability+'%"><b>'+numberES(p.probability)+'%</b></span><span><b>'+esc(code(p.favorite))+' favorito</b><small>Total proyectado '+numberES(g.total)+'</small></span></span></button>').join("")+'</div>';
+ return '<div class="si-highlights-heading"><b>Favoritos del modelo</b><small>Probabilidad estimada · No es garantía</small></div><div class="si-highlights-grid">'+rows.map(({g,index,p})=>'<button class="si-highlight" data-open-match="'+index+'"><span class="si-highlight-match">'+logo(g.away)+esc(code(g.away))+' · '+esc(code(g.home))+logo(g.home)+'</span><span class="si-highlight-body"><span class="si-ring" style="--prob:'+p.probability+'%"><b>'+numberES(p.probability)+'%</b></span><span><b>'+esc(code(p.favorite))+' favorito</b><small>Puntos proyectados '+numberES(g.total)+'</small></span></span></button>').join("")+'</div>';
 }
 function compactSlate(data,context,day,now,offline,filter="all",query=""){
  const label=day?new Date(day+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"Sin jornada";
@@ -463,8 +463,22 @@ function siExplorer(data,state){
   }).join(""),i===0)).join("");
   return top+ranks+'<small class="si-footnote">Top 10 por indicador. Jugadores: mínimo cinco apariciones registradas; no equivale a criterios oficiales NBA.</small></section>';
  }
- const sorted=list.filter(p=>!query||p.name.toLowerCase().includes(query)||desc(p).toLowerCase().includes(query)).sort((a,b)=>mode==="players"?(metric(b,state.metric||"pts")??-1)-(metric(a,state.metric||"pts")??-1):a.name.localeCompare(b.name));
- return top+'<input class="si-search" id="center-query" type="search" placeholder="Buscar '+(mode==="players"?"jugador":"equipo")+'…" value="'+esc(state.query||"")+'">'+(mode==="players"?'<label class="si-sort">Ordenar por '+selector("center-metric",Object.entries(siStatLabels),state.metric||"pts","Ordenar por indicador")+'</label><div class="si-results-count">'+sorted.length+' jugadores</div>'+sorted.map(p=>row(p,["pts","reb","ast"])).join(""):'<div class="si-team-grid">'+sorted.map(p=>'<button data-center-profile="'+esc(key(p))+'">'+portrait(p)+'<span><b>'+esc(p.name)+'</b><small>'+esc(desc(p))+'</small></span></button>').join("")+'</div>')+(sorted.length?"":'<p class="si-footnote">No se encontraron coincidencias.</p>')+'</section>';
+ const chosen=state.metric||"pts";
+ const sorted=list.filter(p=>!query||p.name.toLowerCase().includes(query)||desc(p).toLowerCase().includes(query)).sort((a,b)=>mode==="players"?(metric(b,chosen)??-Infinity)-(metric(a,chosen)??-Infinity):a.name.localeCompare(b.name));
+ if(mode==="players"){
+  const clubs=[...new Set(d.players.map(p=>p.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const club=clubs.includes(state.club)?state.club:"";
+  const eligible=sorted.filter(p=>(!club||p.team===club)&&Number.isFinite(metric(p,chosen)));
+  const groupsByTeam=club?[club]:clubs;
+  const body=groupsByTeam.map(c=>{
+   const leaders=eligible.filter(p=>p.team===c).slice(0,10);
+   if(!leaders.length)return "";
+   const cols=[...new Set([chosen,"pts","reb","ast"])].slice(0,3);
+   return '<details class="si-group si-team-leaders" '+((club||query||c===groupsByTeam[0])?"open":"")+'><summary>'+logo(c)+' '+esc(c)+' · '+leaders.length+' líderes</summary>'+leaders.map((p,i)=>row(p,cols,i+1)).join("")+'</details>';
+  }).join("");
+  return top+'<div class="si-stat-controls"><label>Equipo '+selector("center-club",[["","Todos los equipos"],...clubs.map(c=>[c,c])],club,"Filtrar equipo")+'</label><label>Indicador '+selector("center-metric",Object.entries(siStatLabels),chosen,"Ordenar por indicador")+'</label><input class="si-search" id="center-query" type="search" placeholder="Buscar jugador…" value="'+esc(state.query||"")+'"></div><div class="si-results-count">Top 10 por equipo · '+esc(siStatLabels[chosen]||chosen)+'</div>'+(body||'<p class="si-footnote">Sin jugadores con datos para este filtro.</p>')+'</section>';
+ }
+ return top+'<input class="si-search" id="center-query" type="search" placeholder="Buscar equipo…" value="'+esc(state.query||"")+'"><div class="si-team-grid">'+sorted.map(p=>'<button data-center-profile="'+esc(key(p))+'">'+portrait(p)+'<span><b>'+esc(p.name)+'</b><small>'+esc(desc(p))+'</small></span></button>').join("")+'</div>'+(sorted.length?"":'<p class="si-footnote">No se encontraron coincidencias.</p>')+'</section>';
 }
 
 function siConferenceTable(data,conference="all"){

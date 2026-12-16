@@ -249,7 +249,7 @@ function siGenRows(now,expired){
 function siEvidenceCards(rows){return rows.map(x=>'<article class="si-section si-gen-card"><small>'+esc(x.date+" · "+x.title)+'</small><h3>'+esc(x.label)+'</h3><strong>'+esc(x.value)+'</strong><p>'+esc(x.detail)+'</p></article>').join("")||'<p class="si-footnote">No hay evidencia suficiente para estos criterios. No se generan cifras ficticias.</p>'}
 function siGenerator(now,expired){
  const dates=[...new Set(data.games.filter(g=>Date.parse(g.tip)>now).map(g=>g.date))].sort();
- return '<section class="panel si-gen"><h2>Generador NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button></div>'+
+ return '<section class="panel si-gen"><h2>Generador · NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button></div>'+
  (siGen.view==="saved"?siSaved.map(x=>'<details class="si-group"><summary>'+esc(x.at)+'</summary>'+siEvidenceCards(x.rows)+'</details>').join("")||'<p>No hay análisis guardados.</p>':
  '<label for="gen-count">Cantidad de resultados</label><select id="gen-count">'+[1,5,10,20,50,100].map(n=>'<option '+(n===siGen.count?"selected":"")+'>'+n+'</option>').join("")+'</select><details class="si-group"><summary>Fechas · '+(siGen.days.length||"Todas")+'</summary>'+dates.map(d=>'<label class="si-gen-option"><input type="checkbox" data-gen-day="'+esc(d)+'" '+(siGen.days.includes(d)?"checked":"")+'> '+esc(d)+'</label>').join("")+'</details><label for="gen-kind">Indicadores</label><select id="gen-kind">'+[["all","Todos"],["winner","Ganador"],["total","Puntos totales"],["margin","Margen"],["players","Puntos de jugadores"]].map(([k,v])=>'<option value="'+k+'" '+(siGen.kind===k?"selected":"")+'>'+v+'</option>').join("")+'</select><label class="si-gen-option"><input id="gen-one" type="checkbox" '+(siGen.one?"checked":"")+'> Un análisis por partido</label><button class="si-gen-primary" data-gen-run="1">Generar análisis</button><small>Resultados independientes, no combinaciones ni garantías. Actualización con cada nueva carga de datos.</small>'+(siGen.run?'<h2>Tu análisis</h2>'+siEvidenceCards(siGenRows(now,expired))+'<button class="si-gen-primary" data-gen-save="1">Guardar análisis</button><button class="si-gen-primary" data-gen-run="1">Regenerar</button>':""))+'</section>';
 }
@@ -266,6 +266,7 @@ function draw() {
   const chartChoices=new Map([...document.querySelectorAll(".profile-card[data-keep] .player-chart-select")].map(x=>[x.closest(".profile-card").dataset.keep,x.value]));
   const now = Date.now();
   upcoming(now);
+  const liveStrip=$("si-live-strip");if(liveStrip){const markup=sport==="NBA"?siLiveStrip(data,contextData,now,stale):"";const sc=liveStrip.querySelector(".si-live-scroll")?.scrollLeft||0;liveStrip.hidden=!markup;liveStrip.innerHTML=markup;if(liveStrip.querySelector(".si-live-scroll"))liveStrip.querySelector(".si-live-scroll").scrollLeft=sc;}
   const expired =
     data.origin && now - Date.parse(data.origin.published) > 48 * 3600000;
   const today = nbaDay.format(now);
@@ -297,7 +298,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
-    if(page==="generator"){ $("other").innerHTML=siGenerator(now,expired); return; }
+    if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siGenerator(now,expired):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
     if(page==="assistant"){ $("other").innerHTML=siAssistant(now,expired); return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }
@@ -531,7 +532,7 @@ async function siLoadJson(path, timeout=25000) {
     return await response.json();
   } finally {clearTimeout(timer);}
 }
-let siLastResultsAt=0;
+let siLastResultsAt=0,siLiveBusy=false;
 async function siRefreshResults(days,now=Date.now()){
  const unique=[...new Set(days.filter(Boolean))].slice(0,3);
  let received=0,failed=0;
@@ -551,8 +552,16 @@ async function siRefreshResults(days,now=Date.now()){
  siLastResultsAt=now;
  manualStatus={day:unique.join(", "),at:now,message:received+" registros recibidos · "+failed+" consultas fallidas. Los finales requieren marcador verificable."};
 }
+async function siLiveTick(){
+ if(siLiveBusy||document.hidden||sport!=="NBA"||$("refresh").disabled)return;
+ const now=Date.now(),today=nbaDay.format(now);
+ const active=data.games.some(g=>g.date===today&&Date.parse(g.tip)<=now&&now-Date.parse(g.tip)<6*3600000&&overlayContext(g,contextData).result?.status!=="final");
+ if(!active)return;
+ siLiveBusy=true;
+ try{await siRefreshResults([today]);if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();}else{const el=$("si-live-strip");if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=siLiveStrip(data,contextData,Date.now(),stale);el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}}}finally{siLiveBusy=false;}
+}
 async function load(manual=false) {
-  if ($("refresh").disabled) return;
+  if ($("refresh").disabled || siLiveBusy) return;
   $("refresh").disabled = true;
   const requestedDay = data.games[selected]?.date;
   if (manual) $("status").textContent = "Consultando contexto y resultados…";
@@ -615,5 +624,6 @@ setInterval(() => {
   if (!document.hidden && !document.activeElement?.matches("input,select"))
     load();
 }, 5 * 60000);
+setInterval(siLiveTick,60000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});

@@ -8362,13 +8362,569 @@
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910114",
         "observed": "2026-12-15T06:15:51.469543+00:00"
       }
+    },
+    "22600366": {
+      "id": "22600366",
+      "date": "2026-12-15",
+      "tip": "2026-12-15T20:00:00-05:00",
+      "home": "Cleveland Cavaliers",
+      "away": "San Antonio Spurs",
+      "result": {
+        "status": "final",
+        "home": 113,
+        "away": 117,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-16T05:57:03+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261215",
+        "verified_at": "2026-12-16T05:57:03.390277+00:00",
+        "event_id": "401910115"
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-14T10:15:00-05:00",
+          "observed": "2026-12-14T15:24:01.573308+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_10_15AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T17:30:00-05:00",
+          "observed": "2026-12-14T22:39:20.255662+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T17:45:00-05:00",
+          "observed": "2026-12-14T22:50:58.829897+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T18:00:00-05:00",
+          "observed": "2026-12-14T23:11:59.884677+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T18:15:00-05:00",
+          "observed": "2026-12-14T23:22:36.251846+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-14T18:30:00-05:00",
+          "observed": "2026-12-14T23:34:13.820371+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-15T01:00:00-05:00",
+          "observed": "2026-12-15T06:15:37.613753+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-15T05:00:00-05:00",
+          "observed": "2026-12-15T10:05:43.088887+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-15T12:00:00-05:00",
+          "observed": "2026-12-15T17:02:35.744947+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_12_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Fox, De'Aaron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Harper, Dylan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Ankle Soreness"
+                },
+                {
+                  "name": "Johnson, Keldon",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "Kornet, Luke",
+                  "status": "Out",
+                  "reason": "Personal Reasons"
+                },
+                {
+                  "name": "Quaintance, Jayden",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee Surgery"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Diop, Khalifa",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Tomlin, Nae'Qwan",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Udeh Jr., Ernest",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        }
+      ],
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 34,
+            "home": 34
+          },
+          {
+            "period": 2,
+            "away": 31,
+            "home": 25
+          },
+          {
+            "period": 3,
+            "away": 24,
+            "home": 28
+          },
+          {
+            "period": 4,
+            "away": 28,
+            "home": 26
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910115&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910115",
+        "observed": "2026-12-16T05:57:03.390506+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 41,
+            "fga": 90,
+            "threes": 12,
+            "tpa": 33,
+            "ftm": 23,
+            "fta": 31,
+            "orb": 10,
+            "drb": 31,
+            "tov": 8
+          },
+          "home": {
+            "fgm": 36,
+            "fga": 77,
+            "threes": 13,
+            "tpa": 32,
+            "ftm": 28,
+            "fta": 34,
+            "orb": 8,
+            "drb": 35,
+            "tov": 16
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910115",
+        "observed": "2026-12-16T05:57:04.555228+00:00"
+      }
     }
   },
-  "updated": "2026-12-15T17:02:36.019894+00:00",
+  "updated": "2026-12-16T05:57:04.555228+00:00",
   "coverage": {
-    "finals": 16,
-    "periods": 15,
-    "boxes": 16,
+    "finals": 17,
+    "periods": 16,
+    "boxes": 17,
     "conflicts": 0
   }
 }

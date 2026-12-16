@@ -14331,6 +14331,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 218.5,
+              "prices": [
+                1.93,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -11.5,
@@ -14464,6 +14472,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -11.5,
+              "prices": [
+                1.92,
+                1.88
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -14581,6 +14597,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.15,
+                5.6
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -15236,6 +15260,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 213.0,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -3.0,
@@ -15369,6 +15401,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -3.0,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -15486,6 +15526,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.67,
+                2.3
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -16129,6 +16177,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 216.5,
+              "prices": [
+                1.93,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -5.0,
@@ -16262,6 +16318,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -5.0,
+              "prices": [
+                1.94,
+                1.94
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -16379,6 +16443,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.5,
+                2.7
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -17010,6 +17082,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 233.0,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -1.5,
@@ -17143,6 +17223,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -1.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -17260,6 +17348,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -17891,6 +17987,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 225.5,
+              "prices": [
+                1.92,
+                1.88
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": 3.5,
@@ -18024,6 +18128,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 3.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -18141,6 +18253,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                2.35,
+                1.62
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -18760,6 +18880,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 236.5,
+              "prices": [
+                1.88,
+                1.92
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -2.0,
@@ -18893,6 +19021,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -2.0,
+              "prices": [
+                1.9,
+                1.99
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -19010,6 +19146,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.77,
+                2.1
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -19629,6 +19773,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 229.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": 2.5,
@@ -19762,6 +19914,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 2.5,
+              "prices": [
+                1.87,
+                1.98
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -19889,6 +20049,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                2.15,
+                1.74
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -20472,6 +20640,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 223.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": 6.0,
@@ -20595,6 +20771,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 6.0,
+              "prices": [
+                1.94,
+                1.94
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -20722,6 +20906,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                3.0,
+                1.42
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -21281,6 +21473,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 227.5,
+              "prices": [
+                1.95,
+                1.89
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -14.5,
@@ -21414,6 +21614,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -14.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -21531,6 +21739,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.1,
+                7.25
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -22150,6 +22366,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 229.0,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -14.5,
@@ -22283,6 +22507,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -14.5,
+              "prices": [
+                1.87,
+                1.93
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -22400,6 +22632,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.08,
+                8.0
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -23007,6 +23247,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": 225.5,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "home_spread": -2.5,
@@ -23140,6 +23388,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": -2.5,
+              "prices": [
+                1.87,
+                1.95
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           },
           "h2h": {
@@ -23257,6 +23513,14 @@
               "line_span": null,
               "same_line_n": 1,
               "price_span": null
+            },
+            "first": {
+              "point": null,
+              "prices": [
+                1.69,
+                2.25
+              ],
+              "observed": "2026-12-16T05:56:35.137184+00:00"
             }
           }
         },
@@ -23413,6 +23677,492 @@
               "threes": 2.5,
               "minutes": 37.5,
               "pra": 33.5
+            }
+          }
+        ],
+        "model": "ridge-24-25-v05",
+        "version": 577,
+        "published": "2026-12-15T05:46:55.423Z"
+      }
+    }
+  ],
+  "22600372": [
+    {
+      "observed": "2026-12-16T05:57:05.654655+00:00",
+      "prediction": {
+        "tip": "2026-12-16T19:00:00-05:00",
+        "home": "Orlando Magic",
+        "away": "Cleveland Cavaliers",
+        "home_points": 115.5,
+        "away_points": 102.8,
+        "total": 218.3,
+        "margin": 12.7,
+        "distribution": {
+          "home_win": 78.2,
+          "away_win": 21.8,
+          "total_range80": [
+            193.59,
+            243.34
+          ],
+          "margin_range80": [
+            -6.61,
+            31.07
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 8.7,
+          "efficiency": 8.6,
+          "elo_difference": 79.7
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 7,
+          "pf": 109.3,
+          "pa": 103.1,
+          "diff": 6.2,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 2,
+          "pf": 109.3,
+          "pa": 120.4,
+          "diff": -11.1,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "challengers": {
+          "scale": 83.1,
+          "joint": 77.9
+        },
+        "evidence": {
+          "agree": 4,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "player_forecasts": [
+          {
+            "side": "home",
+            "id": "1628976",
+            "fields": {
+              "pts": 10.5,
+              "reb": 8.8,
+              "ast": 1.8,
+              "threes": 0.6,
+              "minutes": 31.4,
+              "pra": 21.1
+            }
+          },
+          {
+            "side": "home",
+            "id": "1641783",
+            "fields": {
+              "pts": 14.5,
+              "reb": 3.5,
+              "ast": 1.6,
+              "threes": 3.9,
+              "minutes": 29.3,
+              "pra": 19.6
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630591",
+            "fields": {
+              "pts": 11.1,
+              "reb": 5.8,
+              "ast": 4.5,
+              "threes": 1.8,
+              "minutes": 27.5,
+              "pra": 21.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1629048",
+            "fields": {
+              "pts": 5.6,
+              "reb": 7.3,
+              "ast": 1.3,
+              "threes": 0,
+              "minutes": 22.9,
+              "pra": 14.2
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630217",
+            "fields": {
+              "pts": 19.2,
+              "reb": 2.7,
+              "ast": 3.5,
+              "threes": 4.2,
+              "minutes": 33.0,
+              "pra": 25.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1641710",
+            "fields": {
+              "pts": 11,
+              "reb": 5.4,
+              "ast": 5.1,
+              "threes": 1.3,
+              "minutes": 29.6,
+              "pra": 21.6
+            }
+          },
+          {
+            "side": "home",
+            "id": "1629645",
+            "fields": {
+              "pts": 10.6,
+              "reb": 4,
+              "ast": 2,
+              "threes": 1,
+              "minutes": 17.3,
+              "pra": 16.6
+            }
+          },
+          {
+            "side": "home",
+            "id": "202696",
+            "fields": {
+              "pts": 5.3,
+              "reb": 4.6,
+              "ast": 1.1,
+              "threes": 0.7,
+              "minutes": 15.8,
+              "pra": 11
+            }
+          },
+          {
+            "side": "away",
+            "id": "1628378",
+            "fields": {
+              "pts": 27.7,
+              "reb": 3.9,
+              "ast": 4.6,
+              "threes": 2.3,
+              "minutes": 34.6,
+              "pra": 36.2
+            }
+          },
+          {
+            "side": "away",
+            "id": "1628386",
+            "fields": {
+              "pts": 12.8,
+              "reb": 7.7,
+              "ast": 2,
+              "threes": 0,
+              "minutes": 29.8,
+              "pra": 22.5
+            }
+          },
+          {
+            "side": "away",
+            "id": "1643509",
+            "fields": {
+              "pts": 9.9,
+              "reb": 2.1,
+              "ast": 2.1,
+              "threes": 1.8,
+              "minutes": 20.9,
+              "pra": 14.1
+            }
+          },
+          {
+            "side": "away",
+            "id": "201935",
+            "fields": {
+              "pts": 22.3,
+              "reb": 4.6,
+              "ast": 6.8,
+              "threes": 3.2,
+              "minutes": 34.7,
+              "pra": 33.7
+            }
+          },
+          {
+            "side": "away",
+            "id": "1631212",
+            "fields": {
+              "pts": 11.6,
+              "reb": 4.3,
+              "ast": 2.1,
+              "threes": 1.6,
+              "minutes": 28.1,
+              "pra": 18
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630241",
+            "fields": {
+              "pts": 8.2,
+              "reb": 2.1,
+              "ast": 2.1,
+              "threes": 1.6,
+              "minutes": 24.2,
+              "pra": 12.4
+            }
+          },
+          {
+            "side": "away",
+            "id": "1641807",
+            "fields": {
+              "pts": 3.2,
+              "reb": 5.2,
+              "ast": 1,
+              "threes": 0.2,
+              "minutes": 12.6,
+              "pra": 9.4
+            }
+          }
+        ],
+        "model": "ridge-24-25-v05",
+        "version": 577,
+        "published": "2026-12-15T05:46:55.423Z"
+      }
+    }
+  ],
+  "22600374": [
+    {
+      "observed": "2026-12-16T05:57:05.654655+00:00",
+      "prediction": {
+        "tip": "2026-12-16T19:30:00-05:00",
+        "home": "Toronto Raptors",
+        "away": "San Antonio Spurs",
+        "home_points": 113.3,
+        "away_points": 113.1,
+        "total": 226.4,
+        "margin": 0.2,
+        "distribution": {
+          "home_win": 51.4,
+          "away_win": 48.6,
+          "total_range80": [
+            201.69,
+            251.71
+          ],
+          "margin_range80": [
+            -18.88,
+            18.18
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -2.7,
+          "efficiency": -2.6,
+          "elo_difference": -161.9
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 113.7,
+          "pa": 111.8,
+          "diff": 1.9,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 8,
+          "pf": 117,
+          "pa": 109.7,
+          "diff": 7.3,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "challengers": {
+          "scale": 51.0,
+          "joint": 29.8
+        },
+        "evidence": {
+          "agree": 1,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "player_forecasts": [
+          {
+            "side": "home",
+            "id": "1642419",
+            "fields": {
+              "pts": 10.9,
+              "reb": 4.7,
+              "ast": 0.6,
+              "threes": 2.2,
+              "minutes": 22.7,
+              "pra": 16.2
+            }
+          },
+          {
+            "side": "home",
+            "id": "1627751",
+            "fields": {
+              "pts": 12.7,
+              "reb": 8.6,
+              "ast": 2.1,
+              "threes": 0,
+              "minutes": 30.0,
+              "pra": 23.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630567",
+            "fields": {
+              "pts": 34.2,
+              "reb": 6.4,
+              "ast": 6.8,
+              "threes": 1,
+              "minutes": 37.2,
+              "pra": 47.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642266",
+            "fields": {
+              "pts": 9.4,
+              "reb": 3.6,
+              "ast": 1.8,
+              "threes": 1.4,
+              "minutes": 31.1,
+              "pra": 14.8
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630193",
+            "fields": {
+              "pts": 15.7,
+              "reb": 4.6,
+              "ast": 9.7,
+              "threes": 2.2,
+              "minutes": 33.4,
+              "pra": 29.9
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642347",
+            "fields": {
+              "pts": 7.7,
+              "reb": 1.5,
+              "ast": 5,
+              "threes": 1,
+              "minutes": 22.0,
+              "pra": 14.2
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642918",
+            "fields": {
+              "pts": 4.3,
+              "reb": 1.8,
+              "ast": 0.8,
+              "threes": 0.4,
+              "minutes": 13.9,
+              "pra": 6.9
+            }
+          },
+          {
+            "side": "home",
+            "id": "1643512",
+            "fields": {
+              "pts": 8.9,
+              "reb": 5.1,
+              "ast": 0.7,
+              "threes": 1.4,
+              "minutes": 25.0,
+              "pra": 14.7
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630170",
+            "fields": {
+              "pts": 12.6,
+              "reb": 3.7,
+              "ast": 3.1,
+              "threes": 2.5,
+              "minutes": 32.8,
+              "pra": 19.4
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642264",
+            "fields": {
+              "pts": 20.9,
+              "reb": 6.1,
+              "ast": 7.3,
+              "threes": 3.2,
+              "minutes": 34.4,
+              "pra": 34.3
+            }
+          },
+          {
+            "side": "away",
+            "id": "1641705",
+            "fields": {
+              "pts": 39.2,
+              "reb": 13.2,
+              "ast": 3.1,
+              "threes": 2.9,
+              "minutes": 34.6,
+              "pra": 55.6
+            }
+          },
+          {
+            "side": "away",
+            "id": "203084",
+            "fields": {
+              "pts": 3.9,
+              "reb": 1.6,
+              "ast": 1.3,
+              "threes": 0.6,
+              "minutes": 14.0,
+              "pra": 6.8
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630577",
+            "fields": {
+              "pts": 10.4,
+              "reb": 5.1,
+              "ast": 2,
+              "threes": 2.4,
+              "minutes": 29.8,
+              "pra": 17.5
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642868",
+            "fields": {
+              "pts": 4.5,
+              "reb": 4.2,
+              "ast": 1.2,
+              "threes": 1.1,
+              "minutes": 19.4,
+              "pra": 9.9
             }
           }
         ],

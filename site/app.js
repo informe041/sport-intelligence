@@ -452,7 +452,7 @@ document.addEventListener("submit",e=>{
  const f=e.target;if(f.id!=="si-parlay-form")return;e.preventDefault();
  const v=new FormData(f),game=String(v.get("game")||""),kind=String(v.get("kind")||""),side=String(v.get("side")||(kind.startsWith("total")?"home":"")),raw=String(v.get("target")||""),target=Number(raw);
  const error=m=>{const el=f.querySelector("#si-parlay-error");if(el)el.textContent=m;};
- if(!data.games.some(g=>String(g.id)===game)||!["winner","teamOver","teamUnder","totalOver","totalUnder"].includes(kind)||!["away","home"].includes(side))return error("Selecciona un partido y mercado válidos.");
+ if(!data.games.some(g=>String(g.id)===game)||!["winner","teamOver","teamUnder","totalOver","totalUnder"].includes(kind)||(!kind.startsWith("total")&&!["away","home"].includes(side)))return error("Selecciona un partido y mercado válidos.");
  if(kind!=="winner"&&(!raw||!Number.isFinite(target)||target<0||target>500))return error("Indica una línea de puntos válida.");
  const leg={game,kind,side:kind.startsWith("total")?"home":side,target:kind==="winner"?null:target};
  if(siParlay.some(x=>x.game===leg.game&&x.kind===leg.kind&&x.side===leg.side&&x.target===leg.target))return error("Esta selección ya existe.");
@@ -462,8 +462,10 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.parlayCollapse){siParlayCollapsed=!siParlayCollapsed;draw();return;}
+  if(b.dataset.parlayFinish){siParlayFinalized=!siParlayFinalized;siParlayCollapsed=siParlayFinalized;siParlaySave();draw();return;}
   if(b.dataset.parlayRemove!==undefined){const i=Number(b.dataset.parlayRemove);if(Number.isInteger(i)&&i>=0&&i<siParlay.length){siParlay.splice(i,1);siParlaySave();draw();}return;}
-  if(b.dataset.parlayClear){if(confirm("¿Limpiar todas las selecciones de este ticket?")){siParlay=[];siParlaySave();draw();}return;}
+  if(b.dataset.parlayClear){if(confirm("¿Limpiar todas las selecciones de este ticket?")){siParlay=[];siParlayFinalized=false;siParlayCollapsed=false;siParlaySave();draw();}return;}
   if(b.dataset.genView){siGen.view=b.dataset.genView;draw();return;}
   if(b.dataset.genRun){siGen.run=true;draw();return;}
   if(b.dataset.genSave){const now=Date.now(),expired=!data.origin||now-Date.parse(data.origin.published)>48*3600000;const rows=siGenRows(now,expired);if(rows.length){siSaved=[{at:new Date(now).toLocaleString("es"),rows},...siSaved].slice(0,20);try{localStorage.setItem("si-generated-v1",JSON.stringify(siSaved))}catch(e){}siGen.view="saved";draw();}return;}

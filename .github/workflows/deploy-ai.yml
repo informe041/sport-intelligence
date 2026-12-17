@@ -40,5 +40,5 @@ jobs:
           echo "::add-mask::$TOKEN"
           printf '%s' "$TOKEN" | npx --yes wrangler@4 secret put SI_RUN_TOKEN --config cloudflare/wrangler.json
           URL=https://sport-intelligence-api.informe041.workers.dev
-          curl -fsS --max-time 110 -X POST -H "Authorization: Bearer $TOKEN" "$URL/internal/run"
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 110 -X POST -H "Authorization: Bearer $TOKEN" "$URL/internal/run"
           curl -fsS "$URL/report" | python -c 'import sys,json; x=json.load(sys.stdin); s={k:x.get(k,{}).get("status","missing") for k in ("gemini","openai")}; print({"date":x.get("date"),"gameIds":x.get("gameIds"),"providers":s}); assert all(v=="ok" for v in s.values()), s'

@@ -384,6 +384,7 @@ function siBriefing(g,data,memory,context,news,now=Date.now(),offline=false){
 function siProjection(g,now,offline,view,briefing=""){
  const p=slateProjection(g,now,offline),d=g.distribution||{};
  const segment='<div class="si-filters si-mode"><button data-si-view="summary" class="'+(view==="summary"?"active":"")+'">Sugerido</button><button data-si-view="analytic" class="'+(view==="analytic"?"active":"")+'">Analítico</button></div>';
+ briefing+=siEvidenceBanner(g,now,offline);
  if(!p.valid)return segment+briefing+'<section class="si-section"><p>Proyección no disponible. Consulta los datos históricos de este partido.</p></section>';
  const fmt=n=>Number.isFinite(n)?numberES(n):"—",pct=n=>Number.isFinite(n)?numberES(n)+"%":"—";
  const bar=(a,b)=>'<div class="si-bar" role="img" aria-label="'+esc(pct(a)+" / "+pct(b))+'"><span style="width:'+clamp(a)+'%"></span><i style="width:'+clamp(b)+'%"></i></div>';
@@ -526,29 +527,40 @@ function siMatchTeamStats(g){
 }
 
 /* Desktop intelligence rails; only data from the existing SI sources. */
+
+let siStarIndex=0;
+function siEvidenceNotes(g,now,offline=false){
+ const notes=[],inj=g.context?.injuries,cutoff=Math.min(now,Date.parse(g.tip));
+ if(offline)notes.push("Datos desactualizados o conexión no disponible");
+ if(g.contextConflict)notes.push("Fuentes contradictorias");
+ if(g.distribution?.calibrated!==true)notes.push("Probabilidad sin calibración validada");
+ if(!inj||!Number.isFinite(Date.parse(inj.observed))||Date.parse(inj.observed)>cutoff||["home","away"].some(k=>inj.clubs?.[k]?.status!=="listed"))notes.push("Reporte de disponibilidad incompleto");
+ else {
+  for(const side of ["home","away"]){
+   const absent=(inj.clubs[side].players||[]).filter(p=>/^(out|doubtful|questionable)$/i.test(p.status));
+   if(absent.length)notes.push(code(g[side])+": "+absent.length+" jugadores reportados con baja o disponibilidad incierta; impacto por validar");
+  }
+ }
+ if(["home","away"].some(k=>!g[k+"_advanced"]||g[k+"_advanced_stale"]))notes.push("Métricas avanzadas incompletas");
+ return notes;
+}
+function siEvidenceBanner(g,now,offline){
+ const notes=siEvidenceNotes(g,now,offline);
+ return notes.length?'<section class="si-evidence-note"><b>Información insuficiente para respaldar plenamente esta proyección</b><p>Se conserva la estimación matemática disponible; no constituye certeza ni revisión por IA.</p><small>'+notes.map(esc).join(" · ")+'</small></section>':'<section class="si-evidence-note si-evidence-ok"><b>Controles básicos de datos superados</b><small>No garantiza el resultado ni implica revisión por IA.</small></section>';
+}
 function siDesktopRails(data,context,news,day,now,offline){
  const rows=siSlateRows(data,context,day,now,offline);
- const valid=offline||!data.origin?[]:rows.filter(x=>x.state==="next"&&x.p.valid&&x.p.probability!=null&&!reviewRequired(x.g));
- const count=(test)=>valid.filter(test).length;
- const pct=n=>valid.length?Math.round(100*n/valid.length):null;
- const strong=count(x=>x.p.probability>=65),high=count(x=>x.g.total>=230),close=count(x=>x.p.probability<52);
  const card=(title,body)=>'<section class="si-rail-card"><h3>'+title+'</h3><div class="si-rail-content">'+body+'</div></section>';
  const d=centerData(data),w=d.limited?"10":"season",clubs=new Set(rows.flatMap(x=>[code(x.g.home),code(x.g.away)]));
- const players=d.players.filter(p=>clubs.has(code(p.team))&&Number.isFinite(centerMetric(p,"pts",w,d.limited))&&p.n>=5).sort((a,b)=>centerMetric(b,"pts",w,d.limited)-centerMetric(a,"pts",w,d.limited));
- const p=players[0];
- const player=p?'<section class="si-rail-star"><small>★ Jugador destacado</small><div class="si-star-photo">'+centerPortrait(p)+'</div><b>'+esc(p.name)+'</b><span>'+esc(p.team)+'</span><div class="si-star-stats">'+[["pts","PTS"],["reb","REB"],["ast","AST"]].map(([k,l])=>'<div><strong>'+siValue(centerMetric(p,k,w,d.limited),k)+'</strong><small>'+l+'</small></div>').join("")+'</div><small>Mayor promedio de puntos entre jugadores de la jornada · '+(d.limited?"últimas 10 apariciones":"temporada")+'</small></section>':card("★ Jugador destacado","<small>Sin registros suficientes para esta jornada.</small>");
- const bars=[["Favoritos ≥ 65%",pct(strong)],["Total ≥ 230 puntos",pct(high)],["Partidos parejos < 52%",pct(close)]].map(([l,v])=>'<div class="si-rail-bar"><span>'+l+'<b>'+(v===null?"—":v+"%")+'</b></span><i><em style="width:'+(v||0)+'%"></em></i></div>').join("");
- const ids=new Set(rows.map(x=>x.g.id));
- const articles=(news?.items||[]).filter(x=>/^https?:\/\//i.test(x.url||"")&&Date.parse(x.observed)<=now&&x.matches?.some(m=>ids.has(m.id))).sort((a,b)=>Date.parse(b.observed)-Date.parse(a.observed)).slice(0,3);
- const newsBody=articles.map(x=>'<a class="si-rail-news" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span>▤</span><div><b>'+esc(x.title||[...new Set(x.matches.filter(m=>ids.has(m.id)).map(m=>m.mention))].join(", ")||"Referencia deportiva")+'</b><small>'+esc(x.domain||"Fuente externa")+' · '+esc(new Date(x.observed).toLocaleDateString("es-ES"))+'</small></div></a>').join("")||'<p class="si-rail-muted">Sin referencias recientes vinculadas a esta jornada.</p>';
- const left=player+card("▥ Tendencias del modelo",bars+'<small class="si-rail-muted">Proporción de '+valid.length+' proyecciones disponibles; no son cuotas ni apuestas del público.</small>')+'<section class="si-rail-card si-parlay-card"><h3>◎ Mi parlay <button type="button" data-parlay-collapse="1" aria-label="Mostrar u ocultar formulario" aria-expanded="'+(!siParlayCollapsed)+'">'+(siParlayCollapsed?"+":"−")+'</button></h3><div class="si-rail-content">'+siParlayPanel(data,context,day,now,offline)+'</div></section>';
- const summary=[["▦","Partidos de la jornada",rows.length],["✓","Favoritos fuertes (≥65%)",valid.length?strong:"—"],["▲","Total alto (≥230)",valid.length?high:"—"],["◇","Partidos parejos (<52%)",valid.length?close:"—"]].map(([ic,l,n])=>'<div class="si-rail-summary"><i>'+ic+'</i><strong>'+n+'</strong><span>'+l+'</span></div>').join("");
- const standings=(data.standings||[]).filter(t=>t.n>0&&Number.isFinite(t.wins)).slice().sort((a,b)=>b.wins/b.n-a.wins/a.n).slice(0,5);
- const table='<table class="si-rail-table"><thead><tr><th>Equipo</th><th>G</th><th>P</th><th>%</th></tr></thead><tbody>'+standings.map((t,i)=>'<tr><td><span>'+ (i+1)+'. '+logo(t.name)+esc(short(t.name))+'</span></td><td>'+t.wins+'</td><td>'+(t.n-t.wins)+'</td><td>'+numberES(100*t.wins/t.n)+'</td></tr>').join("")+'</tbody></table>';
- const right=card("▥ Resumen de la jornada",summary)+card("♜ Tabla de posiciones", (standings.length?table:'<p class="si-rail-muted">Sin clasificación disponible.</p>')+'<button class="si-rail-link" data-page="standings">Ver tabla completa →</button>')+'<section class="si-rail-promo"><small>SPORT INTELLIGENCE</small><h3>Análisis<br>Avanzado NBA</h3><p>✓ Probabilidades<br>✓ Tendencias<br>✓ Proyecciones<br>✓ Alertas</p><button data-page="generator">Abrir Generador →</button></section>';
+ const players=d.players.filter(p=>clubs.has(code(p.team))&&Number.isFinite(centerMetric(p,"pts",w,d.limited))&&p.n>=5).sort((a,b)=>centerMetric(b,"pts",w,d.limited)-centerMetric(a,"pts",w,d.limited)).slice(0,5);
+ const idx=players.length?((siStarIndex%players.length)+players.length)%players.length:0,p=players[idx];
+ const player=p?card("★ Jugadores destacados · "+(idx+1)+"/"+players.length,'<div class="si-star-carousel"><button data-star-step="-1" aria-label="Jugador anterior">‹</button><div class="si-star-inner">'+centerPortrait(p)+'<b>'+esc(p.name)+'</b><small>'+esc(p.team)+'</small><div class="si-star-metrics">'+[["pts","PTS"],["reb","REB"],["ast","AST"]].map(([k,l])=>'<span><strong>'+siValue(centerMetric(p,k,w,d.limited),k)+'</strong><small>'+l+'</small></span>').join("")+'</div></div><button data-star-step="1" aria-label="Jugador siguiente">›</button></div><small class="si-rail-muted">Líderes de anotación de equipos de la jornada · '+(d.limited?"últimas 10 apariciones":"temporada")+' · no confirma disponibilidad.</small>'):card("★ Jugadores destacados","Sin registros suficientes.");
+ const left=player+'<section class="si-rail-card si-parlay-card"><h3>◎ Mi parlay <button type="button" data-parlay-collapse="1" aria-label="Mostrar u ocultar formulario" aria-expanded="'+(!siParlayCollapsed)+'">'+(siParlayCollapsed?"+":"−")+'</button></h3><div class="si-rail-content">'+siParlayPanel(data,context,day,now,offline)+'</div></section>';
+ const covered=rows.filter(x=>x.state==="final"||x.state==="live").length;
+ const audits=rows.filter(x=>x.audit?.valid),hits=audits.reduce((n,x)=>n+x.audit.hit,0),miss=audits.reduce((n,x)=>n+x.audit.miss,0);
+ const right=card("▥ Cobertura y precisión",'<div class="si-rail-summary"><strong>'+covered+'/'+rows.length+'</strong><span>Marcadores verificados o provisionales vigentes</span></div><div class="si-rail-summary"><strong>'+hits+'</strong><span>Indicadores cumplidos · finales auditables</span></div><div class="si-rail-summary"><strong>'+miss+'</strong><span>Indicadores no cumplidos</span></div><button class="si-rail-link" data-page="audit">Ver auditoría →</button>')+card("◎ Alertas y contexto",rows.filter(x=>x.state==="pending"||x.state==="next").slice(0,5).map(x=>'<button class="si-context-item" data-open-match="'+x.index+'"><b>'+esc(code(x.g.away)+" · "+code(x.g.home))+'</b><small>'+esc(x.state==="pending"?"Marcador por verificar":siEvidenceNotes(x.g,now,offline)[0]||"Controles básicos superados")+'</small></button>').join("")||'<small class="si-rail-muted">Sin encuentros pendientes en este corte.</small>')+'<section class="si-rail-promo"><small>SPORT INTELLIGENCE</small><h3>Análisis<br>Avanzado NBA</h3><p>✓ Probabilidades<br>✓ Tendencias<br>✓ Proyecciones<br>✓ Alertas</p><button data-page="generator">Abrir Generador →</button></section>';
  return {left,right};
 }
-
 /* Manual personal ticket tracker. No wagers placed; local device only. */
 let siParlay=[],siParlayCollapsed=false,siParlayFinalized=false;
 try{siParlayFinalized=localStorage.getItem("si-parlay-finalized")==="1";siParlayCollapsed=siParlayFinalized;}catch(e){}

@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-17T18:25:00.383503+00:00",
+  "updated": "2026-12-17T19:04:29.461925+00:00",
   "through": "2026-12-16",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -1153,7 +1153,7 @@
         "away": 115,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       },
       "head_to_head": [
         {
@@ -2320,7 +2320,7 @@
         "away": 110,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       },
       "head_to_head": []
     },
@@ -3442,7 +3442,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       },
       "head_to_head": []
     },
@@ -4580,7 +4580,7 @@
         "away": 107,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       },
       "head_to_head": []
     },
@@ -5713,7 +5713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       },
       "head_to_head": [
         {
@@ -6866,7 +6866,7 @@
         "away": 122,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       },
       "head_to_head": [
         {
@@ -12584,7 +12584,7 @@
         "away": 99,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -18453,7 +18453,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -24404,7 +24404,7 @@
         "away": 101,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -30502,7 +30502,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -36459,7 +36459,7 @@
         "away": 125,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -42462,7 +42462,7 @@
         "away": 104,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -48497,7 +48497,7 @@
         "away": 129,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -54375,7 +54375,7 @@
         "away": 113,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -60166,7 +60166,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -65829,7 +65829,7 @@
         "away": 119,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -71437,7 +71437,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -76800,7 +76800,7 @@
         "away": 117,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -82862,7 +82862,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -89018,7 +89018,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -95177,7 +95177,7 @@
         "away": 86,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -101105,7 +101105,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -106968,7 +106968,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -112820,7 +112820,7 @@
         "away": 130,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -118822,7 +118822,7 @@
         "away": 124,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -124713,7 +124713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -130332,7 +130332,7 @@
         "away": 96,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -136238,7 +136238,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -141791,7 +141791,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -147303,7 +147303,7 @@
         "away": 102,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -153407,7 +153407,7 @@
         "away": 111,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -159380,7 +159380,7 @@
         "away": 121,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:25:00.383503+00:00"
+        "verified_at": "2026-12-17T19:04:29.461925+00:00"
       }
     },
     {
@@ -159538,6 +159538,25 @@
         "back_to_back": true,
         "bench_pts": 46.3,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 51.4,
+        "paint_against": 49,
+        "three_pct": 38.6,
+        "opp_three_pct": 33.6,
+        "three_points": 39,
+        "opp_three_points": 37.8,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 37.5,
+        "rebounds": 44.3,
+        "opp_rebounds": 42.7,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.7,
+        "turnovers": 12.9,
+        "opp_turnovers": 14
       },
       "home_advanced": {
         "off": 116.24,
@@ -161675,6 +161694,25 @@
         "back_to_back": false,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 44.2,
+        "paint_against": 43.8,
+        "three_pct": 32.2,
+        "opp_three_pct": 34.8,
+        "three_points": 43.8,
+        "opp_three_points": 34.5,
+        "three_attempts": 45.4,
+        "opp_three_attempts": 33,
+        "rebounds": 48.8,
+        "opp_rebounds": 44.7,
+        "off_rebounds": 15.5,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 15.3,
+        "opp_turnovers": 12.4
       },
       "away_advanced": {
         "off": 108.55,
@@ -165476,6 +165514,25 @@
         "bench_pts": 27.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 48.2,
+        "paint_against": 51,
+        "three_pct": 30.9,
+        "opp_three_pct": 35.2,
+        "three_points": 29.7,
+        "opp_three_points": 39,
+        "three_attempts": 32,
+        "opp_three_attempts": 36.9,
+        "rebounds": 39.3,
+        "opp_rebounds": 45.6,
+        "off_rebounds": 10.2,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 11.6,
+        "opp_turnovers": 13.9
+      },
       "home_advanced": {
         "off": 107.09,
         "defense": 115.12,
@@ -167686,6 +167743,25 @@
         "back_to_back": true,
         "bench_pts": 39.5,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 54,
+        "paint_against": 40.2,
+        "three_pct": 32.6,
+        "opp_three_pct": 36.9,
+        "three_points": 33.9,
+        "opp_three_points": 45.9,
+        "three_attempts": 34.7,
+        "opp_three_attempts": 41.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 43.7,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 13.7,
+        "turnovers": 12.4,
+        "opp_turnovers": 17.8
       },
       "away_advanced": {
         "off": 115.69,
@@ -171529,6 +171605,25 @@
         "bench_pts": 34.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 51.6,
+        "paint_against": 49.8,
+        "three_pct": 35.3,
+        "opp_three_pct": 37.6,
+        "three_points": 34.8,
+        "opp_three_points": 45.3,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 40.2,
+        "rebounds": 39.8,
+        "opp_rebounds": 43.8,
+        "off_rebounds": 8.8,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 13,
+        "opp_turnovers": 14.7
+      },
       "home_advanced": {
         "off": 113.72,
         "defense": 116.74,
@@ -173788,6 +173883,25 @@
         "back_to_back": false,
         "bench_pts": 39.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 47,
+        "paint_against": 44.4,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.2,
+        "three_points": 38.7,
+        "opp_three_points": 39.9,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 38.9,
+        "rebounds": 45.4,
+        "opp_rebounds": 42,
+        "off_rebounds": 12.5,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 14.3,
+        "opp_turnovers": 14.6
       },
       "away_advanced": {
         "off": 109.57,
@@ -177685,6 +177799,25 @@
         "bench_pts": 28.8,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39,
+        "paint_against": 41.8,
+        "three_pct": 36.3,
+        "opp_three_pct": 36.7,
+        "three_points": 43.8,
+        "opp_three_points": 36.3,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 33,
+        "rebounds": 45,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 14.9,
+        "opp_off_rebounds": 10.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 13
+      },
       "home_advanced": {
         "off": 114.25,
         "defense": 112.23,
@@ -179957,6 +180090,25 @@
         "back_to_back": false,
         "bench_pts": 38.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.8,
+        "paint_against": 44.8,
+        "three_pct": 36.8,
+        "opp_three_pct": 37.4,
+        "three_points": 37.2,
+        "opp_three_points": 44.7,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 39.8,
+        "rebounds": 44.8,
+        "opp_rebounds": 46.9,
+        "off_rebounds": 13.5,
+        "opp_off_rebounds": 13.2,
+        "turnovers": 10.5,
+        "opp_turnovers": 13.5
       },
       "away_advanced": {
         "off": 114.55,
@@ -183312,6 +183464,25 @@
         "bench_pts": 24.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 41,
+        "three_pct": 37.6,
+        "opp_three_pct": 40.0,
+        "three_points": 38.4,
+        "opp_three_points": 48.3,
+        "three_attempts": 34,
+        "opp_three_attempts": 40.3,
+        "rebounds": 43.3,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 12.9,
+        "opp_turnovers": 12.1
+      },
       "home_advanced": {
         "off": 109.47,
         "defense": 117.0,
@@ -185576,6 +185747,25 @@
         "back_to_back": false,
         "bench_pts": 27.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42.4,
+        "paint_against": 44.6,
+        "three_pct": 35.4,
+        "opp_three_pct": 33.9,
+        "three_points": 42.3,
+        "opp_three_points": 42.9,
+        "three_attempts": 39.8,
+        "opp_three_attempts": 42.2,
+        "rebounds": 40.3,
+        "opp_rebounds": 45.7,
+        "off_rebounds": 9.4,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 11.4,
+        "opp_turnovers": 12.7
       },
       "away_advanced": {
         "off": 111.94,
@@ -188756,6 +188946,25 @@
         "bench_pts": 31.3,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48.6,
+        "paint_against": 47.4,
+        "three_pct": 35.1,
+        "opp_three_pct": 37.3,
+        "three_points": 30.3,
+        "opp_three_points": 35.1,
+        "three_attempts": 28.8,
+        "opp_three_attempts": 31.4,
+        "rebounds": 41.3,
+        "opp_rebounds": 41.2,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 10.3,
+        "turnovers": 12.5,
+        "opp_turnovers": 15.1
+      },
       "home_advanced": {
         "off": 114.53,
         "defense": 114.22,
@@ -190855,6 +191064,25 @@
         "back_to_back": false,
         "bench_pts": 39.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 44,
+        "paint_against": 48.2,
+        "three_pct": 37.0,
+        "opp_three_pct": 35.3,
+        "three_points": 47.4,
+        "opp_three_points": 42.3,
+        "three_attempts": 42.7,
+        "opp_three_attempts": 39.9,
+        "rebounds": 43.4,
+        "opp_rebounds": 39.3,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 9.8,
+        "turnovers": 16.8,
+        "opp_turnovers": 14.5
       },
       "away_advanced": {
         "off": 113.55,
@@ -194271,6 +194499,25 @@
         "bench_pts": 39.4,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 41.6,
+        "paint_against": 41.8,
+        "three_pct": 40.0,
+        "opp_three_pct": 31.6,
+        "three_points": 48.6,
+        "opp_three_points": 38.1,
+        "three_attempts": 40.5,
+        "opp_three_attempts": 40.2,
+        "rebounds": 43.3,
+        "opp_rebounds": 41,
+        "off_rebounds": 10.9,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 15.5,
+        "opp_turnovers": 15.3
+      },
       "home_advanced": {
         "off": 115.52,
         "defense": 105.76,
@@ -196205,6 +196452,25 @@
         "back_to_back": false,
         "bench_pts": 44,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 49.8,
+        "paint_against": 47.8,
+        "three_pct": 35.4,
+        "opp_three_pct": 34.9,
+        "three_points": 37.8,
+        "opp_three_points": 40.8,
+        "three_attempts": 35.6,
+        "opp_three_attempts": 39,
+        "rebounds": 40.9,
+        "opp_rebounds": 43.6,
+        "off_rebounds": 9.6,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 17.2,
+        "opp_turnovers": 14
       },
       "away_advanced": {
         "off": 108.86,
@@ -199163,6 +199429,25 @@
         "bench_pts": 30.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39.6,
+        "paint_against": 48.4,
+        "three_pct": 37.5,
+        "opp_three_pct": 35.1,
+        "three_points": 47.7,
+        "opp_three_points": 37.2,
+        "three_attempts": 42.4,
+        "opp_three_attempts": 35.3,
+        "rebounds": 42,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 11.7,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 16.4,
+        "opp_turnovers": 13.6
+      },
       "home_advanced": {
         "off": 114.58,
         "defense": 114.28,
@@ -201089,6 +201374,25 @@
         "back_to_back": false,
         "bench_pts": 38.4,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 40.6,
+        "three_pct": 39.1,
+        "opp_three_pct": 37.8,
+        "three_points": 43.5,
+        "opp_three_points": 39.9,
+        "three_attempts": 37.1,
+        "opp_three_attempts": 35.2,
+        "rebounds": 46.4,
+        "opp_rebounds": 37.3,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 9.6,
+        "turnovers": 15.4,
+        "opp_turnovers": 12.6
       },
       "away_advanced": {
         "off": 114.76,
@@ -204520,6 +204824,25 @@
         "bench_pts": 38.4,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.8,
+        "paint_against": 45.8,
+        "three_pct": 35.6,
+        "opp_three_pct": 34.3,
+        "three_points": 40.2,
+        "opp_three_points": 32.4,
+        "three_attempts": 37.6,
+        "opp_three_attempts": 31.5,
+        "rebounds": 38.2,
+        "opp_rebounds": 46,
+        "off_rebounds": 10.3,
+        "opp_off_rebounds": 12.9,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.8
+      },
       "home_advanced": {
         "off": 109.72,
         "defense": 107.45,
@@ -206535,6 +206858,25 @@
         "back_to_back": false,
         "bench_pts": 28,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 44.8,
+        "three_pct": 33.6,
+        "opp_three_pct": 40.4,
+        "three_points": 36.6,
+        "opp_three_points": 46.2,
+        "three_attempts": 36.3,
+        "opp_three_attempts": 38.1,
+        "rebounds": 40.3,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 15.2,
+        "opp_turnovers": 13.9
       },
       "away_advanced": {
         "off": 109.44,
@@ -209577,6 +209919,25 @@
         "bench_pts": 38.1,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.2,
+        "paint_against": 46,
+        "three_pct": 36.1,
+        "opp_three_pct": 35.0,
+        "three_points": 43.2,
+        "opp_three_points": 39.9,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 38,
+        "rebounds": 43.6,
+        "opp_rebounds": 44,
+        "off_rebounds": 11.8,
+        "opp_off_rebounds": 12.4,
+        "turnovers": 14.4,
+        "opp_turnovers": 14.4
+      },
       "home_advanced": {
         "off": 113.77,
         "defense": 110.21,
@@ -211900,6 +212261,25 @@
         "back_to_back": false,
         "bench_pts": 36.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 50,
+        "three_pct": 34.2,
+        "opp_three_pct": 35.8,
+        "three_points": 34.8,
+        "opp_three_points": 38.1,
+        "three_attempts": 33.9,
+        "opp_three_attempts": 35.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 47.5,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 14.5,
+        "opp_turnovers": 14.3
       },
       "away_advanced": {
         "off": 104.87,
@@ -215403,6 +215783,25 @@
         "bench_pts": 46.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 43.2,
+        "three_pct": 33.9,
+        "opp_three_pct": 34.4,
+        "three_points": 39.3,
+        "opp_three_points": 39,
+        "three_attempts": 38.7,
+        "opp_three_attempts": 37.8,
+        "rebounds": 46.3,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.9,
+        "opp_turnovers": 13.9
+      },
       "home_advanced": {
         "off": 111.27,
         "defense": 106.86,
@@ -217502,6 +217901,25 @@
         "back_to_back": false,
         "bench_pts": 30.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 55.4,
+        "paint_against": 47.4,
+        "three_pct": 35.0,
+        "opp_three_pct": 32.7,
+        "three_points": 34.5,
+        "opp_three_points": 36,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 36.7,
+        "rebounds": 44.4,
+        "opp_rebounds": 39.2,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.4,
+        "opp_turnovers": 13.1
       },
       "away_advanced": {
         "off": 118.29,
@@ -220971,6 +221389,25 @@
         "bench_pts": 44,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.6,
+        "paint_against": 47.8,
+        "three_pct": 37.6,
+        "opp_three_pct": 38.0,
+        "three_points": 47.1,
+        "opp_three_points": 47.1,
+        "three_attempts": 41.7,
+        "opp_three_attempts": 41.3,
+        "rebounds": 43.9,
+        "opp_rebounds": 45.1,
+        "off_rebounds": 11.4,
+        "opp_off_rebounds": 12,
+        "turnovers": 14.8,
+        "opp_turnovers": 11.3
+      },
       "home_advanced": {
         "off": 110.34,
         "defense": 119.62,
@@ -223135,6 +223572,25 @@
         "back_to_back": false,
         "bench_pts": 27.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.4,
+        "paint_against": 47,
+        "three_pct": 35.3,
+        "opp_three_pct": 39.9,
+        "three_points": 33.6,
+        "opp_three_points": 40.5,
+        "three_attempts": 31.7,
+        "opp_three_attempts": 33.8,
+        "rebounds": 41.1,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 13.1,
+        "opp_turnovers": 12.9
       },
       "away_advanced": {
         "off": 113.43,
@@ -226377,6 +226833,25 @@
         "bench_pts": 34.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 49.4,
+        "paint_against": 49.2,
+        "three_pct": 41.6,
+        "opp_three_pct": 35.8,
+        "three_points": 43.2,
+        "opp_three_points": 34.2,
+        "three_attempts": 34.6,
+        "opp_three_attempts": 31.8,
+        "rebounds": 45.4,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 11.6,
+        "turnovers": 14.1,
+        "opp_turnovers": 14.7
+      },
       "home_advanced": {
         "off": 114.6,
         "defense": 110.43,
@@ -228229,6 +228704,25 @@
         "back_to_back": false,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 54.8,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.4,
+        "three_points": 39.9,
+        "opp_three_points": 33.6,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 33.5,
+        "rebounds": 42.4,
+        "opp_rebounds": 43.1,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 14.8,
+        "opp_turnovers": 16.3
       },
       "away_advanced": {
         "off": 112.28,
@@ -231677,6 +232171,25 @@
         "bench_pts": 44.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.6,
+        "paint_against": 47.2,
+        "three_pct": 34.6,
+        "opp_three_pct": 34.5,
+        "three_points": 32.7,
+        "opp_three_points": 41.4,
+        "three_attempts": 31.5,
+        "opp_three_attempts": 40,
+        "rebounds": 44,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.6
+      },
       "home_advanced": {
         "off": 109.89,
         "defense": 110.56,
@@ -233675,6 +234188,25 @@
         "back_to_back": false,
         "bench_pts": 29.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.2,
+        "paint_against": 49.4,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.2,
+        "three_points": 32.4,
+        "opp_three_points": 38.1,
+        "three_attempts": 32.4,
+        "opp_three_attempts": 38.2,
+        "rebounds": 44.2,
+        "opp_rebounds": 47.6,
+        "off_rebounds": 12.7,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 15.3,
+        "opp_turnovers": 13.1
       },
       "away_advanced": {
         "off": 103.37,
@@ -236914,6 +237446,25 @@
         "bench_pts": 25.2,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.6,
+        "paint_against": 44,
+        "three_pct": 34.9,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
+        "opp_three_points": 38.7,
+        "three_attempts": 37.3,
+        "opp_three_attempts": 36.9,
+        "rebounds": 45,
+        "opp_rebounds": 45,
+        "off_rebounds": 10.4,
+        "opp_off_rebounds": 11.3,
+        "turnovers": 12.4,
+        "opp_turnovers": 13.7
+      },
       "home_advanced": {
         "off": 114.18,
         "defense": 107.25,
@@ -239083,6 +239634,25 @@
         "back_to_back": false,
         "bench_pts": 49.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 52.8,
+        "three_pct": 37.9,
+        "opp_three_pct": 33.5,
+        "three_points": 45.6,
+        "opp_three_points": 33.9,
+        "three_attempts": 40.1,
+        "opp_three_attempts": 33.7,
+        "rebounds": 41.6,
+        "opp_rebounds": 42.1,
+        "off_rebounds": 10.8,
+        "opp_off_rebounds": 12.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 14.2
       },
       "away_advanced": {
         "off": 114.22,
@@ -242362,6 +242932,25 @@
         "bench_pts": 28.8,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39,
+        "paint_against": 41.8,
+        "three_pct": 36.3,
+        "opp_three_pct": 36.7,
+        "three_points": 43.8,
+        "opp_three_points": 36.3,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 33,
+        "rebounds": 45,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 14.9,
+        "opp_off_rebounds": 10.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 13
+      },
       "home_advanced": {
         "off": 114.25,
         "defense": 112.23,
@@ -244634,6 +245223,25 @@
         "back_to_back": false,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 44.2,
+        "paint_against": 43.8,
+        "three_pct": 32.2,
+        "opp_three_pct": 34.8,
+        "three_points": 43.8,
+        "opp_three_points": 34.5,
+        "three_attempts": 45.4,
+        "opp_three_attempts": 33,
+        "rebounds": 48.8,
+        "opp_rebounds": 44.7,
+        "off_rebounds": 15.5,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 15.3,
+        "opp_turnovers": 12.4
       },
       "away_advanced": {
         "off": 108.55,
@@ -247023,6 +247631,25 @@
         "bench_pts": 39.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 47,
+        "paint_against": 44.4,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.2,
+        "three_points": 38.7,
+        "opp_three_points": 39.9,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 38.9,
+        "rebounds": 45.4,
+        "opp_rebounds": 42,
+        "off_rebounds": 12.5,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 14.3,
+        "opp_turnovers": 14.6
+      },
       "home_advanced": {
         "off": 109.57,
         "defense": 107.55,
@@ -249340,6 +249967,25 @@
         "back_to_back": true,
         "bench_pts": 38.4,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 40.6,
+        "three_pct": 39.1,
+        "opp_three_pct": 37.8,
+        "three_points": 43.5,
+        "opp_three_points": 39.9,
+        "three_attempts": 37.1,
+        "opp_three_attempts": 35.2,
+        "rebounds": 46.4,
+        "opp_rebounds": 37.3,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 9.6,
+        "turnovers": 15.4,
+        "opp_turnovers": 12.6
       },
       "away_advanced": {
         "off": 114.76,
@@ -251793,6 +252439,25 @@
         "bench_pts": 39.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 54,
+        "paint_against": 40.2,
+        "three_pct": 32.6,
+        "opp_three_pct": 36.9,
+        "three_points": 33.9,
+        "opp_three_points": 45.9,
+        "three_attempts": 34.7,
+        "opp_three_attempts": 41.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 43.7,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 13.7,
+        "turnovers": 12.4,
+        "opp_turnovers": 17.8
+      },
       "home_advanced": {
         "off": 115.69,
         "defense": 110.56,
@@ -254069,6 +254734,25 @@
         "bench_pts": 49.6,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 52.8,
+        "three_pct": 37.9,
+        "opp_three_pct": 33.5,
+        "three_points": 45.6,
+        "opp_three_points": 33.9,
+        "three_attempts": 40.1,
+        "opp_three_attempts": 33.7,
+        "rebounds": 41.6,
+        "opp_rebounds": 42.1,
+        "off_rebounds": 10.8,
+        "opp_off_rebounds": 12.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 14.2
+      },
       "away_advanced": {
         "off": 114.22,
         "defense": 111.48,
@@ -256334,6 +257018,25 @@
         "bench_pts": 34.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 51.6,
+        "paint_against": 49.8,
+        "three_pct": 35.3,
+        "opp_three_pct": 37.6,
+        "three_points": 34.8,
+        "opp_three_points": 45.3,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 40.2,
+        "rebounds": 39.8,
+        "opp_rebounds": 43.8,
+        "off_rebounds": 8.8,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 13,
+        "opp_turnovers": 14.7
+      },
       "home_advanced": {
         "off": 113.72,
         "defense": 116.74,
@@ -258593,6 +259296,25 @@
         "back_to_back": true,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 54.8,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.4,
+        "three_points": 39.9,
+        "opp_three_points": 33.6,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 33.5,
+        "rebounds": 42.4,
+        "opp_rebounds": 43.1,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 14.8,
+        "opp_turnovers": 16.3
       },
       "away_advanced": {
         "off": 112.28,
@@ -261036,6 +261758,25 @@
         "bench_pts": 30.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39.6,
+        "paint_against": 48.4,
+        "three_pct": 37.5,
+        "opp_three_pct": 35.1,
+        "three_points": 47.7,
+        "opp_three_points": 37.2,
+        "three_attempts": 42.4,
+        "opp_three_attempts": 35.3,
+        "rebounds": 42,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 11.7,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 16.4,
+        "opp_turnovers": 13.6
+      },
       "home_advanced": {
         "off": 114.58,
         "defense": 114.28,
@@ -262962,6 +263703,25 @@
         "back_to_back": false,
         "bench_pts": 24.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 41,
+        "three_pct": 37.6,
+        "opp_three_pct": 40.0,
+        "three_points": 38.4,
+        "opp_three_points": 48.3,
+        "three_attempts": 34,
+        "opp_three_attempts": 40.3,
+        "rebounds": 43.3,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 12.9,
+        "opp_turnovers": 12.1
       },
       "away_advanced": {
         "off": 109.47,
@@ -265378,6 +266138,25 @@
         "bench_pts": 31.3,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48.6,
+        "paint_against": 47.4,
+        "three_pct": 35.1,
+        "opp_three_pct": 37.3,
+        "three_points": 30.3,
+        "opp_three_points": 35.1,
+        "three_attempts": 28.8,
+        "opp_three_attempts": 31.4,
+        "rebounds": 41.3,
+        "opp_rebounds": 41.2,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 10.3,
+        "turnovers": 12.5,
+        "opp_turnovers": 15.1
+      },
       "home_advanced": {
         "off": 114.53,
         "defense": 114.22,
@@ -267477,6 +268256,25 @@
         "back_to_back": false,
         "bench_pts": 30.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 55.4,
+        "paint_against": 47.4,
+        "three_pct": 35.0,
+        "opp_three_pct": 32.7,
+        "three_points": 34.5,
+        "opp_three_points": 36,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 36.7,
+        "rebounds": 44.4,
+        "opp_rebounds": 39.2,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.4,
+        "opp_turnovers": 13.1
       },
       "away_advanced": {
         "off": 118.29,
@@ -269983,6 +270781,25 @@
         "bench_pts": 46.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 43.2,
+        "three_pct": 33.9,
+        "opp_three_pct": 34.4,
+        "three_points": 39.3,
+        "opp_three_points": 39,
+        "three_attempts": 38.7,
+        "opp_three_attempts": 37.8,
+        "rebounds": 46.3,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.9,
+        "opp_turnovers": 13.9
+      },
       "home_advanced": {
         "off": 111.27,
         "defense": 106.86,
@@ -272082,6 +272899,25 @@
         "back_to_back": false,
         "bench_pts": 27.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.4,
+        "paint_against": 47,
+        "three_pct": 35.3,
+        "opp_three_pct": 39.9,
+        "three_points": 33.6,
+        "opp_three_points": 40.5,
+        "three_attempts": 31.7,
+        "opp_three_attempts": 33.8,
+        "rebounds": 41.1,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 13.1,
+        "opp_turnovers": 12.9
       },
       "away_advanced": {
         "off": 113.43,
@@ -274338,6 +275174,25 @@
         "bench_pts": 28,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 44.8,
+        "three_pct": 33.6,
+        "opp_three_pct": 40.4,
+        "three_points": 36.6,
+        "opp_three_points": 46.2,
+        "three_attempts": 36.3,
+        "opp_three_attempts": 38.1,
+        "rebounds": 40.3,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 15.2,
+        "opp_turnovers": 13.9
+      },
       "home_advanced": {
         "off": 109.44,
         "defense": 119.63,
@@ -276270,6 +277125,25 @@
         "back_to_back": false,
         "bench_pts": 44,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 49.8,
+        "paint_against": 47.8,
+        "three_pct": 35.4,
+        "opp_three_pct": 34.9,
+        "three_points": 37.8,
+        "opp_three_points": 40.8,
+        "three_attempts": 35.6,
+        "opp_three_attempts": 39,
+        "rebounds": 40.9,
+        "opp_rebounds": 43.6,
+        "off_rebounds": 9.6,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 17.2,
+        "opp_turnovers": 14
       },
       "away_advanced": {
         "off": 108.86,
@@ -278261,6 +279135,25 @@
         "back_to_back": false,
         "bench_pts": 38.1,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.2,
+        "paint_against": 46,
+        "three_pct": 36.1,
+        "opp_three_pct": 35.0,
+        "three_points": 43.2,
+        "opp_three_points": 39.9,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 38,
+        "rebounds": 43.6,
+        "opp_rebounds": 44,
+        "off_rebounds": 11.8,
+        "opp_off_rebounds": 12.4,
+        "turnovers": 14.4,
+        "opp_turnovers": 14.4
       },
       "home_advanced": {
         "off": 113.77,
@@ -280586,6 +281479,25 @@
         "bench_pts": 29.3,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.2,
+        "paint_against": 49.4,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.2,
+        "three_points": 32.4,
+        "opp_three_points": 38.1,
+        "three_attempts": 32.4,
+        "opp_three_attempts": 38.2,
+        "rebounds": 44.2,
+        "opp_rebounds": 47.6,
+        "off_rebounds": 12.7,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 15.3,
+        "opp_turnovers": 13.1
+      },
       "away_advanced": {
         "off": 103.37,
         "defense": 114.09,
@@ -282801,6 +283713,25 @@
         "back_to_back": true,
         "bench_pts": 39.6,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 47,
+        "paint_against": 44.4,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.2,
+        "three_points": 38.7,
+        "opp_three_points": 39.9,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 38.9,
+        "rebounds": 45.4,
+        "opp_rebounds": 42,
+        "off_rebounds": 12.5,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 14.3,
+        "opp_turnovers": 14.6
       },
       "home_advanced": {
         "off": 109.57,
@@ -285119,6 +286050,25 @@
         "back_to_back": false,
         "bench_pts": 38.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.8,
+        "paint_against": 44.8,
+        "three_pct": 36.8,
+        "opp_three_pct": 37.4,
+        "three_points": 37.2,
+        "opp_three_points": 44.7,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 39.8,
+        "rebounds": 44.8,
+        "opp_rebounds": 46.9,
+        "off_rebounds": 13.5,
+        "opp_off_rebounds": 13.2,
+        "turnovers": 10.5,
+        "opp_turnovers": 13.5
       },
       "away_advanced": {
         "off": 114.55,
@@ -287511,6 +288461,25 @@
         "bench_pts": 44.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.6,
+        "paint_against": 47.2,
+        "three_pct": 34.6,
+        "opp_three_pct": 34.5,
+        "three_points": 32.7,
+        "opp_three_points": 41.4,
+        "three_attempts": 31.5,
+        "opp_three_attempts": 40,
+        "rebounds": 44,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.6
+      },
       "home_advanced": {
         "off": 109.89,
         "defense": 110.56,
@@ -289509,6 +290478,25 @@
         "back_to_back": false,
         "bench_pts": 25.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.6,
+        "paint_against": 44,
+        "three_pct": 34.9,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
+        "opp_three_points": 38.7,
+        "three_attempts": 37.3,
+        "opp_three_attempts": 36.9,
+        "rebounds": 45,
+        "opp_rebounds": 45,
+        "off_rebounds": 10.4,
+        "opp_off_rebounds": 11.3,
+        "turnovers": 12.4,
+        "opp_turnovers": 13.7
       },
       "away_advanced": {
         "off": 114.18,
@@ -291857,6 +292845,25 @@
         "bench_pts": 39.4,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 41.6,
+        "paint_against": 41.8,
+        "three_pct": 40.0,
+        "opp_three_pct": 31.6,
+        "three_points": 48.6,
+        "opp_three_points": 38.1,
+        "three_attempts": 40.5,
+        "opp_three_attempts": 40.2,
+        "rebounds": 43.3,
+        "opp_rebounds": 41,
+        "off_rebounds": 10.9,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 15.5,
+        "opp_turnovers": 15.3
+      },
       "home_advanced": {
         "off": 115.52,
         "defense": 105.76,
@@ -293791,6 +294798,25 @@
         "back_to_back": false,
         "bench_pts": 38.4,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.8,
+        "paint_against": 45.8,
+        "three_pct": 35.6,
+        "opp_three_pct": 34.3,
+        "three_points": 40.2,
+        "opp_three_points": 32.4,
+        "three_attempts": 37.6,
+        "opp_three_attempts": 31.5,
+        "rebounds": 38.2,
+        "opp_rebounds": 46,
+        "off_rebounds": 10.3,
+        "opp_off_rebounds": 12.9,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.8
       },
       "away_advanced": {
         "off": 109.72,
@@ -296011,6 +297037,25 @@
         "bench_pts": 44,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.6,
+        "paint_against": 47.8,
+        "three_pct": 37.6,
+        "opp_three_pct": 38.0,
+        "three_points": 47.1,
+        "opp_three_points": 47.1,
+        "three_attempts": 41.7,
+        "opp_three_attempts": 41.3,
+        "rebounds": 43.9,
+        "opp_rebounds": 45.1,
+        "off_rebounds": 11.4,
+        "opp_off_rebounds": 12,
+        "turnovers": 14.8,
+        "opp_turnovers": 11.3
+      },
       "home_advanced": {
         "off": 110.34,
         "defense": 119.62,
@@ -298175,6 +299220,25 @@
         "back_to_back": false,
         "bench_pts": 39.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 44,
+        "paint_against": 48.2,
+        "three_pct": 37.0,
+        "opp_three_pct": 35.3,
+        "three_points": 47.4,
+        "opp_three_points": 42.3,
+        "three_attempts": 42.7,
+        "opp_three_attempts": 39.9,
+        "rebounds": 43.4,
+        "opp_rebounds": 39.3,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 9.8,
+        "turnovers": 16.8,
+        "opp_turnovers": 14.5
       },
       "away_advanced": {
         "off": 113.55,
@@ -300601,6 +301665,25 @@
         "bench_pts": 36.3,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 50,
+        "three_pct": 34.2,
+        "opp_three_pct": 35.8,
+        "three_points": 34.8,
+        "opp_three_points": 38.1,
+        "three_attempts": 33.9,
+        "opp_three_attempts": 35.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 47.5,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 14.5,
+        "opp_turnovers": 14.3
+      },
       "home_advanced": {
         "off": 104.87,
         "defense": 111.71,
@@ -302924,6 +304007,25 @@
         "bench_pts": 46.3,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 51.4,
+        "paint_against": 49,
+        "three_pct": 38.6,
+        "opp_three_pct": 33.6,
+        "three_points": 39,
+        "opp_three_points": 37.8,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 37.5,
+        "rebounds": 44.3,
+        "opp_rebounds": 42.7,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.7,
+        "turnovers": 12.9,
+        "opp_turnovers": 14
+      },
       "away_advanced": {
         "off": 116.24,
         "defense": 110.08,
@@ -305211,6 +306313,25 @@
         "bench_pts": 28.8,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39,
+        "paint_against": 41.8,
+        "three_pct": 36.3,
+        "opp_three_pct": 36.7,
+        "three_points": 43.8,
+        "opp_three_points": 36.3,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 33,
+        "rebounds": 45,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 14.9,
+        "opp_off_rebounds": 10.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 13
+      },
       "home_advanced": {
         "off": 114.25,
         "defense": 112.23,
@@ -307483,6 +308604,25 @@
         "back_to_back": false,
         "bench_pts": 27.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 48.2,
+        "paint_against": 51,
+        "three_pct": 30.9,
+        "opp_three_pct": 35.2,
+        "three_points": 29.7,
+        "opp_three_points": 39,
+        "three_attempts": 32,
+        "opp_three_attempts": 36.9,
+        "rebounds": 39.3,
+        "opp_rebounds": 45.6,
+        "off_rebounds": 10.2,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 11.6,
+        "opp_turnovers": 13.9
       },
       "away_advanced": {
         "off": 107.09,
@@ -309872,6 +311012,25 @@
         "bench_pts": 28,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 44.8,
+        "three_pct": 33.6,
+        "opp_three_pct": 40.4,
+        "three_points": 36.6,
+        "opp_three_points": 46.2,
+        "three_attempts": 36.3,
+        "opp_three_attempts": 38.1,
+        "rebounds": 40.3,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 15.2,
+        "opp_turnovers": 13.9
+      },
       "home_advanced": {
         "off": 109.44,
         "defense": 119.63,
@@ -311804,6 +312963,25 @@
         "back_to_back": false,
         "bench_pts": 27.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42.4,
+        "paint_against": 44.6,
+        "three_pct": 35.4,
+        "opp_three_pct": 33.9,
+        "three_points": 42.3,
+        "opp_three_points": 42.9,
+        "three_attempts": 39.8,
+        "opp_three_attempts": 42.2,
+        "rebounds": 40.3,
+        "opp_rebounds": 45.7,
+        "off_rebounds": 9.4,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 11.4,
+        "opp_turnovers": 12.7
       },
       "away_advanced": {
         "off": 111.94,
@@ -314053,6 +315231,25 @@
         "back_to_back": false,
         "bench_pts": 38.4,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 40.6,
+        "three_pct": 39.1,
+        "opp_three_pct": 37.8,
+        "three_points": 43.5,
+        "opp_three_points": 39.9,
+        "three_attempts": 37.1,
+        "opp_three_attempts": 35.2,
+        "rebounds": 46.4,
+        "opp_rebounds": 37.3,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 9.6,
+        "turnovers": 15.4,
+        "opp_turnovers": 12.6
       },
       "home_advanced": {
         "off": 114.76,
@@ -316329,6 +317526,25 @@
         "bench_pts": 29.3,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.2,
+        "paint_against": 49.4,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.2,
+        "three_points": 32.4,
+        "opp_three_points": 38.1,
+        "three_attempts": 32.4,
+        "opp_three_attempts": 38.2,
+        "rebounds": 44.2,
+        "opp_rebounds": 47.6,
+        "off_rebounds": 12.7,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 15.3,
+        "opp_turnovers": 13.1
+      },
       "away_advanced": {
         "off": 103.37,
         "defense": 114.09,
@@ -318545,6 +319761,25 @@
         "bench_pts": 30.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39.6,
+        "paint_against": 48.4,
+        "three_pct": 37.5,
+        "opp_three_pct": 35.1,
+        "three_points": 47.7,
+        "opp_three_points": 37.2,
+        "three_attempts": 42.4,
+        "opp_three_attempts": 35.3,
+        "rebounds": 42,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 11.7,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 16.4,
+        "opp_turnovers": 13.6
+      },
       "home_advanced": {
         "off": 114.58,
         "defense": 114.28,
@@ -320471,6 +321706,25 @@
         "back_to_back": false,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 44.2,
+        "paint_against": 43.8,
+        "three_pct": 32.2,
+        "opp_three_pct": 34.8,
+        "three_points": 43.8,
+        "opp_three_points": 34.5,
+        "three_attempts": 45.4,
+        "opp_three_attempts": 33,
+        "rebounds": 48.8,
+        "opp_rebounds": 44.7,
+        "off_rebounds": 15.5,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 15.3,
+        "opp_turnovers": 12.4
       },
       "away_advanced": {
         "off": 108.55,
@@ -322860,6 +324114,25 @@
         "bench_pts": 38.1,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.2,
+        "paint_against": 46,
+        "three_pct": 36.1,
+        "opp_three_pct": 35.0,
+        "three_points": 43.2,
+        "opp_three_points": 39.9,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 38,
+        "rebounds": 43.6,
+        "opp_rebounds": 44,
+        "off_rebounds": 11.8,
+        "opp_off_rebounds": 12.4,
+        "turnovers": 14.4,
+        "opp_turnovers": 14.4
+      },
       "home_advanced": {
         "off": 113.77,
         "defense": 110.21,
@@ -325184,6 +326457,25 @@
         "bench_pts": 49.6,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 52.8,
+        "three_pct": 37.9,
+        "opp_three_pct": 33.5,
+        "three_points": 45.6,
+        "opp_three_points": 33.9,
+        "three_attempts": 40.1,
+        "opp_three_attempts": 33.7,
+        "rebounds": 41.6,
+        "opp_rebounds": 42.1,
+        "off_rebounds": 10.8,
+        "opp_off_rebounds": 12.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 14.2
+      },
       "away_advanced": {
         "off": 114.22,
         "defense": 111.48,
@@ -327476,6 +328768,25 @@
         "bench_pts": 34.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 49.4,
+        "paint_against": 49.2,
+        "three_pct": 41.6,
+        "opp_three_pct": 35.8,
+        "three_points": 43.2,
+        "opp_three_points": 34.2,
+        "three_attempts": 34.6,
+        "opp_three_attempts": 31.8,
+        "rebounds": 45.4,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 11.6,
+        "turnovers": 14.1,
+        "opp_turnovers": 14.7
+      },
       "home_advanced": {
         "off": 114.6,
         "defense": 110.43,
@@ -329328,6 +330639,25 @@
         "back_to_back": true,
         "bench_pts": 27.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.4,
+        "paint_against": 47,
+        "three_pct": 35.3,
+        "opp_three_pct": 39.9,
+        "three_points": 33.6,
+        "opp_three_points": 40.5,
+        "three_attempts": 31.7,
+        "opp_three_attempts": 33.8,
+        "rebounds": 41.1,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 13.1,
+        "opp_turnovers": 12.9
       },
       "away_advanced": {
         "off": 113.43,
@@ -331611,6 +332941,25 @@
         "bench_pts": 44.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.6,
+        "paint_against": 47.2,
+        "three_pct": 34.6,
+        "opp_three_pct": 34.5,
+        "three_points": 32.7,
+        "opp_three_points": 41.4,
+        "three_attempts": 31.5,
+        "opp_three_attempts": 40,
+        "rebounds": 44,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.6
+      },
       "home_advanced": {
         "off": 109.89,
         "defense": 110.56,
@@ -333609,6 +334958,25 @@
         "back_to_back": true,
         "bench_pts": 46.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 43.2,
+        "three_pct": 33.9,
+        "opp_three_pct": 34.4,
+        "three_points": 39.3,
+        "opp_three_points": 39,
+        "three_attempts": 38.7,
+        "opp_three_attempts": 37.8,
+        "rebounds": 46.3,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.9,
+        "opp_turnovers": 13.9
       },
       "away_advanced": {
         "off": 111.27,
@@ -335913,6 +337281,25 @@
         "bench_pts": 25.2,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.6,
+        "paint_against": 44,
+        "three_pct": 34.9,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
+        "opp_three_points": 38.7,
+        "three_attempts": 37.3,
+        "opp_three_attempts": 36.9,
+        "rebounds": 45,
+        "opp_rebounds": 45,
+        "off_rebounds": 10.4,
+        "opp_off_rebounds": 11.3,
+        "turnovers": 12.4,
+        "opp_turnovers": 13.7
+      },
       "home_advanced": {
         "off": 114.18,
         "defense": 107.25,
@@ -338082,6 +339469,25 @@
         "back_to_back": true,
         "bench_pts": 44,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.6,
+        "paint_against": 47.8,
+        "three_pct": 37.6,
+        "opp_three_pct": 38.0,
+        "three_points": 47.1,
+        "opp_three_points": 47.1,
+        "three_attempts": 41.7,
+        "opp_three_attempts": 41.3,
+        "rebounds": 43.9,
+        "opp_rebounds": 45.1,
+        "off_rebounds": 11.4,
+        "opp_off_rebounds": 12,
+        "turnovers": 14.8,
+        "opp_turnovers": 11.3
       },
       "away_advanced": {
         "off": 110.34,
@@ -340425,6 +341831,25 @@
         "bench_pts": 33.1,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 54.8,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.4,
+        "three_points": 39.9,
+        "opp_three_points": 33.6,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 33.5,
+        "rebounds": 42.4,
+        "opp_rebounds": 43.1,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 14.8,
+        "opp_turnovers": 16.3
+      },
       "home_advanced": {
         "off": 112.28,
         "defense": 108.56,
@@ -342717,6 +344142,25 @@
         "bench_pts": 46.3,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 51.4,
+        "paint_against": 49,
+        "three_pct": 38.6,
+        "opp_three_pct": 33.6,
+        "three_points": 39,
+        "opp_three_points": 37.8,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 37.5,
+        "rebounds": 44.3,
+        "opp_rebounds": 42.7,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.7,
+        "turnovers": 12.9,
+        "opp_turnovers": 14
+      },
       "away_advanced": {
         "off": 116.24,
         "defense": 110.08,
@@ -345003,6 +346447,25 @@
         "back_to_back": true,
         "bench_pts": 36.3,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 50,
+        "three_pct": 34.2,
+        "opp_three_pct": 35.8,
+        "three_points": 34.8,
+        "opp_three_points": 38.1,
+        "three_attempts": 33.9,
+        "opp_three_attempts": 35.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 47.5,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 14.5,
+        "opp_turnovers": 14.3
       },
       "home_advanced": {
         "off": 104.87,
@@ -347326,6 +348789,25 @@
         "back_to_back": false,
         "bench_pts": 34.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 51.6,
+        "paint_against": 49.8,
+        "three_pct": 35.3,
+        "opp_three_pct": 37.6,
+        "three_points": 34.8,
+        "opp_three_points": 45.3,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 40.2,
+        "rebounds": 39.8,
+        "opp_rebounds": 43.8,
+        "off_rebounds": 8.8,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 13,
+        "opp_turnovers": 14.7
       },
       "away_advanced": {
         "off": 113.72,
@@ -349737,6 +351219,25 @@
         "bench_pts": 24.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 41,
+        "three_pct": 37.6,
+        "opp_three_pct": 40.0,
+        "three_points": 38.4,
+        "opp_three_points": 48.3,
+        "three_attempts": 34,
+        "opp_three_attempts": 40.3,
+        "rebounds": 43.3,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 12.9,
+        "opp_turnovers": 12.1
+      },
       "home_advanced": {
         "off": 109.47,
         "defense": 117.0,
@@ -352001,6 +353502,25 @@
         "back_to_back": false,
         "bench_pts": 31.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48.6,
+        "paint_against": 47.4,
+        "three_pct": 35.1,
+        "opp_three_pct": 37.3,
+        "three_points": 30.3,
+        "opp_three_points": 35.1,
+        "three_attempts": 28.8,
+        "opp_three_attempts": 31.4,
+        "rebounds": 41.3,
+        "opp_rebounds": 41.2,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 10.3,
+        "turnovers": 12.5,
+        "opp_turnovers": 15.1
       },
       "away_advanced": {
         "off": 114.53,
@@ -354305,6 +355825,25 @@
         "bench_pts": 38.1,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.8,
+        "paint_against": 44.8,
+        "three_pct": 36.8,
+        "opp_three_pct": 37.4,
+        "three_points": 37.2,
+        "opp_three_points": 44.7,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 39.8,
+        "rebounds": 44.8,
+        "opp_rebounds": 46.9,
+        "off_rebounds": 13.5,
+        "opp_off_rebounds": 13.2,
+        "turnovers": 10.5,
+        "opp_turnovers": 13.5
+      },
       "home_advanced": {
         "off": 114.55,
         "defense": 114.35,
@@ -356519,6 +358058,25 @@
         "bench_pts": 38.4,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.8,
+        "paint_against": 45.8,
+        "three_pct": 35.6,
+        "opp_three_pct": 34.3,
+        "three_points": 40.2,
+        "opp_three_points": 32.4,
+        "three_attempts": 37.6,
+        "opp_three_attempts": 31.5,
+        "rebounds": 38.2,
+        "opp_rebounds": 46,
+        "off_rebounds": 10.3,
+        "opp_off_rebounds": 12.9,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.8
+      },
       "away_advanced": {
         "off": 109.72,
         "defense": 107.45,
@@ -358684,6 +360242,25 @@
         "back_to_back": false,
         "bench_pts": 39.3,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 44,
+        "paint_against": 48.2,
+        "three_pct": 37.0,
+        "opp_three_pct": 35.3,
+        "three_points": 47.4,
+        "opp_three_points": 42.3,
+        "three_attempts": 42.7,
+        "opp_three_attempts": 39.9,
+        "rebounds": 43.4,
+        "opp_rebounds": 39.3,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 9.8,
+        "turnovers": 16.8,
+        "opp_turnovers": 14.5
       },
       "home_advanced": {
         "off": 113.55,
@@ -360959,6 +362536,25 @@
         "back_to_back": false,
         "bench_pts": 39.5,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 54,
+        "paint_against": 40.2,
+        "three_pct": 32.6,
+        "opp_three_pct": 36.9,
+        "three_points": 33.9,
+        "opp_three_points": 45.9,
+        "three_attempts": 34.7,
+        "opp_three_attempts": 41.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 43.7,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 13.7,
+        "turnovers": 12.4,
+        "opp_turnovers": 17.8
       },
       "away_advanced": {
         "off": 115.69,
@@ -363413,6 +365009,25 @@
         "bench_pts": 39.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 47,
+        "paint_against": 44.4,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.2,
+        "three_points": 38.7,
+        "opp_three_points": 39.9,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 38.9,
+        "rebounds": 45.4,
+        "opp_rebounds": 42,
+        "off_rebounds": 12.5,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 14.3,
+        "opp_turnovers": 14.6
+      },
       "home_advanced": {
         "off": 109.57,
         "defense": 107.55,
@@ -365731,6 +367346,25 @@
         "bench_pts": 38.4,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.8,
+        "paint_against": 45.8,
+        "three_pct": 35.6,
+        "opp_three_pct": 34.3,
+        "three_points": 40.2,
+        "opp_three_points": 32.4,
+        "three_attempts": 37.6,
+        "opp_three_attempts": 31.5,
+        "rebounds": 38.2,
+        "opp_rebounds": 46,
+        "off_rebounds": 10.3,
+        "opp_off_rebounds": 12.9,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.8
+      },
       "away_advanced": {
         "off": 109.72,
         "defense": 107.45,
@@ -367923,6 +369557,25 @@
         "back_to_back": false,
         "bench_pts": 38.4,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 40.6,
+        "three_pct": 39.1,
+        "opp_three_pct": 37.8,
+        "three_points": 43.5,
+        "opp_three_points": 39.9,
+        "three_attempts": 37.1,
+        "opp_three_attempts": 35.2,
+        "rebounds": 46.4,
+        "opp_rebounds": 37.3,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 9.6,
+        "turnovers": 15.4,
+        "opp_turnovers": 12.6
       },
       "home_advanced": {
         "off": 114.76,
@@ -370198,6 +371851,25 @@
         "back_to_back": false,
         "bench_pts": 28.8,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39,
+        "paint_against": 41.8,
+        "three_pct": 36.3,
+        "opp_three_pct": 36.7,
+        "three_points": 43.8,
+        "opp_three_points": 36.3,
+        "three_attempts": 40.2,
+        "opp_three_attempts": 33,
+        "rebounds": 45,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 14.9,
+        "opp_off_rebounds": 10.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 13
       },
       "away_advanced": {
         "off": 114.25,
@@ -372622,6 +374294,25 @@
         "bench_pts": 24.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 41,
+        "three_pct": 37.6,
+        "opp_three_pct": 40.0,
+        "three_points": 38.4,
+        "opp_three_points": 48.3,
+        "three_attempts": 34,
+        "opp_three_attempts": 40.3,
+        "rebounds": 43.3,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 12.9,
+        "opp_turnovers": 12.1
+      },
       "home_advanced": {
         "off": 109.47,
         "defense": 117.0,
@@ -374887,6 +376578,25 @@
         "bench_pts": 28,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 44.8,
+        "three_pct": 33.6,
+        "opp_three_pct": 40.4,
+        "three_points": 36.6,
+        "opp_three_points": 46.2,
+        "three_attempts": 36.3,
+        "opp_three_attempts": 38.1,
+        "rebounds": 40.3,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 11.1,
+        "turnovers": 15.2,
+        "opp_turnovers": 13.9
+      },
       "away_advanced": {
         "off": 109.44,
         "defense": 119.63,
@@ -376997,6 +378707,25 @@
         "bench_pts": 39.4,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 41.6,
+        "paint_against": 41.8,
+        "three_pct": 40.0,
+        "opp_three_pct": 31.6,
+        "three_points": 48.6,
+        "opp_three_points": 38.1,
+        "three_attempts": 40.5,
+        "opp_three_attempts": 40.2,
+        "rebounds": 43.3,
+        "opp_rebounds": 41,
+        "off_rebounds": 10.9,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 15.5,
+        "opp_turnovers": 15.3
+      },
       "home_advanced": {
         "off": 115.52,
         "defense": 105.76,
@@ -378931,6 +380660,25 @@
         "back_to_back": false,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 44.2,
+        "paint_against": 43.8,
+        "three_pct": 32.2,
+        "opp_three_pct": 34.8,
+        "three_points": 43.8,
+        "opp_three_points": 34.5,
+        "three_attempts": 45.4,
+        "opp_three_attempts": 33,
+        "rebounds": 48.8,
+        "opp_rebounds": 44.7,
+        "off_rebounds": 15.5,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 15.3,
+        "opp_turnovers": 12.4
       },
       "away_advanced": {
         "off": 108.55,
@@ -381320,6 +383068,25 @@
         "bench_pts": 30.5,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 39.6,
+        "paint_against": 48.4,
+        "three_pct": 37.5,
+        "opp_three_pct": 35.1,
+        "three_points": 47.7,
+        "opp_three_points": 37.2,
+        "three_attempts": 42.4,
+        "opp_three_attempts": 35.3,
+        "rebounds": 42,
+        "opp_rebounds": 38.7,
+        "off_rebounds": 11.7,
+        "opp_off_rebounds": 11.8,
+        "turnovers": 16.4,
+        "opp_turnovers": 13.6
+      },
       "home_advanced": {
         "off": 114.58,
         "defense": 114.28,
@@ -383246,6 +385013,25 @@
         "back_to_back": false,
         "bench_pts": 25.2,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.6,
+        "paint_against": 44,
+        "three_pct": 34.9,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
+        "opp_three_points": 38.7,
+        "three_attempts": 37.3,
+        "opp_three_attempts": 36.9,
+        "rebounds": 45,
+        "opp_rebounds": 45,
+        "off_rebounds": 10.4,
+        "opp_off_rebounds": 11.3,
+        "turnovers": 12.4,
+        "opp_turnovers": 13.7
       },
       "away_advanced": {
         "off": 114.18,
@@ -385566,6 +387352,25 @@
         "back_to_back": false,
         "bench_pts": 38.1,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 47.2,
+        "paint_against": 46,
+        "three_pct": 36.1,
+        "opp_three_pct": 35.0,
+        "three_points": 43.2,
+        "opp_three_points": 39.9,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 38,
+        "rebounds": 43.6,
+        "opp_rebounds": 44,
+        "off_rebounds": 11.8,
+        "opp_off_rebounds": 12.4,
+        "turnovers": 14.4,
+        "opp_turnovers": 14.4
       },
       "home_advanced": {
         "off": 113.77,
@@ -387891,6 +389696,25 @@
         "bench_pts": 49.6,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 52.8,
+        "three_pct": 37.9,
+        "opp_three_pct": 33.5,
+        "three_points": 45.6,
+        "opp_three_points": 33.9,
+        "three_attempts": 40.1,
+        "opp_three_attempts": 33.7,
+        "rebounds": 41.6,
+        "opp_rebounds": 42.1,
+        "off_rebounds": 10.8,
+        "opp_off_rebounds": 12.2,
+        "turnovers": 13.9,
+        "opp_turnovers": 14.2
+      },
       "away_advanced": {
         "off": 114.22,
         "defense": 111.48,
@@ -390183,6 +392007,25 @@
         "bench_pts": 27.2,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42.4,
+        "paint_against": 44.6,
+        "three_pct": 35.4,
+        "opp_three_pct": 33.9,
+        "three_points": 42.3,
+        "opp_three_points": 42.9,
+        "three_attempts": 39.8,
+        "opp_three_attempts": 42.2,
+        "rebounds": 40.3,
+        "opp_rebounds": 45.7,
+        "off_rebounds": 9.4,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 11.4,
+        "opp_turnovers": 12.7
+      },
       "home_advanced": {
         "off": 111.94,
         "defense": 113.56,
@@ -392203,6 +394046,25 @@
         "bench_pts": 44,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 49.8,
+        "paint_against": 47.8,
+        "three_pct": 35.4,
+        "opp_three_pct": 34.9,
+        "three_points": 37.8,
+        "opp_three_points": 40.8,
+        "three_attempts": 35.6,
+        "opp_three_attempts": 39,
+        "rebounds": 40.9,
+        "opp_rebounds": 43.6,
+        "off_rebounds": 9.6,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 17.2,
+        "opp_turnovers": 14
+      },
       "away_advanced": {
         "off": 108.86,
         "defense": 113.79,
@@ -394193,6 +396055,25 @@
         "back_to_back": false,
         "bench_pts": 27.6,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-14",
+        "paint_for": 48.2,
+        "paint_against": 51,
+        "three_pct": 30.9,
+        "opp_three_pct": 35.2,
+        "three_points": 29.7,
+        "opp_three_points": 39,
+        "three_attempts": 32,
+        "opp_three_attempts": 36.9,
+        "rebounds": 39.3,
+        "opp_rebounds": 45.6,
+        "off_rebounds": 10.2,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 11.6,
+        "opp_turnovers": 13.9
       },
       "home_advanced": {
         "off": 107.09,
@@ -396404,6 +398285,25 @@
         "back_to_back": false,
         "bench_pts": 30.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 55.4,
+        "paint_against": 47.4,
+        "three_pct": 35.0,
+        "opp_three_pct": 32.7,
+        "three_points": 34.5,
+        "opp_three_points": 36,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 36.7,
+        "rebounds": 44.4,
+        "opp_rebounds": 39.2,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.4,
+        "opp_turnovers": 13.1
       },
       "away_advanced": {
         "off": 118.29,
@@ -398910,6 +400810,25 @@
         "bench_pts": 46.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.6,
+        "paint_against": 43.2,
+        "three_pct": 33.9,
+        "opp_three_pct": 34.4,
+        "three_points": 39.3,
+        "opp_three_points": 39,
+        "three_attempts": 38.7,
+        "opp_three_attempts": 37.8,
+        "rebounds": 46.3,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13,
+        "opp_off_rebounds": 10.9,
+        "turnovers": 13.9,
+        "opp_turnovers": 13.9
+      },
       "home_advanced": {
         "off": 111.27,
         "defense": 106.86,
@@ -401009,6 +402928,25 @@
         "back_to_back": true,
         "bench_pts": 31.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48.6,
+        "paint_against": 47.4,
+        "three_pct": 35.1,
+        "opp_three_pct": 37.3,
+        "three_points": 30.3,
+        "opp_three_points": 35.1,
+        "three_attempts": 28.8,
+        "opp_three_attempts": 31.4,
+        "rebounds": 41.3,
+        "opp_rebounds": 41.2,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 10.3,
+        "turnovers": 12.5,
+        "opp_turnovers": 15.1
       },
       "away_advanced": {
         "off": 114.53,
@@ -403287,6 +405225,25 @@
         "bench_pts": 44,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.6,
+        "paint_against": 47.8,
+        "three_pct": 37.6,
+        "opp_three_pct": 38.0,
+        "three_points": 47.1,
+        "opp_three_points": 47.1,
+        "three_attempts": 41.7,
+        "opp_three_attempts": 41.3,
+        "rebounds": 43.9,
+        "opp_rebounds": 45.1,
+        "off_rebounds": 11.4,
+        "opp_off_rebounds": 12,
+        "turnovers": 14.8,
+        "opp_turnovers": 11.3
+      },
       "home_advanced": {
         "off": 110.34,
         "defense": 119.62,
@@ -405452,6 +407409,25 @@
         "bench_pts": 34.5,
         "bench_n": 10
       },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 49.4,
+        "paint_against": 49.2,
+        "three_pct": 41.6,
+        "opp_three_pct": 35.8,
+        "three_points": 43.2,
+        "opp_three_points": 34.2,
+        "three_attempts": 34.6,
+        "opp_three_attempts": 31.8,
+        "rebounds": 45.4,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 13.3,
+        "opp_off_rebounds": 11.6,
+        "turnovers": 14.1,
+        "opp_turnovers": 14.7
+      },
       "away_advanced": {
         "off": 114.6,
         "defense": 110.43,
@@ -407482,6 +409458,25 @@
         "bench_pts": 44.6,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.6,
+        "paint_against": 47.2,
+        "three_pct": 34.6,
+        "opp_three_pct": 34.5,
+        "three_points": 32.7,
+        "opp_three_points": 41.4,
+        "three_attempts": 31.5,
+        "opp_three_attempts": 40,
+        "rebounds": 44,
+        "opp_rebounds": 46.2,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 14.1,
+        "opp_turnovers": 16.6
+      },
       "home_advanced": {
         "off": 109.89,
         "defense": 110.56,
@@ -409480,6 +411475,25 @@
         "back_to_back": true,
         "bench_pts": 38.1,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 52.8,
+        "paint_against": 44.8,
+        "three_pct": 36.8,
+        "opp_three_pct": 37.4,
+        "three_points": 37.2,
+        "opp_three_points": 44.7,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 39.8,
+        "rebounds": 44.8,
+        "opp_rebounds": 46.9,
+        "off_rebounds": 13.5,
+        "opp_off_rebounds": 13.2,
+        "turnovers": 10.5,
+        "opp_turnovers": 13.5
       },
       "away_advanced": {
         "off": 114.55,
@@ -411872,6 +413886,25 @@
         "bench_pts": 27.2,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 43.4,
+        "paint_against": 47,
+        "three_pct": 35.3,
+        "opp_three_pct": 39.9,
+        "three_points": 33.6,
+        "opp_three_points": 40.5,
+        "three_attempts": 31.7,
+        "opp_three_attempts": 33.8,
+        "rebounds": 41.1,
+        "opp_rebounds": 42.4,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.1,
+        "turnovers": 13.1,
+        "opp_turnovers": 12.9
+      },
       "home_advanced": {
         "off": 113.43,
         "defense": 116.51,
@@ -413976,6 +416009,25 @@
         "back_to_back": false,
         "bench_pts": 46.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 51.4,
+        "paint_against": 49,
+        "three_pct": 38.6,
+        "opp_three_pct": 33.6,
+        "three_points": 39,
+        "opp_three_points": 37.8,
+        "three_attempts": 33.7,
+        "opp_three_attempts": 37.5,
+        "rebounds": 44.3,
+        "opp_rebounds": 42.7,
+        "off_rebounds": 11.6,
+        "opp_off_rebounds": 10.7,
+        "turnovers": 12.9,
+        "opp_turnovers": 14
       },
       "away_advanced": {
         "off": 116.24,
@@ -416263,6 +418315,25 @@
         "back_to_back": false,
         "bench_pts": 33.1,
         "bench_n": 10
+      },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 48,
+        "paint_against": 54.8,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.4,
+        "three_points": 39.9,
+        "opp_three_points": 33.6,
+        "three_attempts": 39.9,
+        "opp_three_attempts": 33.5,
+        "rebounds": 42.4,
+        "opp_rebounds": 43.1,
+        "off_rebounds": 11.9,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 14.8,
+        "opp_turnovers": 16.3
       },
       "home_advanced": {
         "off": 112.28,
@@ -418555,6 +420626,25 @@
         "back_to_back": false,
         "bench_pts": 34.6,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-15",
+        "paint_for": 51.6,
+        "paint_against": 49.8,
+        "three_pct": 35.3,
+        "opp_three_pct": 37.6,
+        "three_points": 34.8,
+        "opp_three_points": 45.3,
+        "three_attempts": 32.9,
+        "opp_three_attempts": 40.2,
+        "rebounds": 39.8,
+        "opp_rebounds": 43.8,
+        "off_rebounds": 8.8,
+        "opp_off_rebounds": 11.7,
+        "turnovers": 13,
+        "opp_turnovers": 14.7
       },
       "away_advanced": {
         "off": 113.72,
@@ -420966,6 +423056,25 @@
         "bench_pts": 29.3,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 46.2,
+        "paint_against": 49.4,
+        "three_pct": 33.3,
+        "opp_three_pct": 33.2,
+        "three_points": 32.4,
+        "opp_three_points": 38.1,
+        "three_attempts": 32.4,
+        "opp_three_attempts": 38.2,
+        "rebounds": 44.2,
+        "opp_rebounds": 47.6,
+        "off_rebounds": 12.7,
+        "opp_off_rebounds": 13.6,
+        "turnovers": 15.3,
+        "opp_turnovers": 13.1
+      },
       "home_advanced": {
         "off": 103.37,
         "defense": 114.09,
@@ -423004,6 +425113,25 @@
         "back_to_back": true,
         "bench_pts": 39.5,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 54,
+        "paint_against": 40.2,
+        "three_pct": 32.6,
+        "opp_three_pct": 36.9,
+        "three_points": 33.9,
+        "opp_three_points": 45.9,
+        "three_attempts": 34.7,
+        "opp_three_attempts": 41.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 43.7,
+        "off_rebounds": 12,
+        "opp_off_rebounds": 13.7,
+        "turnovers": 12.4,
+        "opp_turnovers": 17.8
       },
       "away_advanced": {
         "off": 115.69,
@@ -425458,6 +427586,25 @@
         "bench_pts": 36.3,
         "bench_n": 10
       },
+      "home_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 42,
+        "paint_against": 50,
+        "three_pct": 34.2,
+        "opp_three_pct": 35.8,
+        "three_points": 34.8,
+        "opp_three_points": 38.1,
+        "three_attempts": 33.9,
+        "opp_three_attempts": 35.5,
+        "rebounds": 41.8,
+        "opp_rebounds": 47.5,
+        "off_rebounds": 10.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 14.5,
+        "opp_turnovers": 14.3
+      },
       "home_advanced": {
         "off": 104.87,
         "defense": 111.71,
@@ -427780,6 +429927,25 @@
         "back_to_back": true,
         "bench_pts": 39.3,
         "bench_n": 10
+      },
+      "away_tactical": {
+        "n": 10,
+        "window": 10,
+        "through": "2026-12-16",
+        "paint_for": 44,
+        "paint_against": 48.2,
+        "three_pct": 37.0,
+        "opp_three_pct": 35.3,
+        "three_points": 47.4,
+        "opp_three_points": 42.3,
+        "three_attempts": 42.7,
+        "opp_three_attempts": 39.9,
+        "rebounds": 43.4,
+        "opp_rebounds": 39.3,
+        "off_rebounds": 12.9,
+        "opp_off_rebounds": 9.8,
+        "turnovers": 16.8,
+        "opp_turnovers": 14.5
       },
       "away_advanced": {
         "off": 113.55,
@@ -764136,5 +766302,93 @@
       }
     ]
   },
-  "memory_added": []
+  "memory_added": [],
+  "external_references": {
+    "sources": [
+      {
+        "id": "arthurs_dc",
+        "url": "https://www.tiktok.com/@arthurs_dc",
+        "status": "manual_observation"
+      },
+      {
+        "id": "2ble.a.sports",
+        "url": "https://www.tiktok.com/@2ble.a.sports",
+        "status": "unverified_access"
+      }
+    ],
+    "observations": [
+      {
+        "source": "arthurs_dc",
+        "date": "2026-12-17",
+        "observed_at": "2026-12-17T18:52:00Z",
+        "away": "Portland Trail Blazers",
+        "home": "Indiana Pacers",
+        "side": "away",
+        "market": "winner",
+        "line": null,
+        "claims": [
+          "paint",
+          "rebounds",
+          "venue",
+          "recent_form"
+        ],
+        "status": "pending"
+      },
+      {
+        "source": "arthurs_dc",
+        "date": "2026-12-17",
+        "observed_at": "2026-12-17T18:52:00Z",
+        "away": "Dallas Mavericks",
+        "home": "Philadelphia 76ers",
+        "side": "away",
+        "market": "spread",
+        "line": 11,
+        "claims": [
+          "paint",
+          "recent_form",
+          "rest"
+        ],
+        "status": "pending"
+      },
+      {
+        "source": "arthurs_dc",
+        "date": "2026-12-17",
+        "observed_at": "2026-12-17T18:52:00Z",
+        "away": "Atlanta Hawks",
+        "home": "Denver Nuggets",
+        "side": "away",
+        "market": "spread",
+        "line": 7,
+        "claims": [
+          "paint",
+          "venue",
+          "turnovers"
+        ],
+        "status": "pending"
+      }
+    ],
+    "summary": {
+      "arthurs_dc": {
+        "winner": {
+          "win": 0,
+          "loss": 0,
+          "push": 0,
+          "pending": 1,
+          "unverified": 0,
+          "decided": 0,
+          "accuracy": null
+        },
+        "spread": {
+          "win": 0,
+          "loss": 0,
+          "push": 0,
+          "pending": 2,
+          "unverified": 0,
+          "decided": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "policy": "External observations are research leads only; no direct model weights. Compare claims with official data. No automatic TikTok access assumed."
+  }
 }

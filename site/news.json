@@ -1,13 +1,53 @@
 {
   "schema": 2,
-  "checked": "2026-12-17T16:26:53.431228+00:00",
-  "updated": "2026-12-17T16:26:53.431228+00:00",
-  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 4'}",
+  "checked": "2026-12-17T16:52:05.556200+00:00",
+  "updated": "2026-12-17T16:52:05.556200+00:00",
+  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 6'}",
   "health": {
     "GDELT": "error: HTTPError",
-    "CBS RSS": "ok: 4"
+    "CBS RSS": "ok: 6"
   },
   "items": [
+    {
+      "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-wizards-sixers-celtics-aaron-gordon-clippers-kawhi-leonard/",
+      "domain": "www.cbssports.com",
+      "seen": "2026-12-17T15:59:41+00:00",
+      "observed": "2026-12-17T16:52:05.556200+00:00",
+      "matches": [
+        {
+          "id": "22600383",
+          "team": "Denver Nuggets",
+          "mention": "Aaron Gordon"
+        },
+        {
+          "id": "22600386",
+          "team": "Washington Wizards",
+          "mention": "Anthony Davis"
+        }
+      ],
+      "provider": "CBS RSS",
+      "context_reference": true
+    },
+    {
+      "url": "https://www.cbssports.com/nba/news/brad-stevens-signs-contract-extension-celtics-president-basketball-operations/",
+      "domain": "www.cbssports.com",
+      "seen": "2026-12-17T15:33:21+00:00",
+      "observed": "2026-12-17T16:52:05.556200+00:00",
+      "matches": [
+        {
+          "id": "22600387",
+          "team": "Boston Celtics",
+          "mention": "Boston Celtics"
+        },
+        {
+          "id": "22600387",
+          "team": "Boston Celtics",
+          "mention": "Celtics"
+        }
+      ],
+      "provider": "CBS RSS",
+      "context_reference": true
+    },
     {
       "url": "https://www.cbssports.com/nba/news/nba-rumors-nikola-jokic-nuggets-free-agency-slow-start/",
       "domain": "www.cbssports.com",

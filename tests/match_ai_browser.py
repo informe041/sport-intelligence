@@ -28,6 +28,42 @@ def run():
             page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="domcontentloaded")
             page.wait_for_function("data.games.length>0",timeout=45000)
             page.select_option("#day",report["date"])
+            # Regression: market and model disagree; only one current IA verdict may be published.
+            page.evaluate("""() => {
+                const now=Date.now(), stamp=new Date(now-60000).toISOString(), date="2099-01-01", id="regression-si";
+                const g={id,date,tip:new Date(now+3600000).toISOString(),home:"Indiana Pacers",away:"Portland Trail Blazers",
+                    margin:5,distribution:{home_win:63.7},market:{h2h:{fair:44.7,published:stamp,books:3}},
+                    context:{injuries:{report:stamp,clubs:{home:{status:"listed"},away:{status:"nothing_reported"}}}}};
+                const row={id,coverage:"supported",summary:"Modelo y mercado discrepan.",sources:["https://nba.com","https://espn.com"],
+                    verdict:{winnerSide:"away",title:"Portland Trail Blazers",confidence:"media"},
+                    selections:{winner:{side:"away"},total:{side:"under",line:227,published:stamp,book:"test"},spread:null}};
+                const report={openai:{status:"ok"},researchMode:"openai_web",researchRevision:7,recommendationSchema:1,
+                    updated:stamp,injuryReports:{[id]:stamp},consolidated:[row]};
+                const assert=(ok,message)=>{if(!ok)throw Error(message);};
+                const check=(status,expected,description)=>{
+                    siAiReports.set(date,{status,data:report});
+                    const d=siEditorial(g,now),el=document.createElement("div");
+                    el.innerHTML=siSelectionPanel(g,d);
+                    const winner=el.querySelector('[data-si-pick="winner"] strong').textContent;
+                    assert(d.officialSide===expected,description+": official side");
+                    assert(winner===(expected?g[expected]:"Sin selección confirmada"),description+": rendered winner");
+                    if(expected)assert(d.title==="Ganador: "+g[expected],description+": header");
+                    else assert(!d.title.startsWith("Ganador:"),description+": no official header");
+                    return d;
+                };
+                try {
+                    check("ready","away","validated IA overrides model");
+                    check("snapshot",null,"stale snapshot cannot publish model fallback");
+                    row.selections.winner={side:"home"};
+                    check("ready",null,"contradictory structured selection blocked");
+                    row.selections.winner={side:"away"};
+                    report.researchRevision=6;
+                    check("ready",null,"legacy report cannot publish model fallback");
+                    report.researchRevision=7;
+                    row.selections.winner=null;
+                    check("ready",null,"no forced winner");
+                } finally {siAiReports.delete(date);}
+            }""")
             for game in games:
                 index=data["games"].index(game)
                 page.locator(f'[data-open-match="{index}"],button[data-game="{index}"]').first.click()

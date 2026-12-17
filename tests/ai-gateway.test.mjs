@@ -79,3 +79,32 @@ test('structured verdict is short, validated and does not include raw links',()=
  assert.equal(cleanVerdict({...v,confidence:'alta'}),null);
  assert.equal(cleanVerdict(null),null);
 });
+
+import worker,{RESEARCH_REVISION} from '../cloudflare/worker.mjs';
+test('health advertises the actual research revision without spending credits',async()=>{
+ let queries=0;
+ const db={prepare(sql){assert.equal(sql,'SELECT 1 AS ok');queries++;return {first:async()=>({ok:1})};}};
+ const response=await worker.fetch(new Request('https://example.test/health'),{DB:db,OPENAI_API_KEY:'configured'});
+ const health=await response.json();
+ assert.equal(response.status,200);assert.equal(queries,1);
+ assert.equal(RESEARCH_REVISION,7);assert.equal(health.researchRevision,RESEARCH_REVISION);
+ assert.equal(health.monthlyAttempts,40);assert.equal(health.maxWebCalls,4);
+ assert.equal(health.geminiActive,false);
+});
+test('tactical evidence reaches both teams of the pregame AI packet',()=>{
+ const now=Date.parse('2026-12-17T18:00:00Z'),date='2026-12-17',tip='2026-12-18T00:00:00Z';
+ const home={n:10,window:10,through:'2026-12-16',paint_for:51,paint_against:48,three_pct:36,opp_three_pct:34,off_rebounds:11,opp_off_rebounds:10};
+ const away={...home,paint_for:44,three_pct:32};
+ const game={id:'1',date,tip,home:'Home',away:'Away',margin:2,home_tactical:home,away_tactical:away};
+ const packet=buildEvidence({games:[game]},null,null,null,date,now);
+ assert.deepEqual(packet.games[0].teams.home.tactical,home);
+ assert.deepEqual(JSON.parse(packet.evidence).games[0].teams.away.tactical,away);
+ assert.equal(buildEvidence({games:[{...game,home_tactical:undefined}]},null,null,null,date,now).games[0].teams.home.tactical,null);
+});
+test('deployment checks existing reports without triggering paid generation',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/deploy-ai.yml',import.meta.url),'utf8');
+ assert.ok(!workflow.includes('/internal/run'));
+ assert.ok(!workflow.includes('secret put SI_RUN_TOKEN'));
+ assert.ok(workflow.includes('researchRevision")==7'));
+ assert.ok(workflow.includes('tacticalCoverage'));
+});

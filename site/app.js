@@ -462,6 +462,7 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.starStep){siStarIndex+=Number(b.dataset.starStep)||0;draw();return;}
   if(b.dataset.parlayCollapse){siParlayCollapsed=!siParlayCollapsed;draw();return;}
   if(b.dataset.parlayFinish){siParlayFinalized=!siParlayFinalized;siParlayCollapsed=siParlayFinalized;siParlaySave();draw();return;}
   if(b.dataset.parlayRemove!==undefined){const i=Number(b.dataset.parlayRemove);if(Number.isInteger(i)&&i>=0&&i<siParlay.length){siParlay.splice(i,1);siParlaySave();draw();}return;}

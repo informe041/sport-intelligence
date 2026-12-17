@@ -45,6 +45,13 @@ def run():
                 assert panel.locator("[data-ai-verdict-reason]").evaluate("(el)=>getComputedStyle(el).color")=="rgb(51, 65, 85)"
                 assert panel.locator(".si-ai-bar").count()>=2 or panel.locator(".si-ai-metric").count()>=2
                 assert "Esperar confirmación" != panel.locator("[data-ai-verdict-title]").inner_text()
+                estimate=panel.locator("[data-ai-estimate]")
+                expect(estimate).to_be_visible()
+                if estimate.locator(".si-ai-bar").count():
+                    values=estimate.locator(".si-ai-values strong").all_inner_texts()
+                    assert len(values)==2 and all(v.endswith("%") for v in values)
+                    assert abs(sum(float(v.rstrip("%").replace(",",".")) for v in values)-100)<0.11
+                    assert "podrían variar" in estimate.inner_text()
                 assert page.locator(".si-highlights").count() == 0 or not page.locator(".si-highlights").first.is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Horizontal overflow"
                 page.locator("[data-back-slate]").click()

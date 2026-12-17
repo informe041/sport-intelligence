@@ -132,7 +132,7 @@ export default {
   try{
    if(url.pathname==="/"||url.pathname==="/health"){
     const db=await env.DB.prepare("SELECT 1 AS ok").first();
-    return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,mode:"scheduled_read_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:4});
+    return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,mode:"scheduled_read_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:5});
    }
    if(url.pathname==="/report"){
     const date=url.searchParams.get("date")||day();

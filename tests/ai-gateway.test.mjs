@@ -39,11 +39,11 @@ test('Gemini retry is bounded even if overload persists',async()=>{
  assert.equal(calls,2);assert.equal(result.retryStatus,'failed');
 });
 
-import {parseResearch} from '../cloudflare/worker.mjs';
+import {parseResearch,decisionReference} from '../cloudflare/worker.mjs';
 test('requires web execution and real source URL; rejects missing game IDs',()=>{
  const source='https://www.nba.com/report',fake='https://fake.example/';
  const payload={status:'completed',usage:{input_tokens:10000,output_tokens:2000},output:[{type:'web_search_call',status:'completed',action:{sources:[{url:source}]}},{type:'message',content:[{type:'output_text',text:JSON.stringify({games:[{id:'1',summary:'Contexto deportivo comprobado y limitado.',sources:[source,fake],coverage:'supported'}]})}]}]};
- const ok=parseResearch(payload,['1']);assert.equal(ok.status,'ok');assert.deepEqual(ok.rows[0].sources,[source]);assert.equal(ok.estimatedUSD,0.0265);
+ const ok=parseResearch(payload,['1']);assert.equal(ok.status,'ok');assert.deepEqual(ok.rows[0].sources,[source]);assert.equal(ok.estimatedUSD,0.0265);assert.equal(ok.rows[0].coverage,'limited');
  assert.equal(parseResearch(payload,['1','2']).status,'invalid_summary');
  assert.equal(parseResearch({...payload,output:payload.output.slice(1)},['1']).status,'no_web_evidence');
  assert.equal(parseResearch({...payload,status:'incomplete'},['1']).status,'incomplete');
@@ -55,4 +55,19 @@ test('accepts documented search results and opened page URLs, not fabricated mod
  const url='https://www.nba.com/news/injury-report',opened='https://www.nba.com/team/news',fake='https://example.org/fake';
  const payload={status:'completed',output:[{type:'web_search_call',status:'completed',action:{type:'search'},results:[{type:'text_result',url,title:'Official injury report'}]},{type:'web_search_call',status:'completed',action:{type:'open_page',url:opened}},{type:'message',content:[{type:'output_text',text:JSON.stringify({games:[{id:'1',summary:'Informe de disponibilidad y situación deportiva.',sources:[url,opened,fake],coverage:'supported'}]})}]}]};
  const result=parseResearch(payload,['1']);assert.equal(result.status,'ok');assert.deepEqual(result.rows[0].sources,[url,opened]);assert.equal(result.diagnostics.searches[0].resultCount,1);assert.equal(result.webCalls,2);
+});
+
+test('combined reference requires fresh market, three books and both official club reports',()=>{
+ const game={distribution:{home_win:40},market:{h2h:{fair:70,fresh:true,books:8},totals:{fresh:true,point:225,simulation:[35,0,65]}},injuries:{fresh:true,clubs:{home:{status:'listed'},away:{status:'nothing_reported'}}}};
+ const ref=decisionReference(game);assert.equal(ref.combinedHome,55);assert.equal(ref.combinedAway,45);assert.equal(ref.total.under,65);
+ assert.equal(decisionReference({...game,market:{h2h:{...game.market.h2h,fresh:false}}}).combinedHome,null);
+ assert.equal(decisionReference({...game,injuries:{fresh:true,clubs:{home:{status:'listed'},away:{status:'not_submitted'}}}}).combinedHome,null);
+ assert.equal(decisionReference({...game,market:{h2h:{...game.market.h2h,books:2}}}).combinedHome,null);
+});
+test('independent source domains distinguish two outlets from two pages of one outlet',()=>{
+ const urls=['https://www.nba.com/news/a','https://ak-static.cms.nba.com/report','https://www.cbssports.com/nba/news/b'];
+ const payload={status:'completed',output:[{type:'web_search_call',status:'completed',action:{sources:urls.map(url=>({url}))}},{type:'message',content:[{type:'output_text',text:JSON.stringify({games:[{id:'1',summary:'Contraste de fuentes y contexto por equipo.',sources:urls.slice(0,2),coverage:'supported'}]})}]}]};
+ assert.equal(parseResearch(payload,['1']).rows[0].coverage,'limited');
+ payload.output[1].content[0].text=JSON.stringify({games:[{id:'1',summary:'Contraste de fuentes y contexto por equipo.',sources:urls,coverage:'supported'}]});
+ assert.equal(parseResearch(payload,['1']).rows[0].coverage,'supported');
 });

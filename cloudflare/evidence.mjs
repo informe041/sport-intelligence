@@ -15,7 +15,7 @@ export function buildEvidence(data,context,news,memory,date,now,limit=26000){
   for(const snap of history){const next=new Map();for(const side of ["away","home"]){for(const p of snap.clubs?.[side]?.players||[]){const k=side+":"+p.name;next.set(k,p.status);if(last.has(k)&&last.get(k)!==p.status)changes.push({side,name:p.name,from:last.get(k),to:p.status,report:snap.report,url:snap.url});}}last=next;}
   const market={};
   for(const kind of ["h2h","spreads","totals"]){const q=g.market?.[kind];if(!q||!past(q.published)||!past(q.observed))continue;
-   market[kind]={...select(q,["book","point","fair","books","prices","published","observed"]),fresh:fresh(q.published,2)&&fresh(q.observed,2),movement:q.movement&&past(q.movement.last?.published)?select(q.movement,["n","first","last","line_span","same_line_n","price_span"]):null};
+   market[kind]={...select(q,["book","point","fair","books","prices","published","observed","simulation"]),fresh:fresh(q.published,2)&&fresh(q.observed,2),movement:q.movement&&past(q.movement.last?.published)?select(q.movement,["n","first","last","line_span","same_line_n","price_span"]):null};
    if(tier>=1)market[kind].comparables=(q.comparables||[]).filter(c=>past(c.published)&&past(c.observed)).slice(0,tier===2?9:3).map(c=>select(c,["book","point","prices","published"]));
   }
   market.modelMarketGap=Number.isFinite(g.distribution?.home_win)&&Number.isFinite(market.h2h?.fair)?Math.round((g.distribution.home_win-market.h2h.fair)*100)/100:null;

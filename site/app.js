@@ -256,6 +256,14 @@ function siAiReportPanel(date){
  const body=a?["gemini","openai"].map(k=>{const v=a[k];return '<details class="si-group" data-keep="si-ai-'+k+'"><summary>'+ (k==="gemini"?"Gemini · análisis de jornada":"OpenAI · auditoría independiente")+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(v?.text||("Estado: "+(v?.status||"Pendiente")))+'</p></details>'}).join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
  return '<section class="panel si-gen"><h2>✦ Inteligencia artificial · '+esc(date)+'</h2><small>Informe de jornada almacenado; no es una probabilidad en vivo. '+(a?"Generado: "+esc(a.updated)+" · Datos: "+esc(a.sourceUpdated||"—"):"")+'</small>'+body+'<button class="si-gen-primary" data-ai-reload="'+esc(date)+'">Consultar informe actualizado</button></section>';
 }
+function siDailySummary(date,now,expired){
+ const games=data.games.filter(g=>g.date===date);
+ return '<section class="panel si-gen"><h2>Resumen estadístico de la jornada</h2><small>Interpretación automática del motor, no un informe de IA generativa. Datos: '+esc(data.updated||"—")+'</small>'+games.map(base=>{
+ const g=overlayContext(base,contextData),p=slateProjection(g,now,expired);
+ const valid=p.valid&&!stale&&!expired;
+ return '<article class="si-section si-gen-card"><h3>'+esc(g.away+' · '+g.home)+'</h3><strong>'+esc(valid&&p.favorite?p.favorite+' · '+numberES(p.probability)+'%':'Proyección no disponible o vencida')+'</strong><p>'+esc(valid&&Number.isFinite(g.total)?'Marcador estimado: '+numberES(g.away_points)+' – '+numberES(g.home_points)+' · Total: '+numberES(g.total):'Consultar ficha del encuentro para el estado y resultados.')+'</p><p>'+esc(valid?(g.summary||'Sin fundamentos disponibles'):'')+'</p><small>'+esc(valid?'Estimación experimental sin calibrar; las lesiones no están incorporadas al modelo.':'No se presenta como pronóstico vigente.')+'</small></article>';
+ }).join("")+(games.length?'':'<p>Sin encuentros registrados para esta fecha.</p>')+'</section>';
+}
 function siGenerator(now,expired){
  const dates=[...new Set(data.games.filter(g=>Date.parse(g.tip)>now).map(g=>g.date))].sort();
  return '<section class="panel si-gen"><h2>Generador · NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button><button data-page="assistant">Asistente SI</button></div>'+
@@ -333,7 +341,7 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
-    if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siAiReportPanel(date)+siGenerator(now,expired):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
+    if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siDailySummary(date,now,expired)+siAiReportPanel(date):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
     if(page==="assistant"){ $("other").innerHTML=sport==="NBA"?siAiReportPanel(date)+siAssistant(now,expired):'<section class="panel"><h2>Asistente SI</h2><p>Solo NBA dispone de un motor verificado.</p></section>'; return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }

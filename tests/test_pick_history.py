@@ -25,3 +25,10 @@ class PickHistoryTests(unittest.TestCase):
     def test_conflict_is_pending(self):
         self.game["contextConflict"]=True
         self.assertTrue(all(r["status"]=="pending" for r in update_history({},self.report,[self.game])["rows"]))
+
+    def test_revision_eight_preserves_fusion(self):
+        self.report.update(researchRevision=8,recommendationSchema=2)
+        self.snapshot.update(revision=8,fusion={"winner":{"score":60,"calibrated":False}})
+        x=update_history({},self.report,[self.game])
+        self.assertEqual(x["snapshots"]["1"]["fusion"]["winner"]["score"],60)
+        self.assertEqual(len(x["rows"]),3)

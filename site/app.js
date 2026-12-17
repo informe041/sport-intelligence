@@ -306,7 +306,8 @@ function siEditorial(g,now=Date.now()){
  const injury=g.context?.injuries||contextData?.games?.[String(g.id)]?.injuries;
  const complete=!!injury?.report&&now-Date.parse(injury.report)>=0&&now-Date.parse(injury.report)<=10800000&&["home","away"].every(s=>["listed","nothing_reported"].includes(injury.clubs?.[s]?.status));
  const newer=!!(injury?.report&&(!report?.injuryReports?.[String(g.id)]||Date.parse(injury.report)>Date.parse(report.injuryReports[String(g.id)])));
- const structuredReport=report?.recommendationSchema===1&&report?.researchRevision===7&&row?.coverage==="supported"&&Number.isFinite(Date.parse(report.updated))&&Date.parse(report.updated)<=now&&Date.parse(report.updated)<Date.parse(g.tip);
+ const fusedReport=report?.recommendationSchema===2&&report?.researchRevision===8;
+ const structuredReport=(fusedReport||report?.recommendationSchema===1&&report?.researchRevision===7)&&row?.coverage==="supported"&&Number.isFinite(Date.parse(report.updated))&&Date.parse(report.updated)<=now&&Date.parse(report.updated)<Date.parse(g.tip);
  const provisional=!structuredReport||!marketFresh||!complete||newer||e?.status!=="ready"||!!report?.latestAttempt;
  const v=row?.verdict,raw=siAiClean(v?.title);
  const nonDecision=/esperar|confirmaci[oó]n|insuficien|sin (?:señal|ventaja|favorito)|conclusi[oó]n anterior|pendiente/i;
@@ -320,26 +321,30 @@ function siEditorial(g,now=Date.now()){
  const totalScenario=/\b(?:alta|baja|over|under)\b.*\d|\d.*\b(?:alta|baja|over|under)\b/i.test(explicit);
  const balancedVerdict=/equilibrad|parej[oa]|sin (?:favorito|ventaja) clar/i.test(raw);
  const aiSide=structured||(!totalScenario&&!balancedVerdict&&(positive(explicit)||explicit===raw)&&!/(?:evitar|descartar|no apostar|no confiar)/i.test(explicit)?sideOf(explicit):null);
- const side=aiSide||(!totalScenario&&!balancedVerdict?balancedSide:null);
+ const fusion=fusedReport?row?.fusion:null;
+ const fusionScore=siAiPercent(fusion?.winner?.score);
+ const side=fusedReport?(fusionScore===null||Math.abs(fusionScore-50)<2?null:fusionScore>50?"home":"away"):aiSide||(!totalScenario&&!balancedVerdict?balancedSide:null);
  const title=totalScenario?explicit:aiSide?"Tendencia: "+g[aiSide]:side?"Ligera inclinación: "+g[side]:balancedVerdict||balance===50?"Encuentro equilibrado · sin favorito claro":"Sin ventaja contrastable";
  const fullSummary=siAiClean(row?.summary),reason=fullSummary||siAiClean(v?.reason)||"Todavía no hay informe individual de OpenAI; la referencia disponible es un equilibrio estadístico, no un veredicto de IA.";
  const formContext=siFormContext(g,reason);
- const estimate=siSelectWinReference(base,market,side,aiSide,row?.coverage==="supported"&&(row?.sources?.length||0)>=2,marketFresh);
+ const estimate=fusedReport?{value:fusionScore,kind:"fusion",conflict:false,marketFresh}:siSelectWinReference(base,market,side,aiSide,row?.coverage==="supported"&&(row?.sources?.length||0)>=2,marketFresh);
  const comparison=balance!==null?(base>50&&market<50||base<50&&market>50?"El modelo y el mercado discrepan. ":"El modelo y el mercado aportan señales comparables. ")+(marketFresh?"":"La referencia de mercado es anterior; ")+ "el equilibrio mostrado es una referencia experimental, no una probabilidad calibrada.":"No hay dos referencias numéricas comparables; no se inventa un porcentaje.";
  const selectedWinner=row?.selections?.winner?.side;
- const winnerMismatch=selectedWinner!=null&&(!["home","away"].includes(selectedWinner)||selectedWinner!==structured);
- const pending=provisional||estimate.conflict||winnerMismatch||now>=Date.parse(g.tip);
+ const winnerMismatch=(selectedWinner!=null&&(!["home","away"].includes(selectedWinner)||selectedWinner!==structured))||(fusedReport&&(selectedWinner??null)!==side);
+ const changed=fusedReport&&fusionScore!==null&&((base!==null&&Math.abs(base-fusion.winner.model)>0.05)||(market!==null&&Math.abs(market-fusion.winner.market)>0.05));
+ const pending=provisional||estimate.conflict||winnerMismatch||changed||now>=Date.parse(g.tip);
  const eligibleLine=(kind,allowed)=>{
-  const p=row?.selections?.[kind],t=Date.parse(p?.published);
-  return p&&allowed.includes(p.side)&&Number.isFinite(p.line)&&Number.isFinite(t)&&now>=t&&now-t<=7200000?p:null;
+  const p=row?.selections?.[kind],t=Date.parse(p?.published),q=g.market?.[kind==="total"?"totals":"spreads"],line=kind==="spread"&&p?.side==="away"?-q?.point:q?.point;
+  return p&&allowed.includes(p.side)&&Number.isFinite(p.line)&&Number.isFinite(t)&&now>=t&&now-t<=7200000&&(!fusedReport||p.side===fusion?.[kind]?.side&&p.line===line&&(!q?.published||Date.parse(q.published)<=t))?p:null;
  };
  // One current verdict for all official recommendation surfaces; never fall back to model picks.
- const officialSelections=pending?{}:{winner:selectedWinner?{side:selectedWinner}:null,total:eligibleLine("total",["over","under"]),spread:eligibleLine("spread",["home","away"])};
+ const officialSelections=pending?{}:{winner:selectedWinner?row.selections.winner:null,total:eligibleLine("total",["over","under"]),spread:eligibleLine("spread",["home","away"])};
  const officialSide=officialSelections.winner?.side||null;
+ const summaryPicks=fusedReport?["winner","total","spread"].map(k=>{const x=fusion?.[k],p=officialSelections[k];if(!x)return "";const label=k==="winner"?"Ganador":k==="total"?"Total":"Hándicap";const pick=!p?"Sin selección vigente":k==="winner"?g[p.side]:k==="total"?(p.side==="over"?"Alta de ":"Baja de ")+numberES(p.line)+" puntos":g[p.side]+" "+(p.line>0?"+":"")+numberES(p.line);return label+": "+pick+(p&&Number.isFinite(p.score)?" (estimación experimental "+numberES(p.score)+"%)":"")+". "+siAiClean(x.reason);}).filter(Boolean).join(" "):"";
  const unifiedTitle=officialSide?"Ganador: "+g[officialSide]:pending?(side?"Tendencia provisional: "+g[side]:"Sin ganador confirmado · análisis provisional"):"Sin ganador confirmado";
  const caution=[pending?"Se están verificando otros datos. La conclusión y los porcentajes podrían variar según las nuevas informaciones, lesiones, alineaciones y referencias del mercado.":"Análisis sujeto a cambios.",!marketFresh?"Mercado pendiente de actualización.":"",!complete?"Disponibilidad de jugadores pendiente.":"",siAiClean(v?.caution)].filter(Boolean).join(" ");
  // Numeric references and the editorial scenario stay distinct.
- return {title:unifiedTitle,side,officialSide,officialSelections,reason:[reason,formContext,fullSummary?"":comparison,winnerMismatch?"El informe presenta selecciones incompatibles; no se publica un ganador oficial.":"",pending?"La tendencia y las cifras anteriores son referencias, no una selección confirmada.":""].filter(Boolean).join(" "),caution,confidence:!pending&&v?.confidence==="media"?"Media":"Baja",provisional:pending,combined:estimate.value,estimate,marketFresh,row,report,entry:e};
+ return {title:unifiedTitle,side,officialSide,officialSelections,reason:[reason,formContext,summaryPicks,fullSummary?"":comparison,winnerMismatch?"El informe presenta selecciones incompatibles; no se publica un ganador oficial.":"",changed?"Los datos de referencia cambiaron desde el informe; se requiere recalcular.":"",pending?"La tendencia y las cifras anteriores son referencias, no una selección confirmada.":""].filter(Boolean).join(" "),caution,confidence:!pending&&v?.confidence==="media"?"Media":"Baja",provisional:pending,combined:estimate.value,estimate,marketFresh,row,report,entry:e,fusion};
 }
 /* SI 55: compact match overview, based on recorded pregame data. */
 function siFoundationParagraphs(reason){
@@ -349,11 +354,11 @@ function siFoundationParagraphs(reason){
 }
 function siMatchEstimate(g,d,combined){
  const ref=d.estimate||{kind:"none"};
- const label=ref.kind==="market"?"Referencia de victoria · mercado":ref.kind==="model"?"Referencia de victoria · modelo": "Posibilidades estimadas de victoria";
+ const label=ref.kind==="fusion"?"Estimación consolidada Sport Intelligence":ref.kind==="market"?"Referencia de victoria · mercado":ref.kind==="model"?"Referencia de victoria · modelo": "Posibilidades estimadas de victoria";
  const title='<h3 class="si-match-card-title"><span aria-hidden="true">▥</span> '+esc(label)+'</h3>';
  if(Date.now()>=Date.parse(g.tip)||combined===null)return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-ai-metric" data-ai-scenario><b>'+esc(Date.now()>=Date.parse(g.tip)?"Pronóstico archivado":d.title)+'</b><small>No hay referencias numéricas verificables para este corte. Consulta los datos originales.</small></div></section>';
  const h=Math.round(combined*10)/10,a=Math.round((100-h)*10)/10;
- const note=ref.kind==="market"?(ref.marketFresh?"Referencia reciente del mercado. ":"Referencia anterior del mercado. ")+(ref.disagreement?"La IA se inclina hacia el mismo equipo que el mercado; el promedio simple sigue en discrepancia. ":"")+"No es una probabilidad ajustada por IA.":ref.kind==="model"?"Solo está disponible la referencia del modelo matemático, sin calibrar.":"Equilibrio experimental del modelo y mercado "+(ref.marketFresh?"reciente":"anterior")+", sin calibrar.";
+ const note=ref.kind==="fusion"?((d.provisional?"Corte anterior o provisional. ":"")+"Para "+g.home+": modelo "+numberES(d.fusion.winner.model)+"%, mercado "+numberES(d.fusion.winner.market)+"%, promedio "+numberES(d.fusion.winner.baseline)+"%, ajuste OpenAI "+(d.fusion.winner.adjustment>0?"+":"")+numberES(d.fusion.winner.adjustment)+" puntos porcentuales. No es una probabilidad calibrada. "):ref.kind==="market"?(ref.marketFresh?"Referencia reciente del mercado. ":"Referencia anterior del mercado. ")+(ref.disagreement?"La IA se inclina hacia el mismo equipo que el mercado; el promedio simple sigue en discrepancia. ":"")+"No es una probabilidad ajustada por IA.":ref.kind==="model"?"Solo está disponible la referencia del modelo matemático, sin calibrar.":"Equilibrio experimental del modelo y mercado "+(ref.marketFresh?"reciente":"anterior")+", sin calibrar.";
  const conflict=ref.conflict?" La referencia numérica no coincide con la tendencia editorial; ambas se conservan sin alterar cifras.":"";
  const side=(s,v)=>'<span class="si-match-estimate-team">'+logo(g[s])+'<span>'+esc(short(g[s]))+'<strong>'+numberES(v)+'%</strong></span></span>';
  return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-match-estimate-band"><div class="si-ai-values">'+side("away",a)+side("home",h)+'</div><div class="si-ai-bar" role="img" aria-label="'+esc(g.away+" "+numberES(a)+"%, "+g.home+" "+numberES(h)+"%")+'"><i style="width:'+a+'%"></i><i style="width:'+h+'%"></i></div></div><small data-ai-estimate-note>'+esc(note+conflict+" Los porcentajes podrían variar con nueva evidencia.")+'</small></section>';
@@ -404,6 +409,7 @@ function siSelectionPanel(g,d){
  const stored=archived&&snapshot&&snapshot.tip===g.tip&&snapshot.home===g.home&&snapshot.away===g.away&&Date.parse(snapshot.observed)<Date.parse(g.tip);
  const source=stored?"IA archivada · primera selección":archived?"Sin selección IA prepartido registrada":d.provisional?"Análisis provisional · selecciones sin confirmar":"IA · veredicto unificado";
  const picks=stored?snapshot.selections||{}:archived?{}:d.officialSelections||{};
+ const fusion=stored?snapshot.fusion:d.fusion;
  const label=(kind,p)=>!p?"Sin selección confirmada":kind==="winner"?g[p.side]:kind==="total"?(p.side==="over"?"Alta de ":"Baja de ")+numberES(p.line)+" pts":g[p.side]+" "+(p.line>0?"+":"")+numberES(p.line);
  const card=(kind,title)=>{
   const p=picks[kind],lineDate=Date.parse(p?.published),now=Date.now();
@@ -411,9 +417,9 @@ function siSelectionPanel(g,d){
   const detail=!p?(kind==="winner"&&!archived&&d.provisional&&d.side?"Tendencia provisional: "+g[d.side]+" · no es selección oficial":"Datos o evidencia insuficientes"):kind==="winner"?"Ganador directo":(old?"Línea archivada":"Línea registrada")+" · "+(p.book||"mercado");
   const status=stored?siPickHistory.rows?.find(x=>String(x.id)===String(g.id)&&x.kind===kind)?.status:null;
   const mark=status==="win"?"✓ Acertado":status==="loss"?"✗ Fallado":status==="push"?"Nulo":null;
-  return '<article class="si-pick-item" data-si-pick="'+kind+'"><small>'+esc(title)+'</small><strong>'+esc(label(kind,p))+'</strong><span>'+esc(detail)+'</span>'+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
+  return '<article class="si-pick-item" data-si-pick="'+kind+'"><small>'+esc(title)+'</small><strong>'+esc(label(kind,p))+'</strong><span>'+esc(detail)+'</span>'+(p&&Number.isFinite(p.score)?'<span>Estimación experimental'+(kind==="winner"?"":" · sin nulos")+': '+numberES(p.score)+'%</span>':"")+(fusion?.[kind]?.reason?'<span>'+esc(siAiClean(fusion[kind].reason))+'</span>':"")+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
  };
- return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","01 · Ganador")+card("total","02 · Total del partido")+card("spread","03 · Hándicap NBA")+'</div><small>Las selecciones vigentes provienen del mismo veredicto IA. Las referencias matemáticas y de mercado se muestran por separado. La auditoría conserva la primera selección prepartido.</small></section>';
+ return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","01 · Ganador")+card("total","02 · Total del partido")+card("spread","03 · Hándicap NBA")+'</div><small>Las selecciones vigentes provienen del mismo veredicto IA. Un equipo puede cubrir un hándicap positivo sin ganar el partido. Las referencias matemáticas y de mercado se muestran por separado. La auditoría conserva la primera selección prepartido.</small></section>';
 }
 function siAccuracyPanel(a){
  const start="2026-12-17",base="2026-12-13",hist=a.history||[];

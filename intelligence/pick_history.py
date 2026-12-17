@@ -20,10 +20,10 @@ def number(v):
 def update_history(previous, report, games):
     snapshots=dict(previous.get("snapshots",{}))
     by_id={str(g["id"]):g for g in games}
-    if report.get("researchRevision")==7 and report.get("recommendationSchema")==1 and report.get("openai",{}).get("status")=="ok":
+    if (report.get("researchRevision"),report.get("recommendationSchema")) in ((7,1),(8,2)) and report.get("openai",{}).get("status")=="ok":
         for key,s in (report.get("pickSnapshots") or {}).items():
             g=by_id.get(str(key))
-            if not g or g.get("date","")<START or str(s.get("id"))!=str(key) or s.get("revision")!=7:
+            if not g or g.get("date","")<START or str(s.get("id"))!=str(key) or s.get("revision") not in (7,8):
                 continue
             if any(s.get(k)!=g.get(k) for k in ("tip","home","away")):
                 continue
@@ -41,7 +41,7 @@ def update_history(previous, report, games):
                         continue
                 choices[kind]=q
             if choices and str(key) not in snapshots:
-                snapshots[str(key)]={k:s[k] for k in ("id","tip","home","away","observed","revision","sourceUpdated")}|{"selections":choices}
+                snapshots[str(key)]={k:s[k] for k in ("id","tip","home","away","observed","revision","sourceUpdated")}|{"selections":choices}|({"fusion":s["fusion"]} if s.get("revision")==8 and isinstance(s.get("fusion"),dict) else {})
     # Preserve settled results after the game leaves the 30-day published slate.
     rows=[r for r in previous.get("rows",[]) if str(r.get("id")) not in by_id and r.get("status") in ("win","loss","push")]
     for key,s in snapshots.items():

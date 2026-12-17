@@ -249,16 +249,31 @@ function siGenRows(now,expired){
 function siEvidenceCards(rows){return rows.map(x=>'<article class="si-section si-gen-card"><small>'+esc(x.date+" · "+x.title)+'</small><h3>'+esc(x.label)+'</h3><strong>'+esc(x.value)+'</strong><p>'+esc(x.detail)+'</p></article>').join("")||'<p class="si-footnote">No hay evidencia suficiente para estos criterios. No se generan cifras ficticias.</p>'}
 function siGenerator(now,expired){
  const dates=[...new Set(data.games.filter(g=>Date.parse(g.tip)>now).map(g=>g.date))].sort();
- return '<section class="panel si-gen"><h2>Generador · NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button></div>'+
+ return '<section class="panel si-gen"><h2>Generador · NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button><button data-page="assistant">Asistente SI</button></div>'+
  (siGen.view==="saved"?siSaved.map(x=>'<details class="si-group"><summary>'+esc(x.at)+'</summary>'+siEvidenceCards(x.rows)+'</details>').join("")||'<p>No hay análisis guardados.</p>':
  '<label for="gen-count">Cantidad de resultados</label><select id="gen-count">'+[1,5,10,20,50,100].map(n=>'<option '+(n===siGen.count?"selected":"")+'>'+n+'</option>').join("")+'</select><details class="si-group"><summary>Fechas · '+(siGen.days.length||"Todas")+'</summary>'+dates.map(d=>'<label class="si-gen-option"><input type="checkbox" data-gen-day="'+esc(d)+'" '+(siGen.days.includes(d)?"checked":"")+'> '+esc(d)+'</label>').join("")+'</details><label for="gen-kind">Indicadores</label><select id="gen-kind">'+[["all","Todos"],["winner","Ganador"],["total","Puntos totales"],["margin","Margen"],["players","Puntos de jugadores"]].map(([k,v])=>'<option value="'+k+'" '+(siGen.kind===k?"selected":"")+'>'+v+'</option>').join("")+'</select><label class="si-gen-option"><input id="gen-one" type="checkbox" '+(siGen.one?"checked":"")+'> Un análisis por partido</label><button class="si-gen-primary" data-gen-run="1">Generar análisis</button><small>Resultados independientes, no combinaciones ni garantías. Actualización con cada nueva carga de datos.</small>'+(siGen.run?'<h2>Tu análisis</h2>'+siEvidenceCards(siGenRows(now,expired))+'<button class="si-gen-primary" data-gen-save="1">Guardar análisis</button><button class="si-gen-primary" data-gen-run="1">Regenerar</button>':""))+'</section>';
 }
 function siAssistant(now,expired){
- const q=siGen.question.trim().toLowerCase(),rows=siCandidates(now,expired);
- const clubs=[...new Set(data.games.flatMap(g=>[g.away,g.home]))].filter(c=>q.includes(c.toLowerCase())||q.split(/[^a-z0-9]+/).includes(code(c).toLowerCase()));
- const kind=/jugador|rebote|asistencia|triple/.test(q)?"players":/total|puntos/.test(q)?"total":/margen|diferencia/.test(q)?"margin":"winner";
- const matches=rows.filter(x=>x.kind===kind&&(!clubs.length||clubs.some(c=>x.title.includes(c))));
- return '<section class="panel si-gen"><h2>Asistente virtual SI</h2><p>Consulta el motor NBA y sus datos publicados. Asistente local basado en reglas; no es un modelo de lenguaje.</p><label for="si-question">Escribe tu consulta</label><input id="si-question" maxlength="250" value="'+esc(siGen.question)+'" placeholder="Ej.: ¿Qué equipos son favoritos hoy?"><button class="si-gen-primary" data-si-ask="1">Consultar</button>'+(siGen.asked?'<h3>Respuesta basada en datos SI</h3><small>'+esc(siGen.question)+'</small>'+(/rebote|asistencia|triple/.test(q)?'<p>Este asistente aún no responde esas métricas. Consulta Estadísticas.</p>':siEvidenceCards(matches.slice(0,10)))+'<small>Datos: '+esc(data.updated||"Sin fecha")+'</small>':"")+'</section>';
+ const q=siGen.question.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const normalize=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const words=q.split(/[^a-z0-9]+/);
+ const clubs=[...new Set(data.games.flatMap(g=>[g.away,g.home]))].filter(c=>q.includes(normalize(c))||words.includes(code(c).toLowerCase())||words.includes(normalize(short(c))));
+ const date=data.games[selected]?.date;
+ const dateMatch=q.match(/\b\d{4}-\d{2}-\d{2}\b/);
+ const requested=dateMatch?.[0]||(/\bhoy\b/.test(q)?nbaDay.format(now):/\bmanana\b/.test(q)?new Date(Date.parse(nbaDay.format(now)+"T12:00:00Z")+86400000).toISOString().slice(0,10):date);
+ const kind=/rebote|asistencia|triple/.test(q)?"unsupported":/jugador/.test(q)?"players":/total|puntos/.test(q)?"total":/margen|diferencia/.test(q)?"margin":/lesion|baja|riesgo|disponibilidad|por que|fundamento|analisis/.test(q)?"explain":"winner";
+ const games=data.games.filter(g=>(!requested||g.date===requested)&&(!clubs.length||clubs.every(c=>[g.away,g.home].includes(c))));
+ const rows=siCandidates(now,expired).filter(x=>x.kind===kind&&games.some(g=>g.id===x.id));
+ let answer="";
+ if(siGen.asked){
+  if(!q)answer="<p>Escribe una consulta sobre la NBA.</p>";
+  else if(stale||expired||!data.origin)answer="<p>Los datos no están vigentes. Actualiza la fuente antes de consultar proyecciones.</p>";
+  else if(kind==="unsupported")answer='<p>Consulta las métricas individuales en Estadísticas. Este asistente no estima esos indicadores.</p><button data-page="statistics">Abrir Estadísticas</button>';
+  else if(kind==="explain")answer=games.slice(0,6).map(base=>{const g=overlayContext(base,contextData);return explainPanel(g,memoryData,now)}).join("")||"<p>No hay partidos coincidentes con la fecha y equipos indicados.</p>";
+  else if(!/gan|favorit|victor|pronostic|proye|total|puntos|margen|diferencia|jugador|probabilidad/.test(q))answer="<p>No puedo interpretar esa consulta con el motor local. Prueba con ganador, total, margen, lesiones o fundamento del análisis.</p>";
+  else answer=siEvidenceCards(rows.slice(0,10));
+ }
+ return '<section class="panel si-gen"><h2>Asistente virtual SI</h2><p>Consulta el motor NBA con evidencia registrada. Motor local de reglas, no IA generativa.</p><p>Fecha de referencia: '+esc(requested||"Sin fecha")+'</p><label for="si-question">Escribe tu consulta</label><input id="si-question" maxlength="250" value="'+esc(siGen.question)+'" placeholder="Ej.: ¿Por qué son favoritos los Celtics hoy?"><button class="si-gen-primary" data-si-ask="1">Consultar</button><p><small>Ejemplos: favoritos hoy, total de Lakers, riesgos de Boston Celtics, margen mañana.</small></p>'+(siGen.asked?'<h3>Respuesta basada en datos SI</h3><small>'+esc(siGen.question)+'</small>'+answer+'<small>Corte de datos: '+esc(data.updated||"Sin fecha")+'</small>':"")+'</section>';
 }
 
 function draw() {
@@ -310,7 +325,7 @@ function draw() {
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
     if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siGenerator(now,expired):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
-    if(page==="assistant"){ $("other").innerHTML=siAssistant(now,expired); return; }
+    if(page==="assistant"){ $("other").innerHTML=sport==="NBA"?siAssistant(now,expired):'<section class="panel"><h2>Asistente SI</h2><p>Solo NBA dispone de un motor verificado.</p></section>'; return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(activeAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }

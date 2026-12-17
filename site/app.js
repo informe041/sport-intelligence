@@ -253,7 +253,7 @@ function siAiReportPanel(date){
  const entry=siAiReports.get(date);
  if(!entry){siAiReports.set(date,{status:"loading"});fetch("https://sport-intelligence-api.informe041.workers.dev/report?date="+encodeURIComponent(date),{signal:AbortSignal.timeout(12000)}).then(async r=>{const x=await r.json();siAiReports.set(date,r.ok?{status:"ready",data:x}:{status:r.status===404?"pending":"error"});}).catch(()=>siAiReports.set(date,{status:"error"})).finally(()=>{if(page==="generator"||page==="assistant"||page==="dashboard")draw()});}
  const e=entry||{status:"loading"},a=e.data;
- const body=a?["gemini","openai"].map(k=>{const v=a[k];return '<details class="si-group" data-keep="si-ai-'+k+'"><summary>'+ (k==="gemini"?"Gemini · análisis de jornada":"OpenAI · auditoría independiente")+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(v?.text||("Estado: "+(v?.status||"Pendiente")))+'</p></details>'}).join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
+ const body=a?(a.researchMode==="openai_web"?["openai"]:["gemini","openai"]).map(k=>{const v=a[k];return '<details class="si-group" data-keep="si-ai-'+k+'"><summary>'+ (k==="gemini"?"Gemini · análisis de jornada":(a.researchMode==="openai_web"?"OpenAI · investigación y análisis":"OpenAI · auditoría independiente"))+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(v?.text||("Estado: "+(v?.status||"Pendiente")))+'</p></details>'}).join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
  return '<section class="panel si-gen"><h2>✦ Inteligencia artificial · '+esc(date)+'</h2><small>Informe de jornada almacenado; no es una probabilidad en vivo. '+(a?"Generado: "+esc(a.updated)+" · Datos: "+esc(a.sourceUpdated||"—"):"")+'</small>'+body+'<button class="si-gen-primary" data-ai-reload="'+esc(date)+'">Consultar informe actualizado</button></section>';
 }
 function siMatchAi(g){
@@ -265,9 +265,11 @@ function siMatchAi(g){
  const reportInjury=report?.injuryReports?.[id];
  const currentInjury=contextData?.games?.[id]?.injuries?.report;
  const newerContext=currentInjury&&(!reportInjury||Date.parse(currentInjury)>Date.parse(reportInjury));
- const verified=report?.gemini?.status==="ok"&&report?.openai?.status==="ok"&&row&&report.sourceUpdated===report.auditSourceUpdated&&!newerContext&&report.researchMode==="external_sources";
- const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":newerContext?"Hay un reporte de lesiones posterior; conclusión anterior pendiente de revisión.":report?"Sin conclusión validada: la investigación conjunta no está completa.":"Consultando informe de la jornada…";
- return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>Revisión Gemini y OpenAI de evidencia externa · '+esc(report.updated)+' · Estimación, no garantía.</small>':'<small>El pronóstico estadístico no equivale a una validación conjunta.</small>')+'</section>';
+ const web=report?.researchMode==="openai_web";
+ const verified=report?.openai?.status==="ok"&&row&&!newerContext&&(web?report.openai.webCalls>0&&report.openai.sources?.length:report?.gemini?.status==="ok"&&report.sourceUpdated===report.auditSourceUpdated&&report.researchMode==="external_sources");
+ const links=web&&verified?(row.sources||[]).filter(u=>typeof u==="string"&&u.startsWith("https://")).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(" · "):"";
+ const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":newerContext?"Hay un reporte de lesiones posterior; conclusión anterior pendiente de revisión.":report?"Sin conclusión validada: investigación no disponible o incompleta.":"Consultando informe de la jornada…";
+ return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>'+ (web?'OpenAI · investigación web · '+(row.coverage==='limited'?'Cobertura limitada':'Fuentes consultadas'):'Revisión Gemini y OpenAI de evidencia externa')+' · '+esc(report.updated)+' · Estimación, no garantía.</small>'+(links?'<p>'+links+'</p>':''):'<small>El pronóstico estadístico no equivale a una investigación verificada.</small>')+'</section>';
 }
 function siDailySummary(date,now,expired){
  const games=data.games.filter(g=>g.date===date);

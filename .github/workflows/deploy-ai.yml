@@ -28,9 +28,9 @@ jobs:
         run: npx --yes wrangler@4 deploy --config cloudflare/wrangler.json
       - name: Verify database and configured credentials without spending
         run: |
-          curl --retry 3 --retry-all-errors -fsS https://sport-intelligence-api.informe041.workers.dev/health | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","geminiConfigured","openaiConfigured")), x; print(x)'
+          curl --retry 3 --retry-all-errors -fsS https://sport-intelligence-api.informe041.workers.dev/health | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False, x; print(x)'
 
-      - name: Ejecutar análisis protegido de la jornada y verificar ambos proveedores
+      - name: Ejecutar investigación web protegida de OpenAI
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: '2563e94d84bbd6fef426a4380476abf7'
@@ -40,5 +40,5 @@ jobs:
           echo "::add-mask::$TOKEN"
           printf '%s' "$TOKEN" | npx --yes wrangler@4 secret put SI_RUN_TOKEN --config cloudflare/wrangler.json
           URL=https://sport-intelligence-api.informe041.workers.dev
-          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 110 -X POST -H "Authorization: Bearer $TOKEN" "$URL/internal/run"
-          curl -fsS "$URL/report" | python -c 'import sys,json; x=json.load(sys.stdin); s={k:x.get(k,{}).get("status","missing") for k in ("gemini","openai")}; print({"date":x.get("date"),"gameIds":x.get("gameIds"),"providers":s}); assert all(v=="ok" for v in s.values()) and x.get("consolidated") and len(x["consolidated"])==len(x.get("gameIds",[])), s'
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 150 -X POST -H "Authorization: Bearer $TOKEN" "$URL/internal/run"
+          curl -fsS "$URL/report" | python -c 'import sys,json; x=json.load(sys.stdin); o=x.get("openai",{}); print({"date":x.get("date"),"mode":x.get("researchMode"),"gameIds":x.get("gameIds"),"status":o.get("status"),"webCalls":o.get("webCalls"),"sources":len(o.get("sources",[])),"estimatedUSD":o.get("estimatedUSD")}); assert x.get("researchMode")=="openai_web" and x.get("gemini",{}).get("status")=="paused" and o.get("status")=="ok" and 1<=o.get("webCalls",0)<=4 and o.get("sources") and len(x.get("consolidated",[]))==len(x.get("gameIds",[]))>0, x.get("researchStatus")'

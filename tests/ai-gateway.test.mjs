@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const code=readFileSync(new URL('../cloudflare/worker.mjs',import.meta.url),'utf8');
-test('no paid search, same-snapshot and strict IDs',()=>{
+test('OpenAI only, limited search and strict IDs',()=>{
  assert.ok(!code.includes('tools:[{google_search:{}}]'));
- assert.ok(code.includes('report.sourceUpdated===report.auditSourceUpdated'));
+ assert.ok(code.includes('max_tool_calls:MAX_WEB_CALLS'));
+ assert.ok(code.includes('gemini:{status:"paused"}'));
  assert.ok(code.includes('rows.length!==ids.size'));
- assert.ok(code.includes('external_sources'));
+ assert.ok(code.includes('openai_web'));
 });
 
 import {buildEvidence} from '../cloudflare/evidence.mjs';
@@ -36,4 +37,16 @@ test('Gemini retry is bounded even if overload persists',async()=>{
  let calls=0;
  const result=await resilientGemini({call:async()=>{calls++;return {status:'HTTP 503'};},reserveRetry:async()=>true,sleep:async()=>{},jitter:()=>0});
  assert.equal(calls,2);assert.equal(result.retryStatus,'failed');
+});
+
+import {parseResearch} from '../cloudflare/worker.mjs';
+test('requires web execution and real source URL; rejects missing game IDs',()=>{
+ const source='https://www.nba.com/report',fake='https://fake.example/';
+ const payload={status:'completed',usage:{input_tokens:10000,output_tokens:2000},output:[{type:'web_search_call',status:'completed',action:{sources:[{url:source}]}},{type:'message',content:[{type:'output_text',text:JSON.stringify({games:[{id:'1',summary:'Contexto deportivo comprobado y limitado.',sources:[source,fake],coverage:'supported'}]})}]}]};
+ const ok=parseResearch(payload,['1']);assert.equal(ok.status,'ok');assert.deepEqual(ok.rows[0].sources,[source]);assert.equal(ok.estimatedUSD,0.0265);
+ assert.equal(parseResearch(payload,['1','2']).status,'invalid_summary');
+ assert.equal(parseResearch({...payload,output:payload.output.slice(1)},['1']).status,'no_web_evidence');
+ assert.equal(parseResearch({...payload,status:'incomplete'},['1']).status,'incomplete');
+ payload.output[1].content[0].text=JSON.stringify({games:[{id:'1',summary:'Contexto deportivo comprobado y limitado.',sources:[fake],coverage:'supported'}]});
+ assert.equal(parseResearch(payload,['1']).rows[0].coverage,'limited');
 });

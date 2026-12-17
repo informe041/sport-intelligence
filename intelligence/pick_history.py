@@ -42,7 +42,8 @@ def update_history(previous, report, games):
                 choices[kind]=q
             if choices and str(key) not in snapshots:
                 snapshots[str(key)]={k:s[k] for k in ("id","tip","home","away","observed","revision","sourceUpdated")}|{"selections":choices}
-    rows=[]
+    # Preserve settled results after the game leaves the 30-day published slate.
+    rows=[r for r in previous.get("rows",[]) if str(r.get("id")) not in by_id and r.get("status") in ("win","loss","push")]
     for key,s in snapshots.items():
         g=by_id.get(str(key))
         if not g or any(s.get(k)!=g.get(k) for k in ("tip","home","away")):

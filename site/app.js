@@ -328,12 +328,51 @@ function siEditorial(g,now=Date.now()){
  // Only chart the combined reference when it points toward the same scenario, never flip it to fit the verdict.
  return {title,side,reason:[reason,formContext,fullSummary?"":comparison].filter(Boolean).join(" "),caution,confidence:!provisional&&v?.confidence==="media"?"Media":"Baja",provisional,combined:(side&&side===balancedSide)||(balance===50&&!side&&!totalScenario)?balance:null,marketFresh,row,report,entry:e};
 }
-function siAiVerdict(g,row,valid,warning,entry,ready){
+/* SI 55: compact match overview, based on recorded pregame data. */
+function siFoundationParagraphs(reason){
+ const sentences=String(reason||"").trim().split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/u);
+ const mid=sentences.length>=2?Math.ceil(sentences.length/2):sentences.length;
+ return [sentences.slice(0,mid).join(" "),sentences.slice(mid).join(" ")].filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join("");
+}
+function siMatchEstimate(g,d,combined){
+ const title='<h3 class="si-match-card-title"><span aria-hidden="true">▥</span> Posibilidades estimadas de victoria</h3>';
+ if(Date.now()>=Date.parse(g.tip)||combined===null)return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-ai-metric" data-ai-scenario><b>'+esc(Date.now()>=Date.parse(g.tip)?"Pronóstico archivado":d.title)+'</b><small>Sin estimación numérica coherente con el escenario disponible. Consulta las referencias originales.</small></div></section>';
+ const a=100-combined,h=combined;
+ const side=(s,v)=>'<span class="si-match-estimate-team">'+logo(g[s])+'<span>'+esc(short(g[s]))+'<strong>'+numberES(v)+'%</strong></span></span>';
+ return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-match-estimate-band"><div class="si-ai-values">'+side("away",a)+side("home",h)+'</div><div class="si-ai-bar" role="img" aria-label="'+esc(g.away+" "+numberES(a)+"%, "+g.home+" "+numberES(h)+"%")+'"><i style="width:'+a+'%"></i><i style="width:'+h+'%"></i></div></div><small>Equilibrio experimental del modelo y mercado '+(d.marketFresh?"reciente":"anterior")+', sin calibrar. Los porcentajes podrían variar con nueva evidencia.</small></section>';
+}
+function siMatchVisual(g){
+ const a=g.away_form||{},h=g.home_form||{};
+ const num=v=>Number.isFinite(v)&&v>=0?v:null, fmt=v=>num(v)===null?"—":numberES(v);
+ const record=f=>Number.isInteger(f.n)&&f.n>0&&f.n<=10&&Number.isInteger(f.wins)&&f.wins>=0&&f.wins<=f.n?f.wins+"–"+(f.n-f.wins):"—";
+ const wins=f=>record(f)==="—"?null:100*f.wins/f.n;
+ const rest=f=>num(f.rest)===null?"—":numberES(f.rest)+(f.rest===1?" día":" días");
+ const bench=f=>Number.isInteger(f.bench_n)&&f.bench_n>0&&num(f.bench_pts)!==null?f.bench_pts:null;
+ const rows=[["◉","Puntos anotados",num(a.pf),num(h.pf),fmt(a.pf),fmt(h.pf)],["◇","Puntos permitidos",num(a.pa),num(h.pa),fmt(a.pa),fmt(h.pa)],["♟","Puntos de banca",bench(a),bench(h),fmt(bench(a)),fmt(bench(h))],["▦","Últimos 10",wins(a),wins(h),record(a),record(h)],["◷","Descanso",num(a.rest),num(h.rest),rest(a),rest(h)]];
+ const team=s=>'<div class="si-match-team-label si-match-'+s+'">'+logo(g[s])+'<b>'+esc(g[s])+'</b></div>';
+ const bar=(s,v,max)=>'<span class="si-match-track si-match-'+s+'" aria-hidden="true"><i style="width:'+(v===null?0:100*v/max)+'%"></i></span>';
+ const row=([symbol,label,x,y,xtext,ytext])=>{const max=label==="Últimos 10"?100:Math.max(1,...[x,y].filter(v=>v!==null))*1.12;return '<div class="si-match-stat" data-si-stat="'+esc(label)+'"><b>'+esc(xtext)+'</b>'+bar("away",x,max)+'<span class="si-match-stat-label"><i aria-hidden="true">'+symbol+'</i>'+esc(label)+'</span>'+bar("home",y,max)+'<b>'+esc(ytext)+'</b></div>';};
+ const n=f=>Number.isInteger(f.n)&&f.n>0?f.n:"—";
+ const bn=f=>bench(f)===null?"sin datos":f.bench_n+" PJ";
+ return '<section class="si-match-card si-match-visual" data-si-visual><h3 class="si-match-card-title"><span aria-hidden="true">▥</span> Resumen visual del partido</h3><div class="si-match-teams">'+team("away")+team("home")+'</div><div class="si-match-stat-list">'+rows.map(row).join("")+'</div><small>Promedios previos al partido · muestra de forma: '+esc(n(a))+' / '+esc(n(h))+' PJ. Banca: '+esc(bn(a))+' / '+esc(bn(h))+' en los últimos 10 partidos; solo planillas completas. — = sin dato verificable.</small></section>';
+}
+function siMatchSpotlights(g){
+ const value=(p,k)=>Number.isFinite(p.values?.[k]?.mean)?numberES(p.values[k].mean):"—";
+ const side=s=>{
+  const profiles=(g[s+"_profiles"]||[]).filter(p=>typeof p.name==="string"&&p.n>=5&&Number.isFinite(p.values?.pts?.mean)&&(!p.last_roster||p.last_roster<g.date)).sort((a,b)=>b.values.pts.mean-a.values.pts.mean);
+  const p=profiles[0],id=p?.nba_id??p?.id;
+  const portrait=p&&/^\d+$/.test(String(id))?'<img class="si-spotlight-portrait" loading="lazy" alt="'+esc(p.name)+'" src="https://cdn.nba.com/headshots/nba/latest/260x190/'+esc(id)+'.png" onerror="this.hidden=true">':"";
+  const injury=(g.context?.injuries?.clubs?.[s]?.players||[]).find(x=>p&&String(x.name).toLowerCase()===p.name.toLowerCase());
+  return '<article class="si-spotlight si-match-'+s+'" data-si-player="'+s+'"><div class="si-spotlight-club">'+logo(g[s])+'<small>'+esc(short(g[s]))+'</small></div>'+(p?'<div class="si-spotlight-main">'+portrait+'<div><b>'+esc(p.name)+'</b><small class="si-spotlight-role">Líder anotador registrado</small><small>'+esc(p.n)+' PJ · '+esc(p.last_roster||"corte previo")+'</small></div></div><div class="si-spotlight-kpis">'+[["PTS","pts"],["REB","reb"],["AST","ast"]].map(([label,k])=>'<span><b>'+value(p,k)+'</b><small>'+label+'</small></span>').join("")+'</div><small>'+esc(injury?.status?"Reporte: "+injury.status:"Disponibilidad por confirmar")+'</small>':'<p>Sin jugador destacado verificable en este corte.</p>')+'</article>';
+ };
+ return '<section class="si-match-card si-match-spotlights" data-si-spotlights><h3 class="si-match-card-title"><span aria-hidden="true">★</span> Jugador emblemático</h3><div class="si-spotlight-grid">'+side("away")+side("home")+'</div><small>Selección objetiva por promedio de puntos entre los perfiles registrados; no confirma titularidad.</small><button class="si-link-button" data-tab="2">Ver todos los jugadores ›</button></section>';
+}
+function siAiVerdict(g,row,valid,warning,entry,ready,decision,combined){
  const d=siEditorial(g),archived=Date.now()>=Date.parse(g.tip);
  let {title,reason,caution,confidence}=d;
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siAiClean(row.summary||row.verdict?.reason):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">Confianza '+esc(confidence.toLowerCase())+'</span></div><div class="si-ai-verdict-body"><b class="si-ai-verdict-label">Fundamento del análisis</b><p data-ai-verdict-reason>'+esc(reason)+'</p><p class="si-ai-verdict-caution"><b>Precaución:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,decision,combined)+'<div class="si-ai-verdict-body si-match-card"><h3 class="si-match-card-title si-ai-verdict-label"><span aria-hidden="true">▤</span> Fundamento del análisis</h3><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></div>'+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);
@@ -353,7 +392,7 @@ function siMatchAi(g){
  const status=valid?(warning?"Informe anterior · requiere revisión":decision.provisional?"Análisis provisional":"Informe disponible"):({loading:"Consultando informe…",pending:"Informe aún no disponible",error:"No se pudo consultar el informe"}[entry.status]||"Informe pendiente");
  const links=valid?(row.sources||[]).filter(u=>typeof u==="string"&&u.startsWith("https://")).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(" · "):"";
  const total=Number.isFinite(g.total)?numberES(g.total):"—",line=Number.isFinite(t?.point)?numberES(t.point):"—";
- return '<section class="panel si-ai-match" data-ai-match="'+esc(id)+'"><div class="si-ai-heading"><h2>✦ Inteligencia IA · conclusión</h2><span class="si-ai-state '+(!decision.provisional&&ready?"si-ai-ready":"si-ai-limited")+'" data-ai-state>'+esc(status)+'</span></div>'+siAiVerdict(g,row,valid,warning,entry,ready)+'<div class="si-ai-charts" data-ai-estimate>'+(Date.now()<Date.parse(g.tip)&&combined!==null?siAiBar("Posibilidades estimadas · provisional",combined,g.away,g.home,(decision.marketFresh?"Mercado reciente. ":"Mercado anterior. ")+"Estimación experimental del modelo y mercado, sin calibrar. Se están verificando otros datos y estos porcentajes podrían variar según la nueva información."): '<div class="si-ai-metric" data-ai-scenario><b>'+esc(Date.now()>=Date.parse(g.tip)?"Pronóstico archivado":decision.title)+'</b><small>Todavía no existe una estimación numérica coherente con este escenario. Los datos originales están en el análisis detallado. La estimación se revisará con nueva evidencia.</small></div>')+'</div><div class="si-ai-totals"><div><small>Total proyectado</small><strong>'+total+'</strong></div><div><small>Línea '+(recent(t)?"reciente":"archivada")+'</small><strong>'+line+'</strong></div></div><details class="si-ai-detail" data-keep="ai-detail-'+esc(id)+'"><summary>Ver análisis completo, métricas originales y fuentes</summary>'+siAiBar("Proyección matemática original",base,g.away,g.home,"Modelo estadístico sin calibrar")+siAiBar("Referencia del mercado",market,g.away,g.home,(recent(q)?"Corte reciente: ":"Corte archivado: ")+stamp(q?.published))+(warning?'<p class="si-ai-warning">El análisis se conserva para consulta. '+(newerContext?"Existe un reporte de lesiones posterior. ":"")+'No representa una conclusión actualizada.</p>':"")+(valid?'<p class="si-ai-summary" data-ai-summary>'+esc(siAiClean(row.summary))+'</p><small>OpenAI · '+esc(stamp(report.updated))+' · '+esc(row.coverage==="supported"?"Fuentes contrastadas":"Evidencia limitada")+'</small>'+(links?'<p class="si-ai-links">'+links+'</p>':""):'<p data-ai-empty>'+esc(entry.status==="loading"?"Cargando el análisis individual…":status+". Se conserva la proyección matemática por separado.")+'</p>')+'</details><button class="si-ai-reload" data-ai-reload="'+esc(g.date)+'">↻ Consultar informe actualizado</button><small>Estimaciones deportivas, no garantías.</small></section>';
+ return '<section class="panel si-ai-match" data-ai-match="'+esc(id)+'"><div class="si-ai-heading"><h2>✦ Inteligencia IA · conclusión</h2><span class="si-ai-state '+(!decision.provisional&&ready?"si-ai-ready":"si-ai-limited")+'" data-ai-state>'+esc(status)+'</span></div>'+siAiVerdict(g,row,valid,warning,entry,ready,decision,combined)+'<div class="si-ai-totals"><div><small>Total proyectado</small><strong>'+total+'</strong></div><div><small>Línea '+(recent(t)?"reciente":"archivada")+'</small><strong>'+line+'</strong></div></div><details class="si-ai-detail" data-keep="ai-detail-'+esc(id)+'"><summary>Ver análisis completo, métricas originales y fuentes</summary>'+siAiBar("Proyección matemática original",base,g.away,g.home,"Modelo estadístico sin calibrar")+siAiBar("Referencia del mercado",market,g.away,g.home,(recent(q)?"Corte reciente: ":"Corte archivado: ")+stamp(q?.published))+(warning?'<p class="si-ai-warning">El análisis se conserva para consulta. '+(newerContext?"Existe un reporte de lesiones posterior. ":"")+'No representa una conclusión actualizada.</p>':"")+(valid?'<p class="si-ai-summary" data-ai-summary>'+esc(siAiClean(row.summary))+'</p><small>OpenAI · '+esc(stamp(report.updated))+' · '+esc(row.coverage==="supported"?"Fuentes contrastadas":"Evidencia limitada")+'</small>'+(links?'<p class="si-ai-links">'+links+'</p>':""):'<p data-ai-empty>'+esc(entry.status==="loading"?"Cargando el análisis individual…":status+". Se conserva la proyección matemática por separado.")+'</p>')+'</details><button class="si-ai-reload" data-ai-reload="'+esc(g.date)+'">↻ Consultar informe actualizado</button><small>Estimaciones deportivas, no garantías.</small></section>';
 }
 function siDailySummary(date,now,expired){
  const games=data.games.filter(g=>g.date===date);
@@ -516,7 +555,7 @@ function draw() {
   let content = "";
   const wrap=(key,label,html)=>compactSection(g.id+"-"+key,label,html);
   if(tab===0){
-    content=siMatchAi(g)+wrap("base-projection","Proyección matemática preliminar (no validada por IA)",siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired)))+(archived?siSimpleFinal(g):siKeyPlayers(g,now))+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
+    content=siMatchAi(g)+wrap("base-projection","Proyección matemática preliminar (no validada por IA)",siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired)))+(archived?siSimpleFinal(g):"")+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
       +wrap("context","Disponibilidad y actualización",scanPanel(g,scanStatus)+contextPanel(g))
       +wrap("impact","Impacto de bajas",injuryStudyPanel(g,now))
       +wrap("news","Noticias y fuentes externas",newsPanel(g,newsData,now))

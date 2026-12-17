@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "checked": "2026-12-17T20:39:26.083307+00:00",
-  "updated": "2026-12-17T20:39:26.083307+00:00",
-  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 7'}",
+  "checked": "2026-12-17T21:05:07.230462+00:00",
+  "updated": "2026-12-17T21:05:07.230462+00:00",
+  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: URLError', 'CBS RSS': 'ok: 7'}",
   "health": {
-    "GDELT": "error: HTTPError",
+    "GDELT": "error: URLError",
     "CBS RSS": "ok: 7"
   },
   "items": [
     {
       "url": "https://www.cbssports.com/nba/news/kawhi-leonard-injury-update-raptors-knee-surgery/",
       "domain": "www.cbssports.com",
-      "seen": "2026-12-17T19:54:28+00:00",
+      "seen": "2026-12-17T21:01:41+00:00",
       "observed": "2026-12-17T20:39:26.083307+00:00",
       "matches": [
         {

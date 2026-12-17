@@ -1,0 +1,21 @@
+{
+  "name": "sport-intelligence-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "account_id": "2563e94d84bbd6fef426a4380476abf7",
+  "workers_dev": true,
+  "keep_vars": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sport-intelligence-db",
+      "database_id": "1f5e141b-eed1-4e92-a061-9d94b3a99163"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "15 14 * * *",
+      "15 21 * * *"
+    ]
+  }
+}

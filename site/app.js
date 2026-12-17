@@ -425,13 +425,13 @@ function siPickEvidence(g,d,kind,now=Date.now()){
   "Simulación original · "+g.away+" "+pct(sim?.[2])+" / "+g.home+" "+pct(sim?.[0])+" / nulo "+pct(sim?.[1])
  ];
  const reason=[];
- if(d.report?.researchRevision!==8||d.report?.recommendationSchema!==2)reason.push("Falta el informe consolidado de OpenAI (revisión 8).");
- if(d.report?.latestAttempt)reason.push("El último intento no produjo un informe nuevo validado.");
+ if(d.report?.researchRevision!==8||d.report?.recommendationSchema!==2)reason.push("Informe IA actualizado pendiente.");
+ if(d.report?.latestAttempt)reason.push("Último intento sin informe validado.");
  if(!q)reason.push("No hay línea de mercado registrada.");
- else if(!fresh)reason.push("Mercado archivado: se requiere actualizar antes de emitir una selección vigente.");
+ else if(!fresh)reason.push("Mercado desactualizado.");
  else if((q.books||0)<3)reason.push("Faltan referencias de mercado suficientes.");
  if(d.fusion?.[kind]?.score==null&&d.report?.researchRevision===8)reason.push("La fusión no dispone de evidencia suficiente para este indicador.");
- const block=evidence.map(x=>'<span>'+esc(x)+'</span>').join("");
+ const block=evidence.map(x=>'<span>'+esc(x)+'</span>').join("\\n");
  return '<div class="si-pick-evidence" data-si-pick-evidence="'+kind+'"><small>Referencias originales · no son selecciones IA</small>'+block+(q?'<small>'+esc((fresh?"Mercado reciente":"Mercado archivado")+" · "+cut)+'</small>':"")+'</div>'+(!d.officialSelections?.[kind]&&reason.length?'<small data-si-pick-blocker>'+esc(reason.join(" "))+'</small>':"");
 }
 function siSelectionPanel(g,d){

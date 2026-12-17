@@ -273,12 +273,42 @@ function siSlateRows(data,context,day,now,offline){
   return {...x,p,state,audit:final?siFinalAudit(g):null,score:final?[r.away,r.home]:live?[l.away,l.home]:["—","—"]};
  });
 }
+/* Live tracking of the frozen pregame projection; pace is not a probability. */
+function siLiveElapsed(detail){
+ const d=String(detail||"").trim().toLowerCase();
+ if(/overtime|\bot\b|pr[oó]rroga|tiempo extra/.test(d))return null;
+ if(/halftime|half time|medio tiempo|descanso/.test(d))return 24;
+ const q=d.match(/\b(?:q\s*([1-4])|([1-4])\s*q|([1-4])(?:st|nd|rd|th)(?:\s+quarter)?|(?:quarter|cuarto|period|periodo|período)\s*([1-4]))\b/);
+ if(!q)return null;
+ const period=Number(q.slice(1).find(Boolean));
+ if(/\bend\b|fin\s+(?:del|de)|final\s+(?:del|de)/.test(d))return period*12;
+ const clock=d.match(/\b(\d{1,2}):([0-5]\d)(?:\.\d+)?\b/);
+ if(!clock)return null;
+ const remaining=Number(clock[1])+Number(clock[2])/60;
+ return remaining<=12?(period-1)*12+12-remaining:null;
+}
+function siLiveTracking(g,p){
+ const l=g.context?.live;
+ if(!l||!p.valid)return '<span class="si-live-tracking"><small>En juego · Sin proyección prepartido válida</small></span>';
+ const tone=(x,t)=>Math.abs(x)<=t?"amber":x>0?"green":"red";
+ const chip=(color,label)=>'<span class="si-track-chip si-track-'+color+'">'+esc(label)+'</span>';
+ const diff=l.home-l.away;
+ const lead=p.favorite?(p.favorite===g.home?diff:-diff):null;
+ const winner=lead===null?chip("neutral","Sin favorito"):chip(tone(lead,5),code(p.favorite)+" "+(lead>0?"+":"")+lead+" · "+(Math.abs(lead)<=5?"Parejo":lead>0?"A favor":"En contra"));
+ const total=l.home+l.away,target=g.total,remaining=Math.max(0,Math.ceil(target-total));
+ const elapsed=siLiveElapsed(l.detail);
+ let pace=elapsed!==null&&elapsed>=1&&elapsed<=48?total*48/elapsed:null;
+ const delta=pace===null?null:pace-target;
+ const points=chip(total>=target?"green":pace===null?"neutral":tone(delta,5),total>=target?"Meta alcanzada":pace===null?"Sin reloj verificable":delta>5?"Ritmo superior":delta< -5?"Ritmo inferior":"Ritmo cercano");
+ const extra=pace===null?"":' · Ritmo '+numberES(pace);
+ return '<span class="si-live-tracking"><span class="si-track-line">'+winner+'</span><span class="si-track-line"><small>Meta '+numberES(target)+' · '+(remaining?"Faltan "+remaining:"Alcanzada")+extra+'</small>'+points+'</span></span>';
+}
 function siCompactCard({g,index,p,state,score,audit},ticker=false){
  const time=new Date(g.tip).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"});
  const l=g.context?.live;
  const status=state==="live"?(l.detail||"En vivo"):state==="final"?"Final":state==="next"?time+" ET":"Por verificar";
  const team=(side,i)=>'<span class="si-mini-team">'+logo(g[side])+'<b>'+esc(ticker?code(g[side]):short(g[side]))+'</b><strong>'+esc(score[i])+'</strong></span>';
- return '<button class="si-mini-card si-mini-'+state+'" data-open-match="'+index+'" aria-label="'+esc(g.away+" contra "+g.home+" · "+status)+'"><span class="si-mini-status">'+(state==="live"?'<i></i>':'')+esc(status)+'</span>'+team("away",0)+team("home",1)+(ticker?'':'<span class="si-mini-caption">'+(state==="final"?'✓ '+audit.hit+' · ✗ '+audit.miss:state==="next"&&p.probability!=null?'SI · '+esc(code(p.favorite))+' '+numberES(p.probability)+'%':state==="live"?"Marcador provisional":"Ver análisis")+' <b aria-hidden="true">›</b></span>')+'</button>';
+ return '<button class="si-mini-card si-mini-'+state+'" data-open-match="'+index+'" aria-label="'+esc(g.away+" contra "+g.home+" · "+status)+'"><span class="si-mini-status">'+(state==="live"?'<i></i>':'')+esc(status)+'</span>'+team("away",0)+team("home",1)+(ticker?'':'<span class="si-mini-caption">'+(state==="final"?'✓ '+audit.hit+' · ✗ '+audit.miss:state==="next"&&p.probability!=null?'SI · '+esc(code(p.favorite))+' '+numberES(p.probability)+'%':state==="live"?siLiveTracking(g,p):"Ver análisis")+' <b aria-hidden="true">›</b></span>')+'</button>';
 }
 function siLiveStrip(data,context,now,offline){
  const rows=siSlateRows(data,context,nbaDateLabel(now),now,offline);

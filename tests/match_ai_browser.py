@@ -70,18 +70,37 @@ def run():
                 panel=page.locator('[data-ai-match="'+str(game["id"])+'"]')
                 expect(panel).to_be_visible()
                 expect(panel.locator("[data-ai-verdict]")).to_be_visible(timeout=35000)
-                # Missing or old reports must retain the underlying numerical evidence.
+                # Keep raw inputs in data, not in the user-facing recommendation cards.
                 page.evaluate("""() => {
-                    const g={away:"Portland",home:"Indiana",total:225.6,margin:5.4,distribution:{home_win:63.7},
+                    const now=Date.now(),stamp=new Date(now-60000).toISOString();
+                    const g={id:"clean-picks-test",tip:new Date(now+3600000).toISOString(),
+                      away:"Portland",home:"Indiana",total:225.6,margin:5.4,distribution:{home_win:63.7},
                       market:{h2h:{fair:44.73,published:"2026-12-17T17:53:32Z"},
                       totals:{point:227,simulation:[43.33,2.65,54.02]},spreads:{point:2.5,simulation:[70.39,0,29.61]}}};
-                    const d={report:{researchRevision:3},officialSelections:{}};
+                    const d={report:{researchRevision:3},officialSelections:{},provisional:true};
+                    const assert=(ok,message)=>{if(!ok)throw Error(message);};
                     for(const kind of ["winner","total","spread"]){
-                        const html=siPickEvidence(g,d,kind,Date.parse("2026-12-17T20:45:00Z"));
-                        if(!html.includes("Referencias originales")||!html.includes("Informe IA actualizado pendiente")||!html.includes("Mercado desactualizado"))throw Error("Missing evidence or blocker "+kind);
+                        const html=siPickBlockers(g,d,kind,Date.parse("2026-12-17T20:45:00Z"));
+                        assert(html.includes("Informe IA actualizado pendiente")&&html.includes("Mercado desactualizado"),"Missing blocker "+kind);
                     }
-                    if(!siPickEvidence(g,d,"total").includes("227"))throw Error("Missing totals line");
-                    if(!siPickEvidence(g,d,"spread").includes("2,5")&&!siPickEvidence(g,d,"spread").includes("2.5"))throw Error("Missing spread line");
+                    const el=document.createElement("div");
+                    el.innerHTML=siSelectionPanel(g,d);
+                    assert(el.querySelectorAll("[data-si-pick]").length===3,"Missing recommendation cards");
+                    assert(!el.querySelector("[data-si-pick-evidence]")&&!el.textContent.includes("Referencias originales"),"Raw references visible");
+                    assert(el.querySelectorAll("[data-si-pick-blocker]").length===3,"Missing explanation for absent picks");
+                    const picks={winner:{side:"home",score:54.7},total:{side:"under",line:227,score:54,published:stamp,book:"test"},spread:{side:"away",line:2.5,score:55,published:stamp,book:"test"}};
+                    const fusion=Object.fromEntries(Object.keys(picks).map(k=>[k,{reason:"Fundamento de prueba"}]));
+                    for(const official of [false,true]){
+                        el.innerHTML=siSelectionPanel(g,{...d,displaySelections:picks,officialSelections:official?picks:{},provisional:!official,fusion});
+                        for(const [kind,label] of Object.entries({winner:"Indiana",total:"Baja de 227 pts",spread:"Portland +2,5"})){
+                            const card=el.querySelector('[data-si-pick="'+kind+'"]');
+                            assert(card.querySelector("strong").textContent===label,"Incorrect selection "+kind);
+                            assert(card.textContent.includes("Estimación experimental")&&card.textContent.includes("Fundamento de prueba"),"Missing useful content "+kind);
+                            assert(!card.querySelector("[data-si-pick-evidence], [data-si-pick-blocker]")&&!card.textContent.includes("Referencias originales"),"Redundant references "+kind);
+                            assert(card.textContent.includes("Pronóstico provisional")===!official,"Incorrect validation status "+kind);
+                        }
+                    }
+                    assert(g.distribution.home_win===63.7&&g.market.h2h.fair===44.73&&g.market.totals.point===227&&g.market.spreads.point===2.5,"Raw input altered");
                 }""")
                 expect(panel.locator("[data-ai-verdict-title]")).not_to_have_text("Preparando el análisis",timeout=35000)
                 panel.locator(".si-ai-detail summary").click()
@@ -99,6 +118,8 @@ def run():
                 expect(panel.locator("[data-si-visual]")).to_be_visible()
                 assert panel.locator("[data-si-tactical] svg").count()==2
                 assert panel.locator("[data-si-picks] [data-si-pick]").count()==3
+                assert panel.locator("[data-si-picks] [data-si-pick-evidence]").count()==0
+                assert "Referencias originales" not in panel.locator("[data-si-picks]").inner_text()
                 assert panel.locator("[data-si-stat]").count()==5
                 expect(panel.locator("[data-si-spotlights]")).to_be_visible()
                 assert panel.locator("[data-si-player]").count()==2

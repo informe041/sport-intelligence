@@ -130,3 +130,7 @@ Se recupera el fondo blanco y la tarjeta azul/fucsia de la identidad inicial. Jo
 
 ## SI 27 · Resumen editorial visible
 El resumen prepartido aparece junto a ganador, total y margen/hándicap con porcentajes grandes. En móviles se apilan. Los fundamentos describen forma, eficiencia, descanso, cruces, referencias y cautelas sobre disponibilidad y noticias, sin alterar probabilidades. Los partidos finalizados conservan el análisis original visible y su auditoría separada. Se excluyen los hechos posteriores al corte; noticias indexadas no equivalen a hechos verificados. Sin nuevos servicios ni cambios del motor.
+
+
+## Revisión IA y calibración (17/12/2026)
+Gemini interpreta evidencia externa sin Google Search facturable; OpenAI audita el mismo corte. GDELT y CBS RSS recopilan referencias, no confirman noticias. NBA oficial conserva prioridad; no se infieren alineaciones ni bajas. Dos ventanas de IA, con topes mensuales existentes (31 Gemini, 40 OpenAI, no garantía de coste); un intento por ventana y proveedor. La consulta contextual se programa cada 30 minutos, sujeta a retrasos de GitHub, y el mercado sigue limitado a tres consultas diarias. Se conserva el candidato logístico en sombra: se evalúa la primera predicción emparejada anterior al inicio contra el mismo final, Brier y log loss; no sustituye el modelo base. Se requiere una reserva futura independiente de al menos 200 partidos y una mejora estable antes de considerar promoción.

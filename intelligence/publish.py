@@ -418,6 +418,8 @@ def export(season, model, ledger, now, context_only=False):
     )
     info = audit(ledger, calendar)
     info["live_calibration"]=calibration_summary(info["history"])
+    from .prospective_calibration import compare_frozen
+    info["prospective_calibration"]=compare_frozen(ledger,calendar)
     info["prospective"]=forecast_audit(ledger,calendar)
     info["player_benchmark"]=evaluate_players([e for e in calendar.values() if e["status"]=="final" and e.get("players")])
     info.update(

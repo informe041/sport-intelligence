@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 12,18,23 * * *'
-    - cron: '7,37 0-5,13-23 * * *'
+    - cron: '7,37 * * * *'
 permissions:
   contents: read
 concurrency:
@@ -35,7 +35,7 @@ jobs:
             nba-v04-1-
       - name: Consultar la versión gratuita y validar la temporada
         id: ingest
-        if: (github.event_name != 'push' && github.event.schedule != '7,37 0-5,13-23 * * *') || (github.event_name == 'push' && hashFiles('.intelligence/cache/season.json') == '')
+        if: (github.event_name != 'push' && github.event.schedule != '7,37 * * * *') || (github.event_name == 'push' && hashFiles('.intelligence/cache/season.json') == '')
         run: python -m intelligence.season
       - name: Completar campos individuales en caché
         if: github.event_name == 'push' || steps.ingest.outcome == 'success'

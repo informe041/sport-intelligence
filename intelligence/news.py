@@ -7,6 +7,8 @@ from urllib.parse import urlencode,urlsplit
 import json
 import re
 import unicodedata
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from .context import get_bytes
 from .feed import read,store
 
@@ -35,7 +37,7 @@ def links(payload,cards,now):
             if datetime.fromisoformat(g["tip"])<=now:
                 continue
             for side in ("away","home"):
-                terms=[g[side]]
+                terms=[g[side],g[side].split()[-1]]
                 terms.extend(p["name"] for p in g.get(side+"_profiles",[]) if p.get("name"))
                 for term in terms:
                     if " "+norm(term)+" " in title:
@@ -43,6 +45,25 @@ def links(payload,cards,now):
         if matches:
             found[url]=dict(url=url,domain=parsed.hostname,seen=seen.isoformat(),observed=now.isoformat(),matches=matches)
     return list(found.values())
+
+RSS="https://www.cbssports.com/rss/headlines/nba/"
+def rss_payload(raw):
+    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+        raise ValueError("Unsafe RSS")
+    root=ET.fromstring(raw)
+    if root.tag!="rss" or root.find("channel") is None:
+        raise ValueError("Invalid RSS")
+    articles=[]
+    for item in root.findall("./channel/item")[:100]:
+        try:
+            stamp=parsedate_to_datetime(item.findtext("pubDate"))
+            if stamp.tzinfo is None:
+                continue
+            articles.append(dict(url=item.findtext("link"),title=item.findtext("title"),
+                seendate=stamp.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")))
+        except (TypeError,ValueError,OverflowError):
+            continue
+    return {"articles":articles}
 
 def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json")):
     now=now or datetime.now(UTC)
@@ -59,18 +80,25 @@ def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json"))
     if previous and now-datetime.fromisoformat(previous)<timedelta(minutes=25):
         return
     url=BASE+"?"+urlencode(dict(query=QUERY,mode="artlist",format="json",timespan="24h",maxrecords=100,sort="datedesc"))
-    try:
-        payload=json.loads(get(url,2_000_000))
-        for item in links(payload,cards,now):
-            prior=items.get(item["url"])
-            if prior: item["observed"]=prior["observed"]
-            items[item["url"]]=item
-        status="Consulta completada; coincidencias de texto, no hechos confirmados."
-        updated=now.isoformat()
-    except Exception as exc:
-        status="Fuente no disponible: "+type(exc).__name__
-        updated=old.get("updated")
-    store(path,dict(schema=1,checked=now.isoformat(),updated=updated,status=status,items=sorted(items.values(),key=lambda x:x["seen"],reverse=True)[:150]))
+    health={}
+    for name,fetch_payload in (
+        ("GDELT",lambda:json.loads(get(url,2_000_000))),
+        ("CBS RSS",lambda:rss_payload(get(RSS,2_000_000))),
+    ):
+        try:
+            found=links(fetch_payload(),cards,now)
+            for item in found:
+                prior=items.get(item["url"])
+                if prior: item["observed"]=prior["observed"]
+                item["provider"]=name
+                items[item["url"]]=item
+            health[name]="ok: "+str(len(found))
+        except Exception as exc:
+            health[name]="error: "+type(exc).__name__
+    available=any(s.startswith("ok:") for s in health.values())
+    status="Referencias de titulares, no hechos confirmados. "+str(health)
+    updated=now.isoformat() if available else old.get("updated")
+    store(path,dict(schema=1,checked=now.isoformat(),updated=updated,status=status,health=health,items=sorted(items.values(),key=lambda x:x["seen"],reverse=True)[:150]))
     print(status,len(items))
 if __name__=="__main__":
     refresh()

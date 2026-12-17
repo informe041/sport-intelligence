@@ -262,9 +262,12 @@ function siMatchAi(g){
  const report=entry?.data;
  const id=String(g.id);
  const row=report?.consolidated?.find(x=>String(x.id)===id);
- const verified=report?.gemini?.status==="ok"&&report?.openai?.status==="ok"&&row&&report.sourceUpdated===report.auditSourceUpdated;
- const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":report?"Sin conclusión validada: la investigación conjunta no está completa.":"Consultando informe de la jornada…";
- return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>Revisión Gemini y OpenAI · '+esc(report.updated)+' · Estimación, no garantía.</small>':'<small>El pronóstico estadístico no equivale a una validación conjunta.</small>')+'</section>';
+ const reportInjury=report?.injuryReports?.[id];
+ const currentInjury=contextData?.games?.[id]?.injuries?.report;
+ const newerContext=currentInjury&&(!reportInjury||Date.parse(currentInjury)>Date.parse(reportInjury));
+ const verified=report?.gemini?.status==="ok"&&report?.openai?.status==="ok"&&row&&report.sourceUpdated===report.auditSourceUpdated&&!newerContext&&report.researchMode==="external_sources";
+ const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":newerContext?"Hay un reporte de lesiones posterior; conclusión anterior pendiente de revisión.":report?"Sin conclusión validada: la investigación conjunta no está completa.":"Consultando informe de la jornada…";
+ return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>Revisión Gemini y OpenAI de evidencia externa · '+esc(report.updated)+' · Estimación, no garantía.</small>':'<small>El pronóstico estadístico no equivale a una validación conjunta.</small>')+'</section>';
 }
 function siDailySummary(date,now,expired){
  const games=data.games.filter(g=>g.date===date);

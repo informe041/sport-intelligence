@@ -140,3 +140,17 @@ class Validation(TestCase):
                 )
                 self.assertTrue(g["hist"]["margin"])
         self.assertNotIn("apiKey=", json.dumps(data))
+
+
+class BenchSummaryTest(__import__("unittest").TestCase):
+    def test_complete_box_scores_only(self):
+        from intelligence.publish import bench_summary
+        starters = {str(i): {"position": "G", "pts": 10} for i in range(5)}
+        full = dict(home="A", away="B", h=70, a=90,
+                    players={"home": {**starters, "6": {"position": None, "pts": 20}}})
+        invalid = dict(full, h=71)
+        self.assertEqual(bench_summary([full, invalid], "A"),
+                         {"bench_pts": 20, "bench_n": 1})
+        self.assertEqual(bench_summary([invalid], "A"),
+                         {"bench_pts": None, "bench_n": 0})
+        self.assertEqual(bench_summary([full]*12, "A")["bench_n"], 10)

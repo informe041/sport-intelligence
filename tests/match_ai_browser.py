@@ -39,7 +39,7 @@ def run():
                 expect(panel.locator("[data-ai-summary]")).to_be_visible(timeout=35000)
                 assert "https://" not in panel.locator("[data-ai-summary]").inner_text()
                 full_summary=panel.locator("[data-ai-summary]").inner_text()
-                assert full_summary in panel.locator("[data-ai-verdict-reason]").inner_text(), "Full research must be visible in the primary foundation, not only in details"
+                assert " ".join(full_summary.split()) in " ".join(panel.locator("[data-ai-verdict-reason]").inner_text().split()), "Full research must be visible in the primary foundation, not only in details"
                 assert "https://" not in panel.locator("[data-ai-verdict]").inner_text()
                 assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).color")=="rgb(255, 255, 255)"
                 assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).backgroundImage")=="linear-gradient(115deg, rgb(8, 123, 199), rgb(79, 53, 217), rgb(161, 24, 178))"
@@ -47,6 +47,11 @@ def run():
                 assert panel.locator("[data-ai-verdict-reason]").evaluate("(el)=>getComputedStyle(el).color")=="rgb(51, 65, 85)"
                 assert panel.locator(".si-ai-bar").count()>=2 or panel.locator(".si-ai-metric").count()>=2
                 assert "Esperar confirmación" != panel.locator("[data-ai-verdict-title]").inner_text()
+                expect(panel.locator("[data-si-visual]")).to_be_visible()
+                assert panel.locator("[data-si-stat]").count()==5
+                expect(panel.locator("[data-si-spotlights]")).to_be_visible()
+                assert panel.locator("[data-si-player]").count()==2
+                assert panel.locator("[data-ai-verdict-reason] p").first.evaluate("(el)=>getComputedStyle(el).textAlign")=="justify"
                 estimate=panel.locator("[data-ai-estimate]")
                 expect(estimate).to_be_visible()
                 if estimate.locator(".si-ai-bar").count():

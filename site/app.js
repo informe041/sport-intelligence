@@ -462,6 +462,7 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.siParlayJump){page="dashboard";showMatch=false;draw();document.querySelector(".si-parlay-card")?.scrollIntoView({block:"start",behavior:"smooth"});return;}
   if(b.dataset.starIndex!==undefined){siStarIndex=Number(b.dataset.starIndex)||0;draw();return;}
   if(b.dataset.starStep){siStarIndex+=Number(b.dataset.starStep)||0;draw();return;}
   if(b.dataset.parlayCollapse){siParlayCollapsed=!siParlayCollapsed;draw();return;}

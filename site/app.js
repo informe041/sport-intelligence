@@ -263,7 +263,7 @@ function siMatchAi(g){
  const id=String(g.id);
  const row=report?.consolidated?.find(x=>String(x.id)===id);
  const verified=report?.gemini?.status==="ok"&&report?.openai?.status==="ok"&&row&&report.sourceUpdated===report.auditSourceUpdated;
- const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":report?"Sin conclusión conjunta estructurada para este encuentro.":"Consultando informe de la jornada…";
+ const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":report?"Sin conclusión validada: la investigación conjunta no está completa.":"Consultando informe de la jornada…";
  return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>Revisión Gemini y OpenAI · '+esc(report.updated)+' · Estimación, no garantía.</small>':'<small>El pronóstico estadístico no equivale a una validación conjunta.</small>')+'</section>';
 }
 function siDailySummary(date,now,expired){
@@ -426,7 +426,7 @@ function draw() {
   let content = "";
   const wrap=(key,label,html)=>compactSection(g.id+"-"+key,label,html);
   if(tab===0){
-    content=siMatchAi(g)+siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired))+(archived?siSimpleFinal(g):siKeyPlayers(g,now))+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
+    content=siMatchAi(g)+wrap("base-projection","Proyección matemática preliminar (no validada por IA)",siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired)))+(archived?siSimpleFinal(g):siKeyPlayers(g,now))+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
       +wrap("context","Disponibilidad y actualización",scanPanel(g,scanStatus)+contextPanel(g))
       +wrap("impact","Impacto de bajas",injuryStudyPanel(g,now))
       +wrap("news","Noticias y fuentes externas",newsPanel(g,newsData,now))

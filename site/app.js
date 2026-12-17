@@ -323,10 +323,11 @@ function siEditorial(g,now=Date.now()){
  const title=totalScenario?explicit:aiSide?"Tendencia: "+g[aiSide]:side?"Ligera inclinación: "+g[side]:balancedVerdict||balance===50?"Encuentro equilibrado · sin favorito claro":"Sin ventaja contrastable";
  const fullSummary=siAiClean(row?.summary),reason=fullSummary||siAiClean(v?.reason)||"Todavía no hay informe individual de OpenAI; la referencia disponible es un equilibrio estadístico, no un veredicto de IA.";
  const formContext=siFormContext(g,reason);
+ const estimate=siSelectWinReference(base,market,side,aiSide,row?.coverage==="supported"&&(row?.sources?.length||0)>=2,marketFresh);
  const comparison=balance!==null?(base>50&&market<50||base<50&&market>50?"El modelo y el mercado discrepan. ":"El modelo y el mercado aportan señales comparables. ")+(marketFresh?"":"La referencia de mercado es anterior; ")+ "el equilibrio mostrado es una referencia experimental, no una probabilidad calibrada.":"No hay dos referencias numéricas comparables; no se inventa un porcentaje.";
  const caution=[provisional?"Se están verificando otros datos. La conclusión y los porcentajes podrían variar según las nuevas informaciones, lesiones, alineaciones y referencias del mercado.":"Análisis sujeto a cambios.",!marketFresh?"Mercado pendiente de actualización.":"",!complete?"Disponibilidad de jugadores pendiente.":"",siAiClean(v?.caution)].filter(Boolean).join(" ");
- // Only chart the combined reference when it points toward the same scenario, never flip it to fit the verdict.
- return {title,side,reason:[reason,formContext,fullSummary?"":comparison].filter(Boolean).join(" "),caution,confidence:!provisional&&v?.confidence==="media"?"Media":"Baja",provisional,combined:(side&&side===balancedSide)||(balance===50&&!side&&!totalScenario)?balance:null,marketFresh,row,report,entry:e};
+ // Numeric references and the editorial scenario stay distinct.
+ return {title,side,reason:[reason,formContext,fullSummary?"":comparison].filter(Boolean).join(" "),caution,confidence:!provisional&&!estimate.conflict&&v?.confidence==="media"?"Media":"Baja",provisional:provisional||estimate.conflict,combined:estimate.value,estimate,marketFresh,row,report,entry:e};
 }
 /* SI 55: compact match overview, based on recorded pregame data. */
 function siFoundationParagraphs(reason){
@@ -335,11 +336,15 @@ function siFoundationParagraphs(reason){
  return [sentences.slice(0,mid).join(" "),sentences.slice(mid).join(" ")].filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join("");
 }
 function siMatchEstimate(g,d,combined){
- const title='<h3 class="si-match-card-title"><span aria-hidden="true">▥</span> Posibilidades estimadas de victoria</h3>';
- if(Date.now()>=Date.parse(g.tip)||combined===null)return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-ai-metric" data-ai-scenario><b>'+esc(Date.now()>=Date.parse(g.tip)?"Pronóstico archivado":d.title)+'</b><small>Sin estimación numérica coherente con el escenario disponible. Consulta las referencias originales.</small></div></section>';
- const a=100-combined,h=combined;
+ const ref=d.estimate||{kind:"none"};
+ const label=ref.kind==="market"?"Referencia de victoria · mercado":ref.kind==="model"?"Referencia de victoria · modelo": "Posibilidades estimadas de victoria";
+ const title='<h3 class="si-match-card-title"><span aria-hidden="true">▥</span> '+esc(label)+'</h3>';
+ if(Date.now()>=Date.parse(g.tip)||combined===null)return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-ai-metric" data-ai-scenario><b>'+esc(Date.now()>=Date.parse(g.tip)?"Pronóstico archivado":d.title)+'</b><small>No hay referencias numéricas verificables para este corte. Consulta los datos originales.</small></div></section>';
+ const h=Math.round(combined*10)/10,a=Math.round((100-h)*10)/10;
+ const note=ref.kind==="market"?(ref.marketFresh?"Referencia reciente del mercado. ":"Referencia anterior del mercado. ")+(ref.disagreement?"La IA se inclina hacia el mismo equipo que el mercado; el promedio simple sigue en discrepancia. ":"")+"No es una probabilidad ajustada por IA.":ref.kind==="model"?"Solo está disponible la referencia del modelo matemático, sin calibrar.":"Equilibrio experimental del modelo y mercado "+(ref.marketFresh?"reciente":"anterior")+", sin calibrar.";
+ const conflict=ref.conflict?" La referencia numérica no coincide con la tendencia editorial; ambas se conservan sin alterar cifras.":"";
  const side=(s,v)=>'<span class="si-match-estimate-team">'+logo(g[s])+'<span>'+esc(short(g[s]))+'<strong>'+numberES(v)+'%</strong></span></span>';
- return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-match-estimate-band"><div class="si-ai-values">'+side("away",a)+side("home",h)+'</div><div class="si-ai-bar" role="img" aria-label="'+esc(g.away+" "+numberES(a)+"%, "+g.home+" "+numberES(h)+"%")+'"><i style="width:'+a+'%"></i><i style="width:'+h+'%"></i></div></div><small>Equilibrio experimental del modelo y mercado '+(d.marketFresh?"reciente":"anterior")+', sin calibrar. Los porcentajes podrían variar con nueva evidencia.</small></section>';
+ return '<section class="si-ai-charts si-match-card" data-ai-estimate>'+title+'<div class="si-match-estimate-band"><div class="si-ai-values">'+side("away",a)+side("home",h)+'</div><div class="si-ai-bar" role="img" aria-label="'+esc(g.away+" "+numberES(a)+"%, "+g.home+" "+numberES(h)+"%")+'"><i style="width:'+a+'%"></i><i style="width:'+h+'%"></i></div></div><small data-ai-estimate-note>'+esc(note+conflict+" Los porcentajes podrían variar con nueva evidencia.")+'</small></section>';
 }
 function siMatchVisual(g){
  const a=g.away_form||{},h=g.home_form||{};

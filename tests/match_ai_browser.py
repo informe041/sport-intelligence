@@ -54,6 +54,9 @@ def run():
                 assert panel.locator("[data-ai-verdict-reason] p").first.evaluate("(el)=>getComputedStyle(el).textAlign")=="justify"
                 estimate=panel.locator("[data-ai-estimate]")
                 expect(estimate).to_be_visible()
+                chart_required=page.evaluate("""() => {const g=overlayContext(data.games[selected],contextData); const d=siEditorial(g); return Date.now()<Date.parse(g.tip)&&d.estimate.value!==null;}""")
+                if chart_required:
+                    expect(estimate.locator(".si-ai-bar")).to_be_visible()
                 if estimate.locator(".si-ai-bar").count():
                     values=estimate.locator(".si-ai-values strong").all_inner_texts()
                     assert len(values)==2 and all(v.endswith("%") for v in values)

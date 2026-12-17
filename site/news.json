@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked": "2026-12-17T03:42:36.157603+00:00",
+  "checked": "2026-12-17T05:05:06.778294+00:00",
   "updated": "2026-12-17T01:03:29.617269+00:00",
-  "status": "Fuente no disponible: HTTPError",
+  "status": "Fuente no disponible: URLError",
   "items": [
     {
       "url": "https://dunkingwithwolves.com/bones-hyland-s-career-best-stretch-with-timberwolves-primes-him-for-playoff-redemption",

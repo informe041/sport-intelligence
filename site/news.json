@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "checked": "2026-12-17T21:47:26.265564+00:00",
-  "updated": "2026-12-17T21:47:26.265564+00:00",
-  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'ok: 1', 'CBS RSS': 'ok: 7'}",
+  "checked": "2026-12-17T23:00:48.637466+00:00",
+  "updated": "2026-12-17T23:00:48.637466+00:00",
+  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: URLError', 'CBS RSS': 'ok: 7'}",
   "health": {
-    "GDELT": "ok: 1",
+    "GDELT": "error: URLError",
     "CBS RSS": "ok: 7"
   },
   "items": [

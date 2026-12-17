@@ -1,13 +1,28 @@
 {
   "schema": 2,
-  "checked": "2026-12-17T20:10:26.484227+00:00",
-  "updated": "2026-12-17T20:10:26.484227+00:00",
-  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: URLError', 'CBS RSS': 'ok: 6'}",
+  "checked": "2026-12-17T20:39:26.083307+00:00",
+  "updated": "2026-12-17T20:39:26.083307+00:00",
+  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 7'}",
   "health": {
-    "GDELT": "error: URLError",
-    "CBS RSS": "ok: 6"
+    "GDELT": "error: HTTPError",
+    "CBS RSS": "ok: 7"
   },
   "items": [
+    {
+      "url": "https://www.cbssports.com/nba/news/kawhi-leonard-injury-update-raptors-knee-surgery/",
+      "domain": "www.cbssports.com",
+      "seen": "2026-12-17T19:54:28+00:00",
+      "observed": "2026-12-17T20:39:26.083307+00:00",
+      "matches": [
+        {
+          "id": "22600390",
+          "team": "Toronto Raptors",
+          "mention": "Raptors"
+        }
+      ],
+      "provider": "CBS RSS",
+      "context_reference": true
+    },
     {
       "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-wizards-sixers-celtics-aaron-gordon-clippers-kawhi-leonard/",
       "domain": "www.cbssports.com",

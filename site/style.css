@@ -1835,3 +1835,5 @@ header .brand{flex:0 1 auto;min-width:0}
 .si-performance-track{display:flex;height:9px;border-radius:12px;overflow:hidden;background:#e2e8f0}.si-performance-track i:first-child{background:linear-gradient(90deg,#059669,#22c55e)}.si-performance-track i:last-child{background:#ef4444}
 .si-performance-metric{display:grid;gap:4px;padding:5px 0}.si-performance-metric>div:first-child{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#334155}.si-performance-days>div{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;font-size:12px;padding:8px 0;border-bottom:1px solid #edf0f7}
 @media(max-width:650px){.si-pick-grid,.si-performance-grid{grid-template-columns:minmax(0,1fr)}}
+
+.si-pick-evidence{display:grid;gap:5px;padding:8px 0;border-top:1px solid #e1e5f3}.si-pick-evidence>span,.si-pick-evidence>small{display:block}.si-pick-evidence>small:first-child{font-weight:700;color:#475569}.si-pick-item [data-si-pick-blocker]{display:block;color:#80510e;line-height:1.45}

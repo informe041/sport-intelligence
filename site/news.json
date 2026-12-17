@@ -1,9 +1,32 @@
 {
   "schema": 1,
-  "checked": "2026-12-16T22:21:58.216608+00:00",
-  "updated": "2026-12-16T21:18:08.287953+00:00",
-  "status": "Fuente no disponible: HTTPError",
+  "checked": "2026-12-17T00:34:22.652993+00:00",
+  "updated": "2026-12-17T00:34:22.652993+00:00",
+  "status": "Consulta completada; coincidencias de texto, no hechos confirmados.",
   "items": [
+    {
+      "url": "https://dunkingwithwolves.com/bones-hyland-s-career-best-stretch-with-timberwolves-primes-him-for-playoff-redemption",
+      "domain": "dunkingwithwolves.com",
+      "seen": "2026-12-16T21:15:00+00:00",
+      "observed": "2026-12-17T00:34:22.652993+00:00",
+      "matches": [
+        {
+          "id": "22600380",
+          "team": "Minnesota Timberwolves",
+          "mention": "Bones Hyland"
+        },
+        {
+          "id": "22600393",
+          "team": "Minnesota Timberwolves",
+          "mention": "Bones Hyland"
+        },
+        {
+          "id": "22600415",
+          "team": "Minnesota Timberwolves",
+          "mention": "Bones Hyland"
+        }
+      ]
+    },
     {
       "url": "https://www.yardbarker.com/nba/articles/shams_charania_says_nuggets_could_trade_jamal_murray_at_sky_high_price/s1_127_44717716",
       "domain": "www.yardbarker.com",
@@ -33,11 +56,6 @@
       "seen": "2026-12-16T07:30:00+00:00",
       "observed": "2026-12-16T21:18:08.287953+00:00",
       "matches": [
-        {
-          "id": "22600373",
-          "team": "Brooklyn Nets",
-          "mention": "Julius Randle"
-        },
         {
           "id": "22600388",
           "team": "Brooklyn Nets",

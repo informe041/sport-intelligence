@@ -83,6 +83,30 @@ jobs:
             git commit -m "Actualizar contexto NBA y resultados verificados"
             git push origin HEAD:main
           fi
+      - name: Verificar fuente BALLDONTLIE gratuita
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          from pathlib import Path
+          status = {"source": "BALLDONTLIE", "checked": datetime.now(timezone.utc).isoformat(), "status": "missing_key"}
+          key = os.environ.get("BALLDONTLIE_API_KEY")
+          if key:
+              try:
+                  req = urllib.request.Request("https://api.balldontlie.io/v1/teams", headers={"Authorization": key, "User-Agent": "SportIntelligence/1"})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      payload = json.load(response)
+                  teams = payload.get("data", [])
+                  status.update(status="operational" if isinstance(teams, list) and teams else "empty", records=len(teams))
+              except urllib.error.HTTPError as exc:
+                  status.update(status="http_error", code=exc.code)
+              except Exception:
+                  status.update(status="unavailable")
+          Path("site/source-health.json").write_text(json.dumps(status, ensure_ascii=False))
+          print("BALLDONTLIE:", status)
+          PY
       - name: Generar nombres de recursos únicos por contenido
         run: python tests/version_assets.py
       - uses: actions/configure-pages@v5

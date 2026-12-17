@@ -606,3 +606,22 @@ function siParlayPanel(data,context,day,now,offline){
  const dash=legs.length?'<div class="si-parlay-dash"><div class="si-parlay-ring" style="background:conic-gradient(#16a36b 0% '+stops[0]+'%,#eab63d '+stops[0]+'% '+stops[1]+'%,#d94b65 '+stops[1]+'% '+stops[2]+'%,#cbd5e1 '+stops[2]+'% 100%)"><span><b>'+legs.length+'</b><small>Selecciones</small></span></div><div class="si-parlay-legend">'+["A favor / cumplidas","Parejas / iguales","En contra / falladas","Pendientes / sin datos"].map((label,i)=>'<div><i class="si-track-'+["green","amber","red","neutral"][i]+'"></i><span>'+label+'</span><b>'+counts[i]+'</b></div>').join("")+'</div></div><small>Distribución de estados actuales, no probabilidad de ganar el parlay.</small>':'';
  return '<div class="si-parlay"><small>Seguimiento manual de tu ticket · guardado en este dispositivo.</small><form id="si-parlay-form" '+(siParlayCollapsed?"hidden":"")+'><label>Partido<select name="game" required>'+options+'</select></label><label>Selección<select name="kind"><optgroup label="Resultado"><option value="winner">Equipo ganador</option></optgroup><optgroup label="Puntos de un equipo"><option value="teamOver">Alta · equipo (más de)</option><option value="teamUnder">Baja · equipo (menos de)</option></optgroup><optgroup label="Puntos totales del partido"><option value="totalOver">Alta · ambos equipos (total)</option><option value="totalUnder">Baja · ambos equipos (total)</option></optgroup></select></label><label data-parlay-team>Equipo<select name="side" required><option value="">Primero selecciona el partido</option></select></label><label data-parlay-line hidden>Línea de puntos<input name="target" type="number" min="0" max="500" step="0.5" placeholder="Ej. 110,5" disabled></label><button class="si-rail-link" type="submit" '+(!games.length?"disabled":"")+'>＋ Añadir selección</button><small id="si-parlay-error" role="status"></small></form>'+(legs.length?'<button type="button" class="si-rail-link si-parlay-finish" data-parlay-finish="1">'+(siParlayFinalized?"Editar mi parlay":"Finalizar mi parlay") +'</button>':"")+ (siParlayFinalized?dash:"")+'<div class="si-parlay-summary">'+legs.length+' selecciones · '+won+' cumplidas · '+lost+' no cumplidas</div>'+legs.map(x=>'<div class="si-parlay-leg"><div><b>'+(x.team?logo(x.team):'')+esc(x.title||"Partido no disponible")+'</b><button type="button" data-parlay-remove="'+x.i+'" aria-label="Eliminar selección">×</button></div><strong>'+esc(x.label||"Selección guardada")+'</strong><span class="si-track-chip si-track-'+x.color+'">'+esc(x.status)+'</span><small>'+esc(x.detail)+'</small></div>').join("")+(legs.length?'<button type="button" class="si-rail-link" data-parlay-clear="1">Limpiar ticket</button>':'<small>Todavía no has añadido selecciones.</small>')+'<small>Ritmo orientativo, no probabilidad de acierto. Liquidación oficial depende de tu operador.</small></div>';
 }
+
+/* SI 56: preserve available numerical references even when the editorial verdict differs.
+   Never change a probability just to make it point at the editorial favorite. */
+function siSelectWinReference(base,market,side,aiSide,supported,marketFresh){
+ const valid=n=>Number.isFinite(n)&&n>=0&&n<=100;
+ base=valid(base)?base:null;market=valid(market)?market:null;
+ const direction=n=>n===null||n===50?null:n>50?"home":"away";
+ const balance=base!==null&&market!==null?Math.round((base+market)*5)/10:null;
+ const mismatch=n=>!!side&&direction(n)!==side;
+ // If a sourced AI verdict agrees with the market against the simple mean, show the
+ // actual market percentage as its own reference, not as an AI-adjusted probability.
+ if(balance!==null&&mismatch(balance)&&supported&&aiSide===side&&direction(market)===side){
+  return {value:market,kind:"market",balance,conflict:false,disagreement:true,marketFresh:!!marketFresh};
+ }
+ if(balance!==null)return {value:balance,kind:"combined",balance,conflict:mismatch(balance),disagreement:direction(base)!==direction(market),marketFresh:!!marketFresh};
+ if(market!==null)return {value:market,kind:"market",balance:null,conflict:mismatch(market),disagreement:false,marketFresh:!!marketFresh};
+ if(base!==null)return {value:base,kind:"model",balance:null,conflict:mismatch(base),disagreement:false,marketFresh:false};
+ return {value:null,kind:"none",balance:null,conflict:false,disagreement:false,marketFresh:false};
+}

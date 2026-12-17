@@ -97,6 +97,22 @@ def projection(gid, model, home, away, rest, elo):
     )
 
 
+def bench_summary(events, team):
+    """Bench points from complete box scores within the last ten team games."""
+    totals = []
+    for event in events[-10:]:
+        side = "home" if event["home"] == team else "away"
+        roster = (event.get("players") or {}).get(side) or {}
+        lines = list(roster.values())
+        score = event.get("h" if side == "home" else "a")
+        if (not lines or sum(bool(p.get("position")) for p in lines) != 5
+                or not all(type(p.get("pts")) is int and p["pts"] >= 0 for p in lines)
+                or sum(p["pts"] for p in lines) != score):
+            continue
+        totals.append(sum(p["pts"] for p in lines if not p.get("position")))
+    return dict(bench_pts=round(mean(totals), 1) if totals else None, bench_n=len(totals))
+
+
 def card(gid, g, season, model, now):
     teams = season["teams"]
     tip = datetime.fromisoformat(g["tip"])
@@ -123,7 +139,8 @@ def card(gid, g, season, model, now):
         last_date = max(prior[-1]["date"], season.get("extra", {}).get(team, ""))
         actual_gap = (tip.date() - datetime.fromisoformat(last_date).date()).days - 1
         card[side + "_form"] = dict(
-            info["10"], rest=actual_gap, league_rest=days, back_to_back=actual_gap == 0
+            info["10"], rest=actual_gap, league_rest=days, back_to_back=actual_gap == 0,
+            **bench_summary(past, team)
         )
         card[side + "_advanced"] = info["ratings"]["10"]
         if "10" in info.get("memory_stale_ratings", []):

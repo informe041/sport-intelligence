@@ -281,7 +281,7 @@ function draw() {
   document.querySelector(".app").classList.toggle("si-wide-dashboard",railsVisible);
   const leftRail=$("si-desktop-left"),rightRail=$("si-desktop-right");
   leftRail.hidden=rightRail.hidden=!railsVisible;
-  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;}catch(e){leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
+  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);const prev=leftRail.querySelector("#si-parlay-form");const draft=prev?Object.fromEntries(new FormData(prev)):null;leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;const form=leftRail.querySelector("#si-parlay-form");if(form){if(draft){for(const k of ["game","kind","target"])if(draft[k]!=null)form.elements[k].value=draft[k];}siParlayFields(form);if(draft&&["away","home"].includes(draft.side))form.elements.side.value=draft.side;}}catch(e){leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
   else{leftRail.innerHTML=rightRail.innerHTML="";}
   const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
   const bell=$("alert-bell"), countBadge=$("bell-count");
@@ -429,9 +429,28 @@ $("fixture").onchange = (e) => {
   tab = 0;
   draw();
 };
+function siParlayFields(form){
+ const game=data.games.find(g=>String(g.id)===form.elements.game.value);
+ const kind=form.elements.kind.value,side=form.elements.side,target=form.elements.target;
+ const old=side.value;
+ side.replaceChildren();
+ const option=(value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;side.append(o);};
+ if(game){option("","Seleccionar equipo");option("away",game.away);option("home",game.home);if(old==="away"||old==="home")side.value=old;}
+ else option("","Primero selecciona el partido");
+ const total=kind.startsWith("total"),points=kind!=="winner";
+ form.querySelector("[data-parlay-team]").hidden=total;
+ side.disabled=total||!game;side.required=!total;
+ form.querySelector("[data-parlay-line]").hidden=!points;target.disabled=!points;target.required=points;
+}
+document.addEventListener("change",e=>{
+ const f=e.target.closest("#si-parlay-form");
+ if(!f)return;
+ if(e.target.name==="game"){f.elements.side.value="";siParlayFields(f);}
+ if(e.target.name==="kind")siParlayFields(f);
+});
 document.addEventListener("submit",e=>{
  const f=e.target;if(f.id!=="si-parlay-form")return;e.preventDefault();
- const v=new FormData(f),game=String(v.get("game")||""),kind=String(v.get("kind")||""),side=String(v.get("side")||""),raw=String(v.get("target")||""),target=Number(raw);
+ const v=new FormData(f),game=String(v.get("game")||""),kind=String(v.get("kind")||""),side=String(v.get("side")||(kind.startsWith("total")?"home":"")),raw=String(v.get("target")||""),target=Number(raw);
  const error=m=>{const el=f.querySelector("#si-parlay-error");if(el)el.textContent=m;};
  if(!data.games.some(g=>String(g.id)===game)||!["winner","teamOver","teamUnder","totalOver","totalUnder"].includes(kind)||!["away","home"].includes(side))return error("Selecciona un partido y mercado válidos.");
  if(kind!=="winner"&&(!raw||!Number.isFinite(target)||target<0||target>500))return error("Indica una línea de puntos válida.");

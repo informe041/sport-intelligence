@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "policy": "External observations are research leads only; no direct model weights. Compare claims with official data. No automatic TikTok access assumed.",
+  "sources": [
+    {
+      "id": "arthurs_dc",
+      "url": "https://www.tiktok.com/@arthurs_dc",
+      "status": "manual_observation"
+    },
+    {
+      "id": "2ble.a.sports",
+      "url": "https://www.tiktok.com/@2ble.a.sports",
+      "status": "unverified_access"
+    }
+  ],
+  "observations": [
+    {
+      "source": "arthurs_dc",
+      "date": "2026-12-17",
+      "observed_at": "2026-12-17T18:52:00Z",
+      "away": "Portland Trail Blazers",
+      "home": "Indiana Pacers",
+      "side": "away",
+      "market": "winner",
+      "line": null,
+      "claims": [
+        "paint",
+        "rebounds",
+        "venue",
+        "recent_form"
+      ]
+    },
+    {
+      "source": "arthurs_dc",
+      "date": "2026-12-17",
+      "observed_at": "2026-12-17T18:52:00Z",
+      "away": "Dallas Mavericks",
+      "home": "Philadelphia 76ers",
+      "side": "away",
+      "market": "spread",
+      "line": 11,
+      "claims": [
+        "paint",
+        "recent_form",
+        "rest"
+      ]
+    },
+    {
+      "source": "arthurs_dc",
+      "date": "2026-12-17",
+      "observed_at": "2026-12-17T18:52:00Z",
+      "away": "Atlanta Hawks",
+      "home": "Denver Nuggets",
+      "side": "away",
+      "market": "spread",
+      "line": 7,
+      "claims": [
+        "paint",
+        "venue",
+        "turnovers"
+      ]
+    }
+  ]
+}

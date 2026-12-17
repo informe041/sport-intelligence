@@ -198,6 +198,9 @@ def boxscores(folder, calendar, games):
             and int(r["opponentScore"]) == event["a" if home else "h"],
             "Box score inconsistente",
         )
+        raw_paint = str(r.get("pointsInThePaint") or "").strip()
+        if raw_paint.isdigit() and int(raw_paint) % 2 == 0 and int(raw_paint) <= 2 * (b["fgm"] - b["threes"]):
+            b["paint"] = int(raw_paint)
         b["minutes"] = float(r["numMinutes"] or 0)
         b["poss"] = b["fga"] + 0.44 * b["fta"] - b["orb"] + b["tov"]
         require(b["poss"] > 0, "Posesiones inválidas")
@@ -394,6 +397,48 @@ def backfill_player_fields():
         print("Ampliación individual pendiente:",type(exc).__name__)
 
 
+def backfill_tactical_fields():
+    """Enrich the identical cached season snapshot, subject to the existing daily quota."""
+    old = read(REPORT)
+    if not old or old.get("tactical_schema") == 1:
+        return
+    attempt = CACHE / "tactical-backfill.json"
+    today = datetime.now(UTC).date().isoformat()
+    if read(attempt, {}).get("day") == today:
+        return
+    store(attempt, {"day": today})
+    manifest = old["source"]["files"]["TeamStatistics"]
+    folder = ROOT / str(old["source"]["version"])
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "TeamStatistics.csv"
+    try:
+        if not path.exists():
+            tmp = path.with_suffix(".part")
+            digest = hashlib.sha256()
+            with request(manifest["url"]) as response, tmp.open("wb") as dest:
+                while chunk := response.read(1024 * 1024):
+                    require(dest.tell() + len(chunk) <= manifest["size"], "Exceso de bytes")
+                    dest.write(chunk)
+                    digest.update(chunk)
+            require(tmp.stat().st_size == manifest["size"] and digest.hexdigest() == manifest["sha256"], "CSV distinto del manifiesto")
+            os.replace(tmp, path)
+        else:
+            with path.open("rb") as stream:
+                require(hashlib.file_digest(stream, "sha256").hexdigest() == manifest["sha256"], "CSV local distinto")
+        for row in rows(folder, "TeamStatistics"):
+            event = old["calendar"].get(row["gameId"], {})
+            side = next((s for s in ("home","away") if event.get(s) == row["teamId"]), None)
+            box = event.get("boxscores", {}).get(side)
+            raw = str(row.get("pointsInThePaint") or "").strip()
+            if box and raw.isdigit() and int(raw) % 2 == 0 and int(raw) <= 2 * (box["fgm"] - box["threes"]):
+                box["paint"] = int(raw)
+        old["tactical_schema"] = 1
+        store(REPORT, old)
+        print("Campos tácticos ampliados en el corte existente")
+    except (ValueError, KeyError, TypeError, OSError, csv.Error) as exc:
+        print("Ampliación de pintura pendiente:", type(exc).__name__)
+
+
 def sync():
     old = read(REPORT)
     now = datetime.now(UTC)
@@ -430,6 +475,7 @@ def sync():
                         "Se perdieron resultados",
                     )
                 report["player_schema"]=2
+                report["tactical_schema"]=1
                 store(REPORT, report)
                 old = report
     except (ValueError, KeyError, TypeError, OSError, csv.Error, AttributeError) as exc:
@@ -469,5 +515,6 @@ if __name__ == "__main__":
     import sys
     if "--backfill-players" in sys.argv:
         backfill_player_fields()
+        backfill_tactical_fields()
     else:
         raise SystemExit(0 if sync() else 1)

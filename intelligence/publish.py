@@ -7,6 +7,8 @@ from .feed import ROOT, UTC, read, store
 from .history import simulate
 from . import market, validation
 from .bridge import augment
+from .tactical import matchup
+from .external import evaluate_external
 from .head_to_head import attach as attach_head_to_head, historical as historical_head_to_head
 from .league_center import league_center
 import csv
@@ -142,6 +144,7 @@ def card(gid, g, season, model, now):
             info["10"], rest=actual_gap, league_rest=days, back_to_back=actual_gap == 0,
             **bench_summary(past, team)
         )
+        card[side + "_tactical"] = matchup(past, team)
         card[side + "_advanced"] = info["ratings"]["10"]
         if "10" in info.get("memory_stale_ratings", []):
             card[side+"_advanced_stale"] = True
@@ -546,6 +549,7 @@ def main():
     attach_head_to_head(data, season, memory, now)
     data["league_center"] = league_center(season, now, memory)
     data["memory_added"] = season.get("memory_added", [])
+    data["external_references"] = evaluate_external(read(Path("state/external-references.json"), {}), data["games"])
     store(LEDGER, ledger)
     store(PUBLIC, data)
     print(

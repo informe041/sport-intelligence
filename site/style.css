@@ -1814,3 +1814,13 @@ header .brand{flex:0 1 auto;min-width:0}
 .si-match-caution{display:flex;gap:10px;align-items:center;background:#eaf8ee;border:1px solid #cce8d3;border-radius:12px;padding:11px;color:#215538}
 .si-match-caution>span{font-size:22px;font-weight:700;flex-shrink:0}.si-match-caution p{margin:0;line-height:1.5;font-size:12px;color:#254d3a}
 @media(max-width:390px){.si-match-card,.si-ai-match .si-ai-verdict-body.si-match-card{padding:11px}.si-match-stat{gap:3px;grid-template-columns:minmax(27px,auto) minmax(9px,1fr) minmax(74px,1.6fr) minmax(9px,1fr) minmax(27px,auto)}.si-match-stat-label{font-size:10px}.si-match-stat-label i{display:none}.si-spotlight-main{flex-wrap:wrap}.si-spotlight-portrait{width:62px}.si-spotlight{padding:8px}}
+
+/* SI 57: visual matchup, light surface and SI gradient colors. */
+.si-tactical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.si-tactical-side{display:grid;gap:6px;border:1px solid #e2e5f3;background:#fff;border-radius:13px;padding:10px;min-width:0}
+.si-tactical-title{display:flex;align-items:center;gap:7px;min-width:0;color:#17213f}.si-tactical-title>div{flex:1;display:grid;gap:2px;min-width:0}.si-tactical-title img,.si-tactical-title .crest{width:29px;height:29px;object-fit:contain;flex-shrink:0}
+.si-tactical-title b{font-size:13px}.si-tactical-side small{font-size:11px;color:#64748b;line-height:1.4}
+.si-tactical-court{width:100%;height:auto;display:block}
+.si-tactical-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:center;padding:5px 0;border-bottom:1px solid #eef1f7;font-size:12px;color:#334155}
+.si-tactical-row b{text-align:center;font-variant-numeric:tabular-nums;color:#1264d1}.si-tactical-row b:last-child{color:#a118b2}.si-tactical-label{font-size:10px;font-weight:700}
+@media(max-width:650px){.si-tactical-grid{grid-template-columns:minmax(0,1fr)}}

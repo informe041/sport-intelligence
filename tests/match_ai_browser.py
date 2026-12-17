@@ -1,0 +1,48 @@
+"""Navigate the match UI in real Chromium; validate the live report or the packaged snapshot."""
+import json
+from datetime import datetime
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+
+def run():
+    report=json.loads(Path("site/ai-report.json").read_text())
+    assert report.get("openai",{}).get("status")=="ok", "No verified report for integration test"
+    ids={str(r["id"]):r for r in report["consolidated"]}
+    assert ids, "No individual conclusions"
+    data=json.loads(Path("site/data.json").read_text())
+    games=[g for g in data["games"] if str(g["id"]) in ids]
+    assert len(games)==len(ids)
+    server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory="site"))
+    Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        for width,height in [(393,852),(1440,900)]:
+            page=browser.new_page(viewport={"width":width,"height":height},service_workers="block")
+            errors=[]
+            page.on("pageerror",lambda error:errors.append(str(error)))
+            # Exercise same-origin production fallback without spending credits.
+            page.route("https://sport-intelligence-api.informe041.workers.dev/**",lambda route:route.abort())
+            page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="domcontentloaded")
+            page.wait_for_function("data.games.length>0",timeout=45000)
+            page.select_option("#day",report["date"])
+            for game in games:
+                index=data["games"].index(game)
+                page.locator(f'[data-open-match="{index}"],button[data-game="{index}"]').first.click()
+                panel=page.locator('[data-ai-match="'+str(game["id"])+'"]')
+                expect(panel).to_be_visible()
+                expect(panel.locator("[data-ai-summary]")).to_have_text(ids[str(game["id"])]["summary"],timeout=35000)
+                expect(panel.locator(".si-ai-bar").first).to_be_visible()
+                assert panel.locator(".si-ai-bar").count()>=2
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Horizontal overflow"
+                page.locator("[data-back-slate]").click()
+                print(width,game["id"],"graphs and individual report OK",flush=True)
+            assert not errors, errors
+            page.close()
+        browser.close()
+    server.shutdown()
+
+if __name__=="__main__":
+    run()

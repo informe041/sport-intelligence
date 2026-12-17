@@ -248,28 +248,54 @@ function siGenRows(now,expired){
 }
 function siEvidenceCards(rows){return rows.map(x=>'<article class="si-section si-gen-card"><small>'+esc(x.date+" · "+x.title)+'</small><h3>'+esc(x.label)+'</h3><strong>'+esc(x.value)+'</strong><p>'+esc(x.detail)+'</p></article>').join("")||'<p class="si-footnote">No hay evidencia suficiente para estos criterios. No se generan cifras ficticias.</p>'}
 const siAiReports=new Map();
+const SI_AI_URL="https://sport-intelligence-api.informe041.workers.dev/report?date=";
+function siFetchAi(date,force=false){
+ if(!date)return;
+ const old=siAiReports.get(date);
+ if(old?.status==="loading"||(!force&&old&&Date.now()-(old.checked||0)<120000))return;
+ const ticket={status:"loading",data:old?.data,checked:Date.now()};
+ siAiReports.set(date,ticket);
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000);
+ const validate=x=>x&&x.date===date&&Array.isArray(x.consolidated)&&x.openai?.status==="ok";
+ const read=async(url)=>{const r=await fetch(url,{cache:"no-store",signal:ctrl.signal});if(!r.ok)throw Error(String(r.status));const x=await r.json();if(!validate(x))throw Error("invalid");return x;};
+ read(SI_AI_URL+encodeURIComponent(date)).then(x=>({status:"ready",data:x})).catch(async err=>{
+  try{const r=await fetch("ai-report.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(r.ok){const x=await r.json();if(validate(x))return {status:"snapshot",data:x};}}catch{}
+  return {status:err.message==="404"?"pending":"error",data:old?.data};
+ }).then(result=>{if(siAiReports.get(date)===ticket)siAiReports.set(date,{...result,checked:Date.now()});}).finally(()=>{clearTimeout(timer);if(page==="generator"||page==="assistant"||page==="dashboard")draw();});
+}
 function siAiReportPanel(date){
  if(!date)return "";
- const entry=siAiReports.get(date);
- if(!entry){siAiReports.set(date,{status:"loading"});fetch("https://sport-intelligence-api.informe041.workers.dev/report?date="+encodeURIComponent(date),{signal:AbortSignal.timeout(12000)}).then(async r=>{const x=await r.json();siAiReports.set(date,r.ok?{status:"ready",data:x}:{status:r.status===404?"pending":"error"});}).catch(()=>siAiReports.set(date,{status:"error"})).finally(()=>{if(page==="generator"||page==="assistant"||page==="dashboard")draw()});}
- const e=entry||{status:"loading"},a=e.data;
- const body=a?(a.researchMode==="openai_web"?["openai"]:["gemini","openai"]).map(k=>{const v=a[k];return '<details class="si-group" data-keep="si-ai-'+k+'"><summary>'+ (k==="gemini"?"Gemini · análisis de jornada":(a.researchMode==="openai_web"?"OpenAI · investigación y análisis":"OpenAI · auditoría independiente"))+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(v?.text||("Estado: "+(v?.status||"Pendiente")))+'</p></details>'}).join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
- return '<section class="panel si-gen"><h2>✦ Inteligencia artificial · '+esc(date)+'</h2><small>Informe de jornada almacenado; no es una probabilidad en vivo. '+(a?"Generado: "+esc(a.updated)+" · Datos: "+esc(a.sourceUpdated||"—"):"")+'</small>'+body+'<button class="si-gen-primary" data-ai-reload="'+esc(date)+'">Consultar informe actualizado</button></section>';
+ siFetchAi(date);
+ const e=siAiReports.get(date)||{status:"loading"},a=e.data;
+ const body=a?(a.consolidated||[]).map(r=>'<article class="si-section"><p>'+esc(r.summary)+'</p></article>').join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
+ return '<section class="panel si-gen"><h2>✦ Inteligencia artificial · '+esc(date)+'</h2><small>Informe de jornada almacenado. '+(a?"Generado: "+esc(a.updated):"")+'</small>'+body+'<button class="si-gen-primary" data-ai-reload="'+esc(date)+'">Consultar informe actualizado</button></section>';
+}
+function siAiPercent(n){return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+function siAiBar(label,p,away,home,note){
+ const h=siAiPercent(p);
+ if(h===null)return '<div class="si-ai-metric"><b>'+esc(label)+'</b><small>Sin datos disponibles.</small></div>';
+ const av=100-h;
+ return '<div class="si-ai-metric"><b>'+esc(label)+'</b><div class="si-ai-values"><span>'+esc(short(away))+' <strong>'+numberES(av)+'%</strong></span><span><strong>'+numberES(h)+'%</strong> '+esc(short(home))+'</span></div><div class="si-ai-bar" role="img" aria-label="'+esc(away+' '+numberES(av)+'%, '+home+' '+numberES(h)+'%')+'"><i style="width:'+av+'%"></i><i style="width:'+h+'%"></i></div><small>'+esc(note)+'</small></div>';
 }
 function siMatchAi(g){
- const entry=siAiReports.get(g.date);
- if(!entry){siAiReportPanel(g.date);}
- const report=entry?.data;
- const id=String(g.id);
- const row=report?.consolidated?.find(x=>String(x.id)===id);
- const reportInjury=report?.injuryReports?.[id];
- const currentInjury=contextData?.games?.[id]?.injuries?.report;
- const newerContext=currentInjury&&(!reportInjury||Date.parse(currentInjury)>Date.parse(reportInjury));
- const web=report?.researchMode==="openai_web";
- const verified=report?.openai?.status==="ok"&&row&&!newerContext&&(web?report.openai.webCalls>0&&report.openai.sources?.length:report?.gemini?.status==="ok"&&report.sourceUpdated===report.auditSourceUpdated&&report.researchMode==="external_sources");
- const links=web&&verified?(row.sources||[]).filter(u=>typeof u==="string"&&u.startsWith("https://")).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(" · "):"";
- const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":newerContext?"Hay un reporte de lesiones posterior; conclusión anterior pendiente de revisión.":report?"Sin conclusión validada: investigación no disponible o incompleta.":"Consultando informe de la jornada…";
- return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>'+ (web?'OpenAI · investigación web · '+(row.coverage==='limited'?'Cobertura limitada':'Fuentes consultadas'):'Revisión Gemini y OpenAI de evidencia externa')+' · '+esc(report.updated)+' · Estimación, no garantía.</small>'+(links?'<p>'+links+'</p>':''):'<small>El pronóstico estadístico no equivale a una investigación verificada.</small>')+'</section>';
+ siFetchAi(g.date);
+ const entry=siAiReports.get(g.date)||{status:"loading"},report=entry.data,id=String(g.id),row=report?.consolidated?.find(x=>String(x.id)===id);
+ const reportInjury=report?.injuryReports?.[id],currentInjury=contextData?.games?.[id]?.injuries?.report;
+ const newerContext=!!(currentInjury&&(!reportInjury||Date.parse(currentInjury)>Date.parse(reportInjury)));
+ const valid=report?.openai?.status==="ok"&&row&&typeof row.summary==="string"&&row.summary.trim()&&report.researchMode==="openai_web";
+ const ref=valid?row.decisionReference:null;
+ const q=g.market?.h2h,t=g.market?.totals;
+ const recent=x=>Number.isFinite(Date.parse(x?.published))&&Date.now()-Date.parse(x.published)>=0&&Date.now()-Date.parse(x.published)<=7200000;
+ const stamp=s=>s&&Number.isFinite(Date.parse(s))?new Date(s).toLocaleString("es-ES",{timeZone:"America/New_York",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" ET":"sin fecha";
+ const base=siAiPercent(g.distribution?.home_win)??siAiPercent(ref?.baseHome);
+ const market=siAiPercent(q?.fair)??siAiPercent(ref?.marketHome);
+ const combined=siAiPercent(ref?.combinedHome);
+ const warning=valid&&(newerContext||entry.status==="snapshot"||entry.status==="error"||entry.status==="pending"||report.latestAttempt||Date.now()>=Date.parse(g.tip));
+ const ready=valid&&!warning&&row.coverage==="supported";
+ const status=valid?(warning?"Informe anterior · requiere revisión":ready?"Informe disponible":"Cobertura limitada"):({loading:"Consultando informe…",pending:"Informe aún no disponible",error:"No se pudo consultar el informe"}[entry.status]||"Informe pendiente");
+ const links=valid?(row.sources||[]).filter(u=>typeof u==="string"&&u.startsWith("https://")).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(" · "):"";
+ const total=Number.isFinite(g.total)?numberES(g.total):"—",line=Number.isFinite(t?.point)?numberES(t.point):"—";
+ return '<section class="panel si-ai-match" data-ai-match="'+esc(id)+'"><div class="si-ai-heading"><h2>✦ Inteligencia IA · conclusión</h2><span class="si-ai-state '+(ready?"si-ai-ready":"si-ai-limited")+'" data-ai-state>'+esc(status)+'</span></div><div class="si-ai-charts">'+siAiBar("Proyección matemática",base,g.away,g.home,"Modelo estadístico sin calibrar")+siAiBar("Referencia del mercado",market,g.away,g.home,(recent(q)?"Corte reciente: ":"Corte archivado: ")+stamp(q?.published))+(combined===null?'<div class="si-ai-metric"><b>Estimación combinada</b><small>No disponible: requiere mercado reciente y disponibilidad oficial completa.</small></div>':siAiBar("Estimación combinada experimental",combined,g.away,g.home,(warning?"Corte anterior; ":"")+"Promedio modelo y mercado, no calibrado."))+'</div><div class="si-ai-totals"><div><small>Total proyectado</small><strong>'+total+'</strong></div><div><small>Línea '+(recent(t)?"reciente":"archivada")+'</small><strong>'+line+'</strong></div></div><h3>Informe del encuentro</h3>'+(warning?'<p class="si-ai-warning">El análisis se conserva para consulta. '+(newerContext?"Existe un reporte de lesiones posterior. ":"")+'No representa una conclusión actualizada.</p>':"")+(valid?'<p class="si-ai-summary" data-ai-summary>'+esc(row.summary)+'</p><small>OpenAI · '+esc(stamp(report.updated))+' · '+esc(row.coverage==="supported"?"Fuentes contrastadas":"Evidencia limitada")+'</small>'+(links?'<p class="si-ai-links">'+links+'</p>':""):'<p data-ai-empty>'+esc(entry.status==="loading"?"Cargando el análisis individual…":status+". Se conserva la proyección matemática por separado.")+'</p>')+'<button class="si-ai-reload" data-ai-reload="'+esc(g.date)+'">↻ Consultar informe actualizado</button><small>Estimaciones deportivas, no garantías.</small></section>';
 }
 function siDailySummary(date,now,expired){
  const games=data.games.filter(g=>g.date===date);
@@ -519,7 +545,7 @@ document.addEventListener("click", (e) => {
   if(b.dataset.genView){siGen.view=b.dataset.genView;draw();return;}
   if(b.dataset.genRun){siGen.run=true;draw();return;}
   if(b.dataset.genSave){const now=Date.now(),expired=!data.origin||now-Date.parse(data.origin.published)>48*3600000;const rows=siGenRows(now,expired);if(rows.length){siSaved=[{at:new Date(now).toLocaleString("es"),rows},...siSaved].slice(0,20);try{localStorage.setItem("si-generated-v1",JSON.stringify(siSaved))}catch(e){}siGen.view="saved";draw();}return;}
-  if(b.dataset.aiReload){siAiReports.delete(b.dataset.aiReload);draw();return;}
+  if(b.dataset.aiReload){siFetchAi(b.dataset.aiReload,true);draw();return;}
   if(b.dataset.siAsk){siGen.question=$("si-question").value;siGen.asked=true;draw();return;}
   if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;centerState.profile="";centerState.query="";centerState.compareA="";centerState.compareB="";draw();return;}
   if(b.dataset.centerView){centerState.view=b.dataset.centerView;centerState.profile="";draw();return;}
@@ -666,7 +692,7 @@ async function load(manual=false) {
       contextData = mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
     }).catch(()=>{});
     const mr = siLoadJson("memory.json",12000).then(m=>{if(m.schema===1&&m.games)memoryData=m;}).catch(()=>{});
-    const nr=siLoadJson("news.json",12000).then(x=>{if(x.schema===1&&Array.isArray(x.items))newsData=x;}).catch(()=>{});
+    const nr=siLoadJson("news.json",12000).then(x=>{if((x.schema===1||x.schema===2)&&Array.isArray(x.items))newsData=x;}).catch(()=>{});
     let x;
     try { x=await siLoadJson("data.json",30000); } catch(e) { x=await siLoadJson("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/data.json",30000); }
     if (
@@ -707,7 +733,7 @@ async function load(manual=false) {
     notifyNew();
   }
 }
-$("refresh").onclick = () => load(true);
+$("refresh").onclick = () => {siFetchAi(data.games[selected]?.date,true);load(true);};
 draw();
 window.siBooted = true;
 load();

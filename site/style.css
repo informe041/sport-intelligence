@@ -1690,3 +1690,39 @@ header .brand{flex:0 1 auto;min-width:0}
  .app.si-wide-dashboard .si-parlay-leg>strong{font-size:13px}
 }
 @media(max-width:1279px){.app{padding-bottom:calc(105px + env(safe-area-inset-bottom))}}
+
+/* SI47: reference layout, defensive sizing and persistent navigation */
+.si-top-nav{display:none}
+.si-desktop-rail{min-width:0;overflow:hidden}
+.si-desktop-rail img:not(.center-portrait){width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;object-fit:contain;flex-shrink:0}
+.si-feature-info>small img{width:24px!important;height:24px!important}
+.si-feature-photo img.center-portrait{width:100%!important;max-width:none!important;height:185px!important;max-height:185px!important;object-fit:cover!important;object-position:center top;border:0!important;border-radius:0!important;background:transparent!important}
+.si-feature-body{min-height:185px;grid-template-columns:44% minmax(0,1fr)}
+.si-feature-info{padding:12px 22px 12px 0}
+.si-feature-info>b{font-size:clamp(17px,1.55vw,25px)}
+.si-feature-info>small{font-size:11px}
+.si-feature-desc{font-size:12px}
+.si-rail-card{border-radius:15px;background:linear-gradient(140deg,#fff,#f8f9fe);box-shadow:0 3px 12px #253c8420}
+.si-rail-card h3{background:linear-gradient(110deg,#0455dd,#5133cf 65%,#a500ba);padding:12px 10px}
+.si-rail-favorite{grid-template-columns:27px 34px minmax(0,1fr) auto;gap:8px;padding:11px 2px;background:transparent}
+.si-rail-favorite>strong{font-size:16px}.si-favorite-copy b{font-size:12px}.si-favorite-copy small{font-size:10px}
+.si-favorite-meter{height:8px}.si-parlay-ring{width:120px;height:120px}.si-parlay-ring>span{width:94px;height:94px}
+.si-parlay-legend>div{font-size:12px}.si-parlay-leg{border-radius:10px}.si-parlay-leg>strong{font-size:14px}
+.si-advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1280px){
+ .app.si-wide-dashboard{grid-template-columns:minmax(0,27fr) minmax(0,46fr) minmax(0,27fr);width:calc(100% - 24px);max-width:1800px;gap:10px 12px;padding-top:88px;padding-bottom:120px;box-sizing:border-box}
+ .app.si-wide-dashboard>header{display:flex;gap:12px;min-height:64px;padding:8px 12px;box-sizing:border-box}
+ .si-wide-dashboard .si-top-nav{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0}
+ .si-top-nav button{flex:1;min-width:0;white-space:nowrap;border:0;border-radius:22px;padding:11px 6px;background:#eaf0fb;color:#17223b;font-size:clamp(11px,1vw,15px);font-weight:750}
+ .si-top-nav button.active,.si-top-nav .si-top-ai{background:linear-gradient(115deg,#087bc7,#4f35d9,#a118b2);color:white}
+ .si-wide-dashboard .si-top-nav button[data-si-parlay-jump]{background:#eaf0fb;color:#17223b}
+ .app.si-wide-dashboard>.bottom{min-height:52px}
+ .app.si-wide-dashboard .si-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .app.si-wide-dashboard .si-mini-grid .si-mini-card{padding:11px;min-height:105px;border-radius:12px;box-shadow:0 2px 7px #173e7612}
+ .app.si-wide-dashboard .si-mini-grid .si-mini-team{grid-template-columns:30px minmax(0,1fr) auto;min-height:29px}
+ .app.si-wide-dashboard .si-mini-grid .si-mini-team img,.app.si-wide-dashboard .si-mini-grid .si-mini-team .crest{width:28px;height:28px}
+ .app.si-wide-dashboard .si-mini-grid .si-mini-team b{font-size:14px}.app.si-wide-dashboard .si-mini-grid .si-mini-team strong{font-size:19px}
+ .app.si-wide-dashboard .si-mini-grid .si-mini-status{font-size:12px}
+ .app.si-wide-dashboard .si-live-scroll{display:flex;overflow-x:auto;gap:5px}.app.si-wide-dashboard .si-live-scroll .si-mini-card{flex:0 0 94px}
+ .app.si-wide-dashboard .si-rail-card h3{font-size:clamp(12px,1.12vw,18px)}
+}

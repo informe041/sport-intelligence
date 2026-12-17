@@ -18,3 +18,22 @@ test('expanded packet separates stale market and future facts, with no extra cal
  const p=buildEvidence({games:[game]},context,null,memory,date,now),g=p.games[0];
  assert.equal(g.market.h2h.fresh,false);assert.equal(g.market.modelMarketGap,20);assert.equal(g.coverage.bothClubs,false);assert.equal(g.teams.home.profiles[0].name,'Player');assert.deepEqual(g.teams.home.recentFinals.map(x=>x.opponent),['Prior']);assert.ok(p.evidence.length<=26000);assert.throws(()=>buildEvidence({games:[game]},context,null,memory,date,now,10),/input_too_large/);
 });
+
+import {resilientGemini} from '../cloudflare/worker.mjs';
+test('Gemini recovers from 503 with one budgeted delayed retry',async()=>{
+ let calls=0,reservations=0,delay=0;
+ const result=await resilientGemini({call:async()=>++calls===1?{status:'HTTP 503'}:{status:'ok',text:'verified'},reserveRetry:async()=>{reservations++;return true;},sleep:async ms=>{delay=ms;},jitter:()=>0.5});
+ assert.equal(result.status,'ok');assert.equal(result.firstStatus,'HTTP 503');assert.equal(result.attempts,2);assert.equal(result.retryStatus,'recovered');assert.equal(reservations,1);assert.equal(delay,3000);
+});
+test('Gemini does not retry quota, invalid credentials or exhausted budget',async()=>{
+ for(const status of ['HTTP 429','HTTP 403','HTTP 401','HTTP 400','HTTP 503']){
+  let calls=0,reservations=0;
+  const result=await resilientGemini({call:async()=>{calls++;return {status};},reserveRetry:async()=>{reservations++;return false;},sleep:async()=>{throw Error('unexpected delay');}});
+  assert.equal(result.status,status);assert.equal(calls,1);assert.equal(reservations,status==='HTTP 503'?1:0);
+ }
+});
+test('Gemini retry is bounded even if overload persists',async()=>{
+ let calls=0;
+ const result=await resilientGemini({call:async()=>{calls++;return {status:'HTTP 503'};},reserveRetry:async()=>true,sleep:async()=>{},jitter:()=>0});
+ assert.equal(calls,2);assert.equal(result.retryStatus,'failed');
+});

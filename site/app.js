@@ -247,6 +247,15 @@ function siGenRows(now,expired){
  return rows.slice(0,siGen.count);
 }
 function siEvidenceCards(rows){return rows.map(x=>'<article class="si-section si-gen-card"><small>'+esc(x.date+" · "+x.title)+'</small><h3>'+esc(x.label)+'</h3><strong>'+esc(x.value)+'</strong><p>'+esc(x.detail)+'</p></article>').join("")||'<p class="si-footnote">No hay evidencia suficiente para estos criterios. No se generan cifras ficticias.</p>'}
+const siAiReports=new Map();
+function siAiReportPanel(date){
+ if(!date)return "";
+ const entry=siAiReports.get(date);
+ if(!entry){siAiReports.set(date,{status:"loading"});fetch("https://sport-intelligence-api.informe041.workers.dev/report?date="+encodeURIComponent(date),{signal:AbortSignal.timeout(12000)}).then(async r=>{const x=await r.json();siAiReports.set(date,r.ok?{status:"ready",data:x}:{status:r.status===404?"pending":"error"});}).catch(()=>siAiReports.set(date,{status:"error"})).finally(()=>{if(page==="generator"||page==="assistant"||page==="dashboard")draw()});}
+ const e=entry||{status:"loading"},a=e.data;
+ const body=a?["gemini","openai"].map(k=>{const v=a[k];return '<details class="si-group" data-keep="si-ai-'+k+'"><summary>'+ (k==="gemini"?"Gemini · análisis de jornada":"OpenAI · auditoría independiente")+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(v?.text||("Estado: "+(v?.status||"Pendiente")))+'</p></details>'}).join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
+ return '<section class="panel si-gen"><h2>✦ Inteligencia artificial · '+esc(date)+'</h2><small>Informe de jornada almacenado; no es una probabilidad en vivo. '+(a?"Generado: "+esc(a.updated)+" · Datos: "+esc(a.sourceUpdated||"—"):"")+'</small>'+body+'<button class="si-gen-primary" data-ai-reload="'+esc(date)+'">Consultar informe actualizado</button></section>';
+}
 function siGenerator(now,expired){
  const dates=[...new Set(data.games.filter(g=>Date.parse(g.tip)>now).map(g=>g.date))].sort();
  return '<section class="panel si-gen"><h2>Generador · NBA</h2><div class="si-mode si-filters"><button data-gen-view="new" class="'+(siGen.view==="new"?"active":"")+'">Análisis personalizado</button><button data-gen-view="saved" class="'+(siGen.view==="saved"?"active":"")+'">Mis análisis</button><button data-page="assistant">Asistente SI</button></div>'+
@@ -324,8 +333,8 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
-    if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siGenerator(now,expired):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
-    if(page==="assistant"){ $("other").innerHTML=sport==="NBA"?siAssistant(now,expired):'<section class="panel"><h2>Asistente SI</h2><p>Solo NBA dispone de un motor verificado.</p></section>'; return; }
+    if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siAiReportPanel(date)+siGenerator(now,expired):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
+    if(page==="assistant"){ $("other").innerHTML=sport==="NBA"?siAiReportPanel(date)+siAssistant(now,expired):'<section class="panel"><h2>Asistente SI</h2><p>Solo NBA dispone de un motor verificado.</p></section>'; return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
     if(page==="standings") { $("other").innerHTML=siConferenceTable(data,conference); return; }
     if(page==="alerts") { $("other").innerHTML=alertPanel(activeAlerts(contextData,data.games,now),readAlerts,alertFilter) + noticeSettings(); return; }
@@ -487,6 +496,7 @@ document.addEventListener("click", (e) => {
   if(b.dataset.genView){siGen.view=b.dataset.genView;draw();return;}
   if(b.dataset.genRun){siGen.run=true;draw();return;}
   if(b.dataset.genSave){const now=Date.now(),expired=!data.origin||now-Date.parse(data.origin.published)>48*3600000;const rows=siGenRows(now,expired);if(rows.length){siSaved=[{at:new Date(now).toLocaleString("es"),rows},...siSaved].slice(0,20);try{localStorage.setItem("si-generated-v1",JSON.stringify(siSaved))}catch(e){}siGen.view="saved";draw();}return;}
+  if(b.dataset.aiReload){siAiReports.delete(b.dataset.aiReload);draw();return;}
   if(b.dataset.siAsk){siGen.question=$("si-question").value;siGen.asked=true;draw();return;}
   if(b.dataset.centerMode){centerState.mode=b.dataset.centerMode;centerState.profile="";centerState.query="";centerState.compareA="";centerState.compareB="";draw();return;}
   if(b.dataset.centerView){centerState.view=b.dataset.centerView;centerState.profile="";draw();return;}

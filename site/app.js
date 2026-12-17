@@ -256,6 +256,16 @@ function siAiReportPanel(date){
  const body=a?["gemini","openai"].map(k=>{const v=a[k];return '<details class="si-group" data-keep="si-ai-'+k+'"><summary>'+ (k==="gemini"?"Gemini · análisis de jornada":"OpenAI · auditoría independiente")+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(v?.text||("Estado: "+(v?.status||"Pendiente")))+'</p></details>'}).join(""):'<p>'+({loading:"Consultando servidor…",pending:"Informe automático aún no disponible para esta fecha.",error:"Servidor IA no disponible. El motor estadístico sigue activo."}[e.status]||"Pendiente")+'</p>';
  return '<section class="panel si-gen"><h2>✦ Inteligencia artificial · '+esc(date)+'</h2><small>Informe de jornada almacenado; no es una probabilidad en vivo. '+(a?"Generado: "+esc(a.updated)+" · Datos: "+esc(a.sourceUpdated||"—"):"")+'</small>'+body+'<button class="si-gen-primary" data-ai-reload="'+esc(date)+'">Consultar informe actualizado</button></section>';
 }
+function siMatchAi(g){
+ const entry=siAiReports.get(g.date);
+ if(!entry){siAiReportPanel(g.date);}
+ const report=entry?.data;
+ const id=String(g.id);
+ const row=report?.consolidated?.find(x=>String(x.id)===id);
+ const verified=report?.gemini?.status==="ok"&&report?.openai?.status==="ok"&&row&&report.sourceUpdated===report.auditSourceUpdated;
+ const message=verified?row.summary:entry?.status==="error"?"Informe no disponible.":report?"Sin conclusión conjunta estructurada para este encuentro.":"Consultando informe de la jornada…";
+ return '<section class="panel si-gen"><h2>✦ Inteligencia IA · conclusión</h2><p>'+esc(message)+'</p>'+(verified?'<small>Revisión Gemini y OpenAI · '+esc(report.updated)+' · Estimación, no garantía.</small>':'<small>El pronóstico estadístico no equivale a una validación conjunta.</small>')+'</section>';
+}
 function siDailySummary(date,now,expired){
  const games=data.games.filter(g=>g.date===date);
  return '<section class="panel si-gen"><h2>Resumen estadístico de la jornada</h2><small>Interpretación automática del motor, no un informe de IA generativa. Datos: '+esc(data.updated||"—")+'</small>'+games.map(base=>{
@@ -416,7 +426,7 @@ function draw() {
   let content = "";
   const wrap=(key,label,html)=>compactSection(g.id+"-"+key,label,html);
   if(tab===0){
-    content=siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired))+(archived?siSimpleFinal(g):siKeyPlayers(g,now))+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
+    content=siMatchAi(g)+siProjection(g,now,stale||expired,siView,siBriefing(g,data,memoryData,contextData,newsData,now,stale||expired))+(archived?siSimpleFinal(g):siKeyPlayers(g,now))+wrap("arguments","¿Por qué este análisis?",explainPanel(g,memoryData,now))+wrap("market","Líneas y referencias",marketsPanel(g)+marketHistoryPanel(g))
       +wrap("context","Disponibilidad y actualización",scanPanel(g,scanStatus)+contextPanel(g))
       +wrap("impact","Impacto de bajas",injuryStudyPanel(g,now))
       +wrap("news","Noticias y fuentes externas",newsPanel(g,newsData,now))

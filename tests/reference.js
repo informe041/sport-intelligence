@@ -163,3 +163,18 @@ assert.match(oldBrief,/No hay una proyección verificable/);
 const archivedBrief=ctx.siBriefing({...briefFixture,snapshot_at:qStamp,result:{status:"final",home:200,away:50}},{games:[]},mem,{games:{}},{items:[{domain:"FUTURE_NEWS",observed:"2026-12-15T03:00:00Z",matches:[{id:"q"}]}]},Date.parse("2026-12-15T05:00:00Z"));
 assert.match(archivedBrief,/Resumen del pronóstico original/);
 assert.doesNotMatch(archivedBrief,/FUTURE_NEWS|200/);
+
+// Regression: Portland vs Indiana, a sourced editorial scenario contrary to the mean.
+const portland=ctx.siSelectWinReference(63.7,44.73,"away","away",true,true);
+assert.equal(portland.kind,"market");
+assert.equal(portland.value,44.73);
+assert.equal(portland.balance,54.2);
+assert.equal(portland.disagreement,true);
+const unresolved=ctx.siSelectWinReference(63.7,44.73,"away","away",false,true);
+assert.equal(unresolved.kind,"combined");
+assert.equal(unresolved.value,54.2);
+assert.equal(unresolved.conflict,true);
+assert.equal(ctx.siSelectWinReference(38.5,73.74,"home","home",true,true).value,56.1);
+assert.equal(ctx.siSelectWinReference(63.7,null,"away","away",true,false).kind,"model");
+assert.equal(ctx.siSelectWinReference(null,44.73,"away","away",true,false).value,44.73);
+assert.equal(ctx.siSelectWinReference(null,null,"away","away",true,false).value,null);

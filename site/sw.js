@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v49-match-ai";
+const CACHE = "sport-intel-v50-verdict";
 const SHELL = [
   "./",
   "./index.html",

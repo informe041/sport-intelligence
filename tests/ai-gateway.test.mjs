@@ -71,3 +71,11 @@ test('independent source domains distinguish two outlets from two pages of one o
  payload.output[1].content[0].text=JSON.stringify({games:[{id:'1',summary:'Contraste de fuentes y contexto por equipo.',sources:urls,coverage:'supported'}]});
  assert.equal(parseResearch(payload,['1']).rows[0].coverage,'supported');
 });
+
+import {cleanVerdict} from '../cloudflare/worker.mjs';
+test('structured verdict is short, validated and does not include raw links',()=>{
+ const v=cleanVerdict({title:'Esperar confirmación',reason:'Hay una discrepancia. ([NBA](https://nba.com/report))',caution:'Disponibilidad incompleta.',confidence:'baja'});
+ assert.equal(v.title,'Esperar confirmación');assert.equal(v.reason,'Hay una discrepancia.');
+ assert.equal(cleanVerdict({...v,confidence:'alta'}),null);
+ assert.equal(cleanVerdict(null),null);
+});

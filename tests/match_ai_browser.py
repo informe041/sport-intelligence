@@ -33,7 +33,13 @@ def run():
                 page.locator(f'[data-open-match="{index}"],button[data-game="{index}"]').first.click()
                 panel=page.locator('[data-ai-match="'+str(game["id"])+'"]')
                 expect(panel).to_be_visible()
-                expect(panel.locator("[data-ai-summary]")).to_have_text(ids[str(game["id"])]["summary"],timeout=35000)
+                expect(panel.locator("[data-ai-verdict]")).to_be_visible(timeout=35000)
+                expect(panel.locator("[data-ai-verdict-title]")).not_to_have_text("Preparando el análisis",timeout=35000)
+                panel.locator(".si-ai-detail summary").click()
+                expect(panel.locator("[data-ai-summary]")).to_be_visible(timeout=35000)
+                assert "https://" not in panel.locator("[data-ai-summary]").inner_text()
+                assert "https://" not in panel.locator("[data-ai-verdict]").inner_text()
+                assert panel.locator("[data-ai-verdict]").evaluate("(el)=>getComputedStyle(el).color")=="rgb(255, 255, 255)"
                 expect(panel.locator(".si-ai-bar").first).to_be_visible()
                 assert panel.locator(".si-ai-bar").count()>=2
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Horizontal overflow"

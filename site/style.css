@@ -1611,3 +1611,16 @@ header .brand{flex:0 1 auto;min-width:0}
 .si-rail-table{width:100%;font-size:10px;border-collapse:separate;border-spacing:0 4px;table-layout:auto;color:#17223b;background:#fff}.si-rail-table th{font-size:9px;color:#52627c;background:#f1f5fb;padding:4px 2px}.si-rail-table td{background:#f4f7fc;padding:6px 2px;border:0;text-align:center;white-space:nowrap}.si-rail-table td:first-child{text-align:left}.si-rail-table td span{display:flex;align-items:center;gap:3px}.si-rail-table img,.si-rail-table .crest{width:16px!important;height:16px!important;object-fit:contain;flex:none}
 .si-rail-promo{overflow:hidden;border-radius:13px;padding:16px 13px;color:#fff;background:radial-gradient(ellipse at 100% 10%,#c600c67a,transparent 55%),radial-gradient(ellipse at 80% 95%,#008ce9,transparent 65%),linear-gradient(140deg,#071e51,#35115e);border:1px solid #8c61e5;box-shadow:0 3px 12px #31165e26}
 .si-rail-promo small{font-size:9px;letter-spacing:1px;color:#d8e2ff}.si-rail-promo h3{font-size:22px;line-height:1.12;margin:8px 0;color:#fff}.si-rail-promo p{font-size:12px;line-height:1.8;color:#e3fff8}.si-rail-promo button{background:#ffffff20;border:1px solid #ffffff60;border-radius:8px;padding:8px 10px;color:white;font-size:11px;font-weight:750}
+
+/* Live progress: compact, labeled traffic lights with independent winner/total signals. */
+.si-mini-caption:has(.si-live-tracking){display:flex;align-items:center;gap:4px;min-width:0}
+.si-live-tracking{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;padding:2px 0}
+.si-track-line{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.si-track-line small,.si-live-tracking>small{font-size:10px;line-height:1.25;color:#52627c;overflow-wrap:anywhere}
+.si-track-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:1.2;font-weight:750;padding:3px 6px;border-radius:6px;border:1px solid transparent;white-space:normal;max-width:100%}
+.si-track-chip:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.si-track-green{color:#08683f;background:#e4f8ed;border-color:#a7e0bd}
+.si-track-amber{color:#855600;background:#fff3cc;border-color:#ebd186}
+.si-track-red{color:#a51e43;background:#ffe7ed;border-color:#efb4c3}
+.si-track-neutral{color:#52627c;background:#eff3f8;border-color:#dce5f1}
+@media(max-width:440px){.si-track-chip,.si-track-line small{font-size:9px}.si-track-chip{padding:3px 4px}.si-track-line{gap:3px}}

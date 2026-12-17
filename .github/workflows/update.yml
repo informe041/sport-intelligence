@@ -71,6 +71,8 @@ jobs:
         run: python -m intelligence.memory
       - name: Recalcular proyecciones con memoria verificada
         run: python -m intelligence.publish --context-only
+      - name: Auditar memoria y congelar candidatos prospectivos
+        run: python -m intelligence.learning
       - name: Actualizar referencias periodísticas
         run: python -m intelligence.news
       - run: python -m unittest discover -s tests -v
@@ -78,7 +80,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -- site/context.json site/memory.json site/data.json site/news.json state/ledger.json
+          git add -- site/context.json site/memory.json site/data.json site/news.json site/learning.json state/learning-ledger.json state/ledger.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar contexto NBA y resultados verificados"
             git push origin HEAD:main

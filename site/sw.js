@@ -1,4 +1,4 @@
-const CACHE = "sport-intel-v32-compact";
+const CACHE = "sport-intel-v47-layout";
 const SHELL = [
   "./",
   "./index.html",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (e) => {
   )
     return;
   e.respondWith(
-    fetch(e.request,{cache:e.request.mode==="navigate"?"no-store":"default"}).then(response=>{if(response.ok && /\.[0-9a-f]{12}\.(js|css)$/.test(u.pathname)){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return response;}).catch(() =>
+    fetch(e.request,{cache:e.request.mode==="navigate"?"no-store":/\.(js|css)$/.test(u.pathname)?"reload":"default"}).then(response=>{if(response.ok && /\.[0-9a-f]{12}\.(js|css)$/.test(u.pathname)){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return response;}).catch(() =>
       caches.match(e.request).then((r) => r || Response.error()),
     ),
   );

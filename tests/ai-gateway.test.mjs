@@ -50,3 +50,9 @@ test('requires web execution and real source URL; rejects missing game IDs',()=>
  payload.output[1].content[0].text=JSON.stringify({games:[{id:'1',summary:'Contexto deportivo comprobado y limitado.',sources:[fake],coverage:'supported'}]});
  assert.equal(parseResearch(payload,['1']).rows[0].coverage,'limited');
 });
+
+test('accepts documented search results and opened page URLs, not fabricated model links',()=>{
+ const url='https://www.nba.com/news/injury-report',opened='https://www.nba.com/team/news',fake='https://example.org/fake';
+ const payload={status:'completed',output:[{type:'web_search_call',status:'completed',action:{type:'search'},results:[{type:'text_result',url,title:'Official injury report'}]},{type:'web_search_call',status:'completed',action:{type:'open_page',url:opened}},{type:'message',content:[{type:'output_text',text:JSON.stringify({games:[{id:'1',summary:'Informe de disponibilidad y situación deportiva.',sources:[url,opened,fake],coverage:'supported'}]})}]}]};
+ const result=parseResearch(payload,['1']);assert.equal(result.status,'ok');assert.deepEqual(result.rows[0].sources,[url,opened]);assert.equal(result.diagnostics.searches[0].resultCount,1);assert.equal(result.webCalls,2);
+});

@@ -34658,6 +34658,679 @@
         "version": 580,
         "published": "2026-12-17T05:46:24.197Z"
       }
+    },
+    {
+      "observed": "2026-12-17T17:55:18.408140+00:00",
+      "prediction": {
+        "tip": "2026-12-17T21:00:00-05:00",
+        "home": "Denver Nuggets",
+        "away": "Atlanta Hawks",
+        "home_points": 112.2,
+        "away_points": 114.9,
+        "total": 227.1,
+        "margin": -2.7,
+        "distribution": {
+          "home_win": 41.9,
+          "away_win": 58.1,
+          "total_range80": [
+            201.01,
+            252.33
+          ],
+          "margin_range80": [
+            -22.1,
+            15.14
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -2.5,
+          "efficiency": -2.5,
+          "elo_difference": -11.1
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 116.8,
+          "pa": 119.9,
+          "diff": -3.1,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 6,
+          "pf": 108.7,
+          "pa": 106.7,
+          "diff": 2.0,
+          "rest": 2,
+          "league_rest": 2,
+          "back_to_back": false
+        },
+        "market": {
+          "total": 233.5,
+          "totals": {
+            "kind": "totals",
+            "book": "FanDuel",
+            "point": 233.5,
+            "prices": [
+              1.93,
+              1.89
+            ],
+            "published": "2026-12-17T17:55:08+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 49.48,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": 233.5,
+                "prices": [
+                  1.89,
+                  1.95
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": 233.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": 233.5,
+                "prices": [
+                  1.88,
+                  1.92
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": 233.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": 234.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": 234.5,
+                "prices": [
+                  1.95,
+                  1.87
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": 233.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": 233.5,
+                "prices": [
+                  1.93,
+                  1.93
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": 233.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "simulation": [
+              34.52,
+              0.0,
+              65.48
+            ],
+            "movement": {
+              "n": 1,
+              "first": {
+                "published": "2026-12-17T17:55:08+00:00",
+                "point": 233.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:55:08+00:00",
+                "point": 233.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 1,
+              "price_span": null
+            }
+          },
+          "home_spread": -4.5,
+          "spreads": {
+            "kind": "spreads",
+            "book": "Bovada",
+            "point": -4.5,
+            "prices": [
+              1.91,
+              1.91
+            ],
+            "published": "2026-12-17T17:53:32+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 50.0,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": -4.5,
+                "prices": [
+                  1.95,
+                  1.89
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": -4.5,
+                "prices": [
+                  1.95,
+                  1.87
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": -5.5,
+                "prices": [
+                  1.95,
+                  1.85
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": -4.5,
+                "prices": [
+                  1.95,
+                  1.87
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": -4.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": -4.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": -4.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": -4.5,
+                "prices": [
+                  1.99,
+                  1.9
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": -4.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "simulation": [
+              30.58,
+              0.0,
+              69.42
+            ],
+            "first": {
+              "point": -5.0,
+              "prices": [
+                1.91,
+                1.91
+              ],
+              "observed": "2026-12-17T07:12:21.033820+00:00"
+            },
+            "movement": {
+              "n": 2,
+              "first": {
+                "published": "2026-12-17T07:11:10+00:00",
+                "point": -5.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:53:32+00:00",
+                "point": -4.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "line_span": 0.5,
+              "same_line_n": 1,
+              "price_span": null
+            }
+          },
+          "h2h": {
+            "kind": "h2h",
+            "book": "Bovada",
+            "point": null,
+            "prices": [
+              1.57,
+              2.5
+            ],
+            "published": "2026-12-17T17:53:32+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 61.43,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": null,
+                "prices": [
+                  1.54,
+                  2.5
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": null,
+                "prices": [
+                  1.59,
+                  2.49
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": null,
+                "prices": [
+                  1.5,
+                  2.65
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": null,
+                "prices": [
+                  1.56,
+                  2.54
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": null,
+                "prices": [
+                  1.57,
+                  2.5
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": null,
+                "prices": [
+                  1.56,
+                  2.49
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": null,
+                "prices": [
+                  1.57,
+                  2.48
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": null,
+                "prices": [
+                  1.59,
+                  2.5
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": null,
+                "prices": [
+                  1.55,
+                  2.48
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "first": {
+              "point": null,
+              "prices": [
+                1.41,
+                3.05
+              ],
+              "observed": "2026-12-17T03:15:28.648789+00:00"
+            },
+            "movement": {
+              "n": 3,
+              "first": {
+                "published": "2026-12-17T03:14:32+00:00",
+                "point": null,
+                "prices": [
+                  1.41,
+                  3.05
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:53:32+00:00",
+                "point": null,
+                "prices": [
+                  1.57,
+                  2.5
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 3,
+              "price_span": [
+                0.16,
+                0.55
+              ]
+            }
+          }
+        },
+        "challengers": {
+          "scale": 42.1,
+          "joint": 48.3
+        },
+        "evidence": {
+          "agree": 4,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "player_forecasts": [
+          {
+            "side": "home",
+            "id": "203999",
+            "fields": {
+              "pts": 23.9,
+              "reb": 10.4,
+              "ast": 8.4,
+              "threes": 1.3,
+              "minutes": 35.5,
+              "pra": 42.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "1631128",
+            "fields": {
+              "pts": 13.2,
+              "reb": 4.8,
+              "ast": 2.8,
+              "threes": 1.7,
+              "minutes": 32.1,
+              "pra": 20.8
+            }
+          },
+          {
+            "side": "home",
+            "id": "203932",
+            "fields": {
+              "pts": 7.4,
+              "reb": 5.1,
+              "ast": 3.1,
+              "threes": 0.6,
+              "minutes": 26.6,
+              "pra": 15.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "1629661",
+            "fields": {
+              "pts": 12.4,
+              "reb": 3,
+              "ast": 3,
+              "threes": 2.3,
+              "minutes": 28.0,
+              "pra": 18.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1627750",
+            "fields": {
+              "pts": 26.8,
+              "reb": 3.3,
+              "ast": 4.1,
+              "threes": 3,
+              "minutes": 35.6,
+              "pra": 34.2
+            }
+          },
+          {
+            "side": "home",
+            "id": "201942",
+            "fields": {
+              "pts": 10.6,
+              "reb": 2.3,
+              "ast": 1.6,
+              "threes": 0.1,
+              "minutes": 20.5,
+              "pra": 14.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642350",
+            "fields": {
+              "pts": 5.3,
+              "reb": 3.2,
+              "ast": 0.2,
+              "threes": 0.8,
+              "minutes": 16.3,
+              "pra": 8.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "1631124",
+            "fields": {
+              "pts": 11,
+              "reb": 3.2,
+              "ast": 2.2,
+              "threes": 1.6,
+              "minutes": 18.0,
+              "pra": 16.5
+            }
+          },
+          {
+            "side": "away",
+            "id": "1629638",
+            "fields": {
+              "pts": 18.9,
+              "reb": 2.9,
+              "ast": 2.6,
+              "threes": 2.5,
+              "minutes": 31.5,
+              "pra": 24.4
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630168",
+            "fields": {
+              "pts": 13.2,
+              "reb": 7.4,
+              "ast": 2.8,
+              "threes": 1.8,
+              "minutes": 30.8,
+              "pra": 23.4
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630700",
+            "fields": {
+              "pts": 9.1,
+              "reb": 9.2,
+              "ast": 6.1,
+              "threes": 0.7,
+              "minutes": 34.3,
+              "pra": 24.4
+            }
+          },
+          {
+            "side": "away",
+            "id": "1629652",
+            "fields": {
+              "pts": 10,
+              "reb": 2.9,
+              "ast": 0.8,
+              "threes": 1.5,
+              "minutes": 24.9,
+              "pra": 13.6
+            }
+          },
+          {
+            "side": "away",
+            "id": "1643412",
+            "fields": {
+              "pts": 8,
+              "reb": 3.4,
+              "ast": 6.3,
+              "threes": 0.2,
+              "minutes": 28.5,
+              "pra": 17.8
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630598",
+            "fields": {
+              "pts": 14.5,
+              "reb": 3.1,
+              "ast": 2,
+              "threes": 2.8,
+              "minutes": 27.1,
+              "pra": 19.6
+            }
+          },
+          {
+            "side": "away",
+            "id": "1643544",
+            "fields": {
+              "pts": 5.8,
+              "reb": 3.9,
+              "ast": 1.4,
+              "threes": 0.4,
+              "minutes": 17.5,
+              "pra": 11.1
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630557",
+            "fields": {
+              "pts": 9.5,
+              "reb": 4.3,
+              "ast": 1.1,
+              "threes": 1.7,
+              "minutes": 17.6,
+              "pra": 14.9
+            }
+          }
+        ],
+        "model": "ridge-24-25-v05",
+        "version": 580,
+        "published": "2026-12-17T05:46:24.197Z"
+      }
     }
   ],
   "22600381": [
@@ -35585,6 +36258,659 @@
         "version": 580,
         "published": "2026-12-17T05:46:24.197Z"
       }
+    },
+    {
+      "observed": "2026-12-17T17:55:18.408140+00:00",
+      "prediction": {
+        "tip": "2026-12-17T19:00:00-05:00",
+        "home": "Indiana Pacers",
+        "away": "Portland Trail Blazers",
+        "home_points": 115.5,
+        "away_points": 110.1,
+        "total": 225.6,
+        "margin": 5.4,
+        "distribution": {
+          "home_win": 63.7,
+          "away_win": 36.3,
+          "total_range80": [
+            199.86,
+            252.1
+          ],
+          "margin_range80": [
+            -14.86,
+            24.03
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": 4.0,
+          "efficiency": 4.0,
+          "elo_difference": -33.3
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 6,
+          "pf": 117,
+          "pa": 110.8,
+          "diff": 6.2,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 5,
+          "pf": 110.2,
+          "pa": 111.9,
+          "diff": -1.7,
+          "rest": 1,
+          "league_rest": 1,
+          "back_to_back": false
+        },
+        "market": {
+          "total": 227.0,
+          "totals": {
+            "kind": "totals",
+            "book": "MyBookie.ag",
+            "point": 227.0,
+            "prices": [
+              1.91,
+              1.91
+            ],
+            "published": "2026-12-17T17:54:00+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 50.0,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": 227.5,
+                "prices": [
+                  1.93,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": 227.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": 227.5,
+                "prices": [
+                  1.93,
+                  1.87
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": 227.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": 227.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": 228.5,
+                "prices": [
+                  1.92,
+                  1.9
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": 227.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": 227.0,
+                "prices": [
+                  1.93,
+                  1.93
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": 227.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "simulation": [
+              43.33,
+              2.65,
+              54.02
+            ],
+            "movement": {
+              "n": 1,
+              "first": {
+                "published": "2026-12-17T17:54:00+00:00",
+                "point": 227.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:54:00+00:00",
+                "point": 227.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 1,
+              "price_span": null
+            }
+          },
+          "home_spread": 2.5,
+          "spreads": {
+            "kind": "spreads",
+            "book": "BetUS",
+            "point": 2.5,
+            "prices": [
+              1.91,
+              1.91
+            ],
+            "published": "2026-12-17T17:55:09+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 50.0,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": 2.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": 2.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": 2.5,
+                "prices": [
+                  1.88,
+                  1.92
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": 2.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": 2.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": 2.5,
+                "prices": [
+                  1.89,
+                  1.93
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": 2.5,
+                "prices": [
+                  1.89,
+                  1.93
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": 2.5,
+                "prices": [
+                  1.94,
+                  1.94
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": 2.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "simulation": [
+              70.39,
+              0.0,
+              29.61
+            ],
+            "movement": {
+              "n": 1,
+              "first": {
+                "published": "2026-12-17T17:55:09+00:00",
+                "point": 2.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:55:09+00:00",
+                "point": 2.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 1,
+              "price_span": null
+            }
+          },
+          "h2h": {
+            "kind": "h2h",
+            "book": "Bovada",
+            "point": null,
+            "prices": [
+              2.15,
+              1.74
+            ],
+            "published": "2026-12-17T17:53:32+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 44.73,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": null,
+                "prices": [
+                  2.15,
+                  1.71
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": null,
+                "prices": [
+                  2.18,
+                  1.72
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": null,
+                "prices": [
+                  2.16,
+                  1.71
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": null,
+                "prices": [
+                  2.2,
+                  1.71
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": null,
+                "prices": [
+                  2.15,
+                  1.74
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": null,
+                "prices": [
+                  2.13,
+                  1.75
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": null,
+                "prices": [
+                  2.16,
+                  1.74
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": null,
+                "prices": [
+                  2.2,
+                  1.74
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": null,
+                "prices": [
+                  2.15,
+                  1.71
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "first": {
+              "point": null,
+              "prices": [
+                2.1,
+                1.77
+              ],
+              "observed": "2026-12-17T07:12:21.033820+00:00"
+            },
+            "movement": {
+              "n": 2,
+              "first": {
+                "published": "2026-12-17T07:11:10+00:00",
+                "point": null,
+                "prices": [
+                  2.1,
+                  1.77
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:53:32+00:00",
+                "point": null,
+                "prices": [
+                  2.15,
+                  1.74
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 2,
+              "price_span": [
+                0.05,
+                0.03
+              ]
+            }
+          }
+        },
+        "challengers": {
+          "scale": 66.5,
+          "joint": 53.8
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "player_forecasts": [
+          {
+            "side": "home",
+            "id": "1627826",
+            "fields": {
+              "pts": 12.5,
+              "reb": 12.5,
+              "ast": 2.1,
+              "threes": 0,
+              "minutes": 27.9,
+              "pra": 27.1
+            }
+          },
+          {
+            "side": "home",
+            "id": "1629614",
+            "fields": {
+              "pts": 9.7,
+              "reb": 2.4,
+              "ast": 6.9,
+              "threes": 1.3,
+              "minutes": 31.8,
+              "pra": 19
+            }
+          },
+          {
+            "side": "home",
+            "id": "1627783",
+            "fields": {
+              "pts": 20.7,
+              "reb": 4.5,
+              "ast": 3,
+              "threes": 2.2,
+              "minutes": 29.7,
+              "pra": 28.2
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630174",
+            "fields": {
+              "pts": 14.2,
+              "reb": 4,
+              "ast": 2.6,
+              "threes": 2.1,
+              "minutes": 30.8,
+              "pra": 20.8
+            }
+          },
+          {
+            "side": "home",
+            "id": "1626162",
+            "fields": {
+              "pts": 16.4,
+              "reb": 4.1,
+              "ast": 1,
+              "threes": 2.6,
+              "minutes": 28.9,
+              "pra": 21.5
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630167",
+            "fields": {
+              "pts": 10.5,
+              "reb": 4,
+              "ast": 1.5,
+              "threes": 1.4,
+              "minutes": 20.2,
+              "pra": 16
+            }
+          },
+          {
+            "side": "home",
+            "id": "1641771",
+            "fields": {
+              "pts": 5.4,
+              "reb": 3.7,
+              "ast": 1.7,
+              "threes": 0.7,
+              "minutes": 14.3,
+              "pra": 10.8
+            }
+          },
+          {
+            "side": "away",
+            "id": "1641739",
+            "fields": {
+              "pts": 13.8,
+              "reb": 5.2,
+              "ast": 1.9,
+              "threes": 2.8,
+              "minutes": 33.8,
+              "pra": 20.9
+            }
+          },
+          {
+            "side": "away",
+            "id": "1643257",
+            "fields": {
+              "pts": 5.2,
+              "reb": 2.4,
+              "ast": 0.2,
+              "threes": 1.5,
+              "minutes": 13.6,
+              "pra": 7.9
+            }
+          },
+          {
+            "side": "away",
+            "id": "1629630",
+            "fields": {
+              "pts": 18.4,
+              "reb": 3.1,
+              "ast": 4.1,
+              "threes": 1.7,
+              "minutes": 31.6,
+              "pra": 25.7
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642270",
+            "fields": {
+              "pts": 11.2,
+              "reb": 11.4,
+              "ast": 2.6,
+              "threes": 0.6,
+              "minutes": 29.6,
+              "pra": 25.2
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630166",
+            "fields": {
+              "pts": 24.4,
+              "reb": 8.1,
+              "ast": 6.4,
+              "threes": 2.4,
+              "minutes": 32.9,
+              "pra": 38.9
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630703",
+            "fields": {
+              "pts": 15.6,
+              "reb": 3.8,
+              "ast": 2.9,
+              "threes": 2.3,
+              "minutes": 28.5,
+              "pra": 22.3
+            }
+          },
+          {
+            "side": "away",
+            "id": "1631321",
+            "fields": {
+              "pts": 7.7,
+              "reb": 4.2,
+              "ast": 1.8,
+              "threes": 1.2,
+              "minutes": 27.4,
+              "pra": 13.7
+            }
+          },
+          {
+            "side": "away",
+            "id": "1629057",
+            "fields": {
+              "pts": 3.6,
+              "reb": 6.6,
+              "ast": 0.4,
+              "threes": 0,
+              "minutes": 16.8,
+              "pra": 10.6
+            }
+          }
+        ],
+        "model": "ridge-24-25-v05",
+        "version": 580,
+        "published": "2026-12-17T05:46:24.197Z"
+      }
     }
   ],
   "22600382": [
@@ -36293,6 +37619,671 @@
                 3.4
               ],
               "observed": "2026-12-17T07:12:21.033820+00:00"
+            }
+          }
+        },
+        "challengers": {
+          "scale": 37.9,
+          "joint": 52.2
+        },
+        "evidence": {
+          "agree": 3,
+          "models": 4,
+          "availability": "unverified",
+          "status": "limited"
+        },
+        "player_forecasts": [
+          {
+            "side": "home",
+            "id": "203954",
+            "fields": {
+              "pts": 17.7,
+              "reb": 9.5,
+              "ast": 5.3,
+              "threes": 0.5,
+              "minutes": 31.5,
+              "pra": 32.5
+            }
+          },
+          {
+            "side": "home",
+            "id": "1630178",
+            "fields": {
+              "pts": 21.6,
+              "reb": 3.4,
+              "ast": 4.7,
+              "threes": 1.1,
+              "minutes": 33.6,
+              "pra": 29.7
+            }
+          },
+          {
+            "side": "home",
+            "id": "2544",
+            "fields": {
+              "pts": 19.9,
+              "reb": 5.9,
+              "ast": 5.9,
+              "threes": 3,
+              "minutes": 32.4,
+              "pra": 31.6
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642845",
+            "fields": {
+              "pts": 12.6,
+              "reb": 4.8,
+              "ast": 5.5,
+              "threes": 1.5,
+              "minutes": 33.7,
+              "pra": 22.9
+            }
+          },
+          {
+            "side": "home",
+            "id": "203484",
+            "fields": {
+              "pts": 6.7,
+              "reb": 1.9,
+              "ast": 1.3,
+              "threes": 1.3,
+              "minutes": 25.0,
+              "pra": 9.9
+            }
+          },
+          {
+            "side": "home",
+            "id": "1629014",
+            "fields": {
+              "pts": 7.3,
+              "reb": 1.1,
+              "ast": 1,
+              "threes": 1.8,
+              "minutes": 21.2,
+              "pra": 9.4
+            }
+          },
+          {
+            "side": "home",
+            "id": "1631230",
+            "fields": {
+              "pts": 9.4,
+              "reb": 5.1,
+              "ast": 0.6,
+              "threes": 0.1,
+              "minutes": 19.5,
+              "pra": 15.1
+            }
+          },
+          {
+            "side": "home",
+            "id": "1642889",
+            "fields": {
+              "pts": 4.8,
+              "reb": 0.9,
+              "ast": 1.2,
+              "threes": 0.1,
+              "minutes": 10.1,
+              "pra": 6.9
+            }
+          },
+          {
+            "side": "away",
+            "id": "1643516",
+            "fields": {
+              "pts": 7.4,
+              "reb": 5.5,
+              "ast": 1.7,
+              "threes": 0.3,
+              "minutes": 20.4,
+              "pra": 14.6
+            }
+          },
+          {
+            "side": "away",
+            "id": "202681",
+            "fields": {
+              "pts": 15.1,
+              "reb": 3.6,
+              "ast": 5.8,
+              "threes": 1.5,
+              "minutes": 31.0,
+              "pra": 24.5
+            }
+          },
+          {
+            "side": "away",
+            "id": "1629655",
+            "fields": {
+              "pts": 12.7,
+              "reb": 7.5,
+              "ast": 2.4,
+              "threes": 0.6,
+              "minutes": 27.9,
+              "pra": 22.6
+            }
+          },
+          {
+            "side": "away",
+            "id": "1628997",
+            "fields": {
+              "pts": 7.6,
+              "reb": 3.7,
+              "ast": 3.4,
+              "threes": 1.4,
+              "minutes": 24.6,
+              "pra": 14.7
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642843",
+            "fields": {
+              "pts": 28.6,
+              "reb": 6.6,
+              "ast": 8.9,
+              "threes": 1.6,
+              "minutes": 37.0,
+              "pra": 44.1
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630230",
+            "fields": {
+              "pts": 8.7,
+              "reb": 1.7,
+              "ast": 1.8,
+              "threes": 0.8,
+              "minutes": 20.4,
+              "pra": 12.2
+            }
+          },
+          {
+            "side": "away",
+            "id": "1642258",
+            "fields": {
+              "pts": 9.7,
+              "reb": 4.1,
+              "ast": 1,
+              "threes": 0.8,
+              "minutes": 24.8,
+              "pra": 14.8
+            }
+          },
+          {
+            "side": "away",
+            "id": "1630583",
+            "fields": {
+              "pts": 6.3,
+              "reb": 2.9,
+              "ast": 1,
+              "threes": 0.7,
+              "minutes": 15.4,
+              "pra": 10.2
+            }
+          }
+        ],
+        "model": "ridge-24-25-v05",
+        "version": 580,
+        "published": "2026-12-17T05:46:24.197Z"
+      }
+    },
+    {
+      "observed": "2026-12-17T17:55:18.408140+00:00",
+      "prediction": {
+        "tip": "2026-12-17T19:00:00-05:00",
+        "home": "Philadelphia 76ers",
+        "away": "Dallas Mavericks",
+        "home_points": 107.0,
+        "away_points": 111.1,
+        "total": 218.1,
+        "margin": -4.1,
+        "distribution": {
+          "home_win": 38.5,
+          "away_win": 61.5,
+          "total_range80": [
+            193.39,
+            242.85
+          ],
+          "margin_range80": [
+            -22.88,
+            15.57
+          ],
+          "calibrated": false,
+          "draws": 2000,
+          "n": 1075
+        },
+        "other_margins": {
+          "recent": -6.4,
+          "efficiency": -6.5,
+          "elo_difference": 9.8
+        },
+        "home_form": {
+          "n": 10,
+          "wins": 4,
+          "pf": 104,
+          "pa": 111.8,
+          "diff": -7.8,
+          "rest": 2,
+          "league_rest": 2,
+          "back_to_back": false
+        },
+        "away_form": {
+          "n": 10,
+          "wins": 7,
+          "pf": 115,
+          "pa": 109.9,
+          "diff": 5.1,
+          "rest": 0,
+          "league_rest": 0,
+          "back_to_back": true
+        },
+        "market": {
+          "total": 225.5,
+          "totals": {
+            "kind": "totals",
+            "book": "BetUS",
+            "point": 225.5,
+            "prices": [
+              1.91,
+              1.91
+            ],
+            "published": "2026-12-17T17:55:09+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 50.0,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": 225.5,
+                "prices": [
+                  1.93,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": 225.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": 224.5,
+                "prices": [
+                  1.87,
+                  1.93
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": 225.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": 225.0,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": 225.5,
+                "prices": [
+                  1.93,
+                  1.88
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": 225.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": 225.5,
+                "prices": [
+                  1.93,
+                  1.93
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": 225.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "simulation": [
+              33.56,
+              0.0,
+              66.44
+            ],
+            "movement": {
+              "n": 1,
+              "first": {
+                "published": "2026-12-17T17:55:09+00:00",
+                "point": 225.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:55:09+00:00",
+                "point": 225.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 1,
+              "price_span": null
+            }
+          },
+          "home_spread": -8.5,
+          "spreads": {
+            "kind": "spreads",
+            "book": "DraftKings",
+            "point": -8.5,
+            "prices": [
+              1.93,
+              1.89
+            ],
+            "published": "2026-12-17T17:54:38+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 49.48,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": -8.5,
+                "prices": [
+                  1.93,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": -8.0,
+                "prices": [
+                  1.87,
+                  1.95
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": -8.5,
+                "prices": [
+                  1.85,
+                  1.93
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": -8.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": -8.5,
+                "prices": [
+                  1.95,
+                  1.87
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": -8.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": -8.5,
+                "prices": [
+                  1.95,
+                  1.87
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": -8.0,
+                "prices": [
+                  1.9,
+                  1.99
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": -8.5,
+                "prices": [
+                  1.91,
+                  1.91
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "simulation": [
+              20.27,
+              0.0,
+              79.73
+            ],
+            "movement": {
+              "n": 1,
+              "first": {
+                "published": "2026-12-17T17:54:38+00:00",
+                "point": -8.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:54:38+00:00",
+                "point": -8.5,
+                "prices": [
+                  1.93,
+                  1.89
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 1,
+              "price_span": null
+            }
+          },
+          "h2h": {
+            "kind": "h2h",
+            "book": "Bovada",
+            "point": null,
+            "prices": [
+              1.3,
+              3.65
+            ],
+            "published": "2026-12-17T17:53:32+00:00",
+            "observed": "2026-12-17T17:55:17.792819+00:00",
+            "fair": 73.74,
+            "books": 9,
+            "comparables": [
+              {
+                "book": "BetMGM",
+                "point": null,
+                "prices": [
+                  1.31,
+                  3.7
+                ],
+                "published": "2026-12-17T17:54:15+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetOnline.ag",
+                "point": null,
+                "prices": [
+                  1.32,
+                  3.56
+                ],
+                "published": "2026-12-17T17:54:36+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetRivers",
+                "point": null,
+                "prices": [
+                  1.27,
+                  3.9
+                ],
+                "published": "2026-12-17T17:54:26+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "BetUS",
+                "point": null,
+                "prices": [
+                  1.31,
+                  3.65
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "Bovada",
+                "point": null,
+                "prices": [
+                  1.3,
+                  3.65
+                ],
+                "published": "2026-12-17T17:53:32+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "DraftKings",
+                "point": null,
+                "prices": [
+                  1.31,
+                  3.61
+                ],
+                "published": "2026-12-17T17:54:38+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "FanDuel",
+                "point": null,
+                "prices": [
+                  1.3,
+                  3.65
+                ],
+                "published": "2026-12-17T17:55:08+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "LowVig.ag",
+                "point": null,
+                "prices": [
+                  1.32,
+                  3.6
+                ],
+                "published": "2026-12-17T17:55:09+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              },
+              {
+                "book": "MyBookie.ag",
+                "point": null,
+                "prices": [
+                  1.3,
+                  3.55
+                ],
+                "published": "2026-12-17T17:54:00+00:00",
+                "observed": "2026-12-17T17:55:17.792819+00:00"
+              }
+            ],
+            "first": {
+              "point": null,
+              "prices": [
+                1.34,
+                3.4
+              ],
+              "observed": "2026-12-17T07:12:21.033820+00:00"
+            },
+            "movement": {
+              "n": 2,
+              "first": {
+                "published": "2026-12-17T07:11:10+00:00",
+                "point": null,
+                "prices": [
+                  1.34,
+                  3.4
+                ]
+              },
+              "last": {
+                "published": "2026-12-17T17:53:32+00:00",
+                "point": null,
+                "prices": [
+                  1.3,
+                  3.65
+                ]
+              },
+              "line_span": null,
+              "same_line_n": 2,
+              "price_span": [
+                0.04,
+                0.25
+              ]
             }
           }
         },

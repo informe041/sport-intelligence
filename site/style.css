@@ -1748,11 +1748,16 @@ header .brand{flex:0 1 auto;min-width:0}
 @media(max-width:600px){.si-ai-charts{grid-template-columns:minmax(0,1fr)}.si-ai-match{padding:12px}.si-ai-values strong{font-size:18px}}
 
 /* SI50: concise AI verdict, independent of the detailed research. */
-.si-ai-match .si-ai-verdict{box-sizing:border-box;min-width:0;display:grid;gap:10px;padding:17px;border-radius:16px;background:linear-gradient(125deg,#8c076e 0%,#ad087e 50%,#6030b7 100%);color:#fff;box-shadow:0 5px 15px #a40e7430;overflow-wrap:anywhere}
-.si-ai-match .si-ai-verdict *{color:#fff}
-.si-ai-verdict-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.035em;font-weight:800}
-.si-ai-verdict-confidence{display:inline-block;background:#ffffff20;border:1px solid #ffffff66;border-radius:16px;padding:4px 9px;letter-spacing:0;font-size:11px}
-.si-ai-match .si-ai-verdict h3{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0;font-weight:850}
-.si-ai-match .si-ai-verdict p{margin:0;font-size:14px;line-height:1.5}
-.si-ai-match .si-ai-verdict .si-ai-verdict-caution{background:#ffffff17;border-top:1px solid #ffffff4a;padding:9px 10px;border-radius:8px;font-size:12px}
+/* SI51: reuse the exact primary navigation gradient; only the verdict is filled. */
+.si-ai-match .si-ai-verdict{--si-verdict-gradient:linear-gradient(115deg,#087bc7,#4f35d9,#a118b2);box-sizing:border-box;min-width:0;display:block;padding:1.5px;border-radius:17px;background:var(--si-verdict-gradient);box-shadow:0 4px 13px #4f35d91a;overflow:hidden;overflow-wrap:anywhere}
+.si-ai-match .si-ai-verdict-header{display:grid;gap:9px;padding:16px 17px;background:var(--si-verdict-gradient);color:#fff;border-radius:15px 15px 0 0}
+.si-ai-match .si-ai-verdict-header *{color:#fff}
+.si-ai-verdict-top{font-size:11px;letter-spacing:.045em;font-weight:800}
+.si-ai-verdict-confidence{justify-self:start;display:inline-block;background:#ffffff20;border:1px solid #ffffff66;border-radius:16px;padding:4px 9px;font-size:11px;font-weight:650}
+.si-ai-match .si-ai-verdict h3{font-size:clamp(23px,3vw,32px);line-height:1.15;margin:0;font-weight:850}
+.si-ai-match .si-ai-verdict-body{display:grid;gap:8px;background:#fff;color:#17223b;padding:15px 17px;border-radius:0 0 15px 15px}
+.si-ai-match .si-ai-verdict-label{font-size:12px;color:#4f35d9}
+.si-ai-match .si-ai-verdict-body p{color:#334155;margin:0;font-size:14px;line-height:1.5}
+.si-ai-match .si-ai-verdict-body .si-ai-verdict-caution{border-top:1px solid #e4def6;padding-top:8px;font-size:12px;color:#475569}
+.si-ai-verdict-caution b{color:#4f35d9}
 .si-ai-detail{min-width:0;border:1px solid #e0e7f2;border-radius:12px;padding:10px 12px;background:#fff}.si-ai-detail>summary{font-size:14px;font-weight:750;color:#23365a;cursor:pointer}.si-ai-detail[open]>summary{margin-bottom:12px}.si-ai-detail .si-ai-links{font-size:12px}

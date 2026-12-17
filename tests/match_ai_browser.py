@@ -39,7 +39,10 @@ def run():
                 expect(panel.locator("[data-ai-summary]")).to_be_visible(timeout=35000)
                 assert "https://" not in panel.locator("[data-ai-summary]").inner_text()
                 assert "https://" not in panel.locator("[data-ai-verdict]").inner_text()
-                assert panel.locator("[data-ai-verdict]").evaluate("(el)=>getComputedStyle(el).color")=="rgb(255, 255, 255)"
+                assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).color")=="rgb(255, 255, 255)"
+                assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).backgroundImage")=="linear-gradient(115deg, rgb(8, 123, 199), rgb(79, 53, 217), rgb(161, 24, 178))"
+                assert panel.locator(".si-ai-verdict-body").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(255, 255, 255)"
+                assert panel.locator("[data-ai-verdict-reason]").evaluate("(el)=>getComputedStyle(el).color")=="rgb(51, 65, 85)"
                 expect(panel.locator(".si-ai-bar").first).to_be_visible()
                 assert panel.locator(".si-ai-bar").count()>=2
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Horizontal overflow"

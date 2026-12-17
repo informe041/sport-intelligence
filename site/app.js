@@ -384,12 +384,54 @@ function siMatchSpotlights(g){
  };
  return '<section class="si-match-card si-match-spotlights" data-si-spotlights><h3 class="si-match-card-title"><span aria-hidden="true">★</span> Jugador emblemático</h3><div class="si-spotlight-grid">'+side("away")+side("home")+'</div><small>Selección objetiva por promedio de puntos entre los perfiles registrados; no confirma titularidad.</small><button class="si-link-button" data-tab="2">Ver todos los jugadores ›</button></section>';
 }
+
+let siPickHistory={snapshots:{},rows:[]};
+function siSelectionPanel(g,d){
+ const archived=Date.now()>=Date.parse(g.tip),report=d.report,row=d.row;
+ const snapshot=siPickHistory.snapshots?.[String(g.id)]||report?.pickSnapshots?.[String(g.id)];
+ const structured=report?.recommendationSchema===1&&report?.researchRevision===7&&row?.coverage==="supported"&&!report.latestAttempt&&Date.parse(report.updated)<Date.parse(g.tip);
+ const stored=archived&&snapshot&&snapshot.tip===g.tip&&snapshot.home===g.home&&snapshot.away===g.away&&Date.parse(snapshot.observed)<Date.parse(g.tip);
+ const model=()=>{
+  const margin=g.margin, side=Number.isFinite(margin)&&margin!==0?(margin>0?"home":"away"):null;
+  const line=(kind)=>{const q=g.market?.[kind],a=q?.simulation;if(!Number.isFinite(q?.point)||!Array.isArray(a)||a.length!==3||!a.every(Number.isFinite)||a[0]===a[2])return null;const first=a[0]>a[2],side=kind==="totals"?(first?"over":"under"):(first?"home":"away");return {side,line:kind==="spreads"&&side==="away"?-q.point:q.point,published:q.published,book:q.book};};
+  return {winner:side?{side}:null,total:line("totals"),spread:line("spreads")};
+ };
+ const source=stored?"IA archivada · primera selección":structured?"IA · selección contrastada":archived?"Modelo archivado · no es selección IA":"Modelo matemático · referencia provisional";
+ const picks=stored?snapshot.selections:structured?row.selections||{}:archived&&!(Date.parse(g.snapshot_at)<Date.parse(g.tip))?{}:model();
+ const label=(kind,p)=>!p?"Sin señal":kind==="winner"?g[p.side]:kind==="total"?(p.side==="over"?"Alta de ":"Baja de ")+numberES(p.line)+" pts":g[p.side]+" "+(p.line>0?"+":"")+numberES(p.line);
+ const card=(kind,title)=>{
+  const p=picks[kind],lineDate=Date.parse(p?.published),now=Date.now();
+  const old=kind!=="winner"&&p&&(!Number.isFinite(lineDate)||now-lineDate>7200000||lineDate>now);
+  const detail=!p?"Datos o evidencia insuficientes":kind==="winner"?"Ganador directo":(old?"Línea archivada":"Línea registrada")+" · "+(p.book||"mercado");
+  const status=stored?siPickHistory.rows?.find(x=>String(x.id)===String(g.id)&&x.kind===kind)?.status:null;
+  const mark=status==="win"?"✓ Acertado":status==="loss"?"✗ Fallado":status==="push"?"Nulo":null;
+  return '<article class="si-pick-item" data-si-pick="'+kind+'"><small>'+esc(title)+'</small><strong>'+esc(label(kind,p))+'</strong><span>'+esc(detail)+'</span>'+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
+ };
+ return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","01 · Ganador")+card("total","02 · Total del partido")+card("spread","03 · Hándicap NBA")+'</div><small>Las líneas pueden cambiar. Sin evidencia no se fuerza una selección. La auditoría IA conserva la primera selección prepartido; el modelo se evalúa por separado.</small></section>';
+}
+function siAccuracyPanel(a){
+ const start="2026-12-17",base="2026-12-13",hist=a.history||[];
+ const toRows=rs=>rs.flatMap(r=>{
+  const date=r.tip.slice(0,10),winner={date,kind:"winner",status:r.hit===true?"win":r.hit===false?"loss":"missing"};
+  return [winner,...[["totals","total"],["spreads","spread"]].map(([k,kind])=>({date,kind,status:r.markets?.[k]?.actual==="push"?"push":r.markets?.[k]?.hit===true?"win":r.markets?.[k]?.hit===false?"loss":"missing"}))];
+ });
+ const count=rs=>{const w=rs.filter(x=>x.status==="win").length,l=rs.filter(x=>x.status==="loss").length,n=w+l;return {w,l,n,p:n?100*w/n:null,push:rs.filter(x=>x.status==="push").length,missing:rs.filter(x=>x.status==="missing").length,pending:rs.filter(x=>x.status==="pending").length};};
+ const block=(title,rs,note)=>{
+  const c=count(rs),meter=x=>'<div class="si-performance-track"><i style="width:'+(x.p??0)+'%"></i><i style="width:'+(x.n?100-(x.p??0):0)+'%"></i></div>';
+  const val=x=>x.p===null?"—":numberES(x.p)+"%";
+  return '<article class="si-performance-stage"><h3>'+esc(title)+'</h3><div class="si-performance-kpi"><strong>'+esc(val(c))+'</strong><span>'+c.w+' aciertos · '+c.l+' fallos<br>'+c.n+' evaluables</span></div>'+meter(c)+[["winner","Ganador"],["total","Alta / baja"],["spread","Hándicap"]].map(([k,t])=>{const x=count(rs.filter(r=>r.kind===k));return '<div class="si-performance-metric"><div><b>'+t+'</b><b>'+esc(val(x))+'</b></div>'+meter(x)+'<small>'+x.w+'/'+x.n+' aciertos</small></div>';}).join("")+'<small>'+c.push+' nulos · '+c.missing+' sin registro · '+c.pending+' pendientes. '+esc(note)+'</small></article>';
+ };
+ const before=toRows(hist.filter(r=>r.tip.slice(0,10)>=base&&r.tip.slice(0,10)<start)),after=toRows(hist.filter(r=>r.tip.slice(0,10)>=start)),ai=siPickHistory.rows||[];
+ const daily=[...new Set([...before,...after,...ai].map(r=>r.date))].sort().reverse().slice(0,30);
+ return '<section class="panel si-performance" data-si-performance><h2>📊 Efectividad de Sport Intelligence</h2><p>Comparación desde la incorporación de inteligencia táctica · 17 de diciembre de 2026.</p><div class="si-performance-grid">'+block("13–16 dic. · Modelo anterior",before,"Primera proyección y primera línea válida.")+block("Desde 17 dic. · Modelo base",after,"Misma metodología de auditoría para comparar.")+block("Desde 17 dic. · IA",ai,"Solo selecciones IA registradas antes del inicio.")+'</div><h3>Evolución diaria</h3><div class="si-performance-days">'+daily.map(date=>{const model=count([...before,...after].filter(x=>x.date===date)),v=count(ai.filter(x=>x.date===date));return '<div><b>'+esc(date.slice(5))+'</b><span>Modelo '+model.w+'/'+model.n+' · '+(model.p===null?"—":numberES(model.p)+"%")+'</span><span>IA '+v.w+'/'+v.n+' · '+(v.p===null?"—":numberES(v.p)+"%")+'</span></div>';}).join("")+'</div><small>Las ausencias y nulos no se cuentan como errores ni aciertos. No es rentabilidad y no demuestra una mejora hasta contar con una muestra suficiente.</small></section>';
+}
+
 function siAiVerdict(g,row,valid,warning,entry,ready,decision,combined){
  const d=siEditorial(g),archived=Date.now()>=Date.parse(g.tip);
  let {title,reason,caution,confidence}=d;
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siAiClean(row.summary||row.verdict?.reason):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,decision,combined)+'<div class="si-ai-verdict-body si-match-card"><h3 class="si-match-card-title si-ai-verdict-label"><span aria-hidden="true">▤</span> Fundamento del análisis</h3><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></div>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,decision,combined)+'<div class="si-ai-verdict-body si-match-card"><h3 class="si-match-card-title si-ai-verdict-label"><span aria-hidden="true">▤</span> Fundamento del análisis</h3><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></div>'+siSelectionPanel(g,d)+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);
@@ -505,7 +547,7 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
+        ? siAccuracyPanel(a) + calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
         : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )
@@ -807,6 +849,7 @@ async function load(manual=false) {
       contextData = mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
     }).catch(()=>{});
     const mr = siLoadJson("memory.json",12000).then(m=>{if(m.schema===1&&m.games)memoryData=m;}).catch(()=>{});
+    const pr=siLoadJson("pick-history.json",12000).then(x=>{if(x.schema===1&&x.snapshots&&Array.isArray(x.rows))siPickHistory=x;}).catch(()=>{});
     const nr=siLoadJson("news.json",12000).then(x=>{if((x.schema===1||x.schema===2)&&Array.isArray(x.items))newsData=x;}).catch(()=>{});
     let x;
     try { x=await siLoadJson("data.json",30000); } catch(e) { x=await siLoadJson("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/data.json",30000); }
@@ -830,7 +873,7 @@ async function load(manual=false) {
     stale = false;
     selected = Math.min(selected, Math.max(0, data.games.length - 1));
     draw();
-    await Promise.allSettled([cr,mr,nr]);
+    await Promise.allSettled([cr,mr,nr,pr]);
     contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
   } catch (e) {
     stale = true;

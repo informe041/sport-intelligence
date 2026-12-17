@@ -108,3 +108,15 @@ test('deployment checks existing reports without triggering paid generation',()=
  assert.ok(workflow.includes('researchRevision")==7'));
  assert.ok(workflow.includes('tacticalCoverage'));
 });
+
+import {cleanSelections,bindSelections} from '../cloudflare/worker.mjs';
+test('structured recommendations use exact recent market lines and correct away sign',()=>{
+ const row={coverage:"supported",verdict:{winnerSide:"away"},selections:{winner:"away",total:"under",spread:"away"}};
+ const g={market:{totals:{fresh:true,point:225.5,book:"A",published:"2026-12-17T18:00:00Z"},spreads:{fresh:true,point:-8.5,book:"A",published:"2026-12-17T18:00:00Z"}}};
+ const picks=bindSelections(row,g);
+ assert.equal(picks.winner.side,"away");assert.equal(picks.total.line,225.5);assert.equal(picks.spread.line,8.5);
+ assert.equal(bindSelections(row,{market:{totals:{fresh:false,point:225.5}}}).total,null);
+ assert.equal(bindSelections({...row,coverage:"limited"},g).winner,null);
+ assert.equal(bindSelections({...row,verdict:{winnerSide:"home"}},g).winner,null);
+ assert.deepEqual(cleanSelections({winner:"Dallas",total:225,spread:"both"}),{winner:null,total:null,spread:null});
+});

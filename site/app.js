@@ -281,6 +281,24 @@ function siAiClean(value){
  return String(value||"").replace(/\(?\[[^\]\n]+\]\(https?:\/\/[^)\s]+\)\)?/gi,"").replace(/https?:\/\/[^\s<>)\]]+/gi,"").replace(/\bbaseHome\b/gi,"probabilidad local del modelo").replace(/\bmarketHome\b/gi,"probabilidad local del mercado").replace(/\bcombinedHome\b/gi,"estimación combinada local").replace(/\*\*/g,"").replace(/\(\s*\)/g,"").replace(/[ \t]{2,}/g," ").replace(/\s+([.,;])/g,"$1").trim();
 }
 // A provisional editorial scenario is distinct from a calibrated win probability.
+// Short, symmetric factual context from the available pregame statistical cut.
+function siFormContext(g,summary){
+ if(stale||g.contextConflict||!g.distribution||!g.home||!g.away)return "";
+ const facts=[],a=g.away_form||{},h=g.home_form||{};
+ const validRecord=f=>Number.isInteger(f.n)&&f.n>0&&Number.isInteger(f.wins)&&f.wins>=0&&f.wins<=f.n;
+ const validRest=f=>Number.isFinite(f.rest)&&f.rest>=0;
+ if(!/\b(?:gan[oó]|victorias|triunfos|racha|balance|registro)\b/i.test(summary)&&validRecord(a)&&validRecord(h)){
+  facts.push(g.away+" ganó "+a.wins+" de sus últimos "+a.n+" partidos registrados y "+g.home+" ganó "+h.wins+" de "+h.n+".");
+ }
+ if(!/\b(?:descanso|d[ií]as libres|d[ií]as sin jugar|d[ií]as de descanso|back.to.back)\b/i.test(summary)&&validRest(a)&&validRest(h)){
+  const rest=f=>numberES(f.rest)+(f.rest===1?" día":" días");
+  facts.push("Descanso registrado antes del partido: "+g.away+", "+rest(a)+"; "+g.home+", "+rest(h)+".");
+ }
+ if(!/\b(?:anotaci[oó]n|promedia|promedio|puntos por partido|eficiencia)\b/i.test(summary)&&[a.pf,a.pa,h.pf,h.pa].every(Number.isFinite)){
+  facts.push("En la muestra reciente, "+g.away+" promedia "+numberES(a.pf)+" puntos a favor y "+numberES(a.pa)+" en contra, frente a "+numberES(h.pf)+" y "+numberES(h.pa)+" de "+g.home+".");
+ }
+ return facts.join(" ");
+}
 function siEditorial(g,now=Date.now()){
  const e=siAiReports.get(g.date),report=e?.data,row=report?.openai?.status==="ok"&&report.researchMode==="openai_web"?report.consolidated?.find(x=>String(x.id)===String(g.id)):null;
  const ref=row?.decisionReference,q=g.market?.h2h,base=siAiPercent(g.distribution?.home_win)??siAiPercent(ref?.baseHome),market=siAiPercent(q?.fair)??siAiPercent(ref?.marketHome);
@@ -303,16 +321,17 @@ function siEditorial(g,now=Date.now()){
  const aiSide=structured||(!totalScenario&&!balancedVerdict&&(positive(explicit)||explicit===raw)&&!/(?:evitar|descartar|no apostar|no confiar)/i.test(explicit)?sideOf(explicit):null);
  const side=aiSide||(!totalScenario&&!balancedVerdict?balancedSide:null);
  const title=totalScenario?explicit:aiSide?"Tendencia: "+g[aiSide]:side?"Ligera inclinación: "+g[side]:balancedVerdict||balance===50?"Encuentro equilibrado · sin favorito claro":"Sin ventaja contrastable";
- const reason=siAiClean(v?.reason)||legacy||(row?siAiClean(row.summary).slice(0,320):"Todavía no hay informe individual de OpenAI; la referencia disponible es un equilibrio estadístico, no un veredicto de IA.");
+ const fullSummary=siAiClean(row?.summary),reason=fullSummary||siAiClean(v?.reason)||"Todavía no hay informe individual de OpenAI; la referencia disponible es un equilibrio estadístico, no un veredicto de IA.";
+ const formContext=siFormContext(g,reason);
  const comparison=balance!==null?(base>50&&market<50||base<50&&market>50?"El modelo y el mercado discrepan. ":"El modelo y el mercado aportan señales comparables. ")+(marketFresh?"":"La referencia de mercado es anterior; ")+ "el equilibrio mostrado es una referencia experimental, no una probabilidad calibrada.":"No hay dos referencias numéricas comparables; no se inventa un porcentaje.";
- const caution=[provisional?"Análisis provisional: sujeto a nuevas fuentes y alineaciones.":"Análisis sujeto a cambios.",!marketFresh?"Mercado pendiente de actualización.":"",!complete?"Disponibilidad de jugadores pendiente.":"",siAiClean(v?.caution)].filter(Boolean).join(" ");
+ const caution=[provisional?"Se están verificando otros datos. La conclusión y los porcentajes podrían variar según las nuevas informaciones, lesiones, alineaciones y referencias del mercado.":"Análisis sujeto a cambios.",!marketFresh?"Mercado pendiente de actualización.":"",!complete?"Disponibilidad de jugadores pendiente.":"",siAiClean(v?.caution)].filter(Boolean).join(" ");
  // Only chart the combined reference when it points toward the same scenario, never flip it to fit the verdict.
- return {title,side,reason:[reason,comparison].filter(Boolean).join(" "),caution,confidence:!provisional&&v?.confidence==="media"?"Media":"Baja",provisional,combined:(side&&side===balancedSide)||(balance===50&&!side&&!totalScenario)?balance:null,marketFresh,row,report,entry:e};
+ return {title,side,reason:[reason,formContext,fullSummary?"":comparison].filter(Boolean).join(" "),caution,confidence:!provisional&&v?.confidence==="media"?"Media":"Baja",provisional,combined:(side&&side===balancedSide)||(balance===50&&!side&&!totalScenario)?balance:null,marketFresh,row,report,entry:e};
 }
 function siAiVerdict(g,row,valid,warning,entry,ready){
  const d=siEditorial(g),archived=Date.now()>=Date.parse(g.tip);
  let {title,reason,caution,confidence}=d;
- if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siAiClean(row.verdict?.reason||row.summary):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
+ if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siAiClean(row.summary||row.verdict?.reason):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
  return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">Confianza '+esc(confidence.toLowerCase())+'</span></div><div class="si-ai-verdict-body"><b class="si-ai-verdict-label">Fundamento del análisis</b><p data-ai-verdict-reason>'+esc(reason)+'</p><p class="si-ai-verdict-caution"><b>Precaución:</b> '+esc(caution)+'</p></div></div>';
 }

@@ -38,6 +38,8 @@ def run():
                 panel.locator(".si-ai-detail summary").click()
                 expect(panel.locator("[data-ai-summary]")).to_be_visible(timeout=35000)
                 assert "https://" not in panel.locator("[data-ai-summary]").inner_text()
+                full_summary=panel.locator("[data-ai-summary]").inner_text()
+                assert full_summary in panel.locator("[data-ai-verdict-reason]").inner_text(), "Full research must be visible in the primary foundation, not only in details"
                 assert "https://" not in panel.locator("[data-ai-verdict]").inner_text()
                 assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).color")=="rgb(255, 255, 255)"
                 assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).backgroundImage")=="linear-gradient(115deg, rgb(8, 123, 199), rgb(79, 53, 217), rgb(161, 24, 178))"

@@ -73,6 +73,30 @@ jobs:
         run: python -m intelligence.memory
       - name: Recalcular proyecciones con memoria verificada
         run: python -m intelligence.publish --context-only
+      - name: Recuperar mercado prepartido del 17 de diciembre (una sola consulta)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          if python - <<'PY'
+          import json
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          now=datetime.now(timezone.utc)
+          data=json.loads(Path("site/data.json").read_text())
+          quota=json.loads(Path("state/odds-usage.json").read_text())
+          today=now.date().isoformat()=="2026-12-17"
+          def needs(g):
+              tip=datetime.fromisoformat(g["tip"])
+              if not now < tip <= now+timedelta(hours=4):
+                  return False
+              q=g.get("market",{}).get("h2h",{})
+              stamp=q.get("published")
+              return not stamp or now-datetime.fromisoformat(stamp)>timedelta(hours=2)
+          raise SystemExit(0 if today and quota.get("calls",0)<4 and any(needs(g) for g in data.get("games",[])) else 1)
+          PY
+          then
+            python -m intelligence.publish --context-only --refresh-market
+          fi
       - name: Actualizar referencias periodísticas
         run: python -m intelligence.news
       - run: python -m unittest discover -s tests -v
@@ -80,7 +104,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -- site/context.json site/memory.json site/data.json site/news.json state/ledger.json
+          git add -- site/context.json site/memory.json site/data.json site/news.json state/ledger.json state/odds-usage.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar contexto NBA y resultados verificados"
             git push origin HEAD:main

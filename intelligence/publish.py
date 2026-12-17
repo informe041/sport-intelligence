@@ -339,7 +339,7 @@ def audit(ledger, calendar):
     return info
 
 
-def export(season, model, ledger, now, context_only=False):
+def export(season, model, ledger, now, context_only=False, refresh_market=False):
     source = season["source"]
     require(source["version"] == model["version"], "Modelo y datos no coinciden")
     calendar = season["calendar"]
@@ -356,8 +356,8 @@ def export(season, model, ledger, now, context_only=False):
     require(cards, "Sin próximos partidos")
     config = read(validation.PARAMS)
     events, market_status = (
-        market.request(now)
-        if not context_only and any("margin" in c for c in cards)
+        market.request(now, recovery=refresh_market)
+        if (not context_only or refresh_market) and any("margin" in c for c in cards)
         else ([], "Contexto: sin consultas externas nuevas." if context_only else "Sin proyecciones disponibles.")
     )
     context=read(Path("site/context.json"),{})
@@ -545,7 +545,7 @@ def main():
     now = datetime.now(UTC)
     memory = read(Path("site/memory.json"), {})
     season, model = augment(season, model, memory, now)
-    data = retain_journey(export(season, model, ledger, now, context_only), old, ledger, season["calendar"], now)
+    data = retain_journey(export(season, model, ledger, now, context_only, refresh_market="--refresh-market" in sys.argv), old, ledger, season["calendar"], now)
     attach_head_to_head(data, season, memory, now)
     data["league_center"] = league_center(season, now, memory)
     data["memory_added"] = season.get("memory_added", [])

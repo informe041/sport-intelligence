@@ -30,7 +30,7 @@ def fetch(key):
         return json.load(response), int(response.headers["x-requests-remaining"])
 
 
-def request(now, path=QUOTA, get=fetch):
+def request(now, path=QUOTA, get=fetch, recovery=False):
     key = os.getenv("ODDS_API_KEY")
     if not key:
         return [], "Sin línea externa disponible. Se muestran referencias estadísticas del modelo."
@@ -40,7 +40,7 @@ def request(now, path=QUOTA, get=fetch):
         state = dict(month=month, spent=0, remaining=500)
     if state.get("day") != str(now.date()):
         state.update(day=str(now.date()), calls=0)
-    if state["calls"] >= 3 or state["spent"] + 3 > 279 or state["remaining"] < 3:
+    if state["calls"] >= (4 if recovery else 3) or state["spent"] + 3 > 279 or state["remaining"] < 3:
         return [], "Límite de consultas. Sin precios nuevos."
     state["calls"] += 1
     state["spent"] += 3

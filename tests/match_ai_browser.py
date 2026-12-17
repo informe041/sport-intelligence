@@ -78,7 +78,7 @@ def run():
                     const d={report:{researchRevision:3},officialSelections:{}};
                     for(const kind of ["winner","total","spread"]){
                         const html=siPickEvidence(g,d,kind,Date.parse("2026-12-17T20:45:00Z"));
-                        if(!html.includes("Referencias originales")||!html.includes("revisión 8")||!html.includes("Mercado archivado"))throw Error("Missing evidence or blocker "+kind);
+                        if(!html.includes("Referencias originales")||!html.includes("Informe IA actualizado pendiente")||!html.includes("Mercado desactualizado"))throw Error("Missing evidence or blocker "+kind);
                     }
                     if(!siPickEvidence(g,d,"total").includes("227"))throw Error("Missing totals line");
                     if(!siPickEvidence(g,d,"spread").includes("2,5")&&!siPickEvidence(g,d,"spread").includes("2.5"))throw Error("Missing spread line");

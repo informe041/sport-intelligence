@@ -8,6 +8,7 @@ from .history import simulate
 from . import market, validation
 from .bridge import augment
 from .tactical import matchup
+from .external import evaluate_external
 from .head_to_head import attach as attach_head_to_head, historical as historical_head_to_head
 from .league_center import league_center
 import csv
@@ -548,6 +549,7 @@ def main():
     attach_head_to_head(data, season, memory, now)
     data["league_center"] = league_center(season, now, memory)
     data["memory_added"] = season.get("memory_added", [])
+    data["external_references"] = evaluate_external(read(Path("state/external-references.json"), {}), data["games"])
     store(LEDGER, ledger)
     store(PUBLIC, data)
     print(

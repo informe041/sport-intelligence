@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated": "2026-12-17T05:10:59.457055+00:00",
+  "updated": "2026-12-17T06:52:25.563600+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
-    "results": "NBA: 0 finales nuevos; 4 consultas. Alternativa: 0 finales nuevos. 2026-12-16: 0 finales. Sin marcador confirmado se conserva pendiente.",
-    "periods": "0 fichas por períodos verificadas; 0 consultas; 0 incidencias."
+    "results": "NBA: 0 finales nuevos; 4 consultas. Alternativa: 3 finales nuevos. 2026-12-16: 3 finales. Sin marcador confirmado se conserva pendiente.",
+    "periods": "3 fichas por períodos verificadas; 3 consultas; 0 incidencias."
   },
   "games": {
     "22600349": {
@@ -22074,7 +22074,45 @@
           "after": "Out",
           "observed": "2026-12-16T05:57:00.076227+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 113,
+        "away": 114,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-17T05:10:53+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261216",
+        "verified_at": "2026-12-17T06:52:26.795956+00:00",
+        "event_id": "401910126"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 35,
+            "home": 23
+          },
+          {
+            "period": 2,
+            "away": 22,
+            "home": 25
+          },
+          {
+            "period": 3,
+            "away": 31,
+            "home": 44
+          },
+          {
+            "period": 4,
+            "away": 26,
+            "home": 21
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910126&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910126",
+        "observed": "2026-12-17T06:52:26.796105+00:00"
+      }
     },
     "22600378": {
       "date": "2026-12-16",
@@ -24553,7 +24591,45 @@
           "after": "Available",
           "observed": "2026-12-17T00:34:20.125240+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 122,
+        "away": 111,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-17T05:10:53+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261216",
+        "verified_at": "2026-12-17T06:52:26.795956+00:00",
+        "event_id": "401910128"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 18,
+            "home": 35
+          },
+          {
+            "period": 2,
+            "away": 25,
+            "home": 34
+          },
+          {
+            "period": 3,
+            "away": 23,
+            "home": 33
+          },
+          {
+            "period": 4,
+            "away": 45,
+            "home": 20
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910128&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910128",
+        "observed": "2026-12-17T06:52:26.796105+00:00"
+      }
     },
     "22600380": {
       "date": "2026-12-16",
@@ -26125,7 +26201,45 @@
           "after": "Out",
           "observed": "2026-12-17T02:19:34.932160+00:00"
         }
-      ]
+      ],
+      "result": {
+        "status": "final",
+        "home": 118,
+        "away": 121,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-17T05:10:53+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261216",
+        "verified_at": "2026-12-17T06:52:26.795956+00:00",
+        "event_id": "401910129"
+      },
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 49,
+            "home": 30
+          },
+          {
+            "period": 2,
+            "away": 18,
+            "home": 27
+          },
+          {
+            "period": 3,
+            "away": 28,
+            "home": 36
+          },
+          {
+            "period": 4,
+            "away": 26,
+            "home": 25
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910129&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910129",
+        "observed": "2026-12-17T06:52:26.796105+00:00"
+      }
     },
     "22600381": {
       "date": "2026-12-17",
@@ -26133,9 +26247,9 @@
       "home": "Indiana Pacers",
       "away": "Portland Trail Blazers",
       "injuries": {
-        "report": "2026-12-17T00:00:00-05:00",
-        "observed": "2026-12-17T05:05:03.670752+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00AM.pdf",
+        "report": "2026-12-17T01:45:00-05:00",
+        "observed": "2026-12-17T06:52:26.324191+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -26732,6 +26846,48 @@
             }
           },
           "key_players": []
+        },
+        {
+          "report": "2026-12-17T01:45:00-05:00",
+          "observed": "2026-12-17T06:52:26.324191+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holiday, Jrue",
+                  "status": "Doubtful",
+                  "reason": "Injury/Illness - Left Shoulder Strain"
+                },
+                {
+                  "name": "Krejci, Vit",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Fracture"
+                },
+                {
+                  "name": "Lillard, Damian",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Sharpe, Shaedon",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Yang, Hansen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
         }
       ],
       "changes": [
@@ -26778,9 +26934,9 @@
       "home": "Philadelphia 76ers",
       "away": "Dallas Mavericks",
       "injuries": {
-        "report": "2026-12-17T00:00:00-05:00",
-        "observed": "2026-12-17T05:05:03.670752+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00AM.pdf",
+        "report": "2026-12-17T01:45:00-05:00",
+        "observed": "2026-12-17T06:52:26.324191+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45AM.pdf",
         "clubs": {
           "away": {
             "status": "not_submitted",
@@ -27275,6 +27431,43 @@
             }
           },
           "key_players": []
+        },
+        {
+          "report": "2026-12-17T01:45:00-05:00",
+          "observed": "2026-12-17T06:52:26.324191+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Brown, Jaylen",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Hukporti, Ariel",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Philon Jr., Labaron",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Wade, Dean",
+                  "status": "Questionable",
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          "key_players": []
         }
       ],
       "changes": [
@@ -27314,9 +27507,9 @@
       "home": "Denver Nuggets",
       "away": "Atlanta Hawks",
       "injuries": {
-        "report": "2026-12-17T00:00:00-05:00",
-        "observed": "2026-12-17T05:05:03.670752+00:00",
-        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00AM.pdf",
+        "report": "2026-12-17T01:45:00-05:00",
+        "observed": "2026-12-17T06:52:26.324191+00:00",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45AM.pdf",
         "clubs": {
           "away": {
             "status": "listed",
@@ -28073,6 +28266,91 @@
           "report": "2026-12-17T00:00:00-05:00",
           "observed": "2026-12-17T05:05:03.670752+00:00",
           "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Castro, Rafael",
+                  "status": "Doubtful",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Gueye, Mouhamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Foot Fracture"
+                },
+                {
+                  "name": "Johnson, Jalen",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle Sprain"
+                },
+                {
+                  "name": "McCollum, CJ",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "Newell, Asa",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Great toe surgery"
+                },
+                {
+                  "name": "Veesaar, Henri",
+                  "status": "Out",
+                  "reason": ""
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Holmes II, DaRon",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Hopkins, Bryce",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Jones, Spencer",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Thumb Sprain"
+                },
+                {
+                  "name": "Whitmore, Cam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Johnson, Jalen",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.4,
+              "split": {
+                "played": {
+                  "n": 20,
+                  "margin": 1.9
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-17T01:45:00-05:00",
+          "observed": "2026-12-17T06:52:26.324191+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45AM.pdf",
           "clubs": {
             "away": {
               "status": "listed",

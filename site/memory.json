@@ -18531,13 +18531,3703 @@
         "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910127",
         "observed": "2026-12-17T03:47:07.440788+00:00"
       }
+    },
+    "22600377": {
+      "id": "22600377",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:00:00-05:00",
+      "home": "New Orleans Pelicans",
+      "away": "New York Knicks",
+      "result": {
+        "status": "final",
+        "home": 113,
+        "away": 114,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-17T05:10:53+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261216",
+        "verified_at": "2026-12-17T06:52:26.795956+00:00",
+        "event_id": "401910126"
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-15T12:00:00-05:00",
+          "observed": "2026-12-15T17:02:35.744947+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_12_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T00:45:00-05:00",
+          "observed": "2026-12-16T05:57:00.076227+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T02:45:00-05:00",
+          "observed": "2026-12-16T08:00:45.844335+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T14:30:00-05:00",
+          "observed": "2026-12-16T19:43:11.664973+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T14:45:00-05:00",
+          "observed": "2026-12-16T19:51:18.198212+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T15:30:00-05:00",
+          "observed": "2026-12-16T20:45:43.172104+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T16:00:00-05:00",
+          "observed": "2026-12-16T21:04:04.731542+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T16:15:00-05:00",
+          "observed": "2026-12-16T21:18:05.227858+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T16:30:00-05:00",
+          "observed": "2026-12-16T21:37:40.706690+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T16:45:00-05:00",
+          "observed": "2026-12-16T21:49:22.305820+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T17:00:00-05:00",
+          "observed": "2026-12-16T22:09:00.745584+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T17:15:00-05:00",
+          "observed": "2026-12-16T22:21:55.656342+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T17:30:00-05:00",
+          "observed": "2026-12-16T22:38:02.499258+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T19:30:00-05:00",
+          "observed": "2026-12-17T00:34:20.125240+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Clarkson, Jordan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Plantar Fasciitis"
+                },
+                {
+                  "name": "Diawara, Mohamed",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Calf Strain"
+                },
+                {
+                  "name": "McBride, Miles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Athletic Pubalgia"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Dia, Malik",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Johnson, AJ",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Mathurin, Bennedict",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Plantar Fasciitis"
+                },
+                {
+                  "name": "Matkovic, Karlo",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Achilles Tendinitis"
+                },
+                {
+                  "name": "Pierre Jr., Jaron",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Reese, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": []
+        }
+      ],
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 35,
+            "home": 23
+          },
+          {
+            "period": 2,
+            "away": 22,
+            "home": 25
+          },
+          {
+            "period": 3,
+            "away": 31,
+            "home": 44
+          },
+          {
+            "period": 4,
+            "away": 26,
+            "home": 21
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910126&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910126",
+        "observed": "2026-12-17T06:52:26.796105+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 39,
+            "fga": 81,
+            "threes": 15,
+            "tpa": 41,
+            "ftm": 21,
+            "fta": 28,
+            "orb": 9,
+            "drb": 28,
+            "tov": 15
+          },
+          "home": {
+            "fgm": 38,
+            "fga": 80,
+            "threes": 12,
+            "tpa": 34,
+            "ftm": 25,
+            "fta": 31,
+            "orb": 9,
+            "drb": 26,
+            "tov": 11
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910126",
+        "observed": "2026-12-17T06:52:29.488023+00:00"
+      }
+    },
+    "22600379": {
+      "id": "22600379",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T20:30:00-05:00",
+      "home": "Houston Rockets",
+      "away": "Milwaukee Bucks",
+      "result": {
+        "status": "final",
+        "home": 122,
+        "away": 111,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-17T05:10:53+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261216",
+        "verified_at": "2026-12-17T06:52:26.795956+00:00",
+        "event_id": "401910128"
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-15T12:00:00-05:00",
+          "observed": "2026-12-15T17:02:35.744947+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_12_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T00:45:00-05:00",
+          "observed": "2026-12-16T05:57:00.076227+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Probable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T02:45:00-05:00",
+          "observed": "2026-12-16T08:00:45.844335+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Probable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T14:30:00-05:00",
+          "observed": "2026-12-16T19:43:11.664973+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T14:45:00-05:00",
+          "observed": "2026-12-16T19:51:18.198212+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T15:30:00-05:00",
+          "observed": "2026-12-16T20:45:43.172104+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:00:00-05:00",
+          "observed": "2026-12-16T21:04:04.731542+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:15:00-05:00",
+          "observed": "2026-12-16T21:18:05.227858+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:30:00-05:00",
+          "observed": "2026-12-16T21:37:40.706690+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:45:00-05:00",
+          "observed": "2026-12-16T21:49:22.305820+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Ankle"
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T17:00:00-05:00",
+          "observed": "2026-12-16T22:09:00.745584+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T17:15:00-05:00",
+          "observed": "2026-12-16T22:21:55.656342+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T17:30:00-05:00",
+          "observed": "2026-12-16T22:38:02.499258+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            },
+            {
+              "name": "Sengun, Alperen",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 34.2,
+              "split": {
+                "played": {
+                  "n": 23,
+                  "margin": 8.3
+                },
+                "dnp": {
+                  "n": 2,
+                  "margin": -5.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T19:30:00-05:00",
+          "observed": "2026-12-17T00:34:20.125240+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T20:00:00-05:00",
+          "observed": "2026-12-17T01:03:25.856286+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_08_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Ament, Nate",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Lumbar Spine Spasm"
+                },
+                {
+                  "name": "Jakucionis, Kasparas",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Jaquez Jr., Jaime",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Jones, Kam",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Kuzma, Kyle",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Markovic, Bogoljub",
+                  "status": "Out",
+                  "reason": "G League - On Assignment"
+                },
+                {
+                  "name": "Turner, Myles",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right MCL Sprain"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Copeland, Quadir",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Phillips, Julian",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                },
+                {
+                  "name": "Sengun, Alperen",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Ament, Nate",
+              "status": "Out",
+              "side": "away",
+              "minutes": 31.8,
+              "split": null
+            }
+          ]
+        }
+      ],
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 18,
+            "home": 35
+          },
+          {
+            "period": 2,
+            "away": 25,
+            "home": 34
+          },
+          {
+            "period": 3,
+            "away": 23,
+            "home": 33
+          },
+          {
+            "period": 4,
+            "away": 45,
+            "home": 20
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910128&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910128",
+        "observed": "2026-12-17T06:52:26.796105+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 36,
+            "fga": 92,
+            "threes": 16,
+            "tpa": 44,
+            "ftm": 23,
+            "fta": 27,
+            "orb": 16,
+            "drb": 26,
+            "tov": 17
+          },
+          "home": {
+            "fgm": 45,
+            "fga": 85,
+            "threes": 10,
+            "tpa": 28,
+            "ftm": 22,
+            "fta": 32,
+            "orb": 12,
+            "drb": 34,
+            "tov": 16
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910128",
+        "observed": "2026-12-17T06:52:29.488023+00:00"
+      }
+    },
+    "22600380": {
+      "id": "22600380",
+      "date": "2026-12-16",
+      "tip": "2026-12-16T21:30:00-05:00",
+      "home": "Minnesota Timberwolves",
+      "away": "Los Angeles Lakers",
+      "result": {
+        "status": "final",
+        "home": 118,
+        "away": 121,
+        "source": "Ball Exclusives · Data API",
+        "source_updated": "2026-12-17T05:10:53+00:00",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/slate?league=nba&date=20261216",
+        "verified_at": "2026-12-17T06:52:26.795956+00:00",
+        "event_id": "401910129"
+      },
+      "injury_history": [
+        {
+          "report": "2026-12-15T12:00:00-05:00",
+          "observed": "2026-12-15T17:02:35.744947+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_12_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "not_submitted",
+              "players": []
+            },
+            "home": {
+              "status": "not_submitted",
+              "players": []
+            }
+          },
+          "key_players": []
+        },
+        {
+          "report": "2026-12-16T00:45:00-05:00",
+          "observed": "2026-12-16T05:57:00.076227+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee"
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T02:45:00-05:00",
+          "observed": "2026-12-16T08:00:45.844335+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_45AM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Right Knee"
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Out",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T14:30:00-05:00",
+          "observed": "2026-12-16T19:43:11.664973+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T14:45:00-05:00",
+          "observed": "2026-12-16T19:51:18.198212+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T15:30:00-05:00",
+          "observed": "2026-12-16T20:45:43.172104+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:00:00-05:00",
+          "observed": "2026-12-16T21:04:04.731542+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:15:00-05:00",
+          "observed": "2026-12-16T21:18:05.227858+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:30:00-05:00",
+          "observed": "2026-12-16T21:37:40.706690+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T16:45:00-05:00",
+          "observed": "2026-12-16T21:49:22.305820+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_45PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T17:00:00-05:00",
+          "observed": "2026-12-16T22:09:00.745584+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T17:15:00-05:00",
+          "observed": "2026-12-16T22:21:55.656342+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T17:30:00-05:00",
+          "observed": "2026-12-16T22:38:02.499258+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T19:30:00-05:00",
+          "observed": "2026-12-17T00:34:20.125240+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_30PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Carr, Cameron",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Questionable",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Doncic, Luka",
+              "status": "Questionable",
+              "side": "away",
+              "minutes": 36.6,
+              "split": {
+                "played": {
+                  "n": 21,
+                  "margin": 5.2
+                },
+                "dnp": {
+                  "n": 0,
+                  "margin": null
+                }
+              }
+            },
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T20:00:00-05:00",
+          "observed": "2026-12-17T01:03:25.856286+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_08_00PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Carr, Cameron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Questionable",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Hyland, Bones",
+              "status": "Questionable",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        },
+        {
+          "report": "2026-12-16T21:15:00-05:00",
+          "observed": "2026-12-17T02:19:34.932160+00:00",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_15PM.pdf",
+          "clubs": {
+            "away": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Carr, Cameron",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                },
+                {
+                  "name": "Doncic, Luka",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Calf Contusion"
+                },
+                {
+                  "name": "Grimes, Quentin",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Finger Splint"
+                },
+                {
+                  "name": "James, Bronny",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Illness"
+                }
+              ]
+            },
+            "home": {
+              "status": "listed",
+              "players": [
+                {
+                  "name": "Beringer, Joan",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Knee Sprain"
+                },
+                {
+                  "name": "Clark, Jaylen",
+                  "status": "Available",
+                  "reason": "Injury/Illness - Right Hamstring Strain"
+                },
+                {
+                  "name": "DiVincenzo, Donte",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Edwards, Anthony",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Hyland, Bones",
+                  "status": "Out",
+                  "reason": ""
+                },
+                {
+                  "name": "Shannon Jr, Terrence",
+                  "status": "Out",
+                  "reason": "Injury/Illness - Left Wrist Contusion"
+                },
+                {
+                  "name": "Zikarsky, Rocco",
+                  "status": "Available",
+                  "reason": "G League - Two-Way"
+                }
+              ]
+            }
+          },
+          "key_players": [
+            {
+              "name": "Hyland, Bones",
+              "status": "Out",
+              "side": "home",
+              "minutes": 25.1,
+              "split": null
+            }
+          ]
+        }
+      ],
+      "details": {
+        "periods": [
+          {
+            "period": 1,
+            "away": 49,
+            "home": 30
+          },
+          {
+            "period": 2,
+            "away": 18,
+            "home": 27
+          },
+          {
+            "period": 3,
+            "away": 28,
+            "home": 36
+          },
+          {
+            "period": 4,
+            "away": 26,
+            "home": 25
+          }
+        ],
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/plays?league=nba&event=401910129&format=csv",
+        "box_score": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910129",
+        "observed": "2026-12-17T06:52:26.796105+00:00"
+      },
+      "box": {
+        "teams": {
+          "away": {
+            "fgm": 40,
+            "fga": 87,
+            "threes": 17,
+            "tpa": 40,
+            "ftm": 24,
+            "fta": 26,
+            "orb": 10,
+            "drb": 33,
+            "tov": 15
+          },
+          "home": {
+            "fgm": 46,
+            "fga": 93,
+            "threes": 15,
+            "tpa": 39,
+            "ftm": 11,
+            "fta": 18,
+            "orb": 12,
+            "drb": 30,
+            "tov": 13
+          }
+        },
+        "source": "Ball Exclusives · Data API",
+        "url": "https://ballexclusives.com/wp-json/btl-data/v1/game?league=nba&event=401910129",
+        "observed": "2026-12-17T06:52:29.488023+00:00"
+      }
     }
   },
-  "updated": "2026-12-17T05:11:00.495265+00:00",
+  "updated": "2026-12-17T06:52:29.488023+00:00",
   "coverage": {
-    "finals": 27,
-    "periods": 26,
-    "boxes": 27,
+    "finals": 30,
+    "periods": 29,
+    "boxes": 30,
     "conflicts": 0
   }
 }

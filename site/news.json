@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked": "2026-12-17T05:05:06.778294+00:00",
-  "updated": "2026-12-17T01:03:29.617269+00:00",
-  "status": "Fuente no disponible: URLError",
+  "checked": "2026-12-17T06:52:34.127665+00:00",
+  "updated": "2026-12-17T06:52:34.127665+00:00",
+  "status": "Consulta completada; coincidencias de texto, no hechos confirmados.",
   "items": [
     {
       "url": "https://dunkingwithwolves.com/bones-hyland-s-career-best-stretch-with-timberwolves-primes-him-for-playoff-redemption",
@@ -11,17 +11,17 @@
       "observed": "2026-12-17T00:34:22.652993+00:00",
       "matches": [
         {
-          "id": "22600380",
-          "team": "Minnesota Timberwolves",
-          "mention": "Bones Hyland"
-        },
-        {
           "id": "22600393",
           "team": "Minnesota Timberwolves",
           "mention": "Bones Hyland"
         },
         {
           "id": "22600415",
+          "team": "Minnesota Timberwolves",
+          "mention": "Bones Hyland"
+        },
+        {
+          "id": "22600432",
           "team": "Minnesota Timberwolves",
           "mention": "Bones Hyland"
         }
@@ -47,6 +47,11 @@
           "id": "22600419",
           "team": "Denver Nuggets",
           "mention": "Jamal Murray"
+        },
+        {
+          "id": "22600435",
+          "team": "Denver Nuggets",
+          "mention": "Jamal Murray"
         }
       ]
     },
@@ -68,6 +73,11 @@
         },
         {
           "id": "22600413",
+          "team": "Brooklyn Nets",
+          "mention": "Julius Randle"
+        },
+        {
+          "id": "22600427",
           "team": "Brooklyn Nets",
           "mention": "Julius Randle"
         }

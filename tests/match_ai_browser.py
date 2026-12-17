@@ -48,6 +48,7 @@ def run():
                 assert panel.locator(".si-ai-bar").count()>=2 or panel.locator(".si-ai-metric").count()>=2
                 assert "Esperar confirmación" != panel.locator("[data-ai-verdict-title]").inner_text()
                 expect(panel.locator("[data-si-visual]")).to_be_visible()
+                assert panel.locator("[data-si-tactical] svg").count()==2
                 assert panel.locator("[data-si-stat]").count()==5
                 expect(panel.locator("[data-si-spotlights]")).to_be_visible()
                 assert panel.locator("[data-si-player]").count()==2

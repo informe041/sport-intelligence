@@ -28,7 +28,13 @@ jobs:
         run: npx --yes wrangler@4 deploy --config cloudflare/wrangler.json
       - name: Verify database and configured credentials without spending
         run: |
-          curl --retry 3 --retry-all-errors -fsS https://sport-intelligence-api.informe041.workers.dev/health | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False, x; print(x)'
+          for i in $(seq 1 12); do
+            if curl --max-time 10 -fsS "https://sport-intelligence-api.informe041.workers.dev/health?check=$i" | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False, x; print(x)'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
 
       - name: Ejecutar investigación web protegida de OpenAI
         env:

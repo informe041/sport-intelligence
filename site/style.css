@@ -1636,3 +1636,14 @@ header .brand{flex:0 1 auto;min-width:0}
 .si-parlay-leg>div button{background:#f4f7fc;color:#a51e43;border:0;border-radius:5px;width:24px;height:24px}
 .si-parlay-leg>strong{font-size:12px;overflow-wrap:anywhere}.si-parlay-leg .si-track-chip{justify-self:start}
 .si-parlay #si-parlay-error{color:#a51e43}
+
+/* Parlay: collapse the editor without hiding tracked results. */
+.si-parlay [hidden]{display:none!important}
+.si-parlay-card h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.si-parlay-card h3 button{display:grid;place-items:center;width:26px;height:26px;border:1px solid #ffffff80;border-radius:7px;color:white;background:#ffffff20;font-size:20px;line-height:1;cursor:pointer}
+.si-parlay-finish{background:linear-gradient(100deg,#087bc7,#7040df);color:#fff}
+.si-parlay-dash{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f5f8fd;border:1px solid #dce5f1;border-radius:10px;padding:8px}
+.si-parlay-ring{display:grid;place-items:center;width:82px;height:82px;flex:none;border-radius:50%;margin:auto}
+.si-parlay-ring>span{display:grid;place-items:center;align-content:center;width:64px;height:64px;background:#fff;border-radius:50%;line-height:1.1}
+.si-parlay-ring b{font-size:22px;color:#17223b}.si-parlay-ring small{font-size:9px}
+.si-parlay-legend{flex:1 1 105px;display:grid;gap:5px}.si-parlay-legend>div{display:flex;align-items:center;gap:4px;font-size:10px;color:#344a68}.si-parlay-legend i{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor}.si-parlay-legend b{margin-left:auto}

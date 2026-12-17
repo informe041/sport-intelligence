@@ -541,10 +541,48 @@ function siDesktopRails(data,context,news,day,now,offline){
  const ids=new Set(rows.map(x=>x.g.id));
  const articles=(news?.items||[]).filter(x=>/^https?:\/\//i.test(x.url||"")&&Date.parse(x.observed)<=now&&x.matches?.some(m=>ids.has(m.id))).sort((a,b)=>Date.parse(b.observed)-Date.parse(a.observed)).slice(0,3);
  const newsBody=articles.map(x=>'<a class="si-rail-news" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span>▤</span><div><b>'+esc(x.title||[...new Set(x.matches.filter(m=>ids.has(m.id)).map(m=>m.mention))].join(", ")||"Referencia deportiva")+'</b><small>'+esc(x.domain||"Fuente externa")+' · '+esc(new Date(x.observed).toLocaleDateString("es-ES"))+'</small></div></a>').join("")||'<p class="si-rail-muted">Sin referencias recientes vinculadas a esta jornada.</p>';
- const left=player+card("▥ Tendencias del modelo",bars+'<small class="si-rail-muted">Proporción de '+valid.length+' proyecciones disponibles; no son cuotas ni apuestas del público.</small>')+card("▤ Noticias NBA",newsBody+'<a class="si-rail-link" href="https://www.nba.com/news" target="_blank" rel="noopener noreferrer">Ver noticias NBA →</a>');
+ const left=player+card("▥ Tendencias del modelo",bars+'<small class="si-rail-muted">Proporción de '+valid.length+' proyecciones disponibles; no son cuotas ni apuestas del público.</small>')+card("◎ Mi parlay",siParlayPanel(data,context,day,now,offline));
  const summary=[["▦","Partidos de la jornada",rows.length],["✓","Favoritos fuertes (≥65%)",valid.length?strong:"—"],["▲","Total alto (≥230)",valid.length?high:"—"],["◇","Partidos parejos (<52%)",valid.length?close:"—"]].map(([ic,l,n])=>'<div class="si-rail-summary"><i>'+ic+'</i><strong>'+n+'</strong><span>'+l+'</span></div>').join("");
  const standings=(data.standings||[]).filter(t=>t.n>0&&Number.isFinite(t.wins)).slice().sort((a,b)=>b.wins/b.n-a.wins/a.n).slice(0,5);
  const table='<table class="si-rail-table"><thead><tr><th>Equipo</th><th>G</th><th>P</th><th>%</th></tr></thead><tbody>'+standings.map((t,i)=>'<tr><td><span>'+ (i+1)+'. '+logo(t.name)+esc(short(t.name))+'</span></td><td>'+t.wins+'</td><td>'+(t.n-t.wins)+'</td><td>'+numberES(100*t.wins/t.n)+'</td></tr>').join("")+'</tbody></table>';
  const right=card("▥ Resumen de la jornada",summary)+card("♜ Tabla de posiciones", (standings.length?table:'<p class="si-rail-muted">Sin clasificación disponible.</p>')+'<button class="si-rail-link" data-page="standings">Ver tabla completa →</button>')+'<section class="si-rail-promo"><small>SPORT INTELLIGENCE</small><h3>Análisis<br>Avanzado NBA</h3><p>✓ Probabilidades<br>✓ Tendencias<br>✓ Proyecciones<br>✓ Alertas</p><button data-page="generator">Abrir Generador →</button></section>';
  return {left,right};
+}
+
+/* Manual personal ticket tracker. No wagers placed; local device only. */
+let siParlay=[];
+try{const saved=JSON.parse(localStorage.getItem("si-parlay-v1")||"[]");if(Array.isArray(saved))siParlay=saved.filter(x=>x&&typeof x.game==="string"&&["winner","teamOver","teamUnder","totalOver","totalUnder"].includes(x.kind)).slice(0,60);}catch(e){}
+function siParlaySave(){try{localStorage.setItem("si-parlay-v1",JSON.stringify(siParlay));}catch(e){}}
+function siParlayLeg(leg,data,context,now,offline){
+ const base=data.games.find(g=>String(g.id)===leg.game);
+ if(!base)return {color:"neutral",status:"Sin partido en el registro",detail:"No se puede verificar"};
+ const g=overlayContext(base,context),r=g.result,l=g.context?.live;
+ const final=!g.contextConflict&&r?.status==="final"&&Number.isInteger(r.home)&&Number.isInteger(r.away);
+ const live=!offline&&!g.contextConflict&&l?.status==="live"&&Date.parse(l.source_updated)<=now+60000&&now-Date.parse(l.source_updated)<=900000;
+ const title=code(g.away)+" · "+code(g.home),team=leg.side==="away"?g.away:g.home;
+ const winner=leg.kind==="winner",isTeam=leg.kind.startsWith("team"),over=leg.kind.endsWith("Over");
+ const target=Number(leg.target),label=winner?code(team)+" gana":(isTeam?code(team):"Total partido")+" "+(over?"más de ":"menos de ")+numberES(target);
+ const out=(color,status,detail,settled=false)=>({title,label,color,status,detail,settled});
+ if(!final&&!live)return out("neutral",Date.parse(g.tip)>now?"Pendiente":"Marcador por verificar","Sin resultado confirmado");
+ const score=final?r:l,home=score.home,away=score.away;
+ if(winner){
+  const diff=leg.side==="away"?away-home:home-away;
+  if(final)return out(diff>0?"green":diff<0?"red":"amber",diff>0?"Cumplido":diff<0?"No cumplido":"Empate",away+" – "+home,true);
+  return out(Math.abs(diff)<=5?"amber":diff>0?"green":"red",Math.abs(diff)<=5?"Parejo":diff>0?"A favor":"En contra",away+" – "+home);
+ }
+ const value=isTeam?(leg.side==="away"?away:home):away+home;
+ if(!Number.isFinite(target))return out("neutral","Línea inválida","");
+ if(final)return out(value===target?"amber":(over?value>target:value<target)?"green":"red",value===target?"Igual a la línea":(over?value>target:value<target)?"Cumplido":"No cumplido","Real: "+value+" · Línea: "+numberES(target),true);
+ if(value>target)return out(over?"green":"red",over?"Línea superada":"Línea superada en contra","Actual: "+value+" · Línea: "+numberES(target));
+ const elapsed=siLiveElapsed(l.detail),pace=elapsed!==null&&elapsed>=1&&elapsed<=48?value*48/elapsed:null;
+ const gap=pace===null?null:(pace-target)*(over?1:-1);
+ const detail="Actual: "+value+" · "+(over?"Faltan "+Math.max(0,Math.floor(target)+1-value):"Margen "+numberES(target-value))+(pace===null?"":" · Ritmo "+numberES(pace));
+ return out(gap===null?"neutral":Math.abs(gap)<=5?"amber":gap>0?"green":"red",gap===null?"Sin reloj verificable":Math.abs(gap)<=5?"Ritmo cercano":gap>0?"Ritmo a favor":"Ritmo en contra",detail);
+}
+function siParlayPanel(data,context,day,now,offline){
+ const games=data.games.filter(g=>g.date===day);
+ const options=games.map(g=>'<option value="'+esc(g.id)+'">'+esc(code(g.away)+" – "+code(g.home))+'</option>').join("");
+ const legs=siParlay.map((leg,i)=>({...siParlayLeg(leg,data,context,now,offline),i}));
+ const won=legs.filter(x=>x.settled&&x.status==="Cumplido").length,lost=legs.filter(x=>x.settled&&x.status==="No cumplido").length;
+ return '<div class="si-parlay"><small>Seguimiento manual de tu ticket · guardado en este dispositivo.</small><form id="si-parlay-form"><label>Partido<select name="game" required>'+options+'</select></label><label>Selección<select name="kind"><option value="winner">Ganador</option><option value="teamOver">Equipo · más puntos</option><option value="teamUnder">Equipo · menos puntos</option><option value="totalOver">Partido · más puntos</option><option value="totalUnder">Partido · menos puntos</option></select></label><label>Equipo<select name="side"><option value="away">Visitante (primero)</option><option value="home">Local (segundo)</option></select></label><label>Línea de puntos<input name="target" type="number" min="0" max="500" step="0.5" placeholder="Solo para puntos"></label><button class="si-rail-link" type="submit" '+(!games.length?"disabled":"")+'>＋ Añadir selección</button><small id="si-parlay-error" role="status"></small></form><div class="si-parlay-summary">'+legs.length+' selecciones · '+won+' cumplidas · '+lost+' no cumplidas</div>'+legs.map(x=>'<div class="si-parlay-leg"><div><b>'+esc(x.title||"Partido no disponible")+'</b><button type="button" data-parlay-remove="'+x.i+'" aria-label="Eliminar selección">×</button></div><strong>'+esc(x.label||"Selección guardada")+'</strong><span class="si-track-chip si-track-'+x.color+'">'+esc(x.status)+'</span><small>'+esc(x.detail)+'</small></div>').join("")+(legs.length?'<button type="button" class="si-rail-link" data-parlay-clear="1">Limpiar ticket</button>':'<small>Todavía no has añadido selecciones.</small>')+'<small>Ritmo orientativo, no probabilidad de acierto. Liquidación oficial depende de tu operador.</small></div>';
 }

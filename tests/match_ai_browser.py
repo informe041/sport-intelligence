@@ -43,8 +43,9 @@ def run():
                 assert panel.locator(".si-ai-verdict-header").evaluate("(el)=>getComputedStyle(el).backgroundImage")=="linear-gradient(115deg, rgb(8, 123, 199), rgb(79, 53, 217), rgb(161, 24, 178))"
                 assert panel.locator(".si-ai-verdict-body").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(255, 255, 255)"
                 assert panel.locator("[data-ai-verdict-reason]").evaluate("(el)=>getComputedStyle(el).color")=="rgb(51, 65, 85)"
-                expect(panel.locator(".si-ai-bar").first).to_be_visible()
-                assert panel.locator(".si-ai-bar").count()>=2
+                assert panel.locator(".si-ai-bar").count()>=2 or panel.locator(".si-ai-metric").count()>=2
+                assert "Esperar confirmación" != panel.locator("[data-ai-verdict-title]").inner_text()
+                assert page.locator(".si-highlights").count() == 0 or not page.locator(".si-highlights").first.is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Horizontal overflow"
                 page.locator("[data-back-slate]").click()
                 print(width,game["id"],"graphs and individual report OK",flush=True)

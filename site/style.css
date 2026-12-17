@@ -1824,3 +1824,14 @@ header .brand{flex:0 1 auto;min-width:0}
 .si-tactical-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:center;padding:5px 0;border-bottom:1px solid #eef1f7;font-size:12px;color:#334155}
 .si-tactical-row b{text-align:center;font-variant-numeric:tabular-nums;color:#1264d1}.si-tactical-row b:last-child{color:#a118b2}.si-tactical-label{font-size:10px;font-weight:700}
 @media(max-width:650px){.si-tactical-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* SI 58: concise recommendations and independently audited stages. */
+.si-pick-grid,.si-performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.si-pick-item,.si-performance-stage{min-width:0;border:1px solid #e1e5f3;border-radius:13px;background:#fff;padding:12px;display:grid;gap:6px;align-content:start;overflow-wrap:anywhere}
+.si-pick-item{border-top:3px solid #4f35d9}.si-pick-item:nth-child(2){border-top-color:#087bc7}.si-pick-item:nth-child(3){border-top-color:#a118b2}
+.si-pick-item strong{color:#17213f;font-size:clamp(15px,2vw,20px);line-height:1.25}.si-pick-item small,.si-pick-item span,.si-performance-stage small{color:#64748b;font-size:11px;line-height:1.5}
+.si-pick-win{color:#15803d}.si-pick-loss{color:#b91c1c}.si-pick-push{color:#64748b}
+.si-performance{display:grid;gap:12px;min-width:0}.si-performance h3{font-size:15px;margin:0;color:#17213f}.si-performance-kpi{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.si-performance-kpi strong{font-size:28px;color:#15803d;font-variant-numeric:tabular-nums}.si-performance-kpi span{font-size:12px;color:#475569;line-height:1.5}
+.si-performance-track{display:flex;height:9px;border-radius:12px;overflow:hidden;background:#e2e8f0}.si-performance-track i:first-child{background:linear-gradient(90deg,#059669,#22c55e)}.si-performance-track i:last-child{background:#ef4444}
+.si-performance-metric{display:grid;gap:4px;padding:5px 0}.si-performance-metric>div:first-child{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#334155}.si-performance-days>div{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;font-size:12px;padding:8px 0;border-bottom:1px solid #edf0f7}
+@media(max-width:650px){.si-pick-grid,.si-performance-grid{grid-template-columns:minmax(0,1fr)}}

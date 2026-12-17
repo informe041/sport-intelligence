@@ -70,6 +70,19 @@ def run():
                 panel=page.locator('[data-ai-match="'+str(game["id"])+'"]')
                 expect(panel).to_be_visible()
                 expect(panel.locator("[data-ai-verdict]")).to_be_visible(timeout=35000)
+                # Missing or old reports must retain the underlying numerical evidence.
+                page.evaluate("""() => {
+                    const g={away:"Portland",home:"Indiana",total:225.6,margin:5.4,distribution:{home_win:63.7},
+                      market:{h2h:{fair:44.73,published:"2026-12-17T17:53:32Z"},
+                      totals:{point:227,simulation:[43.33,2.65,54.02]},spreads:{point:2.5,simulation:[70.39,0,29.61]}}};
+                    const d={report:{researchRevision:3},officialSelections:{}};
+                    for(const kind of ["winner","total","spread"]){
+                        const html=siPickEvidence(g,d,kind,Date.parse("2026-12-17T20:45:00Z"));
+                        if(!html.includes("Referencias originales")||!html.includes("revisión 8")||!html.includes("Mercado archivado"))throw Error("Missing evidence or blocker "+kind);
+                    }
+                    if(!siPickEvidence(g,d,"total").includes("227"))throw Error("Missing totals line");
+                    if(!siPickEvidence(g,d,"spread").includes("2,5")&&!siPickEvidence(g,d,"spread").includes("2.5"))throw Error("Missing spread line");
+                }""")
                 expect(panel.locator("[data-ai-verdict-title]")).not_to_have_text("Preparando el análisis",timeout=35000)
                 panel.locator(".si-ai-detail summary").click()
                 expect(panel.locator("[data-ai-summary]")).to_be_visible(timeout=35000)

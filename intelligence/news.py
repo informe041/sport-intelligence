@@ -18,26 +18,46 @@ QUERY='NBA (injury OR injured OR lineup OR roster OR trade OR suspension)'
 def norm(v):
     return " ".join(re.sub(r"[^a-z0-9 ]"," ",unicodedata.normalize("NFKD",str(v)).encode("ascii","ignore").decode().lower()).split())
 
+# Keep only relevant reference metadata; never republish the article.
+PROMO=re.compile(r"\b(promo code|bonus code|sign up bonus|sportsbook|best bets|betting picks|nba picks|parlay|polymarket|kalshi)\b")
+CONTEXT=re.compile(r"\b(injur\w*|lineup\w*|roster\w*|trad\w*|suspend\w*|suspension\w*|questionable|doubtful|ruled out|rest\w*|team update|status update|return\w*|illness|surgery|available|out for|waiv\w*|sign\w*|absence\w*|absent|starting five)\b")
+
+def clean_url(value):
+    if not isinstance(value,str):
+        raise ValueError("Missing URL")
+    url=value.strip()
+    p=urlsplit(url)
+    if (p.scheme!="https" or not p.hostname or p.username or p.password
+            or any(c.isspace() for c in url)):
+        raise ValueError("Invalid URL")
+    if "/prediction/" in p.path.lower() or PROMO.search(norm(p.path)):
+        raise ValueError("Promotional URL")
+    return url
+
 def links(payload,cards,now):
     if not isinstance(payload.get("articles"),list):
         raise ValueError("Invalid news response")
     found={}
     for item in payload["articles"][:100]:
         try:
-            url=item["url"]
+            url=clean_url(item["url"])
             parsed=urlsplit(url)
             seen=datetime.strptime(item["seendate"],"%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
             if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password or not timedelta(0)<=now-seen<=timedelta(days=2):
                 continue
             title=" "+norm(item["title"])+" "
+            if PROMO.search(title) or not CONTEXT.search(title):
+                continue
         except (KeyError,ValueError,TypeError):
             continue
         matches=[]
         for g in cards:
-            if datetime.fromisoformat(g["tip"])<=now:
+            if not now<datetime.fromisoformat(g["tip"])<=now+timedelta(hours=36):
                 continue
             for side in ("away","home"):
                 terms=[g[side],g[side].split()[-1]]
+                if g[side].endswith("Trail Blazers"):
+                    terms.append("Trail Blazers")
                 terms.extend(p["name"] for p in g.get(side+"_profiles",[]) if p.get("name"))
                 for term in terms:
                     if " "+norm(term)+" " in title:
@@ -73,11 +93,14 @@ def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json"))
     for item in old.get("items",[]):
         try:
             if timedelta(0)<=now-datetime.fromisoformat(item["seen"])<=timedelta(days=2):
-                items[item["url"]]=item
+                url=clean_url(item["url"])
+                # Older entries have no relevance flag: keep them out of the active feed.
+                if item.get("context_reference") is True:
+                    items[url]=dict(item,url=url)
         except (KeyError,ValueError,TypeError):
             pass
     previous=old.get("checked")
-    if previous and now-datetime.fromisoformat(previous)<timedelta(minutes=25):
+    if old.get("schema")==2 and previous and now-datetime.fromisoformat(previous)<timedelta(minutes=25):
         return
     url=BASE+"?"+urlencode(dict(query=QUERY,mode="artlist",format="json",timespan="24h",maxrecords=100,sort="datedesc"))
     health={}
@@ -91,6 +114,7 @@ def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json"))
                 prior=items.get(item["url"])
                 if prior: item["observed"]=prior["observed"]
                 item["provider"]=name
+                item["context_reference"]=True
                 items[item["url"]]=item
             health[name]="ok: "+str(len(found))
         except Exception as exc:
@@ -98,7 +122,7 @@ def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json"))
     available=any(s.startswith("ok:") for s in health.values())
     status="Referencias de titulares, no hechos confirmados. "+str(health)
     updated=now.isoformat() if available else old.get("updated")
-    store(path,dict(schema=1,checked=now.isoformat(),updated=updated,status=status,health=health,items=sorted(items.values(),key=lambda x:x["seen"],reverse=True)[:150]))
+    store(path,dict(schema=2,checked=now.isoformat(),updated=updated,status=status,health=health,items=sorted(items.values(),key=lambda x:x["seen"],reverse=True)[:150]))
     print(status,len(items))
 if __name__=="__main__":
     refresh()

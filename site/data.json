@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-17T18:06:16.857641+00:00",
+  "updated": "2026-12-17T18:17:16.854218+00:00",
   "through": "2026-12-16",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -1153,7 +1153,7 @@
         "away": 115,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       },
       "head_to_head": [
         {
@@ -2320,7 +2320,7 @@
         "away": 110,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       },
       "head_to_head": []
     },
@@ -3442,7 +3442,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       },
       "head_to_head": []
     },
@@ -4580,7 +4580,7 @@
         "away": 107,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       },
       "head_to_head": []
     },
@@ -5713,7 +5713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       },
       "head_to_head": [
         {
@@ -6866,7 +6866,7 @@
         "away": 122,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       },
       "head_to_head": [
         {
@@ -12584,7 +12584,7 @@
         "away": 99,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -18453,7 +18453,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -24404,7 +24404,7 @@
         "away": 101,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -30502,7 +30502,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -36459,7 +36459,7 @@
         "away": 125,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -42462,7 +42462,7 @@
         "away": 104,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -48497,7 +48497,7 @@
         "away": 129,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -54375,7 +54375,7 @@
         "away": 113,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -60166,7 +60166,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -65829,7 +65829,7 @@
         "away": 119,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -71437,7 +71437,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -76800,7 +76800,7 @@
         "away": 117,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -82862,7 +82862,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -89018,7 +89018,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -95177,7 +95177,7 @@
         "away": 86,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -101105,7 +101105,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -106968,7 +106968,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -112820,7 +112820,7 @@
         "away": 130,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -118822,7 +118822,7 @@
         "away": 124,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -124713,7 +124713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -130332,7 +130332,7 @@
         "away": 96,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -136238,7 +136238,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -141791,7 +141791,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -147303,7 +147303,7 @@
         "away": 102,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -153407,7 +153407,7 @@
         "away": 111,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -159380,7 +159380,7 @@
         "away": 121,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-17T18:06:16.857641+00:00"
+        "verified_at": "2026-12-17T18:17:16.854218+00:00"
       }
     },
     {
@@ -159535,7 +159535,9 @@
         "diff": 6.2,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 46.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 116.24,
@@ -161670,7 +161672,9 @@
         "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.55,
@@ -165468,7 +165472,9 @@
         "diff": -7.8,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 107.09,
@@ -167677,7 +167683,9 @@
         "diff": 5.1,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 39.5,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 115.69,
@@ -171517,7 +171525,9 @@
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.72,
@@ -173775,7 +173785,9 @@
         "diff": 2.0,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.57,
@@ -177669,7 +177681,9 @@
         "diff": 1.9,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 28.8,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.25,
@@ -179940,7 +179954,9 @@
         "diff": 0.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.55,
@@ -183292,7 +183308,9 @@
         "diff": -7.4,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 24.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.47,
@@ -185555,7 +185573,9 @@
         "diff": -1.6,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 111.94,
@@ -188732,7 +188752,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 31.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.53,
@@ -190830,7 +190852,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.55,
@@ -194243,7 +194267,9 @@
         "diff": 9.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.4,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 115.52,
@@ -196176,7 +196202,9 @@
         "diff": -5.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.86,
@@ -199131,7 +199159,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 30.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.58,
@@ -201056,7 +201086,9 @@
         "diff": 4.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.76,
@@ -204484,7 +204516,9 @@
         "diff": 2.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.72,
@@ -206498,7 +206532,9 @@
         "diff": -10.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 28,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.44,
@@ -209537,7 +209573,9 @@
         "diff": 3.6,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.77,
@@ -211859,7 +211897,9 @@
         "diff": -6.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 36.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 104.87,
@@ -215359,7 +215399,9 @@
         "diff": 4.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 46.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 111.27,
@@ -217457,7 +217499,9 @@
         "diff": 9.4,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 30.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 118.29,
@@ -220923,7 +220967,9 @@
         "diff": -9.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 110.34,
@@ -223086,7 +223132,9 @@
         "diff": -3.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.43,
@@ -226325,7 +226373,9 @@
         "diff": 4.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.6,
@@ -228176,7 +228226,9 @@
         "diff": 3.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 112.28,
@@ -231621,7 +231673,9 @@
         "diff": -0.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.89,
@@ -233618,7 +233672,9 @@
         "diff": -10.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 29.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 103.37,
@@ -236854,7 +236910,9 @@
         "diff": 7.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 25.2,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.18,
@@ -239022,7 +239080,9 @@
         "diff": 2.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 49.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.22,
@@ -242298,7 +242358,9 @@
         "diff": 1.9,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 28.8,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.25,
@@ -244569,7 +244631,9 @@
         "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.55,
@@ -246955,7 +247019,9 @@
         "diff": 2.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.57,
@@ -249271,7 +249337,9 @@
         "diff": 4.2,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.76,
@@ -251721,7 +251789,9 @@
         "diff": 5.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 115.69,
@@ -253995,7 +254065,9 @@
         "diff": 2.7,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 49.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.22,
@@ -256258,7 +256330,9 @@
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.72,
@@ -258516,7 +258590,9 @@
         "diff": 3.7,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 112.28,
@@ -260956,7 +261032,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 30.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.58,
@@ -262881,7 +262959,9 @@
         "diff": -7.4,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 24.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.47,
@@ -265294,7 +265374,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 31.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.53,
@@ -267392,7 +267474,9 @@
         "diff": 9.4,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 30.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 118.29,
@@ -269895,7 +269979,9 @@
         "diff": 4.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 46.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 111.27,
@@ -271993,7 +272079,9 @@
         "diff": -3.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.43,
@@ -274246,7 +274334,9 @@
         "diff": -10.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 28,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.44,
@@ -276177,7 +276267,9 @@
         "diff": -5.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.86,
@@ -278166,7 +278258,9 @@
         "diff": 3.6,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.77,
@@ -280488,7 +280582,9 @@
         "diff": -10.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 29.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 103.37,
@@ -282702,7 +282798,9 @@
         "diff": 2.0,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 39.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.57,
@@ -285018,7 +285116,9 @@
         "diff": 0.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.55,
@@ -287407,7 +287507,9 @@
         "diff": -0.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.89,
@@ -289404,7 +289506,9 @@
         "diff": 7.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 25.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.18,
@@ -291749,7 +291853,9 @@
         "diff": 9.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.4,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 115.52,
@@ -293682,7 +293788,9 @@
         "diff": 2.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.72,
@@ -295899,7 +296007,9 @@
         "diff": -9.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 110.34,
@@ -298062,7 +298172,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.55,
@@ -300485,7 +300597,9 @@
         "diff": -6.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 36.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 104.87,
@@ -302806,7 +302920,9 @@
         "diff": 6.2,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 46.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 116.24,
@@ -305091,7 +305207,9 @@
         "diff": 1.9,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 28.8,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.25,
@@ -307362,7 +307480,9 @@
         "diff": -7.8,
         "rest": 3,
         "league_rest": 3,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 107.09,
@@ -309748,7 +309868,9 @@
         "diff": -10.2,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 28,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.44,
@@ -311679,7 +311801,9 @@
         "diff": -1.6,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 111.94,
@@ -313926,7 +314050,9 @@
         "diff": 4.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.76,
@@ -316199,7 +316325,9 @@
         "diff": -10.8,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 29.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 103.37,
@@ -318413,7 +318541,9 @@
         "diff": 0.3,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 30.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.58,
@@ -320338,7 +320468,9 @@
         "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.55,
@@ -322724,7 +322856,9 @@
         "diff": 3.6,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.77,
@@ -325046,7 +325180,9 @@
         "diff": 2.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 49.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.22,
@@ -327336,7 +327472,9 @@
         "diff": 4.2,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.6,
@@ -329187,7 +329325,9 @@
         "diff": -3.0,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.43,
@@ -331467,7 +331607,9 @@
         "diff": -0.7,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 44.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.89,
@@ -333464,7 +333606,9 @@
         "diff": 4.3,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 46.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 111.27,
@@ -335765,7 +335909,9 @@
         "diff": 7.0,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 25.2,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.18,
@@ -337933,7 +338079,9 @@
         "diff": -9.3,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 110.34,
@@ -340273,7 +340421,9 @@
         "diff": 3.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 112.28,
@@ -342563,7 +342713,9 @@
         "diff": 6.2,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 46.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 116.24,
@@ -344848,7 +345000,9 @@
         "diff": -6.8,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 36.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 104.87,
@@ -347169,7 +347323,9 @@
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.72,
@@ -349577,7 +349733,9 @@
         "diff": -7.4,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 24.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.47,
@@ -351840,7 +351998,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 31.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.53,
@@ -354141,7 +354301,9 @@
         "diff": 0.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.55,
@@ -356353,7 +356515,9 @@
         "diff": 2.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.72,
@@ -358517,7 +358681,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.55,
@@ -360790,7 +360956,9 @@
         "diff": 5.1,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.5,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 115.69,
@@ -363241,7 +363409,9 @@
         "diff": 2.0,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.57,
@@ -365557,7 +365727,9 @@
         "diff": 2.2,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.72,
@@ -367748,7 +367920,9 @@
         "diff": 4.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.4,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.76,
@@ -370021,7 +370195,9 @@
         "diff": 1.9,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 28.8,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.25,
@@ -372442,7 +372618,9 @@
         "diff": -7.4,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 24.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.47,
@@ -374705,7 +374883,9 @@
         "diff": -10.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 28,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 109.44,
@@ -376813,7 +376993,9 @@
         "diff": 9.7,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 39.4,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 115.52,
@@ -378746,7 +378928,9 @@
         "diff": -1.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.55,
@@ -381132,7 +381316,9 @@
         "diff": 0.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 30.5,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 114.58,
@@ -383057,7 +383243,9 @@
         "diff": 7.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 25.2,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.18,
@@ -385375,7 +385563,9 @@
         "diff": 3.6,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.77,
@@ -387697,7 +387887,9 @@
         "diff": 2.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 49.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.22,
@@ -389987,7 +390179,9 @@
         "diff": -1.6,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 111.94,
@@ -392005,7 +392199,9 @@
         "diff": -5.1,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 108.86,
@@ -393994,7 +394190,9 @@
         "diff": -7.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 107.09,
@@ -396203,7 +396401,9 @@
         "diff": 9.4,
         "rest": 2,
         "league_rest": 2,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 30.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 118.29,
@@ -398706,7 +398906,9 @@
         "diff": 4.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 46.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 111.27,
@@ -400804,7 +401006,9 @@
         "diff": 0.3,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 31.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.53,
@@ -403079,7 +403283,9 @@
         "diff": -9.3,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 110.34,
@@ -405242,7 +405448,9 @@
         "diff": 4.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.5,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.6,
@@ -407270,7 +407478,9 @@
         "diff": -0.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 44.6,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 109.89,
@@ -409267,7 +409477,9 @@
         "diff": 0.2,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 38.1,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 114.55,
@@ -411656,7 +411868,9 @@
         "diff": -3.0,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 27.2,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 113.43,
@@ -413759,7 +413973,9 @@
         "diff": 6.2,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 46.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 116.24,
@@ -416044,7 +416260,9 @@
         "diff": 3.7,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 33.1,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 112.28,
@@ -418334,7 +418552,9 @@
         "diff": -3.1,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 34.6,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.72,
@@ -420742,7 +420962,9 @@
         "diff": -10.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 29.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 103.37,
@@ -422779,7 +423001,9 @@
         "diff": 5.1,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 39.5,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 115.69,
@@ -425230,7 +425454,9 @@
         "diff": -6.8,
         "rest": 1,
         "league_rest": 1,
-        "back_to_back": false
+        "back_to_back": false,
+        "bench_pts": 36.3,
+        "bench_n": 10
       },
       "home_advanced": {
         "off": 104.87,
@@ -427551,7 +427777,9 @@
         "diff": 0.3,
         "rest": 0,
         "league_rest": 0,
-        "back_to_back": true
+        "back_to_back": true,
+        "bench_pts": 39.3,
+        "bench_n": 10
       },
       "away_advanced": {
         "off": 113.55,

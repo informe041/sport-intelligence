@@ -87,7 +87,7 @@ test('health advertises the actual research revision without spending credits',a
  const response=await worker.fetch(new Request('https://example.test/health'),{DB:db,OPENAI_API_KEY:'configured'});
  const health=await response.json();
  assert.equal(response.status,200);assert.equal(queries,1);
- assert.equal(RESEARCH_REVISION,8);assert.equal(health.researchRevision,RESEARCH_REVISION);
+ assert.equal(RESEARCH_REVISION,9);assert.equal(health.researchRevision,RESEARCH_REVISION);
  assert.equal(health.monthlyAttempts,40);assert.equal(health.maxWebCalls,4);
  assert.equal(health.geminiActive,false);
 });
@@ -105,7 +105,7 @@ test('deployment checks existing reports without triggering paid generation',()=
  const workflow=readFileSync(new URL('../.github/workflows/deploy-ai.yml',import.meta.url),'utf8');
  assert.ok(!workflow.includes('/internal/run'));
  assert.ok(!workflow.includes('secret put SI_RUN_TOKEN'));
- assert.ok(workflow.includes('researchRevision")==8'));
+ assert.ok(workflow.includes('researchRevision")==9'));
  assert.ok(workflow.includes('tacticalCoverage'));
 });
 
@@ -136,4 +136,17 @@ test('single reproducible calculation across winner, total and spread, with evid
  assert.equal(fuseEvidence({...row,assessments:{winner:assess(3)}},g).winner.score,null);
  assert.equal(fuseEvidence({...row,assessments:{winner:assess(-1)}},g).winner.side,null);
  assert.equal(fuseEvidence(row,{...g,market:{...g.market,h2h:{...g.market.h2h,fresh:false}}}).winner.score,null);
+});
+
+test('valid packet analysis survives missing web evidence and remains provisional',()=>{
+ const payload={status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({games:[{id:'1',summary:'Análisis del paquete interno con datos numéricos.',sources:[],coverage:'limited',assessments:{winner:{grade:0,reason:'El modelo y el mercado ofrecen referencias distintas.',sources:[]}}}]})}]}]};
+ assert.equal(parseResearch(payload,['1']).status,'no_web_evidence');
+ const result=parseResearch(payload,['1'],{allowPacket:true});
+ assert.equal(result.status,'ok');assert.equal(result.webVerified,false);assert.equal(result.rows[0].coverage,'limited');
+ const g={distribution:{home_win:63.7},market:{h2h:{fair:44.73,books:9,fresh:false},totals:{fair:50,point:227,simulation:[43.33,2.65,54.02],fresh:false},spreads:{fair:50,point:2.5,simulation:[70.39,0,29.61],fresh:false}}};
+ const f=fuseEvidence(result.rows[0],g,{allowProvisional:true});
+ assert.equal(f.winner.score,54.22);assert.equal(f.winner.adjustment,0);assert.equal(f.winner.validated,false);
+ assert.equal(selectionsFromFusion(f,g).winner,null);
+ const p=selectionsFromFusion(f,g,{includeProvisional:true});
+ assert.equal(p.winner.side,'home');assert.equal(p.total.side,'under');assert.equal(p.spread.side,'home');
 });

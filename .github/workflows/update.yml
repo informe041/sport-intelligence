@@ -4,7 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 12,18,23 * * *'
+    # Reserve fresh quotes before the two scheduled AI runs (14:15 and 21:15 UTC).
+    - cron: '42 13,20 * * *'
+    - cron: '17 23 * * *'
     - cron: '7,37 * * * *'
 permissions:
   contents: read
@@ -43,7 +45,7 @@ jobs:
       - name: Calcular proyecciones y referencias opcionales
         if: steps.ingest.outcome == 'success'
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ github.event_name == 'schedule' && secrets.ODDS_API_KEY || '' }}
         run: python -m intelligence.publish
       - uses: actions/cache/save@v4
         if: always() && (github.event_name == 'push' || steps.ingest.outcome != 'skipped') && hashFiles('.intelligence/cache/kaggle.json') != ''

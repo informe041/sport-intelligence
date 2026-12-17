@@ -32,6 +32,7 @@ export async function resilientGemini({call,reserveRetry,sleep=ms=>new Promise(r
  return {...second,model:GEMINI,attempts:2,firstStatus:first.status,retryStatus:second.status==="ok"?"recovered":"failed"};
 }
 // Gemini integration is retained above but deliberately not called in OpenAI-only mode.
+export const RESEARCH_REVISION=7;
 const MONTHLY_ATTEMPTS=40, MAX_WEB_CALLS=4, MAX_OUTPUT=3200;
 // A transparent experimental reference, not a calibrated probability or an AI-invented adjustment.
 export function decisionReference(g){
@@ -104,14 +105,14 @@ async function run(env){
  const slot=date+":"+(new Date(now).getUTCHours()>=21?"late":"early");
  const previous=await env.DB.prepare("SELECT payload FROM si_reports WHERE day=?").bind(date).first();
  const old=previous?JSON.parse(previous.payload):null;
- if(old?.researchRevision===7&&old?.slot===slot&&old?.researchMode==="openai_web"&&old?.openai?.status==="ok"&&old?.researchStatus==="web_evidence_available")return;
+ if(old?.researchRevision===RESEARCH_REVISION&&old?.slot===slot&&old?.researchMode==="openai_web"&&old?.openai?.status==="ok"&&old?.researchStatus==="web_evidence_available")return;
  // Existing OpenAI attempts count towards the same 40-attempt monthly budget.
- if(!await reserve(env.DB,slot+":openai:web-v7","openai",MONTHLY_ATTEMPTS))return;
+ if(!await reserve(env.DB,slot+":openai:web-v"+RESEARCH_REVISION,"openai",MONTHLY_ATTEMPTS))return;
  const ids=games.map(g=>g.id);
  let result;
  try{result=await researchOpenAI(env.OPENAI_API_KEY,JSON.stringify(packet),ids);}catch{result={status:"network_error",model:OPENAI};}
  const {rows,...openai}=result;
- const report={date,slot,updated:stamp,sourceUpdated:data.updated,contextUpdated:context?.updated||null,newsUpdated:news?.updated||null,gameIds:ids,researchRevision:7,researchMode:"openai_web",researchStatus:result.status==="ok"?(rows.every(r=>r.coverage==="supported")?"web_evidence_available":"web_evidence_partial"):"web_evidence_unavailable",gemini:{status:"paused"},openai,evidenceSchema:3,evidenceTier:tier,evidenceCoverage:Object.fromEntries(games.map(g=>[String(g.id),g.coverage])),injuryReports:Object.fromEntries(games.map(g=>[String(g.id),g.injuries?.report||null]))};
+ const report={date,slot,updated:stamp,sourceUpdated:data.updated,contextUpdated:context?.updated||null,newsUpdated:news?.updated||null,gameIds:ids,researchRevision:RESEARCH_REVISION,researchMode:"openai_web",researchStatus:result.status==="ok"?(rows.every(r=>r.coverage==="supported")?"web_evidence_available":"web_evidence_partial"):"web_evidence_unavailable",gemini:{status:"paused"},openai,evidenceSchema:3,evidenceTier:tier,evidenceCoverage:Object.fromEntries(games.map(g=>[String(g.id),g.coverage])),tacticalCoverage:Object.fromEntries(games.map(g=>[String(g.id),Object.fromEntries(['home','away'].map(side=>{const t=g.teams?.[side]?.tactical;return [side,{n:t?.n??0,window:t?.window??0,through:t?.through??null,paint:Number.isFinite(t?.paint_for)&&Number.isFinite(t?.paint_against),three:Number.isFinite(t?.three_pct)&&Number.isFinite(t?.opp_three_pct),rebounds:Number.isFinite(t?.off_rebounds)&&Number.isFinite(t?.opp_off_rebounds)}]}))])),injuryReports:Object.fromEntries(games.map(g=>[String(g.id),g.injuries?.report||null]))};
  if(result.status==="ok")report.consolidated=rows.map(r=>({...r,decisionReference:decisionReference(games.find(g=>String(g.id)===r.id))}));
  // On a failed later attempt retain earlier valid OpenAI web results, flag latest error.
  if(result.status!=="ok"&&old?.researchMode==="openai_web"&&old?.openai?.status==="ok"){
@@ -132,7 +133,7 @@ export default {
   try{
    if(url.pathname==="/"||url.pathname==="/health"){
     const db=await env.DB.prepare("SELECT 1 AS ok").first();
-    return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,mode:"scheduled_read_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:6});
+    return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,mode:"scheduled_read_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:RESEARCH_REVISION});
    }
    if(url.pathname==="/report"){
     const date=url.searchParams.get("date")||day();

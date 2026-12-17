@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "checked": "2026-12-17T15:08:18.521106+00:00",
-  "updated": "2026-12-17T15:08:18.521106+00:00",
-  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'ok: 1', 'CBS RSS': 'ok: 5'}",
+  "checked": "2026-12-17T15:38:44.660708+00:00",
+  "updated": "2026-12-17T15:38:44.660708+00:00",
+  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 4'}",
   "health": {
-    "GDELT": "ok: 1",
-    "CBS RSS": "ok: 5"
+    "GDELT": "error: HTTPError",
+    "CBS RSS": "ok: 4"
   },
   "items": [
     {
@@ -123,26 +123,6 @@
           "id": "22600390",
           "team": "Golden State Warriors",
           "mention": "Draymond Green"
-        }
-      ],
-      "provider": "CBS RSS",
-      "context_reference": true
-    },
-    {
-      "url": "https://www.cbssports.com/nba/news/2027-top-50-nba-trade-deadline-candidates/",
-      "domain": "www.cbssports.com",
-      "seen": "2026-12-15T15:21:49+00:00",
-      "observed": "2026-12-17T14:41:44.993402+00:00",
-      "matches": [
-        {
-          "id": "22600382",
-          "team": "Philadelphia 76ers",
-          "mention": "Joel Embiid"
-        },
-        {
-          "id": "22600386",
-          "team": "Washington Wizards",
-          "mention": "Anthony Davis"
         }
       ],
       "provider": "CBS RSS",

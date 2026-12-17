@@ -1726,3 +1726,13 @@ header .brand{flex:0 1 auto;min-width:0}
  .app.si-wide-dashboard .si-live-scroll{display:flex;overflow-x:auto;gap:5px}.app.si-wide-dashboard .si-live-scroll .si-mini-card{flex:0 0 94px}
  .app.si-wide-dashboard .si-rail-card h3{font-size:clamp(12px,1.12vw,18px)}
 }
+
+/* SI48: preserve the same desktop frame across every workspace. */
+@media(min-width:1280px){
+ .app:not(.si-wide-dashboard){width:calc(100% - 24px);max-width:1800px;min-height:100dvh;margin:0 auto;padding:88px 0 120px;box-sizing:border-box}
+ .app:not(.si-wide-dashboard)>header{position:fixed;top:6px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:1800px;min-height:64px;display:flex;gap:12px;padding:8px 12px;box-sizing:border-box;z-index:110;background:#fff}
+ .app:not(.si-wide-dashboard) .si-top-nav{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0}
+ .app:not(.si-wide-dashboard)>.bottom{width:calc(100% - 24px);max-width:1800px;bottom:6px;min-height:52px;border-radius:13px;box-shadow:0 -3px 16px #173e7619}
+ .app:not(.si-wide-dashboard)>#other,.app:not(.si-wide-dashboard)>#dashboard{width:100%;max-width:none;min-width:0}
+ .app:not(.si-wide-dashboard) .si-gen,.app:not(.si-wide-dashboard) .si-explorer{max-width:none;width:100%;box-sizing:border-box}
+}

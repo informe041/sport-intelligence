@@ -1624,3 +1624,15 @@ header .brand{flex:0 1 auto;min-width:0}
 .si-track-red{color:#a51e43;background:#ffe7ed;border-color:#efb4c3}
 .si-track-neutral{color:#52627c;background:#eff3f8;border-color:#dce5f1}
 @media(max-width:440px){.si-track-chip,.si-track-line small{font-size:9px}.si-track-chip{padding:3px 4px}.si-track-line{gap:3px}}
+
+.si-parlay{display:flex;flex-direction:column;gap:8px;min-width:0}
+.si-parlay small{display:block;color:#52627c;font-size:10px;line-height:1.4}
+.si-parlay form{display:grid;gap:6px}
+.si-parlay label{display:grid;gap:3px;font-size:11px;font-weight:700;color:#344a68}
+.si-parlay input,.si-parlay select{box-sizing:border-box;width:100%;max-width:none;min-width:0;height:32px;border:1px solid #cddbef;border-radius:7px;background:#fff;color:#22334e;padding:4px 6px;font-size:11px}
+.si-parlay-summary{padding:8px;background:#edf4ff;border-radius:7px;font-size:11px;font-weight:750;color:#145caf}
+.si-parlay-leg{display:grid;gap:4px;border:1px solid #dce5f1;border-radius:8px;padding:8px;min-width:0}
+.si-parlay-leg>div{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.si-parlay-leg>div button{background:#f4f7fc;color:#a51e43;border:0;border-radius:5px;width:24px;height:24px}
+.si-parlay-leg>strong{font-size:12px;overflow-wrap:anywhere}.si-parlay-leg .si-track-chip{justify-self:start}
+.si-parlay #si-parlay-error{color:#a51e43}

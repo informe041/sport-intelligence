@@ -87,7 +87,7 @@ test('health advertises the actual research revision without spending credits',a
  const response=await worker.fetch(new Request('https://example.test/health'),{DB:db,OPENAI_API_KEY:'configured'});
  const health=await response.json();
  assert.equal(response.status,200);assert.equal(queries,1);
- assert.equal(RESEARCH_REVISION,7);assert.equal(health.researchRevision,RESEARCH_REVISION);
+ assert.equal(RESEARCH_REVISION,8);assert.equal(health.researchRevision,RESEARCH_REVISION);
  assert.equal(health.monthlyAttempts,40);assert.equal(health.maxWebCalls,4);
  assert.equal(health.geminiActive,false);
 });
@@ -105,7 +105,7 @@ test('deployment checks existing reports without triggering paid generation',()=
  const workflow=readFileSync(new URL('../.github/workflows/deploy-ai.yml',import.meta.url),'utf8');
  assert.ok(!workflow.includes('/internal/run'));
  assert.ok(!workflow.includes('secret put SI_RUN_TOKEN'));
- assert.ok(workflow.includes('researchRevision")==7'));
+ assert.ok(workflow.includes('researchRevision")==8'));
  assert.ok(workflow.includes('tacticalCoverage'));
 });
 
@@ -119,4 +119,21 @@ test('structured recommendations use exact recent market lines and correct away 
  assert.equal(bindSelections({...row,coverage:"limited"},g).winner,null);
  assert.equal(bindSelections({...row,verdict:{winnerSide:"home"}},g).winner,null);
  assert.deepEqual(cleanSelections({winner:"Dallas",total:225,spread:"both"}),{winner:null,total:null,spread:null});
+});
+
+import {fuseEvidence,selectionsFromFusion} from '../cloudflare/fusion.mjs';
+test('single reproducible calculation across winner, total and spread, with evidence gates',()=>{
+ const urls=['https://nba.com/a','https://espn.com/b'];
+ const assess=grade=>({grade,reason:'Evidencia hipotética para probar la fórmula.',sources:urls});
+ const row={coverage:'supported',sourceDomains:2,sources:urls,assessments:{winner:assess(-2),total:assess(-1),spread:assess(0)}};
+ const g={distribution:{home_win:63.7},injuries:{fresh:true,clubs:{home:{status:'listed'},away:{status:'nothing_reported'}}},
+ market:{h2h:{fresh:true,books:9,fair:44.73},totals:{fresh:true,books:9,fair:50,point:227,simulation:[43.33,2.65,54.02]},spreads:{fresh:true,books:9,fair:50,point:2.5,simulation:[70.39,0,29.61]}}};
+ const f=fuseEvidence(row,g),p=selectionsFromFusion(f,g);
+ assert.equal(f.winner.baseline,54.22);assert.equal(f.winner.adjustment,-8);assert.equal(f.winner.score,46.22);assert.equal(p.winner.side,'away');
+ assert.equal(p.total.side,'under');assert.equal(p.total.line,227);assert.equal(p.spread.side,'home');assert.equal(p.spread.line,2.5);
+ assert.equal(fuseEvidence({...row,coverage:'limited'},g).winner.score,null);
+ assert.equal(fuseEvidence({...row,assessments:{winner:{...assess(-2),sources:['https://fabricated.example/']}}},g).winner.score,null);
+ assert.equal(fuseEvidence({...row,assessments:{winner:assess(3)}},g).winner.score,null);
+ assert.equal(fuseEvidence({...row,assessments:{winner:assess(-1)}},g).winner.side,null);
+ assert.equal(fuseEvidence(row,{...g,market:{...g.market,h2h:{...g.market.h2h,fresh:false}}}).winner.score,null);
 });

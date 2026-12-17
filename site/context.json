@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-17T00:37:36.103207+00:00",
+  "updated": "2026-12-17T00:40:41.042699+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
-    "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. 2026-12-16: HTTPError. Sin marcador confirmado se conserva pendiente.",
+    "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. 2026-12-16: 0 finales. Sin marcador confirmado se conserva pendiente.",
     "periods": "0 fichas por períodos verificadas; 0 consultas; 0 incidencias."
   },
   "games": {

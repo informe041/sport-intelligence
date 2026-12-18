@@ -36,7 +36,72 @@ export async function publisher(token,admin=false,trace={}){
  }catch{return false;}
 }
 async function members(db){
- await db.prepare("CREATE TABLE IF NOT EXISTS si_members (id TEXT PRIMARY KEY, alias TEXT NOT NULL, credential TEXT UNIQUE NOT NULL, state TEXT NOT NULL DEFAULT 'pending', created INTEGER NOT NULL, updated INTEGER NOT NULL, bucket TEXT)").run();
+ await db.batch([
+  db.prepare("CREATE TABLE IF NOT EXISTS si_members (id TEXT PRIMARY KEY, alias TEXT NOT NULL, credential TEXT UNIQUE NOT NULL, state TEXT NOT NULL DEFAULT 'pending', created INTEGER NOT NULL, updated INTEGER NOT NULL, bucket TEXT)"),
+  db.prepare("CREATE TABLE IF NOT EXISTS si_profiles (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, phone TEXT NOT NULL, salt TEXT NOT NULL, verifier TEXT NOT NULL)"),
+  db.prepare("CREATE TABLE IF NOT EXISTS si_sessions (hash TEXT PRIMARY KEY, member TEXT NOT NULL, expires INTEGER NOT NULL)"),
+  db.prepare("CREATE TABLE IF NOT EXISTS si_throttle (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL)")
+ ]);
+}
+const isKey=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
+const randomKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
+const sessionLifetime=30*86400000;
+async function identify(db,hash,now){
+ const user=await db.prepare(`SELECT id,alias,state FROM si_members WHERE id=(
+  SELECT member FROM si_sessions WHERE hash=? AND expires>?)`).bind(hash,now).first();
+ if(user)return user;
+ const old=await db.prepare("SELECT id,alias,state FROM si_members WHERE credential=?").bind(hash).first();
+ return old?{...old,legacy:true}:null;
+}
+async function limited(db,scope,value,max,now){
+ const window=900000;
+ const bucket=await digest(scope+":"+Math.floor(now/window)+":"+value);
+ const r=await db.prepare(`INSERT INTO si_throttle VALUES(?,1,?)
+ ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<?`).bind(bucket,now+window,max).run();
+ return !r.meta.changes;
+}
+async function authenticate(request,db,path,token,now){
+ const invalid=()=>reply({error:"invalid"},400);
+ const denied=()=>reply({error:"credentials"},401);
+ const throttle=()=>reply({error:"retry"},429);
+ if(request.method!=="POST"||Number(request.headers.get("content-length"))>2048)return invalid();
+ let data;
+ try{data=await request.json();}catch{return invalid();}
+ const email=typeof data?.email==="string"?data.email.trim().toLowerCase():"";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||!isKey(data.proof))return invalid();
+ const login=path==="/members/login",link=path==="/members/link";
+ const ip=request.headers.get("cf-connecting-ip")||"local";
+ if(await limited(db,login?"sign-in":"register",ip,login?40:10,now))return throttle();
+ if(login&&await limited(db,"account",email,12,now))return throttle();
+ const session=randomKey(),hash=await digest(session);
+ const remember=(id)=>db.prepare("INSERT INTO si_sessions VALUES(?,?,?)").bind(hash,id,now+sessionLifetime);
+ const clean=[db.prepare("DELETE FROM si_sessions WHERE expires<=?").bind(now),db.prepare("DELETE FROM si_throttle WHERE expires<=?").bind(now)];
+ if(login){
+  const account=await db.prepare("SELECT id,salt,verifier FROM si_profiles WHERE email=?").bind(email).first();
+  const candidate=await digest((account?.salt||randomKey())+data.proof);
+  let diff=0;
+  const expected=account?.verifier||randomKey();
+  for(let i=0;i<64;i++)diff|=candidate.charCodeAt(i)^expected.charCodeAt(i);
+  if(!account||diff)return denied();
+  await db.batch([...clean,remember(account.id)]);
+ }else{
+  const name=typeof data.name==="string"?data.name.trim().replace(/\s+/g," "):"";
+  const phone=typeof data.phone==="string"?data.phone.replace(/[ ().-]/g,""):"";
+  if(name.length>90||!/^\p{L}[\p{L}\p{M}’'.-]*( \p{L}[\p{L}\p{M}’'.-]*)+$/u.test(name)||!/^\+[1-9]\d{7,14}$/.test(phone))return invalid();
+  const old=link&&isKey(token)?await identify(db,await digest(token),now):null;
+  if(link&&!old?.legacy)return denied();
+  const id=old?.id||crypto.randomUUID().replaceAll("-","").slice(0,16);
+  const salt=randomKey(),verifier=await digest(salt+data.proof);
+  const member=link?db.prepare("UPDATE si_members SET alias=?,credential=?,updated=? WHERE id=?").bind(name,"linked:"+id,now,id):
+    db.prepare("INSERT INTO si_members(id,alias,credential,created,updated) VALUES(?,?,?,?,?)").bind(id,name,"linked:"+id,now,now);
+  try{
+   await db.batch([...clean,member,db.prepare("INSERT INTO si_profiles VALUES(?,?,?,?,?)").bind(id,email,phone,salt,verifier),remember(id)]);
+  }catch(e){
+   if(String(e).includes("UNIQUE constraint failed"))return reply({error:"unavailable"},409);
+   throw e;
+  }
+ }
+ return reply({...await identify(db,hash,now),session});
 }
 async function archive(db){
  await db.prepare("CREATE TABLE IF NOT EXISTS si_archive (name TEXT, part INTEGER, body BLOB NOT NULL, PRIMARY KEY(name,part))").run();
@@ -79,30 +144,31 @@ export async function memberRoute(request,env){
   return reply({ok:true});
  }
  if(!ci){
-  if(!/^[a-f0-9]{64}$/.test(token))return deny();
-  await members(db);
+  const signup=["/members/register","/members/login","/members/link"].includes(path);
+  if(!signup&&!isKey(token))return deny();
+  if(path.startsWith("/members/"))await members(db);
+  if(signup)return authenticate(request,db,path,token,now);
   const hash=await digest(token);
-  if(path==="/members/register"&&method==="POST"){
-   if(Number(request.headers.get("content-length"))>1024)return deny();
-   const {alias}=await request.json();
-   if(typeof alias!=="string"||!/^([\p{L}\p{N} ._-]){2,40}$/u.test(alias.trim()))return reply({error:"alias"},400);
-   const bucket=await digest("si-register-"+Math.floor(now/86400000)+(request.headers.get("cf-connecting-ip")||"local"));
-   const id=crypto.randomUUID().replaceAll("-","").slice(0,16);
-   await db.prepare("INSERT OR IGNORE INTO si_members(id,alias,credential,created,updated,bucket) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM si_members WHERE bucket=?)<10").bind(id,alias.trim(),hash,now,now,bucket,bucket).run();
-  }
-  const user=await db.prepare("SELECT id,alias,state FROM si_members WHERE credential=?").bind(hash).first();
+  const user=await identify(db,hash,now);
   if(!user)return deny();
-  if(path==="/members/me"||path==="/members/register")return reply(user);
+  if(path==="/members/logout"&&method==="POST"){
+   await db.prepare("DELETE FROM si_sessions WHERE hash=?").bind(hash).run();
+   return reply({ok:true});
+  }
+  if(path==="/members/me")return reply(user);
   if(path==="/members/admin"){
    if(user.state!=="admin")return deny();
    if(method==="POST"){
     const {id,state}=await request.json();
     if(!["approved","denied","suspended"].includes(state)||!/^[a-f0-9]{16}$/.test(id))return deny();
-    const r=await db.prepare("UPDATE si_members SET state=?,updated=? WHERE id=? AND state!='admin'").bind(state,now,id).run();
+    const [r]=await db.batch([
+     db.prepare("UPDATE si_members SET state=?,updated=? WHERE id=? AND state!='admin'").bind(state,now,id),
+     db.prepare("DELETE FROM si_sessions WHERE member=? AND EXISTS(SELECT 1 FROM si_members WHERE id=? AND state IN ('suspended','denied'))").bind(id,id)
+    ]);
     if(!r.meta.changes)return deny();
    }
    const offset=Math.max(0,parseInt(url.searchParams.get("offset"),10)||0);
-   const {results}=await db.prepare("SELECT id,alias,state,created FROM si_members WHERE state!='admin' ORDER BY created DESC LIMIT 51 OFFSET ?").bind(offset).all();
+   const {results}=await db.prepare("SELECT m.id,alias,state,created,email,phone FROM si_members m LEFT JOIN si_profiles p ON m.id=p.id WHERE state!='admin' ORDER BY created DESC LIMIT 51 OFFSET ?").bind(offset).all();
    return reply({users:results.slice(0,50),more:results.length>50});
   }
   if(!["approved","admin"].includes(user.state))return deny();

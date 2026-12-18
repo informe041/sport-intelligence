@@ -27,9 +27,15 @@ try:
             requests.append(path)
             headers={"access-control-allow-origin":"*","access-control-allow-headers":"Authorization,Content-Type","access-control-allow-methods":"POST,GET,OPTIONS"}
             if route.request.method=="OPTIONS":return route.fulfill(status=204,headers=headers)
-            if path=="members/me" or path=="members/register":return route.fulfill(json=user,headers=headers)
+            if path=="members/me":return route.fulfill(json=user,headers=headers)
+            if path in ("members/register","members/login"):
+                payload=route.request.post_data_json
+                assert "password" not in payload and len(payload["proof"])==64
+                if path=="members/register":assert payload["phone"]=="+584121234567"
+                return route.fulfill(json=dict(user,session="f"*64),headers=headers)
+            if path=="members/logout":return route.fulfill(json={"ok":True},headers=headers)
             if path.startswith("members/admin") and user["state"]=="admin":return route.fulfill(json={"users":[dict(user,id="123456789abcdef0",state="pending")]},headers=headers)
-            if path.startswith("private/") and user["state"]=="approved":
+            if path.startswith("private/") and user["state"] in ("approved","admin"):
                 assert route.request.headers["authorization"].startswith("Bearer ")
                 return route.fulfill(path="site/"+path.split("/")[1],headers=headers)
             return route.fulfill(status=404,headers=headers)
@@ -38,7 +44,8 @@ try:
         page.goto(url)
         expect(page.locator(".match").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-        page.fill("#register input","Prueba")
+        for name,v in dict(name="Persona Prueba",email="test@example.org",phone="+584121234567",password="Prueba solo local",confirm="Prueba solo local").items():
+            page.fill(f"#register [name={name}]",v)
         page.click("#register button")
         expect(page.locator("#code")).to_have_text(user["id"])
         expect(page.locator("#enter")).to_be_hidden()
@@ -46,8 +53,7 @@ try:
         expect(page.locator("#code")).to_be_visible()
         assert not any(k.startswith("private/") for k in requests)
         user["state"]="approved"
-        page.click("#check")
-        page.click("#enter")
+        page.goto(url)
         page.wait_for_function("window.siBooted && data.games.length && !document.body.hidden")
         assert "private/data.json" in requests
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
@@ -57,7 +63,15 @@ try:
         expect(page.locator("#admin")).to_be_hidden()
         user["state"]="admin"
         page.click("#check")
+        expect(page.locator("#si-account")).to_have_text("Administrar")
+        page.click("#si-account")
         expect(page.locator(".member").first).to_be_visible()
+        page.click("#logout")
+        expect(page.locator("#login")).to_be_visible()
+        page.fill("#login [name=email]","test@example.org")
+        page.fill("#login [name=password]","Prueba solo local")
+        page.click("#login button")
+        expect(page.locator("#si-account")).to_have_text("Administrar")
         assert not errors,errors
         print("Access OK",width,flush=True)
         page.close()

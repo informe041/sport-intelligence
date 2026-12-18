@@ -27,7 +27,7 @@ def build(src=Path("site"),out=Path(".si-pages")):
     app=re.sub(r"<script>.*?</script>","",app,flags=re.S)
     app,n=re.subn('<script src=', '<script type="text/plain" data-member=',app)
     assert n==4
-    app=app.replace("<body>","<body hidden>").replace('</body>','<script src="session.js"></script></body>')
+    app=app.replace("<body>","<body hidden>").replace('</body>','<script src="session.js?v=62"></script></body>')
     app=app.replace('<div class="head-actions">','<div class="head-actions"><a href="./#account" id="si-account">Mi acceso</a>')
     (out/"app.html").write_text(app)
     shutil.copy(src/"access.html",out/"index.html")

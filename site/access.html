@@ -9,20 +9,36 @@ button,a{cursor:pointer;font-weight:650;text-decoration:none;display:inline-bloc
 .hero{background:radial-gradient(circle at 96% 120%,#f300b9,transparent 50%),linear-gradient(110deg,#075bea,#6823ce);color:white;border:none}.hero p,.hero small{color:#fff}.hero small{display:block;font-weight:bold;letter-spacing:.7px;margin-bottom:9px}
 .match{flex-wrap:nowrap;border-top:1px solid #e3ebf6;margin-top:12px;padding-top:12px}.match>div{flex:1;min-width:0}.club{display:flex;align-items:center;gap:9px;padding:4px 0;font-weight:650;font-size:15px;line-height:1.2}.club img{width:33px;height:33px;object-fit:contain}.club strong{margin-left:auto}.match>small{width:87px;text-align:right;color:#16448a;font-weight:700}.id{font:600 17px monospace;background:#eef5ff;border-radius:8px;display:block;padding:10px;margin-bottom:12px}details{margin-top:12px}summary{cursor:pointer;color:#174eac;padding:10px 0}.member{padding:14px 0;border-top:1px solid #dce6f6;overflow-wrap:anywhere}.member button{margin:4px;font-size:13px}.member small{display:block}#message{color:#a24710;overflow-wrap:anywhere}#people{max-height:64vh;overflow:auto}[hidden]{display:none!important}
 @media(max-width:720px){.grid{display:flex;flex-direction:column;gap:0}.grid>div{width:100%}.hero{padding:17px}header b{max-width:190px;line-height:1.1}#board{max-height:48vh;overflow:auto}#account:target{scroll-margin-top:8px}}
-</style></head>
+.switch{display:flex;background:#eff4ff;border-radius:13px;margin:14px 0;gap:4px;padding:4px}.switch button{flex:1;border:none;background:transparent;font-size:14px;padding:8px 4px}.switch [aria-pressed=true]{background:#fff;color:#132544;box-shadow:0 2px 7px #18387116}label{font-weight:600;font-size:14px;color:#253a5a}input{font-weight:400}#registered button,#registered a{margin:5px 0;text-align:center}.member small{line-height:1.65}.member button:first-of-type{color:#087657}#admin{scroll-margin:16px}#register,#login{margin-top:12px}</style></head>
 <body><main>
 <header><b><img src="assets/logo.svg" alt="SI"> SPORT INTELLIGENCE</b><a href="#account">Mi acceso</a></header>
 <div class="grid"><div>
 <section class="hero"><small>SPORT INTELLIGENCE · NBA</small><h1>La jornada de un vistazo</h1><p>Consulta horarios y marcadores. Con acceso aprobado podrás explorar los pronósticos, comparar equipos y seguir Mi Parlay.</p><a href="#account">Solicitar acceso →</a></section>
 <section><div class="row"><h2>Jornada NBA</h2><select id="date" aria-label="Fecha de jornada"></select></div><small>Hora de Caracas · Datos de referencia</small><div id="board">Cargando jornada…</div><small id="updated"></small></section>
 </div><div>
-<section id="account"><h2>Mi acceso</h2><p id="message" role="status"></p>
-<div id="visitor"><form id="register"><label>Nombre o alias<input required name="alias" maxlength="40" minlength="2" autocomplete="nickname" placeholder="Tu nombre"></label><p><small>Tu alias y solicitud quedarán registrados para revisión del administrador. No incluyas documentos ni datos sensibles.</small></p><button class="primary">Solicitar acceso</button></form>
-<details><summary>Ya tengo una clave de acceso</summary><form id="login"><label>Clave privada<input name="key" type="password" required pattern="[a-f0-9]{64}" autocomplete="current-password"></label><button>Ingresar</button></form></details></div>
+<section id="account"><h2>Mi acceso</h2><p id="message" role="status" aria-live="polite"></p>
+<div id="visitor">
+<div class="switch"><button id="signupTab" aria-pressed="true">Crear cuenta</button><button id="loginTab" aria-pressed="false">Iniciar sesión</button></div>
+</div>
+<form id="register" method="post">
+<label>Nombre y apellido<input required name="name" maxlength="90" autocomplete="name" placeholder="Nombre y apellido"></label>
+<label>Correo electrónico<input type="email" required name="email" maxlength="254" autocomplete="email" placeholder="nombre@ejemplo.com"></label>
+<label>WhatsApp con código de país<input type="tel" name="phone" required maxlength="24" autocomplete="tel" placeholder="+58 412 123 4567"></label>
+<label>Contraseña<input type="password" name="password" required minlength="15" maxlength="128" autocomplete="new-password" placeholder="Mínimo 15 caracteres"></label>
+<label>Confirmar contraseña<input type="password" name="confirm" required maxlength="128" autocomplete="new-password"></label>
+<p><small>El administrador verá tu nombre, correo y WhatsApp para revisar la solicitud. La sesión se recordará 30 días en este dispositivo.</small></p>
+<button class="primary" id="submitRegistration">Solicitar acceso</button>
+</form>
+<form id="login" method="post" hidden>
+<label>Correo electrónico<input name="email" type="email" required autocomplete="username" maxlength="254"></label>
+<label>Contraseña<input type="password" name="password" required autocomplete="current-password" maxlength="128"></label>
+<p><small>Se recordará tu sesión durante 30 días. Si compartes el dispositivo, cierra la sesión al terminar.</small></p>
+<button class="primary">Ingresar</button></form>
+<details id="legacyBox"><summary>Ya tengo una clave privada anterior</summary>
+<form id="legacy" method="post"><label>Clave privada<input name="key" type="password" required pattern="[a-f0-9]{64}" autocomplete="off"></label><button>Recuperar mi cuenta</button></form></details>
 <div id="registered" hidden><h2 id="alias"></h2><p id="state"></p><small>ID de solicitud · Comparte solo este ID con el administrador</small><code class="id" id="code"></code>
 <a id="enter" class="primary full" href="app.html" hidden>Entrar a Sport Intelligence →</a>
-<details><summary>Guardar mi clave privada</summary><p>Esta clave permite entrar desde otro dispositivo. Guárdala en tu gestor de contraseñas. Nunca la compartas.</p><button id="copy">Copiar clave privada</button><input id="backup" readonly type="password" hidden></details>
-<div class="row"><button id="check">Verificar estado</button><button id="logout">Salir</button></div></div></section>
-<section id="admin" hidden><h2>Administrar accesos</h2><p>Comprueba el ID con cada persona antes de aprobarla.</p><div id="people"></div><div class="row"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></section>
+<button id="link" class="full" hidden>Vincular mi correo y contraseña</button><div class="row"><button id="check">Verificar estado</button><button id="logout">Salir</button></div></div></section>
+<section id="admin" hidden><h2>Administración de usuarios</h2><p>Verifica el ID y los datos de contacto con cada persona antes de aprobarla. El correo y el WhatsApp son declarados por el solicitante.</p><div id="people"></div><div class="row"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></section>
 </div></div></main>
-<script src="access.js"></script></body></html>
+<script src="access.js?v=62"></script></body></html>

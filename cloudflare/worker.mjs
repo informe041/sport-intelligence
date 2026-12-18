@@ -1,3 +1,4 @@
+import {deliver} from "./notices.mjs";
 import {enrich,firstReading,changes} from "./reading.mjs";
 import {memberRoute,privateAsset,publisher} from "./members.mjs";
 // SI AI gateway: only scheduled jobs can spend provider credits.
@@ -178,17 +179,28 @@ async function run(env,earlyOnly=false){
   return;
  }
  await env.DB.prepare("INSERT INTO si_reports(day,updated,payload) VALUES(?,?,?) ON CONFLICT(day) DO UPDATE SET updated=excluded.updated,payload=excluded.payload").bind(date,stamp,JSON.stringify(report)).run();
+ if(report.analysisAlerts?.length)await deliver(env.DB,report.analysisAlerts.at(-1).stamp).catch(()=>console.warn("SI pending notices"));
 }
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
   if(request.method==="POST"&&url.pathname==="/publish/analysis"){
    const token=(request.headers.get("authorization")||"").match(/^Bearer (\S+)$/)?.[1];
-   if(!token||!await publisher(token))return json({error:"access_denied"},403);
+   const trace={};
+   if(!token||!await publisher(token,false,trace))return json({error:"access_denied",stage:trace.stage},403);
    try{
     await run(env,true);
     const record=await env.DB.prepare("SELECT payload FROM si_reports WHERE day=?").bind(day()).first();
     const report=JSON.parse(record?.payload||"{}"),rows=report.consolidated||[];
+    try{
+     const context=await fromArchive(env.DB,"context.json");
+     const observed=(report.analysisAlerts||[]).map(x=>x.stamp);
+     for(const [id,g] of Object.entries(context.games||{})){
+      if(!rows.some(x=>x.id===String(id)&&x.reading?.tip===g.tip&&x.reading.home===g.home&&x.reading.away===g.away))continue;
+      for(const x of g.changes||[])if(x.name&&x.before!==x.after&&Date.parse(x.observed)<Date.parse(g.tip)&&Date.parse(x.observed)<=Date.now())observed.push(Date.parse(x.observed));
+     }
+     await deliver(env.DB,Math.max(...observed));
+    }catch{console.warn("SI pending notices");}
     return json({slot:report.slot,status:report.openai?.status,updated:report.updated,latest:report.latestAttempt?.status,
       readings:rows.filter(x=>x.reading).length,full:rows.filter(x=>x.reading?.comparison?.count===5).length,
       assessed:rows.filter(x=>x.lean).length,explanations:rows.filter(x=>x.reading?.explanation).length});

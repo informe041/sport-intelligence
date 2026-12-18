@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from statistics import mean
 
 from .feed import ROOT, UTC, read, store
-from . import market, validation
+from . import market, validation, model_lab
 from .history import simulate
 from .bridge import augment
 from .tactical import matchup
@@ -304,7 +304,7 @@ def freeze(ledger, cards, now, source):
                 "away_form",
             )
         }
-        for key in ("market", "challengers", "evidence", "player_forecasts", "absence_shadow", "home_tactical", "away_tactical", "load"):
+        for key in ("lab_v1", "market", "challengers", "evidence", "player_forecasts", "absence_shadow", "home_tactical", "away_tactical", "load"):
             if key in c:
                 row[key] = c[key]
         row.update(
@@ -376,6 +376,7 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
     cards = [card(i, g, season, model, now) for i, g in upcoming if g["date"] in days]
     require(cards, "Sin próximos partidos")
     config = read(validation.PARAMS)
+    lab = read(model_lab.CACHE_FILE)
     events, market_status = (
         market.request(now, recovery=refresh_market)
         if (not context_only or refresh_market) and any("margin" in c for c in cards)
@@ -397,6 +398,10 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
             c["load"][side] = sum(0 <= (before - d).days < 4 for d in dates)
         if "margin" not in c:
             continue
+        if lab:
+            forecasts = model_lab.current(c, lab["tactical"])
+            if forecasts:
+                c["lab_v1"] = forecasts
         c["player_forecasts"]=player_forecasts(c)
         shadow=shadow_absence(c,context,now)
         if shadow:
@@ -457,6 +462,10 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         for g in calendar.values()
     )
     info = audit(ledger, calendar)
+    if lab:
+        info["model_lab"] = model_lab.report(lab, calendar, model, ledger)
+        print("LAB_SEASON", info["model_lab"]["season"])
+        print("LAB_FROZEN", info["model_lab"]["live"]["n"])
     info["live_calibration"]=calibration_summary(info["history"])
     from .prospective_calibration import compare_frozen
     info["prospective_calibration"]=compare_frozen(ledger,calendar)

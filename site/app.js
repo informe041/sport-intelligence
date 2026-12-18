@@ -443,9 +443,11 @@ function siSelectionPanel(g,d){
   const detail=!p?(kind==="winner"&&!archived&&d.provisional&&d.side?"Tendencia provisional: "+g[d.side]+" · no es selección oficial":"Pendiente de consolidación IA."):kind==="winner"?"Ganador directo":(old?"Línea archivada":"Línea registrada")+" · "+(p.book||"mercado");
   const status=stored?(provisionalArchive?siPickHistory.provisionalRows:siPickHistory.rows)?.find(x=>String(x.id)===String(g.id)&&x.kind===kind)?.status:null;
   const mark=status==="win"?"✓ Acertado":status==="loss"?"✗ Fallado":status==="push"?"Nulo":null;
-  return '<article class="si-pick-item" data-si-pick="'+kind+'"><small>'+esc(title)+'</small><strong>'+esc(label(kind,p))+'</strong><span>'+esc(detail)+'</span>'+(p&&!stored&&!d.officialSelections?.[kind]?'<small>Pronóstico provisional · no validado</small>':"")+(p&&Number.isFinite(p.score)?'<span>Estimación experimental'+(kind==="winner"?"":" · sin nulos")+': '+numberES(p.score)+'%</span>':"")+(fusion?.[kind]?.reason&&snapshot?.revision!==9&&report?.researchRevision!==9?'<span>'+esc(siAiClean(fusion[kind].reason))+'</span>':"")+(!archived&&!p?siPickBlockers(g,d,kind):"")+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
+  const add=p&&!archived&&!old&&!siParlayFinalized&&d.officialSelections?.[kind]?'<button class="si-add-pick" data-add-pick="'+kind+'" aria-label="Añadir a Mi Parlay · '+esc(label(kind,p))+'">+</button>':"";
+  const rate=p&&Number.isFinite(p.score)?'<b class="si-pick-rate">'+numberES(p.score)+'%</b>':"";
+  return '<article class="si-pick-item" data-si-pick="'+kind+'"><small>'+esc(title)+'</small><strong>'+esc(label(kind,p))+'</strong>'+rate+add+'<details data-keep="pick-'+esc(g.id)+'-'+kind+'"><summary>Ver detalle</summary><span>'+esc(detail)+'</span>'+(p&&!stored&&!d.officialSelections?.[kind]?'<small>Pronóstico provisional · no validado</small>':"")+(p&&Number.isFinite(p.score)?'<span>Estimación experimental'+(kind==="winner"?"":" · sin nulos")+': '+numberES(p.score)+'%</span>':"")+(fusion?.[kind]?.reason&&snapshot?.revision!==9&&report?.researchRevision!==9?'<span>'+esc(siAiClean(fusion[kind].reason))+'</span>':"")+(!archived&&!p?siPickBlockers(g,d,kind):"")+'</details>'+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
  };
- return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","01 · Ganador")+card("total","02 · Total del partido")+card("spread","03 · Hándicap NBA")+'</div><small>Las selecciones vigentes provienen del mismo veredicto IA. Un equipo puede cubrir un hándicap positivo sin ganar el partido. La auditoría conserva la primera selección prepartido.</small></section>';
+ return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","Ganador")+card("total","Total de puntos")+card("spread","Hándicap")+'</div><small>Las selecciones vigentes provienen del mismo veredicto IA. Un equipo puede cubrir un hándicap positivo sin ganar el partido. La auditoría conserva la primera selección prepartido.</small></section>';
 }
 function siAccuracyPanel(a){
  const start="2026-12-17",base="2026-12-13",hist=a.history||[];
@@ -497,7 +499,7 @@ function siAiVerdict(g,row,valid,warning,entry,ready,decision,combined){
  let {title,reason,caution,confidence}=d;
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siStoredSummary(row,entry.data,g):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,decision,combined)+'<div class="si-ai-verdict-body si-match-card"><h3 class="si-match-card-title si-ai-verdict-label"><span aria-hidden="true">▤</span> Fundamento del análisis</h3><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></div>'+siSelectionPanel(g,d)+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siMatchEstimate(g,decision,combined)+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);
@@ -587,15 +589,16 @@ function draw() {
   $("si-day-title").textContent=page==="dashboard"?"Jornada "+sport:"";
   $("si-day-label").textContent=page==="dashboard"&&sport==="NBA"&&date?new Date(date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"";
   if((page==="dashboard"||page==="generator")&&sport==="NBA"&&date)siFetchAi(date);
-  const highlights=$("si-highlights");highlights.hidden=sport!=="NBA"||page!=="dashboard"||showMatch;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
+  const highlights=$("si-highlights");highlights.hidden=true;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
 
   if(page==="dashboard")$("other").innerHTML="";
-  const railsVisible=page==="dashboard"&&sport==="NBA"&&!showMatch&&!!date&&window.matchMedia("(min-width: 1280px)").matches;
+  let railsVisible=page==="dashboard"&&sport==="NBA"&&!!date&&window.matchMedia("(min-width: 1280px)").matches;
   document.querySelector(".app").classList.toggle("si-wide-dashboard",railsVisible);
   const leftRail=$("si-desktop-left"),rightRail=$("si-desktop-right");
   leftRail.hidden=rightRail.hidden=!railsVisible;
-  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;siRestoreParlayDraft(leftRail);}catch(e){leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
+  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;siRestoreParlayDraft(rightRail);leftRail.querySelector('[data-open-match="'+selected+'"]')?.setAttribute("aria-current","true");}catch(e){railsVisible=false;leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
   else{leftRail.innerHTML=rightRail.innerHTML="";}
+  document.querySelector(".app").classList.toggle("si-in-match",page==="dashboard"&&sport==="NBA"&&showMatch&&!railsVisible);
   const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
   const bell=$("alert-bell"), countBadge=$("bell-count");
   if(bell&&countBadge){countBadge.hidden=!unread;countBadge.textContent=unread>99?"99+":String(unread);bell.setAttribute("aria-label",unread?"Alertas: "+unread+" sin leer":"Alertas: ninguna sin leer");bell.title=bell.getAttribute("aria-label");}
@@ -622,6 +625,10 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
+    if(page==="more"){
+      $("other").innerHTML='<section class="panel si-more"><h2>Más</h2>'+[["standings","Tabla de posiciones"],["sources","Fuentes"],["generator","Generador"],["alerts","Alertas"]].map(([k,v])=>'<button data-page="'+k+'">'+v+' ›</button>').join("")+'</section>';
+      return;
+    }
     if(page==="parlay"){
       if(!data.games.some(g=>g.date===siParlayDay))siParlayDay=date||null;
       $("other").innerHTML=siParlayCard(data,contextData,siParlayDay,now,stale||expired,true);
@@ -672,7 +679,11 @@ function draw() {
       '<section class="panel empty">No hay partidos disponibles en el registro. <button onclick="document.getElementById(\'refresh\').click()">Reintentar carga</button></section>';
     return;
   }
-  if(!showMatch){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery)+(manualStatus?'<section class="panel"><small>Última consulta de resultados: '+esc(new Date(manualStatus.at).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET · '+esc(manualStatus.message)+'</small></section>':""); return; }
+  if(!showMatch&&!railsVisible){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery)+(manualStatus?'<section class="panel"><small>Última consulta de resultados: '+esc(new Date(manualStatus.at).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET · '+esc(manualStatus.message)+'</small></section>':""); return; }
+  if(!g.away_form||!g.home_form){
+    $("game").innerHTML='<button class="match-back" data-back-slate="1">‹ Jornada</button>'+siMatchHeader(overlayContext(g,contextData),now)+'<section class="panel">Estadísticas pendientes de actualización.</section>';
+    return;
+  }
   const archived = Date.parse(g.tip) <= now;
   if (archived) g = { ...g };
   g = overlayContext(g, contextData);
@@ -727,7 +738,7 @@ function draw() {
   }
   if(tab===4)content=siLeaders(g);
   $("game").innerHTML =
-    '<button class="match-back" data-back-slate="1">‹ Volver a la jornada</button>' + siMatchHeader(g,now) +
+    '<button class="match-back" data-back-slate="1">‹ Jornada</button>' + siMatchHeader(g,now) +
     `<nav class="tabs" aria-label="Detalle del partido">${tabs.map((x, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}" aria-pressed="${i === tab}">${x}</button>`).join("")}</nav>` +
     content + (archived || tab!==0 ? "" : wrap("quality","Calidad y límites del análisis",qualityPanel(evidenceQuality(g,data.updated,now,stale||expired)))) + (archived ? wrap("manual","Verificación del marcador",manualSlatePanel(manualStatus,day)) : tab!==0 ? wrap("scan","Actualización de fuentes",scanPanel(g,scanStatus)) : "") + (tab===0 ? wrap("day","Otros partidos de la jornada",qualityList(data.games,contextData,data.updated,day,now,minimumQuality,stale||expired)) : "");
   document.querySelectorAll("details[data-keep]").forEach(el=>{if(openKeys.has(el.dataset.keep))el.open=true;});
@@ -739,6 +750,7 @@ $("day").onchange = (e) => {
     data.games.findIndex((x) => x.date === e.target.value),
   );
   showMatch = false;
+  slateFilter="all";
   tab = 0;
   draw();
 };
@@ -782,11 +794,21 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.dataset.addPick){
+    const g=overlayContext(data.games[selected],contextData),kind=b.dataset.addPick;
+    const p=siEditorial(g).officialSelections?.[kind];
+    if(!p||siParlayFinalized||stale||Date.now()>=Date.parse(g.tip)){draw();return;}
+    const leg={game:String(g.id),kind:kind==="total"?(p.side==="over"?"totalOver":"totalUnder"):kind,side:kind==="total"?"home":p.side,target:kind==="winner"?null:p.line};
+    if(siParlay.length>=60||siParlay.some(x=>x.game===leg.game&&x.kind===leg.kind&&x.side===leg.side&&x.target===leg.target)){b.textContent="✓";b.disabled=true;return;}
+    siParlay.push(leg);siParlaySave();draw();
+    const added=document.querySelector('[data-add-pick="'+kind+'"]');if(added){added.textContent="✓";added.disabled=true;}
+    return;
+  }
   if(b.dataset.siParlayJump){
     sport="NBA";showMatch=false;
     page=window.matchMedia("(min-width: 1280px)").matches&&data.games.length?"dashboard":"parlay";
     draw();
-    if(page==="dashboard"&&!$("si-desktop-left").querySelector(".si-parlay-card")){page="parlay";draw();}
+    if(page==="dashboard"&&!$("si-desktop-right").querySelector(".si-parlay-card")){page="parlay";draw();}
     if(page==="dashboard")document.querySelector(".si-parlay-card")?.scrollIntoView({block:"start",behavior:"smooth"});
     else window.scrollTo(0,0);
     return;
@@ -813,7 +835,7 @@ document.addEventListener("click", (e) => {
   if(b.dataset.conference){conference=b.dataset.conference;draw();return;}
   if(b.dataset.slateFilter){slateFilter=b.dataset.slateFilter;draw();return;}
   if(b.dataset.siView){siView=b.dataset.siView;draw();return;}
-  if(b.dataset.backSlate){showMatch=false;tab=0;draw();window.scrollTo(0,0);return;}
+  if(b.dataset.backSlate){showMatch=false;tab=0;draw();$("si-desktop-left").querySelector(".si-fixture[aria-current]")?.focus();window.scrollTo(0,0);return;}
   if(b.dataset.slateDay){const i=data.games.findIndex(g=>g.date===b.dataset.slateDay);if(i>=0){selected=i;showMatch=false;tab=0;slateFilter="all";slateQuery="";draw();}return;}
   if(b.dataset.openMatch!=null){const i=Number(b.dataset.openMatch);if(data.games[i]){selected=i;showMatch=true;page="dashboard";tab=0;siView="summary";draw();window.scrollTo(0,0);}return;}
   if(b.dataset.selectAlerts){document.querySelectorAll("[data-alert-check]").forEach(x=>x.checked=true);return;}
@@ -932,10 +954,10 @@ async function siRefreshResults(days,now=Date.now()){
 async function siLiveTick(){
  if(siLiveBusy||document.hidden||sport!=="NBA"||$("refresh").disabled)return;
  const now=Date.now(),today=nbaDay.format(now);
- const active=data.games.some(g=>g.date===today&&Date.parse(g.tip)<=now&&now-Date.parse(g.tip)<6*3600000&&overlayContext(g,contextData).result?.status!=="final");
- if(!active)return;
+ const days=data.games.filter(g=>Date.parse(g.tip)<=now&&now-Date.parse(g.tip)<6*3600000&&overlayContext(g,contextData).result?.status!=="final").map(g=>g.date);
+ if(!days.length)return;
  siLiveBusy=true;
- try{await siRefreshResults([today]);if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();}else{const el=$("si-live-strip");if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=page==="dashboard"&&sport==="NBA"?siLiveStrip(data,contextData,Date.now(),stale):"";el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}}}finally{siLiveBusy=false;}
+ try{await siRefreshResults(days);if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();}else{const el=$("si-live-strip");if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=page==="dashboard"&&sport==="NBA"?siLiveStrip(data,contextData,Date.now(),stale):"";el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}}}finally{siLiveBusy=false;}
 }
 async function load(manual=false) {
   if ($("refresh").disabled || siLiveBusy) return;

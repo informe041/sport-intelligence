@@ -113,6 +113,8 @@ def run():
                     assert(g.distribution.home_win===63.7&&g.market.h2h.fair===44.73&&g.market.totals.point===227&&g.market.spreads.point===2.5,"Raw input altered");
                 }""")
                 expect(panel.locator("[data-ai-verdict-title]")).not_to_have_text("Preparando el análisis",timeout=35000)
+                expect(panel.locator(".si-ai-verdict-body")).not_to_have_attribute("open","")
+                panel.locator(".si-ai-verdict-body summary").click()
                 panel.locator(".si-ai-detail summary").click()
                 expect(panel.locator("[data-ai-summary]")).to_be_visible(timeout=35000)
                 assert "https://" not in panel.locator("[data-ai-summary]").inner_text()

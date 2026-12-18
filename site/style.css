@@ -1995,7 +1995,9 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 .si-parlay .si-suggest button[aria-pressed=true],.si-parlay .si-suggest button[data-suggest-add]{background:linear-gradient(110deg,#075acb,#6332cf);color:white;font-weight:700}
 .si-parlay .si-suggest button[data-suggest-game]{text-align:left;display:grid;gap:3px;position:relative;padding:10px 35px 10px 10px;color:#1b315d;background:white;font-size:14px}
 .si-suggest button[data-suggest-game] span{font-size:12px;color:#455a79;font-weight:500}
-.si-suggest button[data-suggest-game]:after{position:absolute;top:10px;right:9px;content:"";width:20px;height:20px;text-align:center;line-height:20px;border:1px solid #b2c1dc;border-radius:50%}
-.si-parlay .si-suggest button[data-suggest-game][aria-pressed=true]{background:#fff;border-color:#5386ff;color:#14358a}
-.si-suggest button[data-suggest-game][aria-pressed=true]:after{content:"✓";background:#08785b;border-color:#08785b;color:white}
+ .si-suggest button[data-suggest-game]:after{position:absolute;top:calc(50% - 12px);right:7px;content:"×";width:24px;height:24px;text-align:center;line-height:23px;font-size:19px;border-radius:50%;background:#fff0f6;color:#ad225a}
+.si-replacement{display:grid;gap:4px;padding:10px;background:#edfff9;border:1px dashed #38ac8b;border-radius:12px;color:#115746;font-size:14px;overflow-wrap:anywhere}
+.si-replacement span,.si-parlay .si-replacement small{font-size:12px;color:#126653}
+.si-parlay .si-replacement button{background:#08785b;color:white;border:0;font-weight:700;margin-top:4px}
+.si-parlay .si-suggest button[data-suggest-close]{background:transparent;border:0;text-decoration:underline}
 .si-parlay .si-suggest button:disabled{opacity:.55;cursor:default}

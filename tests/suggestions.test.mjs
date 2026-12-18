@@ -26,6 +26,11 @@ test('One active selection per new game with exact lines, ranked by estimate',()
  const top=(n=6)=>ctx.siTopLegs(data,{},day,now,false,n,false);
  assert.equal(top().map(x=>x.leg.kind).join(','),'spread,totalUnder,winner');
  assert.equal(top(1)[0].leg.target,3.5);
+ ctx.siSuggest={n:2,size:1,skip:new Set(["a"])};
+ const draft=ctx.siDraftOptions(data,{},day,now,false);
+ assert.equal(draft.rows.length,1);
+ assert.equal(draft.rows[0].leg.game,"b");
+ assert.equal(draft.next.leg.game,"c");
  a.market.spreads.point=-4;
  assert.equal(top()[0].leg.game,'b');
  quote.observed=new Date(now-7200001).toISOString();

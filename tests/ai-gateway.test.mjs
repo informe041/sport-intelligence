@@ -179,3 +179,30 @@ test('large slate compacts research without omitting games or changing fusion in
  assert.equal(result.games[0].market.h2h.published,"2026-12-18T20:45:00Z");
  assert.ok(result.evidence.length<=26000);
 });
+
+import {enrich,modelContext,firstReading,changes} from '../cloudflare/reading.mjs';
+test('five paired projections and measured errors survive evidence compaction',()=>{
+ const g={id:1,lab_v1:{A:[111,107],B:[114,110],C:[114,110],D:[106,110],E:[111,109]}};
+ const data={games:[g],audit:{model_lab:{season:{n:241,models:{D:{wins:147,decisions:241,margin:11,total:14,team:9}}}}}};
+ const p=enrich({games:[{id:"1"}]},data);
+ assert.equal(p.games[0].comparison.count,5);
+ assert.equal(p.games[0].comparison.awayLeads,1);
+ assert.equal(p.games[0].comparison.total,220);
+ assert.deepEqual(p.models.history.season.models.D,[147,241,11,14,9]);
+ assert.equal(modelContext({home_points:110,away_points:107}).count,1);
+});
+test('initial reading without odds stays separate from validated picks, changes logged once',()=>{
+ const g={home:"H",away:"A",tip:"2026-12-19T00:00:00Z"};
+ const read=lean=>firstReading(g,{homeLeads:3,awayLeads:2,count:5},{lean,summary:"La rotación visitante sigue en observación."});
+ const report=lean=>({updated:"2026-12-18T20:00:00Z",consolidated:[{id:"1",reading:read(lean)}]});
+ assert.equal(read("away").side,"away");
+ assert.equal(read("even").side,null);
+ assert.equal(changes(report("away"),report("home")).length,1);
+ assert.equal(changes(report("home"),report("home")).length,0);
+ assert.equal(changes(null,report("home")).length,0);
+ assert.equal(read("even").selections,undefined);
+});
+test('anonymous requests cannot trigger first analysis',async()=>{
+ const r=await worker.fetch(new Request('https://example.test/publish/analysis',{method:"POST"}),{});
+ assert.equal(r.status,403);
+});

@@ -912,7 +912,7 @@ function draw() {
       '<section class="panel empty">No hay partidos disponibles en el registro. <button onclick="document.getElementById(\'refresh\').click()">Reintentar carga</button></section>';
     return;
   }
-  if(!showMatch&&!railsVisible){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery)+(manualStatus?'<section class="panel"><small>Última consulta de resultados: '+esc(new Date(manualStatus.at).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET · '+esc(manualStatus.message)+'</small></section>':""); return; }
+  if(!showMatch){ $("game").innerHTML=compactSlate(data,contextData,day,now,stale||expired,slateFilter,slateQuery)+(manualStatus?'<section class="panel"><small>Última consulta de resultados: '+esc(new Date(manualStatus.at).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET · '+esc(manualStatus.message)+'</small></section>':""); return; }
   if(!g.away_form||!g.home_form){
     $("game").innerHTML='<button class="match-back" data-back-slate="1">‹ Jornada</button>'+siMatchHeader(overlayContext(g,contextData),now)+'<section class="panel">Estadísticas pendientes de actualización.</section>';
     return;
@@ -1110,8 +1110,9 @@ document.addEventListener("click", (e) => {
   } else if (b.dataset.page) {
     page = b.dataset.page;
     if(page==="parlay")sport="NBA";
-    if(page==="dashboard"){showMatch=false;slateFilter="all";slateQuery="";}
+    if(page==="dashboard"){showMatch=false;tab=0;siView="summary";slateFilter="all";slateQuery="";}
     draw();
+    if(page==="dashboard"){$("dashboard").scrollTop=0;$("si-desktop-left").scrollTop=0;}
     window.scrollTo(0,0);
   }
 });

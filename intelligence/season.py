@@ -516,5 +516,8 @@ if __name__ == "__main__":
     if "--backfill-players" in sys.argv:
         backfill_player_fields()
         backfill_tactical_fields()
+        if REPORT.exists():
+            from .model_lab import prepare
+            prepare(read(REPORT)["source"])
     else:
         raise SystemExit(0 if sync() else 1)

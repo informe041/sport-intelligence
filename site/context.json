@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated": "2026-12-18T07:31:01.123050+00:00",
+  "updated": "2026-12-18T07:48:38.831467+00:00",
   "sources": {
     "injuries": "Reporte oficial obtenido",
-    "results": "NBA: 0 finales nuevos; 3 consultas. Alternativa: 3 finales nuevos. 2026-12-17: 3 finales. Sin marcador confirmado se conserva pendiente.",
-    "periods": "3 fichas por períodos verificadas; 3 consultas; 0 incidencias."
+    "results": "NBA: 0 finales nuevos; 0 consultas. Alternativa: 0 finales nuevos. . Sin marcador confirmado se conserva pendiente.",
+    "periods": "0 fichas por períodos verificadas; 0 consultas; 0 incidencias."
   },
   "games": {
     "22600349": {

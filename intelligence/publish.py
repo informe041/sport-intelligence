@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from statistics import mean
 
 from .feed import ROOT, UTC, read, store
-from . import market, validation, model_lab
+from . import market, validation, model_lab, opponents
 from .history import simulate
 from .bridge import augment
 from .tactical import matchup
@@ -304,7 +304,7 @@ def freeze(ledger, cards, now, source):
                 "away_form",
             )
         }
-        for key in ("lab_v1", "market", "challengers", "evidence", "player_forecasts", "absence_shadow", "home_tactical", "away_tactical", "load"):
+        for key in ("schedule_trial", "lab_v1", "market", "challengers", "evidence", "player_forecasts", "absence_shadow", "home_tactical", "away_tactical", "load"):
             if key in c:
                 row[key] = c[key]
         row.update(
@@ -456,12 +456,14 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         now = max(now, datetime.now(UTC))
         cards = [c for c in cards if datetime.fromisoformat(c["tip"]) > now]
         require(cards, "Sin encuentros antes del inicio")
+    opponents.capture(cards, calendar, model, now)
     freeze(ledger, cards, now, source)
     pending = sum(
         g["status"] != "final" and datetime.fromisoformat(g["tip"]) <= now
         for g in calendar.values()
     )
     info = audit(ledger, calendar)
+    info["opponent_live"] = opponents.prospective(ledger, calendar)
     if lab:
         info["model_lab"] = model_lab.report(lab, calendar, model, ledger)
         print("LAB_SEASON", info["model_lab"]["season"])

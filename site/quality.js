@@ -91,7 +91,7 @@ function verifiedAlerts(context,games,now=Date.now()){
     for(const ch of c.changes||[]){
       const stamp=Date.parse(ch.observed);
       if(!Number.isFinite(stamp)||stamp>now||stamp>=tip||!ch.name||ch.before===ch.after)continue;
-      rows.push({id:[id,"injury",ch.name,ch.before,ch.after,ch.observed].join("|"),type:"injury",title,message:ch.name+": "+ch.before+" → "+ch.after,stamp});
+      rows.push({id:[id,"injury",ch.name,ch.before,ch.after,ch.observed].join("|"),game:String(id),type:"injury",title,message:ch.name+": "+ch.before+" → "+ch.after,stamp});
     }
     const r=overlayContext(g,context).result,stamp=Date.parse(r?.verified_at);
     if(r?.status==="final"&&Number.isFinite(stamp)&&stamp>tip&&stamp<=now)rows.push({id:id+"|final|"+r.away+"|"+r.home,type:"final",title,message:"Resultado verificado: "+r.away+" – "+r.home,stamp});
@@ -100,7 +100,7 @@ function verifiedAlerts(context,games,now=Date.now()){
 }
 function alertPanel(rows,read,filter){
  const filtered=rows.filter(x=>filter==="all"||x.type===filter);
- return '<section class="panel"><h2>Centro de alertas deportivas</h2><p>'+rows.filter(x=>!read.includes(x.id)).length+' sin leer · '+rows.length+' activas</p><label for="alert-filter">Tipo de alerta</label><select id="alert-filter">'+[["all","Todas"],["injury","Disponibilidad"],["final","Resultados"]].map(([k,v])=>'<option value="'+k+'" '+(filter===k?"selected":"")+'>'+v+'</option>').join("")+'</select><div><button class="alert-read" data-read-all="1">Marcar todas como leídas</button><button class="alert-read" data-select-alerts="1">Seleccionar visibles</button><button class="alert-read" data-delete-selected="1">Borrar seleccionadas</button><button class="alert-read" data-delete-all="1">Borrar todas</button></div>'+filtered.map(x=>'<div class="alert-item"><label><input type="checkbox" data-alert-check value="'+esc(x.id)+'"> Seleccionar alerta</label><h3>'+esc(x.title)+'</h3><p>'+esc(x.message)+'</p><small>'+esc(new Date(x.stamp).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET</small>'+(read.includes(x.id)?'<small> · Leída</small>':'<button class="alert-read" data-read-alert="'+esc(x.id)+'">Marcar leída</button>')+'<button class="alert-read" data-delete-alert="'+esc(x.id)+'">Borrar</button></div>').join("")+(filtered.length?"":"<p>No hay alertas activas de este tipo.</p>")+'<small>El borrado se conserva en este navegador; no elimina el historial deportivo ni impide recibir novedades.</small></section>';
+ return '<section class="panel"><h2>Centro de alertas deportivas</h2><p>'+rows.filter(x=>!read.includes(x.id)).length+' sin leer · '+rows.length+' activas</p><label for="alert-filter">Tipo de alerta</label><select id="alert-filter">'+[["all","Todas"],["analysis","Análisis IA"],["injury","Disponibilidad"],["final","Resultados"]].map(([k,v])=>'<option value="'+k+'" '+(filter===k?"selected":"")+'>'+v+'</option>').join("")+'</select><div><button class="alert-read" data-read-all="1">Marcar todas como leídas</button><button class="alert-read" data-select-alerts="1">Seleccionar visibles</button><button class="alert-read" data-delete-selected="1">Borrar seleccionadas</button><button class="alert-read" data-delete-all="1">Borrar todas</button></div>'+filtered.map(x=>'<div class="alert-item"><label><input type="checkbox" data-alert-check value="'+esc(x.id)+'"> Seleccionar alerta</label><h3>'+esc(x.title)+'</h3><p>'+esc(x.message)+'</p><small>'+esc(new Date(x.stamp).toLocaleString("es-ES",{timeZone:"America/New_York"}))+' ET</small>'+(read.includes(x.id)?'<small> · Leída</small>':'<button class="alert-read" data-read-alert="'+esc(x.id)+'">Marcar leída</button>')+'<button class="alert-read" data-delete-alert="'+esc(x.id)+'">Borrar</button></div>').join("")+(filtered.length?"":"<p>No hay alertas activas de este tipo.</p>")+'<small>El borrado se conserva en este navegador; no elimina el historial deportivo ni impide recibir novedades.</small></section>';
 }
 
 function injuryStudyPanel(g,now=Date.now()){
@@ -318,7 +318,8 @@ function siCompactCard({g,index,p,state,score,audit},ticker=false){
   const preview=verdict?siPreview(g,verdict):null;
   const why=siModelWhy(g,preview,true);
   const best=verdict&&siPreferred(g,verdict);
-  const upcoming=best?esc("✓ "+best.label):!preview?"Proyección pendiente de actualización":(preview.show?esc(preview.title):esc(verdict.title))+(why?'<span class="si-model-why" data-model-why>'+esc(why)+'</span>':"<br>")+esc(siProjectedScore(g));
+  const reading=verdict&&siInitialReading(g,verdict);
+  const upcoming=best?esc("✓ "+best.label):reading?esc("IA · "+reading.title)+"<br>"+esc(reading.count+" de 5 modelos · "+reading.stamp+" VET"):!preview?"Proyección pendiente de actualización":(preview.show?esc(preview.title):esc(verdict.title))+(why?'<span class="si-model-why" data-model-why>'+esc(why)+'</span>':"<br>")+esc(siProjectedScore(g));
   const caption=state==="live"?esc(l.detail||"En juego")+" · "+siLiveTracking(g,p):state==="final"?(audit.valid?"✓ "+audit.hit+" · ✗ "+audit.miss:"Resultado final"):state==="next"?upcoming:"Esperando marcador";
   const club=(s,i)=>'<span class="si-row-team">'+logo(g[s])+'<b>'+esc(g[s])+'</b><strong>'+(preview?.show?numberES(preview[s])+"%":score[i]==="—"?"":esc(score[i]))+'</strong></span>';
   return '<button class="si-fixture '+state+'" data-open-match="'+index+'">'+club("away",0)+club("home",1)+'<span class="si-kick">'+esc(when)+' ›</span><span class="si-trend">'+caption+'</span></button>';

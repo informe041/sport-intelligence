@@ -120,6 +120,26 @@ jobs:
       - name: Conservar y evaluar recomendaciones privadas
         run: |
           python -m intelligence.private_store report
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          now=datetime.now(timezone.utc)
+          day=now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+          games=[g for g in json.loads(Path("site/data.json").read_text())["games"] if g["date"]==day]
+          report=json.loads(Path("site/ai-report.json").read_text())
+          rows=report.get("consolidated") or []
+          def fresh(g,k):
+              q=(g.get("market") or {}).get(k) or {}
+              return bool(q.get("published") and 0 <= (now-datetime.fromisoformat(q["published"])).total_seconds() <= 7200 and (q.get("books") or 0)>=3)
+          quota=json.loads(Path("state/odds-usage.json").read_text())
+          print("COVERAGE",day,len(games),"model",sum((g.get("distribution") or {}).get("home_win") is not None for g in games),
+                "fresh", {k:sum(fresh(g,k) for g in games) for k in ("h2h","totals","spreads")},
+                "calls",quota.get("day"),quota.get("calls"),"report",report.get("date"),report.get("researchStatus"),
+                (report.get("openai") or {}).get("status"),"rows",len(rows),"fusion",
+                sum(((r.get("fusion") or {}).get("winner") or {}).get("score") is not None for r in rows))
+          PY
           python -m intelligence.pick_history --recover
           python -m intelligence.postgame
           python -m intelligence.private_store verify

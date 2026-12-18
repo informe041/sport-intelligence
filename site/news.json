@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "checked": "2026-12-18T02:07:15.904449+00:00",
-  "updated": "2026-12-18T02:07:15.904449+00:00",
+  "checked": "2026-12-18T07:26:11.237078+00:00",
+  "updated": "2026-12-18T07:26:11.237078+00:00",
   "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 5'}",
   "health": {
     "GDELT": "error: HTTPError",
@@ -168,5 +168,6 @@
       "provider": "CBS RSS",
       "context_reference": true
     }
-  ]
+  ],
+  "postgame_references": []
 }

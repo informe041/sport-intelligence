@@ -66,29 +66,29 @@ jobs:
         run: python -m intelligence.memory
       - name: Recalcular proyecciones con memoria verificada
         run: python -m intelligence.publish --context-only
-      - name: Recuperar mercado prepartido del 17 de diciembre (una sola consulta)
+      - name: Recuperar el primer corte de cuotas si sigue vacío
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           if python - <<'PY'
           import json
-          from datetime import datetime, timezone, timedelta
+          from datetime import datetime, timezone
           from pathlib import Path
           now=datetime.now(timezone.utc)
-          data=json.loads(Path("site/data.json").read_text())
+          day=now.date().isoformat()
           quota=json.loads(Path("state/odds-usage.json").read_text())
-          today=now.date().isoformat()=="2026-12-17"
-          def needs(g):
-              tip=datetime.fromisoformat(g["tip"])
-              if not now < tip <= now+timedelta(hours=4):
-                  return False
-              q=g.get("market",{}).get("h2h",{})
-              stamp=q.get("published")
-              return not stamp or now-datetime.fromisoformat(stamp)>timedelta(hours=2)
-          raise SystemExit(0 if today and quota.get("calls",0)<4 and any(needs(g) for g in data.get("games",[])) else 1)
+          calls=quota.get("calls",0) if quota.get("day")==day else 0
+          games=[g for g in json.loads(Path("site/data.json").read_text())["games"] if g["date"]==day and g.get("distribution")]
+          # At most one catch-up. Preserve the evening slot and the monthly cap.
+          window=14<=now.hour<15 and calls<2 and quota.get("catchup")!=day
+          if not window or not games or any(g.get("market",{}).get("h2h") for g in games):
+              raise SystemExit(1)
+          quota["catchup"]=day
+          Path("state/odds-usage.json").write_text(json.dumps(quota))
           PY
           then
             python -m intelligence.publish --context-only --refresh-market
+            python -c 'import json; print("MARKET",json.load(open("site/data.json"))["sources"]["Mercado"])'
           fi
       - name: Actualizar referencias periodísticas
         run: python -m intelligence.news

@@ -315,8 +315,10 @@ function siCompactCard({g,index,p,state,score,audit},ticker=false){
  if(!ticker){
   const when=state==="live"?"En vivo":state==="final"?"Final":state==="next"?siCaracas(g.tip):"Por verificar";
   const verdict=state==="next"&&p.valid?siEditorial(g):null;
-  const caption=state==="live"?esc(l.detail||"En juego")+" · "+siLiveTracking(g,p):state==="final"?(audit.valid?"✓ "+audit.hit+" · ✗ "+audit.miss:"Resultado final"):state==="next"?(verdict?.side?(verdict.provisional?"Tendencia · ":"Ganador · ")+esc(g[verdict.side]):"Sin favorito confirmado"):"Esperando marcador";
-  const club=(s,i)=>'<span class="si-row-team">'+logo(g[s])+'<b>'+esc(g[s])+'</b><strong>'+(score[i]==="—"?"":esc(score[i]))+'</strong></span>';
+  const preview=verdict?siPreview(g,verdict):null;
+  const upcoming=!preview?"Proyección pendiente de actualización":(preview.show?esc(preview.title):esc(verdict.title))+"<br>"+esc(siProjectedScore(g));
+  const caption=state==="live"?esc(l.detail||"En juego")+" · "+siLiveTracking(g,p):state==="final"?(audit.valid?"✓ "+audit.hit+" · ✗ "+audit.miss:"Resultado final"):state==="next"?upcoming:"Esperando marcador";
+  const club=(s,i)=>'<span class="si-row-team">'+logo(g[s])+'<b>'+esc(g[s])+'</b><strong>'+(preview?.show?numberES(preview[s])+"%":score[i]==="—"?"":esc(score[i]))+'</strong></span>';
   return '<button class="si-fixture '+state+'" data-open-match="'+index+'">'+club("away",0)+club("home",1)+'<span class="si-kick">'+esc(when)+' ›</span><span class="si-trend">'+caption+'</span></button>';
  }
  const status=state==="live"?(l.detail||"En vivo"):state==="final"?"Final":state==="next"?time+" ET":"Por verificar";
@@ -336,7 +338,7 @@ function siHighlights(data,context,day,now,offline){
  if(offline||!data.origin)return '<div class="si-highlights-empty">Proyecciones destacadas · Sin datos recientes verificables</div>';
  const rows=siSlateRows(data,context,day,now,false).filter(x=>x.state==="next"&&!x.g.contextConflict).slice(0,4);
  if(!rows.length)return '<div class="si-highlights-empty">No hay encuentros prepartido para esta fecha.</div>';
- return '<div class="si-highlights-heading"><b>Escenarios Sport Intelligence</b><small>Conclusión disponible · sujeta a revisión</small></div><div class="si-highlights-grid">'+rows.map(({g,index})=>{const d=siEditorial(g,now);return '<button class="si-highlight" data-open-match="'+index+'"><span class="si-highlight-match">'+logo(g.away)+esc(code(g.away))+' · '+esc(code(g.home))+logo(g.home)+'</span><span class="si-highlight-body"><span><b>'+esc(d.title)+'</b><small>Confianza '+esc(d.confidence.toLowerCase())+'</small></span></span></button>';}).join("")+'</div>';
+ return '<div class="si-highlights-heading"><b>Escenarios Sport Intelligence</b><small>Conclusión disponible · sujeta a revisión</small></div><div class="si-highlights-grid">'+rows.map(({g,index})=>{const d=siEditorial(g,now);return '<button class="si-highlight" data-open-match="'+index+'"><span class="si-highlight-match">'+logo(g.away)+esc(code(g.away))+' · '+esc(code(g.home))+logo(g.home)+'</span><span class="si-highlight-body"><span><b>'+esc(slateProjection(g,now,false).valid?siPreview(g,d).title:"Proyección pendiente")+'</b><small>Confianza '+esc(d.confidence.toLowerCase())+'</small></span></span></button>';}).join("")+'</div>';
 }
 function compactSlate(data,context,day,now,offline,filter="all",query=""){
  const label=day?new Date(day+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}):"Sin jornada";

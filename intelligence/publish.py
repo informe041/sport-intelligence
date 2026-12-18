@@ -5,6 +5,7 @@ from statistics import mean
 
 from .feed import ROOT, UTC, read, store
 from . import market, validation
+from .history import simulate
 from .bridge import augment
 from .tactical import matchup
 from .external import evaluate_external
@@ -20,7 +21,7 @@ from pathlib import Path
 
 PUBLIC = Path("site/data.json")
 LEDGER = Path("state/ledger.json")
-MODEL = "ridge-24-25-v06-empirical"
+MODEL = "ridge-24-25-v05"
 
 
 def leaders(events, team, season_games):
@@ -76,7 +77,11 @@ def projection(gid, model, home, away, rest, elo):
     sim = market.empirical(hp, ap, model["errors"])
     if not sim:
         return {}
-    prob = sim["home_win"]
+    # Preserve the benchmark until the empirical challenger improves held-out scores.
+    incumbent = simulate((hp, ap), model["errors"], gid)
+    if incumbent["tie"] == 1:
+        return {}
+    prob = round(100 * incumbent["home_win"] / (1 - incumbent["tie"]), 1)
     eff = None if any("10" in t.get("memory_stale_ratings", []) for t in (home,away)) else efficiency(home["ratings"]["10"], away["ratings"]["10"])
     return dict(
         hist=sim["hist"],
@@ -87,10 +92,11 @@ def projection(gid, model, home, away, rest, elo):
         distribution=dict(
             home_win=prob,
             away_win=round(100 - prob, 1),
-            total_range80=sim["total80"],
-            margin_range80=sim["margin80"],
+            total_range80=incumbent["total80"],
+            margin_range80=incumbent["margin80"],
             calibrated=False,
-            draws=sim["n"],
+            draws=2000,
+            empirical_shadow=dict(home_win=sim["home_win"], valid=sim["n"]),
             n=len(model["errors"]),
         ),
         other_margins=dict(
@@ -468,7 +474,7 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         sources={
             "Calendario y estadísticas": f"Kaggle · Eoin A. Moore · CC0 · versión {source['version']}. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
             "Actualización": f"Fuente: {source['published']}. Corte base: {season['through']}. {season['finals']} finales y {pending} inicios previos sin resultado. Memoria SI: {len(season.get('memory_added', []))} finales adicionales incorporados al cálculo.",
-            "Modelo": "Regresión 2024–25. Distribución empírica de residuos emparejados de 2025–26. Se excluyen empates y marcadores no positivos. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
+            "Modelo": "Regresión 2024–25. Ganador por simulación de 2.000 pares de residuos de 2025–26. Distribución empírica en evaluación paralela. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
             "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
             "Mercado": market_status,
         },

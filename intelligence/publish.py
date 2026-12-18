@@ -283,7 +283,7 @@ def freeze(ledger, cards, now, source):
                 "away_form",
             )
         }
-        for key in ("market", "challengers", "evidence", "player_forecasts", "absence_shadow"):
+        for key in ("market", "challengers", "evidence", "player_forecasts", "absence_shadow", "home_tactical", "away_tactical", "load"):
             if key in c:
                 row[key] = c[key]
         row.update(

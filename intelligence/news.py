@@ -34,7 +34,7 @@ def clean_url(value):
         raise ValueError("Promotional URL")
     return url
 
-def links(payload,cards,now):
+def links(payload,cards,now,*,finished=False):
     if not isinstance(payload.get("articles"),list):
         raise ValueError("Invalid news response")
     found={}
@@ -46,14 +46,18 @@ def links(payload,cards,now):
             if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password or not timedelta(0)<=now-seen<=timedelta(days=2):
                 continue
             title=" "+norm(item["title"])+" "
-            if PROMO.search(title) or not CONTEXT.search(title):
+            if PROMO.search(title) or not (CONTEXT.search(title) or finished and re.search(r"\b(recap|rally|rallies|beat|beats|win|wins|loss|defeat|turnover|turnovers|comeback)\b",title)):
                 continue
         except (KeyError,ValueError,TypeError):
             continue
         matches=[]
         for g in cards:
-            if not now<datetime.fromisoformat(g["tip"])<=now+timedelta(hours=36):
-                continue
+            tip=datetime.fromisoformat(g["tip"])
+            if finished:
+                if not tip<seen<=now or now-tip>timedelta(days=2):continue
+            elif not now<tip<=now+timedelta(hours=36):continue
+            # Require both teams in postgame headlines to avoid attributing unrelated news.
+            if finished and not all(" "+norm(g[s].split()[-1])+" " in title for s in ("home","away")):continue
             for side in ("away","home"):
                 terms=[g[side],g[side].split()[-1]]
                 if g[side].endswith("Trail Blazers"):
@@ -104,12 +108,18 @@ def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json"))
         return
     url=BASE+"?"+urlencode(dict(query=QUERY,mode="artlist",format="json",timespan="24h",maxrecords=100,sort="datedesc"))
     health={}
+    past={x["url"]:x for x in old.get("postgame_references",[]) if x.get("url") and now-datetime.fromisoformat(x["seen"])<=timedelta(days=3)}
     for name,fetch_payload in (
         ("GDELT",lambda:json.loads(get(url,2_000_000))),
         ("CBS RSS",lambda:rss_payload(get(RSS,2_000_000))),
     ):
         try:
-            found=links(fetch_payload(),cards,now)
+            payload=fetch_payload()
+            found=links(payload,cards,now)
+            for item in links(payload,cards,now,finished=True):
+                prior=past.get(item["url"])
+                if prior:item["observed"]=prior["observed"]
+                past[item["url"]]=dict(item,provider=name,postgame_reference=True)
             for item in found:
                 prior=items.get(item["url"])
                 if prior: item["observed"]=prior["observed"]
@@ -122,7 +132,7 @@ def refresh(now=None,get=get_bytes,path=PUBLIC,data_path=Path("site/data.json"))
     available=any(s.startswith("ok:") for s in health.values())
     status="Referencias de titulares, no hechos confirmados. "+str(health)
     updated=now.isoformat() if available else old.get("updated")
-    store(path,dict(schema=2,checked=now.isoformat(),updated=updated,status=status,health=health,items=sorted(items.values(),key=lambda x:x["seen"],reverse=True)[:150]))
+    store(path,dict(schema=2,checked=now.isoformat(),updated=updated,status=status,health=health,items=sorted(items.values(),key=lambda x:x["seen"],reverse=True)[:150],postgame_references=sorted(past.values(),key=lambda x:x["seen"],reverse=True)[:150]))
     print(status,len(items))
 if __name__=="__main__":
     refresh()

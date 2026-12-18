@@ -29,7 +29,7 @@ jobs:
       - name: Verify database and configured credentials without spending
         run: |
           for i in $(seq 1 12); do
-            if curl --max-time 10 -fsS "https://sport-intelligence-api.informe041.workers.dev/health?check=$i" | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False and x.get("researchRevision")==9, x; print(x)'; then
+            if curl --max-time 10 -fsS "https://sport-intelligence-api.informe041.workers.dev/health?check=$i" | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False and x.get("researchRevision")==10, x; print(x)'; then
               exit 0
             fi
             sleep 5
@@ -54,7 +54,7 @@ jobs:
           o=x.get("openai",{})
           rows=x.get("consolidated",[])
           ids=x.get("gameIds",[])
-          valid=(x.get("researchRevision")==9 and x.get("researchMode")=="openai_web"
+          valid=(x.get("researchRevision")==10 and x.get("researchMode")=="openai_web"
                  and x.get("gemini",{}).get("status")=="paused" and o.get("status")=="ok"
                  and 1<=o.get("webCalls",0)<=4 and bool(o.get("sources"))
                  and len(rows)==len(ids)>0 and len(set(ids))==len(ids)
@@ -65,7 +65,7 @@ jobs:
           full=valid and x.get("researchStatus")=="web_evidence_available" and not x.get("latestAttempt") and all(r.get("coverage")=="supported" for r in rows)
           tactical=x.get("tacticalCoverage") or {}
           recorded=full and all(str(i) in tactical for i in ids)
-          state="revision 9 confirmada; cobertura táctica registrada" if recorded else "revision 9 confirmada; cobertura táctica no registrada" if full else "informe pendiente de validación integral"
+          state="revision 10 confirmada; cobertura táctica registrada" if recorded else "revision 10 confirmada; cobertura táctica no registrada" if full else "informe pendiente de validación integral"
           if not recorded:
               print("::warning::"+state+"; no se realizará una consulta de pago durante el despliegue.")
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:

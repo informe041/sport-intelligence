@@ -16,7 +16,7 @@ export function fuseEvidence(row,g,{allowProvisional=false}={}){
   const eligible=row.coverage==="supported"&&row.sourceDomains>=2&&complete&&q?.fresh&&(q.books||0)>=3&&baseline!==null&&sourceOK&&(kind==="winner"||Number.isFinite(q.point));
   // Initial policy: 4 percentage points per ordinal evidence grade, capped at 8.
   // AI must assess marginal evidence not already reflected in both references.
-  const usable=allowProvisional&&baseline!==null&&(kind==="winner"||Number.isFinite(q?.point));
+  const usable=allowProvisional&&q?.fresh&&(q.books||0)>=3&&baseline!==null&&(kind==="winner"||Number.isFinite(q?.point));
   // A missing web citation never authorizes a numerical adjustment.
   const delta=eligible?4*signal.grade:usable?0:null;
   const score=delta!==null?round(clamp(baseline+delta)):null;

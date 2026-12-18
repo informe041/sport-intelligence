@@ -257,9 +257,9 @@ function siFetchAi(date,force=false){
  siAiReports.set(date,ticket);
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000);
  const validate=x=>x&&x.date===date&&Array.isArray(x.consolidated)&&x.openai?.status==="ok";
- const read=async(url)=>{const r=await fetch(url,{cache:"no-store",signal:ctrl.signal});if(!r.ok)throw Error(String(r.status));const x=await r.json();if(!validate(x))throw Error("invalid");return x;};
+ const read=async(url)=>{const r=window.siPrivate?await window.siPrivate("/report?date="+encodeURIComponent(date),{signal:ctrl.signal}):await fetch(url,{cache:"no-store",signal:ctrl.signal});if(!r.ok)throw Error(String(r.status));const x=await r.json();if(!validate(x))throw Error("invalid");return x;};
  read(SI_AI_URL+encodeURIComponent(date)).then(x=>({status:"ready",data:x})).catch(async err=>{
-  try{const r=await fetch("ai-report.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(r.ok){const x=await r.json();if(validate(x))return {status:"snapshot",data:x};}}catch{}
+  try{if(window.siPrivate)throw Error("private");const r=await fetch("ai-report.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(r.ok){const x=await r.json();if(validate(x))return {status:"snapshot",data:x};}}catch{}
   return {status:err.message==="404"?"pending":"error",data:old?.data};
  }).then(result=>{if(siAiReports.get(date)===ticket)siAiReports.set(date,{...result,checked:Date.now()});}).finally(()=>{clearTimeout(timer);if(page==="generator"||page==="assistant"||page==="dashboard")draw();});
 }
@@ -890,7 +890,7 @@ async function refreshPregame(cards,day){
   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error("Tiempo límite"));},15000);});
   const stamp=()=>Date.now();
   // Fetch latest published source from the repository, even before Pages finishes deploying.
-  const latest=fetch("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/context.json",{cache:"no-store",credentials:"omit",signal:controller.signal}).then(async r=>{
+  const latest=(window.siPrivate?window.siPrivate("/private/context.json",{signal:controller.signal}):fetch("context.json",{cache:"no-store",signal:controller.signal})).then(async r=>{
     if(!r.ok)throw Error("Registro no disponible");
     const c=await r.json();
     if(c.schema!==1||!c.games||!Number.isFinite(Date.parse(c.updated)))throw Error("Registro inválido");
@@ -926,7 +926,9 @@ async function siLoadJson(path, timeout=25000) {
   const controller = new AbortController();
   const timer = setTimeout(()=>controller.abort(), timeout);
   try {
-    const response = await fetch(path,{cache:"no-store",signal:controller.signal});
+    const response = window.siPrivate&&/^(data|memory|news|postgame|pick-history|context)\.json$/.test(path)
+      ? await window.siPrivate("/private/"+path,{signal:controller.signal})
+      : await fetch(path,{cache:"no-store",signal:controller.signal});
     if(!response.ok) throw Error("HTTP "+response.status);
     return await response.json();
   } finally {clearTimeout(timer);}
@@ -974,7 +976,7 @@ async function load(manual=false) {
     const pg=siLoadJson("postgame.json",12000).then(x=>{if(x.schema===1&&Array.isArray(x.games))siPostgame=x;}).catch(()=>{});
     const nr=siLoadJson("news.json",12000).then(x=>{if((x.schema===1||x.schema===2)&&Array.isArray(x.items))newsData=x;}).catch(()=>{});
     let x;
-    try { x=await siLoadJson("data.json",30000); } catch(e) { x=await siLoadJson("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/data.json",30000); }
+    try { x=await siLoadJson("data.json",30000); } catch(e) { if(window.siPrivate)throw e; x=await siLoadJson("https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/data.json",30000); }
     if (
       x.schema !== 4 ||
       x.demo !== false ||

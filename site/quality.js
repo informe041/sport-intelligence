@@ -578,10 +578,11 @@ function siDesktopRails(data,context,news,day,now,offline){
  return {left,right};
 }
 /* Manual personal ticket tracker. No wagers placed; local device only. */
+const siTicketKey=k=>globalThis.siAccountId?k+"-"+globalThis.siAccountId:k;
 let siParlay=[],siParlayCollapsed=false,siParlayFinalized=false;
-try{siParlayFinalized=localStorage.getItem("si-parlay-finalized")==="1";siParlayCollapsed=siParlayFinalized;}catch(e){}
-try{const saved=JSON.parse(localStorage.getItem("si-parlay-v1")||"[]");if(Array.isArray(saved))siParlay=saved.filter(x=>x&&typeof x.game==="string"&&["winner","spread","teamOver","teamUnder","totalOver","totalUnder"].includes(x.kind)).slice(0,60);}catch(e){}
-function siParlaySave(){try{localStorage.setItem("si-parlay-v1",JSON.stringify(siParlay));localStorage.setItem("si-parlay-finalized",siParlayFinalized?"1":"0");}catch(e){}}
+try{siParlayFinalized=localStorage.getItem(siTicketKey("si-parlay-finalized"))==="1";siParlayCollapsed=siParlayFinalized;}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(siTicketKey("si-parlay-v1"))||"[]");if(Array.isArray(saved))siParlay=saved.filter(x=>x&&typeof x.game==="string"&&["winner","spread","teamOver","teamUnder","totalOver","totalUnder"].includes(x.kind)).slice(0,60);}catch(e){}
+function siParlaySave(){try{localStorage.setItem(siTicketKey("si-parlay-v1"),JSON.stringify(siParlay));localStorage.setItem(siTicketKey("si-parlay-finalized"),siParlayFinalized?"1":"0");}catch(e){}}
 function siParlayLeg(leg,data,context,now,offline){
  const base=data.games.find(g=>String(g.id)===leg.game);
  if(!base)return {color:"neutral",status:"Sin partido en el registro",detail:"No se puede verificar"};

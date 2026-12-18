@@ -131,8 +131,10 @@ def main():
             date=(today-timedelta(days=shift)).isoformat()
             if date<START or date==report.get("date"): continue
             try:
-                with urllib.request.urlopen("https://sport-intelligence-api.informe041.workers.dev/report?date="+date,timeout=12) as r:
-                    payload=json.load(r)
+                from .private_store import transfer, identity
+                import os
+                if not os.getenv("ACTIONS_ID_TOKEN_REQUEST_URL"): continue
+                payload=json.loads(transfer("/report?date="+date,identity()))
                 if payload.get("date")==date: reports.append(payload)
             except (OSError,ValueError) as exc:
                 print("Informe de lectura no disponible:",date,type(exc).__name__)

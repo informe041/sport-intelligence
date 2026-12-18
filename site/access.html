@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f8ff"><title>Sport Intelligence · Acceso</title><link rel="icon" href="assets/logo.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#0e1c3a;background:#f4f8ff;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(1080px,94%);margin:auto;padding-bottom:52px}header,.row,.match{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding:18px 0}header b{display:flex;align-items:center;gap:8px;font-weight:950;font-style:italic;letter-spacing:-.45px;font-size:clamp(14px,3vw,19px)}header img{width:50px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+section,.card{background:white;border:1px solid #dce6f6;border-radius:19px;padding:clamp(15px,3vw,24px);box-shadow:0 6px 20px #16356008;margin-bottom:16px}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.9px}h2{font-size:19px}small,p,label{color:#526484}small{font-size:13px}button,a,input,select{font:inherit;border:1px solid #d6e2f8;border-radius:11px;background:#fff;color:#1254cb;min-height:44px;padding:10px 13px;max-width:100%}
+button,a{cursor:pointer;font-weight:650;text-decoration:none;display:inline-block}button:hover,a:hover{filter:brightness(.95)}button:disabled{opacity:.65}input{display:block;width:100%;color:#0e1c3a;font-size:16px;margin:6px 0 10px}button.primary,a.primary{background:#105af4;color:white;border-color:#105af4}form button,.full{width:100%}
+.hero{background:radial-gradient(circle at 96% 120%,#f300b9,transparent 50%),linear-gradient(110deg,#075bea,#6823ce);color:white;border:none}.hero p,.hero small{color:#fff}.hero small{display:block;font-weight:bold;letter-spacing:.7px;margin-bottom:9px}
+.match{flex-wrap:nowrap;border-top:1px solid #e3ebf6;margin-top:12px;padding-top:12px}.match>div{flex:1;min-width:0}.club{display:flex;align-items:center;gap:9px;padding:4px 0;font-weight:650;font-size:15px;line-height:1.2}.club img{width:33px;height:33px;object-fit:contain}.club strong{margin-left:auto}.match>small{width:87px;text-align:right;color:#16448a;font-weight:700}.id{font:600 17px monospace;background:#eef5ff;border-radius:8px;display:block;padding:10px;margin-bottom:12px}details{margin-top:12px}summary{cursor:pointer;color:#174eac;padding:10px 0}.member{padding:14px 0;border-top:1px solid #dce6f6;overflow-wrap:anywhere}.member button{margin:4px;font-size:13px}.member small{display:block}#message{color:#a24710;overflow-wrap:anywhere}#people{max-height:64vh;overflow:auto}[hidden]{display:none!important}
+@media(max-width:720px){.grid{display:flex;flex-direction:column;gap:0}.grid>div{width:100%}.hero{padding:17px}header b{max-width:190px;line-height:1.1}#board{max-height:48vh;overflow:auto}#account:target{scroll-margin-top:8px}}
+</style></head>
+<body><main>
+<header><b><img src="assets/logo.svg" alt="SI"> SPORT INTELLIGENCE</b><a href="#account">Mi acceso</a></header>
+<div class="grid"><div>
+<section class="hero"><small>SPORT INTELLIGENCE · NBA</small><h1>La jornada de un vistazo</h1><p>Consulta horarios y marcadores. Con acceso aprobado podrás explorar los pronósticos, comparar equipos y seguir Mi Parlay.</p><a href="#account">Solicitar acceso →</a></section>
+<section><div class="row"><h2>Jornada NBA</h2><select id="date" aria-label="Fecha de jornada"></select></div><small>Hora de Caracas · Datos de referencia</small><div id="board">Cargando jornada…</div><small id="updated"></small></section>
+</div><div>
+<section id="account"><h2>Mi acceso</h2><p id="message" role="status"></p>
+<div id="visitor"><form id="register"><label>Nombre o alias<input required name="alias" maxlength="40" minlength="2" autocomplete="nickname" placeholder="Tu nombre"></label><p><small>Tu alias y solicitud quedarán registrados para revisión del administrador. No incluyas documentos ni datos sensibles.</small></p><button class="primary">Solicitar acceso</button></form>
+<details><summary>Ya tengo una clave de acceso</summary><form id="login"><label>Clave privada<input name="key" type="password" required pattern="[a-f0-9]{64}" autocomplete="current-password"></label><button>Ingresar</button></form></details></div>
+<div id="registered" hidden><h2 id="alias"></h2><p id="state"></p><small>ID de solicitud · Comparte solo este ID con el administrador</small><code class="id" id="code"></code>
+<a id="enter" class="primary full" href="app.html" hidden>Entrar a Sport Intelligence →</a>
+<details><summary>Guardar mi clave privada</summary><p>Esta clave permite entrar desde otro dispositivo. Guárdala en tu gestor de contraseñas. Nunca la compartas.</p><button id="copy">Copiar clave privada</button><input id="backup" readonly type="password" hidden></details>
+<div class="row"><button id="check">Verificar estado</button><button id="logout">Salir</button></div></div></section>
+<section id="admin" hidden><h2>Administrar accesos</h2><p>Comprueba el ID con cada persona antes de aprobarla.</p><div id="people"></div><div class="row"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></section>
+</div></div></main>
+<script src="access.js"></script></body></html>

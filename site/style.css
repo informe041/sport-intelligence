@@ -1947,3 +1947,5 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 .app .si-filters{overflow-x:auto;display:flex}
 .app .si-filters button{flex:none}
 }
+#si-account{font-size:13px;font-weight:700;color:#0755c9;display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+@media(max-width:550px){.app header .brand{font-size:12px;gap:2px;max-width:46%}.app .brand img{width:36px}.app .head-actions{gap:2px}.app .head-actions .icon-btn{width:40px}#si-account{font-size:11px;max-width:65px}}

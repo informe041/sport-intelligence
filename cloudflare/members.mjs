@@ -1,3 +1,4 @@
+import {subscribe} from "./notices.mjs";
 // Opaque, randomly generated device credentials. Only their digest is retained.
 const origin="https://informe041.github.io";
 const issuer="https://token.actions.githubusercontent.com";
@@ -172,6 +173,11 @@ export async function memberRoute(request,env){
    return reply({users:results.slice(0,50),more:results.length>50});
   }
   if(!["approved","admin"].includes(user.state))return deny();
+  if(path==="/members/notices"&&["GET","POST"].includes(method)){
+   if(user.legacy)return reply({error:"session_required"},409);
+   const value=await subscribe(db,hash,request);
+   return reply(value,value.error?400:200);
+  }
  }
  if(method!=="GET")return deny();
  if(path==="/report"){

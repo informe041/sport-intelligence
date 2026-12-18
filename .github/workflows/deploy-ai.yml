@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check cloudflare/worker.mjs && node --test tests/ai-gateway.test.mjs
+      - run: node --check cloudflare/worker.mjs && node --test tests/ai-gateway.test.mjs tests/members.test.mjs
       - name: Deploy only Sport Intelligence Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

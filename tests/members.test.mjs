@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {memberRoute,publisher} from "../cloudflare/members.mjs";
+const db=new DatabaseSync(":memory:");
+const DB={prepare(sql){const st=db.prepare(sql);return {bind(...args){return {first:()=>st.get(...args),run:()=>({meta:st.run(...args)}),all:()=>({results:st.all(...args)})}},run:()=>st.run()}}};
+const call=(path,id="a",body)=>memberRoute(new Request("https://test/"+path,{method:body?"POST":"GET",headers:{authorization:"Bearer "+id.repeat(64)},body:body&&JSON.stringify(body)}),{DB});
+test("Approval, suspension, private data, admin separation",async()=>{
+ assert.equal((await call("members/register","a",{alias:"<script>"})).status,400);
+ const a=await (await call("members/register","a",{alias:"Owner"})).json();
+ const b=await (await call("members/register","b",{alias:"Viewer",state:"admin"})).json();
+ assert.equal(a.state,"pending");assert.equal(b.state,"pending");
+ for(const p of ["report","private/data.json","members/admin","publish/ledger.json","owner"])assert.equal((await call(p,"b")).status,403);
+ db.prepare("UPDATE si_members SET state='admin' WHERE id=?").run(a.id);
+ assert.equal((await call("members/admin","a",{id:b.id,state:"admin"})).status,403);
+ const list=await (await call("members/admin","a",{id:b.id,state:"approved"})).json();
+ assert.equal(list.users[0].state,"approved");assert.ok(!list.users[0].credential);
+ assert.equal((await call("private/ledger.json","b")).status,403);
+ assert.equal((await call("private/data.json","b")).status,404);
+ await call("members/admin","a",{id:b.id,state:"suspended"});
+ assert.equal((await call("private/data.json","b")).status,403);
+ assert.equal((await call("members/admin","b")).status,403);
+ assert.equal(await publisher("invalid.token.here",true),false);
+});

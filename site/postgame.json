@@ -6568,6 +6568,26 @@
       }
     }
   },
+  "prospective_winner": {
+    "incumbent": {
+      "n": 0,
+      "decided": 0,
+      "hits": 0,
+      "brier": null
+    },
+    "empirical": {
+      "n": 0,
+      "decided": 0,
+      "hits": 0,
+      "brier": null
+    },
+    "joint": {
+      "n": 0,
+      "decided": 0,
+      "hits": 0,
+      "brier": null
+    }
+  },
   "validated_fusion": {
     "winner": {
       "model": {
@@ -6654,5 +6674,5 @@
       "adjusted": 0
     }
   },
-  "updated": "2026-12-18T07:48:47.855871+00:00"
+  "updated": "2026-12-18T07:51:42.079872+00:00"
 }

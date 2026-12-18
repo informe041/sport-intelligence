@@ -54,7 +54,21 @@ def run():
                 const cutoff=Date.parse("2026-12-18T22:00:00Z");
                 const review={report:{slot:evening.date+":late"},provisional:true};
                 const verified={...review,provisional:false,officialSelections:{winner:{},total:{},spread:{}}};
-                assert(siAnalysisNotice(evening,review,cutoff-1).includes("hoy a las 6:00 p. m."),"Caracas checkpoint");
+                const probe=document.createElement("div");
+                probe.className="app";
+                probe.innerHTML=siAnalysisNotice(evening,review,cutoff-1);
+                probe.style.cssText="position:fixed;top:0;left:0;visibility:hidden;display:block;padding:0";
+                document.body.appendChild(probe);
+                const hour=probe.querySelector("time");
+                assert(hour.parentNode.textContent.includes("Hoy a las 6:00 p. m."),"Caracas checkpoint");
+                for(const size of [320,375,393,430]){
+                    probe.style.width=(size-32)+"px";
+                    const note=probe.querySelector("[data-review-note]");
+                    assert(hour.getClientRects().length===1&&hour.offsetWidth>0,"Split review time");
+                    assert(note.scrollWidth<=note.clientWidth+1,"Review overflow");
+                    assert(getComputedStyle(note.querySelector(":scope > span")).textAlign==="justify","Review alignment");
+                }
+                probe.remove();
                 assert(siAnalysisNotice(evening,review,cutoff).includes("parcial"),"No automatic validation at deadline");
                 assert(siAnalysisNotice(evening,verified,cutoff-1).includes("completo disponible"),"Verified report");
                 assert(!siAnalysisNotice(evening,review,Date.parse(evening.tip)),"Archived game");
@@ -176,8 +190,10 @@ def run():
                 chart_required=page.evaluate("""() => {const g=overlayContext(data.games[selected],contextData); const d=siEditorial(g); return Date.now()<Date.parse(g.tip)&&(d.estimate.value!==null||(!d.side&&Number.isFinite(g.distribution?.home_win)));}""")
                 if page.evaluate("""() => {const g=overlayContext(data.games[selected],contextData);return Date.now()<Date.parse(g.tip)&&!g.contextConflict&&siPreview(g,siEditorial(g)).model;}"""):
                     expect(panel.locator("[data-ai-verdict-title] + [data-model-why]")).to_be_visible()
+                    expect(panel.locator("[data-model-why]")).to_have_css("text-align","justify")
                 if chart_required:
                     expect(estimate.locator(".si-ai-bar")).to_be_visible()
+                    expect(estimate.locator("[data-ai-estimate-note]")).to_have_css("text-align","justify")
                 if estimate.locator(".si-ai-bar").count():
                     values=estimate.locator(".si-ai-values strong").all_inner_texts()
                     assert len(values)==2 and all(v.endswith("%") for v in values)

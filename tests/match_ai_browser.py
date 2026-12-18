@@ -50,6 +50,16 @@ def run():
                 const report={openai:{status:"ok"},researchMode:"openai_web",researchRevision:7,recommendationSchema:1,
                     updated:stamp,injuryReports:{[id]:stamp},consolidated:[row]};
                 const assert=(ok,message)=>{if(!ok)throw Error(message);};
+                const evening={date:"2026-12-18",tip:"2026-12-19T00:30:00Z"};
+                const cutoff=Date.parse("2026-12-18T22:00:00Z");
+                const review={report:{slot:evening.date+":late"},provisional:true};
+                const verified={...review,provisional:false,officialSelections:{winner:{},total:{},spread:{}}};
+                assert(siAnalysisNotice(evening,review,cutoff-1).includes("hoy a las 6:00 p. m."),"Caracas checkpoint");
+                assert(siAnalysisNotice(evening,review,cutoff).includes("parcial"),"No automatic validation at deadline");
+                assert(siAnalysisNotice(evening,verified,cutoff-1).includes("completo disponible"),"Verified report");
+                assert(!siAnalysisNotice(evening,review,Date.parse(evening.tip)),"Archived game");
+                assert(!siAnalysisNotice({...evening,tip:"2026-12-18T21:00:00Z"},review,cutoff-7200000).includes("6:00"),"Early tip");
+                assert(!siJornadaNotice([evening],cutoff)&&siJornadaNotice([evening],cutoff-1).includes("lesiones"),"Daily notice");
                 const basic={...g,market:{},away_points:110,home_points:115,total:225};
                 const fixtureCard=(game,valid=true)=>siCompactCard({g:game,index:0,p:{valid},state:"next",score:["—","—"]});
                 const example={...basic,home_form:{n:10,pf:116,pa:110},away_form:{n:10,pf:109,pa:105},model_effects:{pf:2.8,pa:-3}};

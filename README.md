@@ -149,3 +149,8 @@ Gemini permanece configurado pero suspendido; no se borra su clave ni se ejecuta
 
 ### Investigación web OpenAI — revisión 2
 Se solicitan ambos campos documentados de resultados y fuentes, además de anotaciones de cita y URLs de páginas abiertas por la herramienta. Se registran tipos y cantidades de resultados (sin exponer contenido bruto ni secretos), se exige una fuente por encuentro para validar la jornada completa en CI, se priorizan consultas específicas por equipo y fecha y se emplea contexto medio. Se permite una nueva reserva versionada por ventana dentro del mismo límite mensual de 40 intentos. Un informe parcial sigue identificado como tal. No se modifica el motor probabilístico.
+
+## SI 59 · Mi Parlay móvil
+- La navegación inferior de teléfonos y tabletas abre una pantalla independiente de Mi Parlay con selector de jornada, edición manual, resumen y seguimiento por marcador. En escritorio se mantiene el panel lateral original.
+- La pantalla comparte el almacenamiento local `si-parlay-v1` y estado de finalización existente; no se duplica el ticket ni se transfieren datos entre dispositivos. No ejecuta apuestas. Los estados dependen de los marcadores disponibles.
+- Pruebas: `node tests/reference.js` y `python tests/parlay_browser.py` (Chromium instalado mediante Playwright; datos sintéticos sin consultas externas).

@@ -178,3 +178,19 @@ assert.equal(ctx.siSelectWinReference(38.5,73.74,"home","home",true,true).value,
 assert.equal(ctx.siSelectWinReference(63.7,null,"away","away",true,false).kind,"model");
 assert.equal(ctx.siSelectWinReference(null,44.73,"away","away",true,false).value,44.73);
 assert.equal(ctx.siSelectWinReference(null,null,"away","away",true,false).value,null);
+
+// The standalone mobile tracker is the same tracker as the desktop sidebar.
+ctx.logo = n => "<i>"+n+"</i>";
+const parlayGame={id:"parlay-a",date:"2026-12-17",tip:"2026-12-17T20:00:00Z",away:"Portland Trail Blazers",home:"Indiana Pacers"};
+const parlayData={games:[parlayGame,{...parlayGame,id:"parlay-b",date:"2026-12-18"}]};
+let parlayHtml=ctx.siParlayCard(parlayData,{games:{}},parlayGame.date,Date.parse("2026-12-17T18:00:00Z"),false,true);
+assert.match(parlayHtml,/si-parlay-page/);
+assert.match(parlayHtml,/id="si-parlay-date"/);
+assert.match(parlayHtml,/value="2026-12-18"/);
+assert.match(parlayHtml,/value="parlay-a"/);
+assert.doesNotMatch(parlayHtml,/value="parlay-b"/);
+parlayHtml=ctx.siParlayCard(parlayData,{games:{}},parlayGame.date,Date.parse("2026-12-17T18:00:00Z"),false);
+assert.doesNotMatch(parlayHtml,/si-parlay-page|si-parlay-date/);
+const finalParlayData={games:[{...parlayGame,result:{status:"final",home:115,away:100}}]};
+assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"winner",side:"home"},finalParlayData,{games:{}},Date.now(),false).status,"Cumplido");
+assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"totalUnder",side:"home",target:210.5},finalParlayData,{games:{}},Date.now(),false).status,"No cumplido");

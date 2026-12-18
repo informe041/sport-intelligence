@@ -1,0 +1,118 @@
+"""Responsive personal ticket tracker: self-contained Chromium test with synthetic data."""
+from datetime import datetime, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+
+from playwright.sync_api import sync_playwright, expect
+
+
+def run():
+    now = datetime(2026, 12, 17, 18, tzinfo=timezone.utc)
+    stamp = now.isoformat()
+    games = [
+        dict(id="fixture-a", date="2026-12-17", tip="2026-12-17T20:00:00Z",
+             away="Portland Trail Blazers", home="Indiana Pacers"),
+        dict(id="fixture-b", date="2026-12-18", tip="2026-12-18T20:00:00Z",
+             away="Denver Nuggets", home="Atlanta Hawks"),
+    ]
+    data = dict(schema=4, demo=False, origin=dict(published=stamp), updated=stamp, games=games)
+    server = ThreadingHTTPServer(("127.0.0.1", 0),
+                                 partial(SimpleHTTPRequestHandler, directory="site"))
+    Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/"
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width":393,"height":852}, is_mobile=True,
+                                    has_touch=True, service_workers="block")
+            errors = []
+            page.on("pageerror", lambda error:errors.append(str(error)))
+            page.route("https://**/*", lambda route:route.abort())
+            page.route("**/data.json", lambda route:route.fulfill(json=data))
+            page.route("**/context.json", lambda route:route.fulfill(json={"schema":1,"updated":stamp,"games":{}}))
+            for name in ("memory","news","pick-history","ai-report"):
+                page.route(f"**/{name}.json", lambda route:route.fulfill(json={}))
+            page.clock.set_fixed_time(now)
+            page.goto(url,wait_until="domcontentloaded")
+            page.wait_for_function("data.games.length===2 && !$('refresh').disabled")
+            nav=page.locator('.bottom [data-page="parlay"]')
+            form=page.locator("#si-parlay-form")
+            legs=page.locator(".si-parlay-page .si-parlay-leg")
+            for width,height in [(320,640),(375,812),(390,844),(393,852),(430,932),(768,1024)]:
+                page.set_viewport_size(dict(width=width,height=height))
+                expect(nav).to_be_visible()
+                nav.click()
+                expect(nav).to_have_attribute("aria-current","page")
+                expect(page.locator("#dashboard")).to_be_hidden()
+                expect(page.locator("#si-desktop-left")).to_be_hidden()
+                expect(form).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                assert page.evaluate("""() => [...document.querySelectorAll('.bottom button')].filter(b=>b.offsetWidth).every(b=>b.scrollWidth<=b.clientWidth+1 && b.getBoundingClientRect().height>=44)"""), f"Navigation overflow at {width}"
+                assert page.locator(".bottom button:visible").count()==6
+                page.locator('.bottom [data-page="dashboard"]').click()
+                expect(page.locator(".si-parlay-page")).to_have_count(0)
+                print(width,"navigation OK",flush=True)
+            page.set_viewport_size(dict(width=393,height=852))
+            nav.click()
+            form.locator('[name="game"]').select_option("fixture-a")
+            expect(form.locator('[name="side"] option[value="home"]')).to_have_text("Indiana Pacers")
+            form.locator('[name="side"]').select_option("home")
+            form.locator('button[type="submit"]').click()
+            expect(legs).to_have_count(1)
+            form.locator('[name="kind"]').select_option("totalOver")
+            expect(form.locator('[name="side"]')).to_be_hidden()
+            form.locator('[name="target"]').fill("210.5")
+            # Redraw must preserve in-progress entry.
+            page.evaluate("draw()")
+            expect(form.locator('[name="target"]')).to_have_value("210.5")
+            form.locator('button[type="submit"]').click()
+            expect(legs).to_have_count(2)
+            # Independent date selector allows a different day's matchup.
+            page.locator("#si-parlay-date").select_option("2026-12-18")
+            form.locator('[name="game"]').select_option("fixture-b")
+            form.locator('[name="kind"]').select_option("teamUnder")
+            form.locator('[name="side"]').select_option("away")
+            form.locator('[name="target"]').fill("114.5")
+            form.locator('button[type="submit"]').click()
+            expect(legs).to_have_count(3)
+            page.locator('[data-parlay-finish]').click()
+            expect(form).to_be_hidden()
+            expect(page.locator(".si-parlay-dash")).to_be_visible()
+            page.locator('.bottom [data-page="sources"]').click()
+            nav.click()
+            expect(legs).to_have_count(3)
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("data.games.length===2 && !$('refresh').disabled")
+            nav.click()
+            expect(legs).to_have_count(3)
+            # Same tracker, now with a synthetic verified final.
+            page.evaluate("""() => {data.games[0].result={status:"final",home:115,away:100};draw();}""")
+            expect(legs.nth(0)).to_contain_text("Cumplido")
+            expect(legs.nth(1)).to_contain_text("Cumplido")
+            expect(legs.nth(2)).to_contain_text("Pendiente")
+            page.locator('.bottom [data-page="dashboard"]').click()
+            page.set_viewport_size(dict(width=1440,height=900))
+            expect(nav).to_be_hidden()
+            expect(page.locator("#si-desktop-left .si-parlay-card")).to_be_visible()
+            expect(page.locator("#si-desktop-left .si-parlay-leg")).to_have_count(3)
+            expect(form).to_have_count(1)
+            page.locator(".si-top-nav [data-si-parlay-jump]").click()
+            expect(page.locator("#si-desktop-left .si-parlay-card")).to_be_visible()
+            page.set_viewport_size(dict(width=393,height=852))
+            nav.click()
+            expect(legs).to_have_count(3)
+            expect(form).to_have_count(1)
+            page.locator('[data-parlay-finish]').click()
+            expect(form).to_be_visible()
+            legs.last.locator('[data-parlay-remove]').click()
+            expect(legs).to_have_count(2)
+            assert not errors,errors
+            print("Personal ticket navigation, editing, persistence, results and desktop OK",flush=True)
+            browser.close()
+    finally:
+        server.shutdown()
+
+
+if __name__=="__main__":
+    run()

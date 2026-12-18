@@ -555,7 +555,7 @@ function siDesktopRails(data,context,news,day,now,offline){
  const players=d.players.filter(p=>clubs.has(code(p.team))&&Number.isFinite(centerMetric(p,"pts",w,d.limited))&&p.n>=5).sort((a,b)=>centerMetric(b,"pts",w,d.limited)-centerMetric(a,"pts",w,d.limited)).slice(0,5);
  const idx=players.length?((siStarIndex%players.length)+players.length)%players.length:0,p=players[idx];
  const player=p?'<section class="si-rail-card si-feature-card"><h3>★ Jugadores destacados de la jornada <small>'+(idx+1)+' / '+players.length+'</small></h3><div class="si-feature-body"><div class="si-feature-photo">'+centerPortrait(p)+'</div><div class="si-feature-info"><b>'+esc(p.name)+'</b><small>'+logo(p.team)+esc(p.team)+'</small><div class="si-feature-metrics">'+[["pts","PTS"],["reb","REB"],["ast","AST"]].map(([k,l])=>'<span><strong>'+siValue(centerMetric(p,k,w,d.limited),k)+'</strong><small>'+l+'</small></span>').join("")+'</div></div><button class="si-feature-prev" data-star-step="-1" aria-label="Jugador anterior">‹</button><button class="si-feature-next" data-star-step="1" aria-label="Jugador siguiente">›</button></div><div class="si-feature-dots">'+players.map((_,i)=>'<button data-star-index="'+i+'" aria-label="Jugador '+(i+1)+'" class="'+(i===idx?"active":"")+'"></button>').join("")+'</div><p class="si-feature-desc">Promedia '+siValue(centerMetric(p,"pts",w,d.limited))+' puntos, '+siValue(centerMetric(p,"reb",w,d.limited))+' rebotes y '+siValue(centerMetric(p,"ast",w,d.limited))+' asistencias '+(d.limited?"en sus últimas 10 apariciones":"por partido en la temporada")+'. Disponibilidad por verificar.</p></section>':card("★ Jugadores destacados","Sin registros suficientes.");
- const left=player+'<section class="si-rail-card si-parlay-card"><h3>◎ Mi parlay <button type="button" data-parlay-collapse="1" aria-label="Mostrar u ocultar formulario" aria-expanded="'+(!siParlayCollapsed)+'">'+(siParlayCollapsed?"+":"−")+'</button></h3><div class="si-rail-content">'+siParlayPanel(data,context,day,now,offline)+'</div></section>';
+ const left=player+siParlayCard(data,context,day,now,offline);
  const covered=rows.filter(x=>x.state==="final"||x.state==="live").length;
  const audits=rows.filter(x=>x.audit?.valid),hits=audits.reduce((n,x)=>n+x.audit.hit,0),miss=audits.reduce((n,x)=>n+x.audit.miss,0);
  const ranked=rows.filter(x=>x.state==="next"&&!x.g.contextConflict).slice(0,5);
@@ -595,6 +595,11 @@ function siParlayLeg(leg,data,context,now,offline){
  const gap=pace===null?null:(pace-target)*(over?1:-1);
  const detail="Actual: "+value+" · "+(over?"Faltan "+Math.max(0,Math.floor(target)+1-value):"Margen "+numberES(target-value))+(pace===null?"":" · Ritmo "+numberES(pace));
  return out(gap===null?"neutral":Math.abs(gap)<=5?"amber":gap>0?"green":"red",gap===null?"Sin reloj verificable":Math.abs(gap)<=5?"Ritmo cercano":gap>0?"Ritmo a favor":"Ritmo en contra",detail);
+}
+function siParlayCard(data,context,day,now,offline,standalone=false){
+ const dates=[...new Set(data.games.map(g=>g.date).filter(Boolean))].sort();
+ const datePicker=standalone?'<label class="si-parlay-date" for="si-parlay-date">Fecha de jornada (ET)<select id="si-parlay-date" '+(!dates.length?'disabled':'')+'>'+ (dates.length?dates.map(d=>'<option value="'+esc(d)+'" '+(d===day?"selected":"")+'>'+esc(d.split("-").reverse().join("/"))+'</option>').join(""):'<option>Sin jornadas disponibles</option>')+'</select></label>':"";
+ return '<section class="si-rail-card si-parlay-card'+(standalone?' si-parlay-page':'')+'"><h3>◎ Mi Parlay <button type="button" data-parlay-collapse="1" aria-label="Mostrar u ocultar formulario" aria-expanded="'+(!siParlayCollapsed)+'">'+(siParlayCollapsed?"+":"−")+'</button></h3><div class="si-rail-content">'+datePicker+siParlayPanel(data,context,day,now,offline)+'</div></section>';
 }
 function siParlayPanel(data,context,day,now,offline){
  const games=data.games.filter(g=>g.date===day);

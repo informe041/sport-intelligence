@@ -1837,3 +1837,28 @@ header .brand{flex:0 1 auto;min-width:0}
 @media(max-width:650px){.si-pick-grid,.si-performance-grid{grid-template-columns:minmax(0,1fr)}}
 
 .si-pick-evidence{display:grid;gap:5px;padding:8px 0;border-top:1px solid #e1e5f3}.si-pick-evidence>span,.si-pick-evidence>small{display:block}.si-pick-evidence>small:first-child{font-weight:700;color:#475569}.si-pick-item [data-si-pick-blocker]{display:block;color:#80510e;line-height:1.45}
+
+/* Independent personal ticket screen on phones and tablets; keep the desktop rail. */
+.bottom .si-mobile-parlay{display:none}
+@media(max-width:1279px){
+ .bottom{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .bottom .si-mobile-parlay{display:block}
+ .bottom button{padding-inline:0;min-width:0;white-space:normal;overflow-wrap:normal}
+}
+@media(max-width:350px){.bottom button{font-size:9px;letter-spacing:-.15px}}
+.si-parlay-page{max-width:720px;margin:12px auto;min-width:0}
+.si-parlay-page h3{font-size:19px;padding:14px 16px}
+.si-parlay-page h3 button{width:44px;height:44px}
+.si-parlay-page .si-rail-content{padding:14px}
+.si-parlay-page .si-parlay{gap:12px}
+.si-parlay-page .si-parlay-date,.si-parlay-page .si-parlay label{display:grid;gap:5px;color:#344a68;font-size:13px;font-weight:700;min-width:0}
+.si-parlay-page .si-parlay-date{margin-bottom:14px}
+.si-parlay-page .si-parlay-date select,.si-parlay-page .si-parlay input,.si-parlay-page .si-parlay select{width:100%;max-width:none;min-width:0;min-height:44px;height:auto;border:1px solid #cddbef;border-radius:9px;background:#fff;color:#22334e;padding:10px;font-size:16px;box-sizing:border-box}
+.si-parlay-page .si-parlay form{gap:10px}
+.si-parlay-page .si-parlay small{font-size:12px;line-height:1.5}
+.si-parlay-page .si-rail-link{min-height:44px;font-size:14px;margin-top:2px}
+.si-parlay-page .si-parlay-summary{font-size:13px;padding:12px}
+.si-parlay-page .si-parlay-leg{gap:8px;padding:12px}
+.si-parlay-page .si-parlay-leg>div{font-size:13px;gap:8px}
+.si-parlay-page .si-parlay-leg>div button{width:44px;height:44px;flex:none;font-size:20px}
+.si-parlay-page .si-track-chip{font-size:12px}

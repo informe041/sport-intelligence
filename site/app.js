@@ -519,7 +519,23 @@ function siAssistant(now,expired){
  return '<section class="panel si-gen"><h2>Asistente virtual SI</h2><p>Consulta el motor NBA con evidencia registrada. Motor local de reglas, no IA generativa.</p><p>Fecha de referencia: '+esc(requested||"Sin fecha")+'</p><label for="si-question">Escribe tu consulta</label><input id="si-question" maxlength="250" value="'+esc(siGen.question)+'" placeholder="Ej.: ¿Por qué son favoritos los Celtics hoy?"><button class="si-gen-primary" data-si-ask="1">Consultar</button><p><small>Ejemplos: favoritos hoy, total de Lakers, riesgos de Boston Celtics, margen mañana.</small></p>'+(siGen.asked?'<h3>Respuesta basada en datos SI</h3><small>'+esc(siGen.question)+'</small>'+answer+'<small>Corte de datos: '+esc(data.updated||"Sin fecha")+'</small>':"")+'</section>';
 }
 
+let siParlayDay=null,siParlayDraft=null;
+function siRestoreParlayDraft(container){
+ const form=container.querySelector("#si-parlay-form");
+ if(!form)return;
+ const draft=siParlayDraft;
+ if(draft){
+  for(const k of ["game","kind","target"]){
+   const field=form.elements[k];
+   if(draft[k]!=null&&(field.tagName!=="SELECT"||[...field.options].some(o=>o.value===draft[k])))field.value=draft[k];
+  }
+ }
+ siParlayFields(form);
+ if(draft&&form.elements.game.value===draft.game&&["away","home"].includes(draft.side))form.elements.side.value=draft.side;
+}
 function draw() {
+  const previousParlay=document.querySelector("#si-parlay-form");
+  if(previousParlay)siParlayDraft=Object.fromEntries(new FormData(previousParlay));
   const openKeys=new Set([...document.querySelectorAll("details[data-keep][open]")].map(x=>x.dataset.keep));
   const chartChoices=new Map([...document.querySelectorAll(".profile-card[data-keep] .player-chart-select")].map(x=>[x.closest(".profile-card").dataset.keep,x.value]));
   const now = Date.now();
@@ -536,11 +552,12 @@ function draw() {
   if((page==="dashboard"||page==="generator")&&sport==="NBA"&&date)siFetchAi(date);
   const highlights=$("si-highlights");highlights.hidden=sport!=="NBA"||page!=="dashboard"||showMatch;highlights.innerHTML=highlights.hidden?"":siHighlights(data,contextData,date,now,stale||expired);
 
+  if(page==="dashboard")$("other").innerHTML="";
   const railsVisible=page==="dashboard"&&sport==="NBA"&&!showMatch&&!!date&&window.matchMedia("(min-width: 1280px)").matches;
   document.querySelector(".app").classList.toggle("si-wide-dashboard",railsVisible);
   const leftRail=$("si-desktop-left"),rightRail=$("si-desktop-right");
   leftRail.hidden=rightRail.hidden=!railsVisible;
-  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);const prev=leftRail.querySelector("#si-parlay-form");const draft=prev?Object.fromEntries(new FormData(prev)):null;leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;const form=leftRail.querySelector("#si-parlay-form");if(form){if(draft){for(const k of ["game","kind","target"])if(draft[k]!=null)form.elements[k].value=draft[k];}siParlayFields(form);if(draft&&["away","home"].includes(draft.side))form.elements.side.value=draft.side;}}catch(e){leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
+  if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;siRestoreParlayDraft(leftRail);}catch(e){leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
   else{leftRail.innerHTML=rightRail.innerHTML="";}
   const unread=activeAlerts(contextData,data.games,now).filter(x=>!readAlerts.includes(x.id)).length;
   const bell=$("alert-bell"), countBadge=$("bell-count");
@@ -568,6 +585,12 @@ function draw() {
   });
   $("schedule").hidden = !date || page !== "dashboard" || sport !== "NBA";
   if (page !== "dashboard") {
+    if(page==="parlay"){
+      if(!data.games.some(g=>g.date===siParlayDay))siParlayDay=date||null;
+      $("other").innerHTML=siParlayCard(data,contextData,siParlayDay,now,stale||expired,true);
+      siRestoreParlayDraft($("other"));
+      return;
+    }
     if(page==="generator"){ $("other").innerHTML=sport==="NBA"?siDailySummary(date,now,expired)+siAiReportPanel(date):'<section class="panel"><h2>Generador · '+esc(sport)+'</h2><p>El motor de este deporte todavía no está disponible. No se utilizan datos NBA para otros deportes.</p></section>'; return; }
     if(page==="assistant"){ $("other").innerHTML=sport==="NBA"?siAiReportPanel(date)+siAssistant(now,expired):'<section class="panel"><h2>Asistente SI</h2><p>Solo NBA dispone de un motor verificado.</p></section>'; return; }
     if(page==="statistics") { $("other").innerHTML=siExplorer(data,centerState); return; }
@@ -702,6 +725,7 @@ function siParlayFields(form){
  form.querySelector("[data-parlay-line]").hidden=!points;target.disabled=!points;target.required=points;
 }
 document.addEventListener("change",e=>{
+ if(e.target.id==="si-parlay-date"){siParlayDay=e.target.value;draw();return;}
  const f=e.target.closest("#si-parlay-form");
  if(!f)return;
  if(e.target.name==="game"){f.elements.side.value="";siParlayFields(f);}
@@ -721,7 +745,15 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if(b.dataset.siParlayJump){page="dashboard";showMatch=false;draw();document.querySelector(".si-parlay-card")?.scrollIntoView({block:"start",behavior:"smooth"});return;}
+  if(b.dataset.siParlayJump){
+    sport="NBA";showMatch=false;
+    page=window.matchMedia("(min-width: 1280px)").matches&&data.games.length?"dashboard":"parlay";
+    draw();
+    if(page==="dashboard"&&!$("si-desktop-left").querySelector(".si-parlay-card")){page="parlay";draw();}
+    if(page==="dashboard")document.querySelector(".si-parlay-card")?.scrollIntoView({block:"start",behavior:"smooth"});
+    else window.scrollTo(0,0);
+    return;
+  }
   if(b.dataset.starIndex!==undefined){siStarIndex=Number(b.dataset.starIndex)||0;draw();return;}
   if(b.dataset.starStep){siStarIndex+=Number(b.dataset.starStep)||0;draw();return;}
   if(b.dataset.parlayCollapse){siParlayCollapsed=!siParlayCollapsed;draw();return;}
@@ -782,6 +814,7 @@ document.addEventListener("click", (e) => {
       .focus({ preventScroll: true });
   } else if (b.dataset.page) {
     page = b.dataset.page;
+    if(page==="parlay")sport="NBA";
     if(page==="dashboard"){showMatch=false;slateFilter="all";slateQuery="";}
     draw();
     window.scrollTo(0,0);
@@ -870,7 +903,7 @@ async function siLiveTick(){
 async function load(manual=false) {
   if ($("refresh").disabled || siLiveBusy) return;
   $("refresh").disabled = true;
-  const requestedDay = data.games[selected]?.date;
+  const requestedDay = page==="parlay"?siParlayDay:data.games[selected]?.date;
   if (manual) $("status").textContent = "Consultando contexto y resultados…";
   try {
     const cr = siLoadJson("context.json",12000).then(c => {

@@ -59,6 +59,54 @@
         "venue",
         "turnovers"
       ]
+    },
+    {
+      "source": "arthurs_dc",
+      "date": "2026-12-18",
+      "observed_at": "2026-12-18T16:19:34Z",
+      "url": "https://vt.tiktok.com/ZSGXSEeQS/",
+      "away": "Golden State Warriors",
+      "home": "Toronto Raptors",
+      "side": "over",
+      "market": "total",
+      "line": 219,
+      "claims": [
+        "three_pointers",
+        "recent_defense",
+        "recent_offense"
+      ]
+    },
+    {
+      "source": "arthurs_dc",
+      "date": "2026-12-18",
+      "observed_at": "2026-12-18T16:19:34Z",
+      "url": "https://vt.tiktok.com/ZSGXSEeQS/",
+      "away": "Cleveland Cavaliers",
+      "home": "Detroit Pistons",
+      "side": "home",
+      "market": "winner",
+      "line": null,
+      "claims": [
+        "three_point_defense",
+        "venue",
+        "recent_form"
+      ]
+    },
+    {
+      "source": "arthurs_dc",
+      "date": "2026-12-18",
+      "observed_at": "2026-12-18T16:19:34Z",
+      "url": "https://vt.tiktok.com/ZSGXSEeQS/",
+      "away": "New York Knicks",
+      "home": "Washington Wizards",
+      "side": "home",
+      "market": "spread",
+      "line": 10,
+      "claims": [
+        "pace",
+        "recent_form",
+        "loss_margin"
+      ]
     }
   ]
 }

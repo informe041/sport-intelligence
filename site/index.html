@@ -16,8 +16,8 @@
   </head>
   <body>
     <main class="app">
-      <aside id="si-desktop-left" class="si-desktop-rail si-rail-left" aria-label="Inteligencia deportiva" hidden></aside>
-      <aside id="si-desktop-right" class="si-desktop-rail si-rail-right" aria-label="Resumen deportivo" hidden></aside>
+      <aside tabindex="0" id="si-desktop-left" class="si-desktop-rail si-rail-left" aria-label="Inteligencia deportiva" hidden></aside>
+      <aside tabindex="0" id="si-desktop-right" class="si-desktop-rail si-rail-right" aria-label="Mi Parlay y resumen deportivo" hidden></aside>
       <header>
         <a class="brand" href="./" aria-label="Sport Intelligence, inicio"
           ><img src="assets/logo.svg" width="52" alt=""><b>SPORT <wbr>INTELLIGENCE</b></a>
@@ -51,7 +51,7 @@
         </div>
         <button data-page="generator" class="si-tool si-toolbar-generator">✦ Inteligencia IA</button>
       </div>
-      <section id="dashboard"><div id="game"><section class="panel">Cargando el registro NBA…</section></div></section>
+      <section id="dashboard" aria-label="Análisis del partido"><div id="game"><section class="panel">Cargando el registro NBA…</section></div></section>
       <section id="other" hidden></section>
       <nav class="bottom" aria-label="Navegación principal"><button data-page="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5H20V21H4Z M8 3V7 M16 3V7 M4 10H20"/></svg>Jornada</button><button data-page="statistics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V12H7V20Z M10 20V4H14V20Z M17 20V9H21V20Z"/></svg>Métricas</button><button data-page="parlay"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13Z M2 12L12 17L22 12 M2 16L12 21L22 16"/></svg>Mi Parlay</button><button data-page="audit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z M8 12L11 15L16 9"/></svg>Auditoría</button><button data-page="more"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H5.2 M12 12H12.2 M19 12H19.2"/></svg>Más</button></nav>
     </main>

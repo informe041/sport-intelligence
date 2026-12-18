@@ -1945,15 +1945,36 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 @media(min-width:1280px){
 .app>.bottom{display:none!important}
 .app header .brand b{max-width:none;font-size:19px}
-.app.si-wide-dashboard{grid-template-columns:minmax(0,25fr) minmax(0,50fr) minmax(0,25fr);grid-template-rows:auto auto auto 1fr;gap:10px 16px;max-width:1660px}
-.app.si-wide-dashboard>.sports{grid-column:1/-1;grid-row:1;justify-content:start}
+/* Fit the navigation first. Only the three content panes scroll. */
+.app.si-wide-dashboard{
+ grid-template-columns:minmax(0,25fr) minmax(0,50fr) minmax(0,25fr);
+ grid-template-rows:auto auto auto auto minmax(0,1fr);
+ gap:6px 12px;max-width:1660px;height:100vh;height:100dvh;min-height:0;
+ padding:6px 0 8px;overflow:clip
+}
+.app.si-wide-dashboard>header{position:relative;inset:auto;transform:none;grid-area:1/1/2/-1;width:100%;max-width:none}
+.app.si-wide-dashboard>.sports{grid-column:1/-1;grid-row:2;justify-content:start;margin:0}
 .app.si-wide-dashboard>.sports button{flex:0 0 118px}
-.app.si-wide-dashboard>#si-live-strip{grid-row:2;grid-column:1/-1}
-.app.si-wide-dashboard>.toolbar{grid-column:1;grid-row:3}
-.app.si-wide-dashboard>.si-rail-left:not([hidden]){grid-row:4;align-self:start}
-.app.si-wide-dashboard>.si-rail-right:not([hidden]){grid-row:3/5}
-.app.si-wide-dashboard>#dashboard{grid-row:3/5;grid-column:2}
-.app.si-wide-dashboard>.si-desktop-rail:not([hidden]){position:sticky;top:85px;max-height:calc(100dvh - 100px);overflow-y:auto;scrollbar-width:thin}
+.app.si-wide-dashboard>#si-live-strip{grid-row:3;grid-column:1/-1;margin:0;max-height:20dvh;overflow:auto}
+.app.si-wide-dashboard>.toolbar{grid-column:1;grid-row:4;min-width:0;padding:2px 4px}
+.app.si-wide-dashboard>.toolbar #si-day-title{font-size:clamp(16px,1.3vw,21px)}
+.app.si-wide-dashboard>.si-rail-left:not([hidden]){grid-row:5}
+.app.si-wide-dashboard>.si-rail-right:not([hidden]){grid-row:4/6}
+.app.si-wide-dashboard>#dashboard{grid-row:4/6;grid-column:2}
+.app.si-wide-dashboard>.si-desktop-rail:not([hidden]),.app.si-wide-dashboard>#dashboard{
+ position:static;align-self:stretch;min-height:0;max-height:none;min-width:0;
+ overflow:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-gutter:stable;
+ scrollbar-color:#9cb8e2 transparent;padding:3px 4px 16px;scroll-padding:6px
+}
+.app.si-wide-dashboard>.si-desktop-rail>*{flex:0 0 auto;min-width:0;max-width:100%}
+.app.si-wide-dashboard>:is(.si-desktop-rail,#dashboard):focus-visible{outline:2px solid #1263ff;outline-offset:-2px}
+.app.si-wide-dashboard .si-feature-card h3 small{color:#455975}
+@media(max-height:650px){
+ .app.si-wide-dashboard{row-gap:3px;padding-block:2px}
+ .app.si-wide-dashboard>header{min-height:48px;padding-block:3px}
+ .app.si-wide-dashboard>.sports button{min-height:32px}
+ .app.si-wide-dashboard>#si-live-strip{max-height:15dvh}
+}
 .app .si-rail-card{border-radius:16px;border:1px solid #dae5f5;background:white}
 .app .si-rail-card>h3{background:white;color:#142750;border-bottom:1px solid #e7edf6;padding:14px}
 .app .si-rail-card>h3 button{color:#155aff;background:#eef4ff}
@@ -1993,3 +2014,26 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 .si-parlay .si-suggest button[data-rank-key] :is(img,.crest){width:18px;height:18px;flex:none;object-fit:contain}
 .si-parlay .si-suggest button[data-rank-key] small{color:inherit}
 .si-parlay .si-suggest button:disabled{opacity:.55;cursor:default}
+
+/* The ticket uses the available card width, including in a narrow sidebar. */
+.si-rank-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.si-parlay-page .si-rank-list{max-height:min(32vh,280px);overflow:auto}
+.app .si-parlay-dash{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}
+.app .si-parlay-ring{width:96px;height:96px}
+.app .si-parlay-ring>span{width:76px;height:76px}
+.app .si-parlay-ring b{font-size:18px}
+.app .si-parlay-ring small{font-size:10px}
+.app .si-parlay-legend>div{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:5px;line-height:1.35}
+.app .si-parlay :is(form,label,.si-parlay-leg){grid-template-columns:minmax(0,1fr);min-width:0}
+.app .si-parlay select{max-width:100%;text-overflow:ellipsis}
+.app .si-parlay-leg>div{gap:8px}
+.app .si-parlay-leg>div>b{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.app .si-parlay-leg>div button{flex:none}
+.app .si-parlay .si-suggest{padding:9px;gap:6px}
+.app .si-parlay .si-suggest button[data-rank-key] :is(img,.crest){width:18px!important;height:18px!important}
+.app .si-parlay .si-suggest button[data-rank-key]{line-height:1.4;grid-template-rows:auto}
+.app .si-parlay .si-suggest button[data-rank-key]>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.app .si-parlay-card .si-rail-content{container-type:inline-size}
+@container(max-width:235px){
+ .app .si-parlay-dash{grid-template-columns:minmax(0,1fr)}
+}

@@ -649,7 +649,7 @@ function siRankKey(l){return JSON.stringify([l.game,l.kind,l.side,l.target]);}
 function siSuggestions(data,context,day,now,offline){
  if(siParlayCollapsed||siParlayFinalized)return "";
  const rows=siRankRows(data,context,day,now,offline);
- return '<div class="si-suggest" style="min-width:0"><b>Ranking de recomendaciones</b><small>Mayor a menor confianza estimada · selección manual</small><div style="max-height:min(32vh,280px);overflow:auto;display:grid;gap:4px">'+rows.map((x,i)=>{
+ return '<div class="si-suggest" style="min-width:0"><b>Ranking de recomendaciones</b><small>Mayor a menor confianza estimada · selección manual</small><div class="si-rank-list">'+rows.map((x,i)=>{
  const checked=siParlay.some(l=>siRankKey(l)===siRankKey(x.leg));
  const color=checked?"white":"#1645a6";
  return '<button type="button" data-rank-key="'+esc(siRankKey(x.leg))+'" aria-pressed="'+checked+'" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;text-align:left;padding:6px;width:100%;white-space:normal"><small>'+ (i+1)+'</small><span style="min-width:0;font-size:12px;overflow-wrap:anywhere"><span style="display:flex;gap:4px;align-items:center">'+logo(x.away)+logo(x.home)+'</span><b>'+esc(x.match)+'</b><span style="display:block">'+esc(x.title)+(x.early?' · Modelo provisional':'')+'</span></span><span style="color:'+color+';font-weight:700">'+esc(numberES(x.score))+'% '+(checked?"☑":"☐")+'</span></button>';

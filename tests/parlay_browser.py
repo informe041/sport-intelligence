@@ -104,6 +104,42 @@ def run():
             expect(page.locator("#si-desktop-right .si-parlay-card")).to_be_visible()
             expect(page.locator("#si-desktop-right .si-parlay-leg")).to_have_count(3)
             expect(form).to_have_count(1)
+            # A long slate and article must not move either neighbor or the window.
+            panes=["si-desktop-left","dashboard","si-desktop-right"]
+            for width,height in [(1280,600),(1440,900)]:
+                page.set_viewport_size(dict(width=width,height=height))
+                page.evaluate("""() => {
+                    draw();
+                    for(const id of ["si-desktop-left","game"]){
+                        const box=document.getElementById(id);
+                        const sample=id==="game"?box.lastElementChild:box.firstElementChild;
+                        for(let i=0;i<24;i++)box.append(sample.cloneNode(true));
+                    }
+                }""")
+                assert page.evaluate("""ids => {
+                    const boxes=ids.map(id=>document.getElementById(id));
+                    const [left,center,right]=boxes.map(b=>b.getBoundingClientRect());
+                    const ring=document.querySelector(".si-parlay-ring").getBoundingClientRect();
+                    const legend=document.querySelector(".si-parlay-legend").getBoundingClientRect();
+                    const ticket=document.querySelector(".si-parlay-card");
+                    return boxes.every(b=>b.clientHeight>0 && b.scrollHeight>b.clientHeight &&
+                             b.getBoundingClientRect().bottom<=innerHeight+1) &&
+                           left.right<=center.left && center.right<=right.left &&
+                           (ring.right<=legend.left || ring.bottom<=legend.top) &&
+                           ticket.scrollHeight<=ticket.clientHeight+1 &&
+                           ticket.scrollWidth<=ticket.clientWidth+1 &&
+                           document.documentElement.scrollHeight<=innerHeight+1;
+                }""",panes),f"Panel bounds at {width}"
+                for target in panes:
+                    page.evaluate("ids=>ids.forEach(id=>document.getElementById(id).scrollTop=0)",panes)
+                    rect=page.locator("#"+target).bounding_box()
+                    page.mouse.move(rect["x"]+rect["width"]/2,rect["y"]+rect["height"]/2)
+                    page.mouse.wheel(0,180)
+                    page.wait_for_function("id=>document.getElementById(id).scrollTop>0",arg=target,timeout=4000)
+                    assert page.evaluate("""([ids,target])=>scrollY===0 &&
+                        ids.every(id=>id===target || document.getElementById(id).scrollTop===0)""",
+                        [panes,target]),target
+            page.evaluate("draw()")
             page.locator(".si-top-nav [data-si-parlay-jump]").click()
             expect(page.locator("#si-desktop-right .si-parlay-card")).to_be_visible()
             page.set_viewport_size(dict(width=393,height=852))

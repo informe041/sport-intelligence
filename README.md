@@ -208,3 +208,6 @@ Pruebas de roles y sesiones con node --test tests/*.test.mjs y de navegador con 
 
 ### Mi Parlay · ranking manual
 La lista se ordena por confianza estimada y solo se añade una selección al tocarla. Se excluyen los partidos iniciados y las jornadas sin fecha de publicación válida o con más de 48 horas. Las líneas validadas requieren mercado vigente. Si solo hay una lectura inicial compatible, el ganador aparece como modelo provisional. Puede no haber opciones. La lista se prueba con datos sintéticos en Chromium y no implica garantía de acierto.
+
+### Desplazamiento en escritorio
+Desde 1280 px, la jornada, el análisis y Mi Parlay se desplazan de forma independiente. La clasificación comparte el desplazamiento de la derecha. En pantallas más estrechas se mantiene la navegación móvil. La prueba de Chromium en tests/parlay_browser.py usa contenido sintético a 1280 × 600 y 1440 × 900 para comprobar la rueda, el gráfico y los límites de la ventana. No cubre Safari nativo.

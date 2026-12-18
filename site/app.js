@@ -815,6 +815,19 @@ function draw() {
   document.querySelector(".app").classList.toggle("si-wide-dashboard",railsVisible);
   const leftRail=$("si-desktop-left"),rightRail=$("si-desktop-right");
   leftRail.hidden=rightRail.hidden=!railsVisible;
+  const dashboard=$("dashboard");
+  if(railsVisible){
+    dashboard.tabIndex=0;
+    if(dashboard.dataset.match!==String(data.games[selected].id))dashboard.scrollTop=0;
+    dashboard.dataset.match=String(data.games[selected].id);
+    if(leftRail.dataset.day!==date){
+      leftRail.scrollTop=rightRail.scrollTop=0;
+      leftRail.dataset.day=date;
+    }
+  }else{
+    dashboard.removeAttribute("tabindex");
+    delete dashboard.dataset.match;
+  }
   if(railsVisible){try{const rails=siDesktopRails(data,contextData,newsData,date,now,stale||expired);leftRail.innerHTML=rails.left;rightRail.innerHTML=rails.right;siRestoreParlayDraft(rightRail);leftRail.querySelector('[data-open-match="'+selected+'"]')?.setAttribute("aria-current","true");}catch(e){railsVisible=false;leftRail.hidden=rightRail.hidden=true;document.querySelector(".app").classList.remove("si-wide-dashboard");console.warn("SI desktop panels",e);}}
   else{leftRail.innerHTML=rightRail.innerHTML="";}
   document.querySelector(".app").classList.toggle("si-in-match",page==="dashboard"&&sport==="NBA"&&showMatch&&!railsVisible);
@@ -1032,7 +1045,7 @@ document.addEventListener("click", (e) => {
     page=window.matchMedia("(min-width: 1280px)").matches&&data.games.length?"dashboard":"parlay";
     draw();
     if(page==="dashboard"&&!$("si-desktop-right").querySelector(".si-parlay-card")){page="parlay";draw();}
-    if(page==="dashboard")document.querySelector(".si-parlay-card")?.scrollIntoView({block:"start",behavior:"smooth"});
+    if(page==="dashboard")$("si-desktop-right").scrollTop=0;
     else window.scrollTo(0,0);
     return;
   }

@@ -1,5 +1,8 @@
 {
   "schema": 1,
   "snapshots": {},
-  "rows": []
+  "rows": [],
+  "provisionalSnapshots": {},
+  "provisionalRows": [],
+  "preTipRevisions": {}
 }

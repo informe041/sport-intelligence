@@ -6,6 +6,23 @@ export function buildEvidence(data,context,news,memory,date,now,limit=26000){
  const validInjury=x=>x&&past(x.report)&&past(x.observed)&&typeof x.url==="string";
  const games=data.games.filter(g=>g.date===date&&Date.parse(g.tip)>now&&Number.isFinite(g.margin)).slice(0,16);
  const header={schema:3,date,asOf:new Date(now).toISOString(),source:{updated:data.updated,published:data.origin?.published,version:data.origin?.version,url:data.origin?.metadata},contextUpdated:context?.updated,contextHealth:context?.sources,newsUpdated:news?.updated,newsStatus:news?.status,memoryUpdated:memory?.updated,notes:"Rotaciones y perfiles observados, no quintetos confirmados. Estudios DNP son asociaciones, no efectos causales. Noticias y pronósticos de terceros son referencias, no hechos. tactical contiene cruces de planillas previas: pintura, triples, rebotes y pérdidas; n indica cobertura y window la muestra esperada. null significa no disponible. Mercado archivado puede estar vencido. H2H vacío significa datos no disponibles."};
+ // Research topics only. Do not send a creator's pick, text or claimed hit rate.
+ const topics=new Set(["paint","rebounds","venue","recent_form","rest","turnovers","three_pointers","recent_defense","recent_offense","three_point_defense","pace","loss_margin"]);
+ const checks=[];
+ for(const g of games){
+  const factors=new Set();
+  for(const o of data.external_references?.observations||[]){
+   if(o.status!=="pending"||o.date!==date||o.home!==g.home||o.away!==g.away||!past(o.observed_at)||!Array.isArray(o.claims))continue;
+   for(const k of o.claims)if(topics.has(k))factors.add(k);
+  }
+  if(factors.size)checks.push({id:g.id,factors:[...factors]});
+ }
+ function serialize(packet){
+  const base=JSON.stringify(packet);
+  if(!checks.length||base.length>limit)return base;
+  const enriched=JSON.stringify({...packet,verifyIndependently:checks,checkPolicy:"Contrasta estos factores por partido con datos previos y fuentes independientes. Explica qué favorece y qué debilita cada opción. No uses la referencia como evidencia ni dupliques ajustes."});
+  return enriched.length<=limit?enriched:base;
+ }
  function row(g,tier){
   const entry=context?.games?.[g.id];
   const exact=entry&&entry.home===g.home&&entry.away===g.away&&Date.parse(entry.tip)===Date.parse(g.tip);
@@ -30,7 +47,7 @@ export function buildEvidence(data,context,news,memory,date,now,limit=26000){
   }
   return {id:g.id,away:g.away,home:g.home,tip:g.tip,margin:g.margin,total:g.total,distribution:g.distribution,other_margins:g.other_margins,challengers:g.challengers,teams,market,injuries:injury?{report:injury.report,observed:injury.observed,url:injury.url,fresh:fresh(injury.report,3),clubs:injury.clubs,key_players:injury.key_players,changes:changes.slice(-(tier===2?8:3))}:null,headToHead:(g.head_to_head||[]).filter(h=>!h.date||h.date<g.date).slice(0,tier===2?5:2),news:references,coverage:{officialReport:!!injury,bothClubs:!!injury&&["away","home"].every(s=>injury.clubs?.[s]?.status==="listed"),marketFresh:!!market.h2h?.fresh,headToHead:!!g.head_to_head?.length,newsReferences:references.length}};
  }
- for(const tier of [2,1,0]){const rows=games.map(g=>row(g,tier));const evidence=JSON.stringify({...header,detailTier:tier,games:rows});if(evidence.length<=limit)return {games:rows,evidence,tier};}
+ for(const tier of [2,1,0]){const rows=games.map(g=>row(g,tier));const evidence=serialize({...header,detailTier:tier,games:rows});if(evidence.length<=limit)return {games:rows,evidence,tier};}
  // Large NBA slates must not abort entirely. Compact only the input to the AI;
  // deterministic fusion and the published figures still use the full timestamp-checked rows.
  const rows=games.map(g=>row(g,0));
@@ -40,7 +57,7 @@ export function buildEvidence(data,context,news,memory,date,now,limit=26000){
   market:Object.fromEntries(["h2h","spreads","totals"].filter(k=>g.market[k]).map(k=>[k,select(g.market[k],["point","fair","fresh","books","simulation"])])),
   injuries:g.injuries?{fresh:g.injuries.fresh,report:g.injuries.report,clubs:Object.fromEntries(["home","away"].map(side=>[side,{status:g.injuries.clubs?.[side]?.status}])),key_players:(g.injuries.key_players||[]).slice(0,3).map(x=>select(x,["name","side","status","minutes"]))}:null,
   news:g.news.slice(0,1).map(n=>({url:n.url,seen:n.seen})),coverage:g.coverage}));
- const evidence=JSON.stringify({...header,detailTier:-1,games:compact});
+ const evidence=serialize({...header,detailTier:-1,games:compact});
  if(evidence.length<=limit)return {games:rows,evidence,tier:-1};
  throw Error("input_too_large");
 }

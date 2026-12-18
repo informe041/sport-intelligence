@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-18T07:26:07.183745+00:00",
+  "updated": "2026-12-18T07:31:10.327247+00:00",
   "through": "2026-12-16",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -1153,7 +1153,7 @@
         "away": 115,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       },
       "head_to_head": [
         {
@@ -2320,7 +2320,7 @@
         "away": 110,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       },
       "head_to_head": []
     },
@@ -3442,7 +3442,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       },
       "head_to_head": []
     },
@@ -4580,7 +4580,7 @@
         "away": 107,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       },
       "head_to_head": []
     },
@@ -5713,7 +5713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       },
       "head_to_head": [
         {
@@ -6866,7 +6866,7 @@
         "away": 122,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       },
       "head_to_head": [
         {
@@ -12584,7 +12584,7 @@
         "away": 99,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -18453,7 +18453,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -24404,7 +24404,7 @@
         "away": 101,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -30502,7 +30502,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -36459,7 +36459,7 @@
         "away": 125,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -42462,7 +42462,7 @@
         "away": 104,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -48497,7 +48497,7 @@
         "away": 129,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -54375,7 +54375,7 @@
         "away": 113,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -60166,7 +60166,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -65829,7 +65829,7 @@
         "away": 119,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -71437,7 +71437,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -76800,7 +76800,7 @@
         "away": 117,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -82862,7 +82862,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -89018,7 +89018,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -95177,7 +95177,7 @@
         "away": 86,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -101105,7 +101105,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -106968,7 +106968,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -112820,7 +112820,7 @@
         "away": 130,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -118822,7 +118822,7 @@
         "away": 124,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -124713,7 +124713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -130332,7 +130332,7 @@
         "away": 96,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -136238,7 +136238,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -141791,7 +141791,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -147303,7 +147303,7 @@
         "away": 102,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -153407,7 +153407,7 @@
         "away": 111,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -159380,7 +159380,7 @@
         "away": 121,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:26:07.183745+00:00"
+        "verified_at": "2026-12-18T07:31:10.327247+00:00"
       }
     },
     {
@@ -165357,7 +165357,14 @@
         }
       },
       "head_to_head": [],
-      "snapshot_at": "2026-12-17T23:00:46.538416+00:00"
+      "snapshot_at": "2026-12-17T23:00:46.538416+00:00",
+      "result": {
+        "home": 100,
+        "away": 108,
+        "status": "final",
+        "source": "NBA.com · verificación manual de marcador oficial",
+        "verified_at": "2026-12-18T07:29:09.344932+00:00"
+      }
     },
     {
       "id": "22600382",
@@ -171452,7 +171459,14 @@
         }
       },
       "head_to_head": [],
-      "snapshot_at": "2026-12-17T23:00:46.538416+00:00"
+      "snapshot_at": "2026-12-17T23:00:46.538416+00:00",
+      "result": {
+        "home": 111,
+        "away": 108,
+        "status": "final",
+        "source": "NBA.com · verificación manual de marcador oficial",
+        "verified_at": "2026-12-18T07:29:09.344932+00:00"
+      }
     },
     {
       "id": "22600383",
@@ -177650,7 +177664,14 @@
         }
       },
       "head_to_head": [],
-      "snapshot_at": "2026-12-18T00:40:45.866650+00:00"
+      "snapshot_at": "2026-12-18T00:40:45.866650+00:00",
+      "result": {
+        "home": 115,
+        "away": 122,
+        "status": "final",
+        "source": "NBA.com · verificación manual de marcador oficial",
+        "verified_at": "2026-12-18T07:29:09.344932+00:00"
+      }
     },
     {
       "id": "22600384",
@@ -177743,7 +177764,7 @@
             "pa": 110.64,
             "diff": -5.36
           },
-          "opposition": 0.4767,
+          "opposition": 0.4784,
           "trend": 5.4
         },
         {
@@ -177791,7 +177812,7 @@
             "pa": 112.93,
             "diff": -0.14
           },
-          "opposition": 0.4612,
+          "opposition": 0.4606,
           "trend": 9.2
         }
       ],
@@ -182344,7 +182365,7 @@
         "efficiency": 0.9,
         "elo_difference": -65.8
       },
-      "summary": "Spectrum Center · Últimos 10: Thunder 4-6, Hornets 4-6. Descanso previsto: 1 y 1 días. Thunder · +0.3 puntos en ataque por 100 posesiones. Hornets · 2.1 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar.",
+      "summary": "Spectrum Center · Últimos 10: Thunder 4-6, Hornets 4-6. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Thunder · +0.3 puntos en ataque por 100 posesiones. Hornets · 2.1 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -183855,7 +183876,7 @@
             "pa": 107.71,
             "diff": 1.29
           },
-          "opposition": 0.4749,
+          "opposition": 0.4758,
           "trend": 6.8
         }
       ],
@@ -188206,7 +188227,7 @@
         "efficiency": -2.9,
         "elo_difference": -81.7
       },
-      "summary": "Capital One Arena · Últimos 10: Knicks 4-6, Wizards 3-7. Descanso previsto: 1 y 1 días. Knicks · +2.5 puntos en ataque por 100 posesiones. Knicks · 3.4 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Capital One Arena · Últimos 10: Knicks 4-6, Wizards 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Knicks · +2.5 puntos en ataque por 100 posesiones. Knicks · 3.4 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -189688,7 +189709,7 @@
             "pa": 107.08,
             "diff": 4.08
           },
-          "opposition": 0.5062,
+          "opposition": 0.5048,
           "trend": -5.8
         },
         {
@@ -189736,7 +189757,7 @@
             "pa": 120.43,
             "diff": -11.57
           },
-          "opposition": 0.5174,
+          "opposition": 0.5147,
           "trend": 2.2
         }
       ],
@@ -194177,7 +194198,7 @@
         "efficiency": 0.0,
         "elo_difference": -57.5
       },
-      "summary": "Scotiabank Arena · Últimos 10: Warriors 6-4, Raptors 4-6. Descanso previsto: 1 y 1 días. Raptors · +1.0 puntos en ataque por 100 posesiones. Warriors · 1.0 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar.",
+      "summary": "Scotiabank Arena · Últimos 10: Warriors 6-4, Raptors 4-6. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Raptors · +1.0 puntos en ataque por 100 posesiones. Warriors · 1.0 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -195540,7 +195561,7 @@
             "pa": 104.64,
             "diff": 11.73
           },
-          "opposition": 0.4645,
+          "opposition": 0.4635,
           "trend": 10.2
         },
         {
@@ -195588,7 +195609,7 @@
             "pa": 115.77,
             "diff": -7.69
           },
-          "opposition": 0.5927,
+          "opposition": 0.5905,
           "trend": 0.2
         }
       ],
@@ -199430,7 +199451,7 @@
         "efficiency": 7.4,
         "elo_difference": 154.1
       },
-      "summary": "TD Garden · Últimos 10: Jazz 4-6, Celtics 8-2. Descanso previsto: 1 y 1 días. Celtics · +6.7 puntos en ataque por 100 posesiones. Celtics · 8.0 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "TD Garden · Últimos 10: Jazz 4-6, Celtics 8-2. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Celtics · +6.7 puntos en ataque por 100 posesiones. Celtics · 8.0 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -200869,7 +200890,7 @@
             "pa": 119,
             "diff": -9.36
           },
-          "opposition": 0.4911,
+          "opposition": 0.4891,
           "trend": 6.6
         },
         {
@@ -200917,7 +200938,7 @@
             "pa": 108.07,
             "diff": 3.4
           },
-          "opposition": 0.4773,
+          "opposition": 0.4784,
           "trend": 7.6
         }
       ],
@@ -205185,7 +205206,7 @@
         "efficiency": -2.0,
         "elo_difference": -64.9
       },
-      "summary": "Barclays Center · Últimos 10: Magic 6-4, Nets 6-4. Descanso previsto: 1 y 1 días. Magic · +0.2 puntos en ataque por 100 posesiones. Magic · 3.9 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Barclays Center · Últimos 10: Magic 6-4, Nets 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Magic · +0.2 puntos en ataque por 100 posesiones. Magic · 3.9 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -206663,7 +206684,7 @@
             "pa": 106.92,
             "diff": 1.08
           },
-          "opposition": 0.5191,
+          "opposition": 0.5195,
           "trend": -14.4
         },
         {
@@ -206711,7 +206732,7 @@
             "pa": 118.75,
             "diff": -5.25
           },
-          "opposition": 0.5305,
+          "opposition": 0.53,
           "trend": -3.2
         }
       ],
@@ -210726,7 +210747,7 @@
         "efficiency": 6.1,
         "elo_difference": 54.1
       },
-      "summary": "Little Caesars Arena · Últimos 10: Cavaliers 2-8, Pistons 5-5. Descanso previsto: 1 y 1 días. Pistons · +0.3 puntos en ataque por 100 posesiones. Pistons · 12.2 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Little Caesars Arena · Últimos 10: Cavaliers 2-8, Pistons 5-5. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Pistons · +0.3 puntos en ataque por 100 posesiones. Pistons · 12.2 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 3
@@ -212147,7 +212168,7 @@
             "pa": 115.08,
             "diff": 8.15
           },
-          "opposition": 0.4848,
+          "opposition": 0.4843,
           "trend": 3.2
         },
         {
@@ -212195,7 +212216,7 @@
             "pa": 114.71,
             "diff": -10.64
           },
-          "opposition": 0.5512,
+          "opposition": 0.5503,
           "trend": -4.4
         }
       ],
@@ -216908,7 +216929,7 @@
         "efficiency": 5.2,
         "elo_difference": 176.0
       },
-      "summary": "Kaseya Center · Últimos 10: Clippers 1-9, Heat 7-3. Descanso previsto: 1 y 1 días. Heat · +8.9 puntos en ataque por 100 posesiones. Heat · 1.5 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Kaseya Center · Últimos 10: Clippers 1-9, Heat 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Heat · +8.9 puntos en ataque por 100 posesiones. Heat · 1.5 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -218011,7 +218032,7 @@
             "pa": 111.14,
             "diff": 6.79
           },
-          "opposition": 0.454,
+          "opposition": 0.4542,
           "trend": 8.2
         },
         {
@@ -218059,7 +218080,7 @@
             "pa": 114,
             "diff": 5.18
           },
-          "opposition": 0.4994,
+          "opposition": 0.497,
           "trend": -10.0
         }
       ],
@@ -222553,7 +222574,7 @@
         "efficiency": -2.5,
         "elo_difference": -13.0
       },
-      "summary": "FedExForum · Últimos 10: Rockets 8-2, Grizzlies 6-4. Descanso previsto: 1 y 1 días. Rockets · +7.0 puntos en ataque por 100 posesiones. Grizzlies · 2.0 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "FedExForum · Últimos 10: Rockets 8-2, Grizzlies 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Rockets · +7.0 puntos en ataque por 100 posesiones. Grizzlies · 2.0 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -224016,7 +224037,7 @@
             "pa": 119.5,
             "diff": -7.86
           },
-          "opposition": 0.5614,
+          "opposition": 0.562,
           "trend": -20.2
         },
         {
@@ -224064,7 +224085,7 @@
             "pa": 114,
             "diff": -2.36
           },
-          "opposition": 0.5017,
+          "opposition": 0.5008,
           "trend": 1.2
         }
       ],
@@ -228400,7 +228421,7 @@
         "efficiency": -3.1,
         "elo_difference": -99.4
       },
-      "summary": "Fiserv Forum · Últimos 10: Suns 3-7, Bucks 3-7. Descanso previsto: 1 y 1 días. Suns · +3.1 puntos en ataque por 100 posesiones. Suns · 3.1 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Fiserv Forum · Últimos 10: Suns 3-7, Bucks 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Suns · +3.1 puntos en ataque por 100 posesiones. Suns · 3.1 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -229859,7 +229880,7 @@
             "pa": 105.33,
             "diff": 8.87
           },
-          "opposition": 0.4519,
+          "opposition": 0.4527,
           "trend": -4.0
         },
         {
@@ -229907,7 +229928,7 @@
             "pa": 110.57,
             "diff": 4.86
           },
-          "opposition": 0.4274,
+          "opposition": 0.4292,
           "trend": 0.6
         }
       ],
@@ -234118,7 +234139,7 @@
         "efficiency": 0.2,
         "elo_difference": -15.2
       },
-      "summary": "Target Center · Últimos 10: Lakers 7-3, Timberwolves 7-3. Descanso previsto: 1 y 1 días. Timberwolves · +2.3 puntos en ataque por 100 posesiones. Lakers · 1.9 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar.",
+      "summary": "Target Center · Últimos 10: Lakers 7-3, Timberwolves 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Timberwolves · +2.3 puntos en ataque por 100 posesiones. Lakers · 1.9 puntos menos permitidos por 100 posesiones. Discrepan: Elo. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -235596,7 +235617,7 @@
             "pa": 118.6,
             "diff": -3.87
           },
-          "opposition": 0.4815,
+          "opposition": 0.4795,
           "trend": 0.2
         },
         {
@@ -235644,7 +235665,7 @@
             "pa": 119.8,
             "diff": -14.0
           },
-          "opposition": 0.584,
+          "opposition": 0.5833,
           "trend": 2.4
         }
       ],
@@ -239748,7 +239769,7 @@
         "efficiency": 5.1,
         "elo_difference": 42.7
       },
-      "summary": "Smoothie King Center · Últimos 10: Kings 2-8, Pelicans 3-7. Descanso previsto: 1 y 1 días. Pelicans · +6.5 puntos en ataque por 100 posesiones. Pelicans · 3.5 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Smoothie King Center · Últimos 10: Kings 2-8, Pelicans 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Pelicans · +6.5 puntos en ataque por 100 posesiones. Pelicans · 3.5 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 2,
         "away": 2
@@ -241270,7 +241291,7 @@
             "pa": 104.36,
             "diff": 10.36
           },
-          "opposition": 0.4375,
+          "opposition": 0.4361,
           "trend": 4.8
         },
         {
@@ -245669,7 +245690,7 @@
         "efficiency": 2.1,
         "elo_difference": 134.8
       },
-      "summary": "Frost Bank Center · Últimos 10: Bulls 7-3, Spurs 8-2. Descanso previsto: 1 y 1 días. Bulls · +0.0 puntos en ataque por 100 posesiones. Spurs · 4.2 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
+      "summary": "Frost Bank Center · Últimos 10: Bulls 7-3, Spurs 8-2. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Bulls · +0.0 puntos en ataque por 100 posesiones. Spurs · 4.2 puntos menos permitidos por 100 posesiones. Sin ajuste por lesiones. Probabilidades sin calibrar.",
       "load": {
         "home": 3,
         "away": 2
@@ -247155,7 +247176,7 @@
             "pa": 110.64,
             "diff": -5.36
           },
-          "opposition": 0.4767,
+          "opposition": 0.4784,
           "trend": 5.4
         },
         {
@@ -247164,47 +247185,47 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 105.2,
-              "pa": 116.2,
-              "diff": -11.0
+              "pf": 103.2,
+              "pa": 114.4,
+              "diff": -11.2
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 110.2,
-              "pa": 111.9,
-              "diff": -1.7
+              "pf": 108.2,
+              "pa": 110.8,
+              "diff": -2.6
             },
             {
               "n": 20,
               "wins": 10,
-              "pf": 111.95,
-              "pa": 111.4,
-              "diff": 0.55
+              "pf": 110.75,
+              "pa": 110.45,
+              "diff": 0.3
             }
           ],
           "ratings": {
-            "off": 108.55,
-            "defense": 110.22,
-            "net": -1.67,
-            "pace": 101.52,
-            "pace_n": 10,
+            "off": 106.71,
+            "defense": 109.27,
+            "net": -2.56,
+            "pace": 101.91,
+            "pace_n": 9,
             "n": 10,
-            "efg": 50.0,
-            "tov": 13.01,
-            "orb": 32.02,
-            "ts": 53.87,
-            "three": 32.16
+            "efg": 49.51,
+            "tov": 13.57,
+            "orb": 31.54,
+            "ts": 53.41,
+            "three": 31.29
           },
           "venue": {
-            "n": 13,
-            "wins": 8,
-            "pf": 116.15,
-            "pa": 112.46,
-            "diff": 3.69
+            "n": 14,
+            "wins": 9,
+            "pf": 115.57,
+            "pa": 111.57,
+            "diff": 4.0
           },
-          "opposition": 0.539,
-          "trend": -18.6
+          "opposition": 0.5325,
+          "trend": -17.2
         }
       ],
       "home": "Charlotte Hornets",
@@ -249503,48 +249524,48 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 110.2,
-        "pa": 111.9,
-        "diff": -1.7,
+        "pf": 108.2,
+        "pa": 110.8,
+        "diff": -2.6,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 33.1,
-        "bench_n": 10
+        "bench_pts": 30.8,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 44.2,
-        "paint_against": 43.8,
-        "three_pct": 32.2,
-        "opp_three_pct": 34.8,
-        "three_points": 43.8,
-        "opp_three_points": 34.5,
-        "three_attempts": 45.4,
-        "opp_three_attempts": 33,
-        "rebounds": 48.8,
-        "opp_rebounds": 44.7,
-        "off_rebounds": 15.5,
-        "opp_off_rebounds": 11.8,
-        "turnovers": 15.3,
-        "opp_turnovers": 12.4
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 31.3,
+        "opp_three_pct": 34.9,
+        "three_points": 42.9,
+        "opp_three_points": 34.8,
+        "three_attempts": 45.7,
+        "opp_three_attempts": 33.2,
+        "rebounds": 48.5,
+        "opp_rebounds": 44.9,
+        "off_rebounds": 15.2,
+        "opp_off_rebounds": 11.9,
+        "turnovers": 15.9,
+        "opp_turnovers": 12.7
       },
       "away_advanced": {
-        "off": 108.55,
-        "defense": 110.22,
-        "net": -1.67,
-        "pace": 101.52,
-        "pace_n": 10,
+        "off": 106.71,
+        "defense": 109.27,
+        "net": -2.56,
+        "pace": 101.91,
+        "pace_n": 9,
         "n": 10,
-        "efg": 50.0,
-        "tov": 13.01,
-        "orb": 32.02,
-        "ts": 53.87,
-        "three": 32.16
+        "efg": 49.51,
+        "tov": 13.57,
+        "orb": 31.54,
+        "ts": 53.41,
+        "three": 31.29
       },
-      "away_record": "15 - 11",
+      "away_record": "16 - 11",
       "away_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -251756,7 +251777,7 @@
           }
         }
       ],
-      "summary": "Spectrum Center · Últimos 10: Blazers 5-5, Hornets 4-6. Descanso previsto: 1 y 0 días. Hornets · +5.7 puntos en ataque por 100 posesiones. Blazers · 2.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Spectrum Center · Últimos 10: Blazers 5-5, Hornets 4-6. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Hornets · +7.5 puntos en ataque por 100 posesiones. Blazers · 3.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -251814,38 +251835,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 2,
-              "pf": 110,
-              "pa": 114.8,
-              "diff": -4.8
+              "wins": 3,
+              "pf": 110.6,
+              "pa": 112.4,
+              "diff": -1.8
             },
             {
               "n": 10,
               "wins": 6,
-              "pf": 108.7,
-              "pa": 106.7,
-              "diff": 2.0
+              "pf": 109.8,
+              "pa": 108.5,
+              "diff": 1.3
             },
             {
               "n": 20,
               "wins": 13,
-              "pf": 112.6,
-              "pa": 111.4,
-              "diff": 1.2
+              "pf": 113,
+              "pa": 111.6,
+              "diff": 1.4
             }
           ],
           "ratings": {
-            "off": 109.57,
-            "defense": 107.55,
-            "net": 2.02,
-            "pace": 99.21,
-            "pace_n": 10,
+            "off": 109.47,
+            "defense": 108.17,
+            "net": 1.3,
+            "pace": 99.47,
+            "pace_n": 9,
             "n": 10,
-            "efg": 51.7,
-            "tov": 12.8,
-            "orb": 28.8,
-            "ts": 55.78,
-            "three": 32.09
+            "efg": 50.95,
+            "tov": 12.81,
+            "orb": 30.31,
+            "ts": 55.23,
+            "three": 31.25
           },
           "venue": {
             "n": 11,
@@ -251854,8 +251875,8 @@
             "pa": 115.27,
             "diff": -0.45
           },
-          "opposition": 0.5062,
-          "trend": -13.6
+          "opposition": 0.5081,
+          "trend": -6.2
         },
         {
           "team": "Orlando Magic",
@@ -251902,7 +251923,7 @@
             "pa": 108.07,
             "diff": 3.4
           },
-          "opposition": 0.4773,
+          "opposition": 0.4784,
           "trend": 7.6
         }
       ],
@@ -251910,48 +251931,48 @@
       "home_form": {
         "n": 10,
         "wins": 6,
-        "pf": 108.7,
-        "pa": 106.7,
-        "diff": 2.0,
+        "pf": 109.8,
+        "pa": 108.5,
+        "diff": 1.3,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 39.6,
-        "bench_n": 10
+        "bench_pts": 41.6,
+        "bench_n": 9
       },
       "home_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-14",
-        "paint_for": 47,
-        "paint_against": 44.4,
-        "three_pct": 32.1,
-        "opp_three_pct": 34.2,
-        "three_points": 38.7,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 31.2,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
         "opp_three_points": 39.9,
-        "three_attempts": 40.2,
-        "opp_three_attempts": 38.9,
-        "rebounds": 45.4,
-        "opp_rebounds": 42,
-        "off_rebounds": 12.5,
-        "opp_off_rebounds": 11.1,
-        "turnovers": 14.3,
-        "opp_turnovers": 14.6
+        "three_attempts": 41.6,
+        "opp_three_attempts": 38,
+        "rebounds": 46.8,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13.7,
+        "opp_off_rebounds": 9.9,
+        "turnovers": 14.6,
+        "opp_turnovers": 14.7
       },
       "home_advanced": {
-        "off": 109.57,
-        "defense": 107.55,
-        "net": 2.02,
-        "pace": 99.21,
-        "pace_n": 10,
+        "off": 109.47,
+        "defense": 108.17,
+        "net": 1.3,
+        "pace": 99.47,
+        "pace_n": 9,
         "n": 10,
-        "efg": 51.7,
-        "tov": 12.8,
-        "orb": 28.8,
-        "ts": 55.78,
-        "three": 32.09
+        "efg": 50.95,
+        "tov": 12.81,
+        "orb": 30.31,
+        "ts": 55.23,
+        "three": 31.25
       },
-      "home_record": "15 - 10",
+      "home_record": "16 - 10",
       "home_rotation": {
         "date": "2026-12-14",
         "players": [
@@ -256537,7 +256558,7 @@
           }
         }
       ],
-      "summary": "State Farm Arena · Últimos 10: Magic 6-4, Hawks 6-4. Descanso previsto: 0 y 1 días. Magic · +5.2 puntos en ataque por 100 posesiones. Hawks · 2.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "State Farm Arena · Últimos 10: Magic 6-4, Hawks 6-4. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Magic · +5.3 puntos en ataque por 100 posesiones. Hawks · 2.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 3
@@ -256623,37 +256644,37 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118,
-              "pa": 110,
-              "diff": 8
+              "pf": 120.4,
+              "pa": 111.4,
+              "diff": 9.0
             },
             {
               "n": 10,
-              "wins": 7,
-              "pf": 115,
-              "pa": 109.9,
-              "diff": 5.1
+              "wins": 6,
+              "pf": 114.8,
+              "pa": 111,
+              "diff": 3.8
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 113.25,
+              "wins": 11,
+              "pf": 112.85,
               "pa": 111.85,
-              "diff": 1.4
+              "diff": 1.0
             }
           ],
           "ratings": {
-            "off": 115.69,
-            "defense": 110.56,
-            "net": 5.13,
-            "pace": 99.41,
-            "pace_n": 10,
+            "off": 115.56,
+            "defense": 111.73,
+            "net": 3.83,
+            "pace": 99.92,
+            "pace_n": 9,
             "n": 10,
-            "efg": 53.97,
-            "tov": 11.19,
-            "orb": 28.57,
-            "ts": 58.44,
-            "three": 32.56
+            "efg": 54.36,
+            "tov": 11.99,
+            "orb": 29.44,
+            "ts": 58.8,
+            "three": 32.08
           },
           "venue": {
             "n": 14,
@@ -256662,8 +256683,8 @@
             "pa": 107.86,
             "diff": 6.57
           },
-          "opposition": 0.5154,
-          "trend": 5.8
+          "opposition": 0.5202,
+          "trend": 10.4
         },
         {
           "team": "Chicago Bulls",
@@ -256717,49 +256738,49 @@
       "home": "Dallas Mavericks",
       "home_form": {
         "n": 10,
-        "wins": 7,
-        "pf": 115,
-        "pa": 109.9,
-        "diff": 5.1,
+        "wins": 6,
+        "pf": 114.8,
+        "pa": 111,
+        "diff": 3.8,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 39.5,
-        "bench_n": 10
+        "bench_pts": 39.2,
+        "bench_n": 9
       },
       "home_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-16",
-        "paint_for": 54,
-        "paint_against": 40.2,
-        "three_pct": 32.6,
-        "opp_three_pct": 36.9,
-        "three_points": 33.9,
-        "opp_three_points": 45.9,
-        "three_attempts": 34.7,
-        "opp_three_attempts": 41.5,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 32.1,
+        "opp_three_pct": 37.4,
+        "three_points": 33.3,
+        "opp_three_points": 45.3,
+        "three_attempts": 34.6,
+        "opp_three_attempts": 40.4,
         "rebounds": 41.8,
-        "opp_rebounds": 43.7,
-        "off_rebounds": 12,
-        "opp_off_rebounds": 13.7,
-        "turnovers": 12.4,
-        "opp_turnovers": 17.8
+        "opp_rebounds": 41.5,
+        "off_rebounds": 12.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 13.3,
+        "opp_turnovers": 17
       },
       "home_advanced": {
-        "off": 115.69,
-        "defense": 110.56,
-        "net": 5.13,
-        "pace": 99.41,
-        "pace_n": 10,
+        "off": 115.56,
+        "defense": 111.73,
+        "net": 3.83,
+        "pace": 99.92,
+        "pace_n": 9,
         "n": 10,
-        "efg": 53.97,
-        "tov": 11.19,
-        "orb": 28.57,
-        "ts": 58.44,
-        "three": 32.56
+        "efg": 54.36,
+        "tov": 11.99,
+        "orb": 29.44,
+        "ts": 58.8,
+        "three": 32.08
       },
-      "home_record": "15 - 10",
+      "home_record": "15 - 11",
       "home_rotation": {
         "date": "2026-12-16",
         "players": [
@@ -261143,7 +261164,7 @@
           }
         }
       ],
-      "summary": "American Airlines Center · Últimos 10: Bulls 7-3, Mavericks 7-3. Descanso previsto: 0 y 1 días. Mavericks · +1.5 puntos en ataque por 100 posesiones. Mavericks · 0.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "American Airlines Center · Últimos 10: Bulls 7-3, Mavericks 6-4. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Mavericks · +1.3 puntos en ataque por 100 posesiones. Bulls · 0.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -261202,47 +261223,47 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118.4,
-              "pa": 119.4,
-              "diff": -1.0
+              "pf": 120.8,
+              "pa": 120,
+              "diff": 0.8
             },
             {
               "n": 10,
-              "wins": 5,
-              "pf": 116.8,
-              "pa": 119.9,
-              "diff": -3.1
+              "wins": 4,
+              "pf": 113.2,
+              "pa": 117.6,
+              "diff": -4.4
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 116.45,
-              "pa": 116.3,
-              "diff": 0.15
+              "wins": 11,
+              "pf": 115.85,
+              "pa": 116.4,
+              "diff": -0.55
             }
           ],
           "ratings": {
-            "off": 113.72,
-            "defense": 116.74,
-            "net": -3.02,
-            "pace": 101.65,
-            "pace_n": 10,
+            "off": 110.78,
+            "defense": 115.08,
+            "net": -4.31,
+            "pace": 101.56,
+            "pace_n": 9,
             "n": 10,
-            "efg": 54.76,
-            "tov": 11.69,
-            "orb": 21.52,
-            "ts": 59.48,
-            "three": 35.26
+            "efg": 53.9,
+            "tov": 12.34,
+            "orb": 20.1,
+            "ts": 58.6,
+            "three": 33.33
           },
           "venue": {
-            "n": 9,
+            "n": 10,
             "wins": 5,
-            "pf": 116.89,
-            "pa": 117.78,
-            "diff": -0.89
+            "pf": 116.7,
+            "pa": 118.2,
+            "diff": -1.5
           },
-          "opposition": 0.4788,
-          "trend": 4.2
+          "opposition": 0.4845,
+          "trend": 10.4
         },
         {
           "team": "Los Angeles Lakers",
@@ -261289,56 +261310,56 @@
             "pa": 110.57,
             "diff": 4.86
           },
-          "opposition": 0.4274,
+          "opposition": 0.4292,
           "trend": 0.6
         }
       ],
       "home": "Denver Nuggets",
       "home_form": {
         "n": 10,
-        "wins": 5,
-        "pf": 116.8,
-        "pa": 119.9,
-        "diff": -3.1,
+        "wins": 4,
+        "pf": 113.2,
+        "pa": 117.6,
+        "diff": -4.4,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 34.6,
-        "bench_n": 10
+        "bench_pts": 36.9,
+        "bench_n": 9
       },
       "home_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 51.6,
-        "paint_against": 49.8,
-        "three_pct": 35.3,
-        "opp_three_pct": 37.6,
-        "three_points": 34.8,
-        "opp_three_points": 45.3,
-        "three_attempts": 32.9,
-        "opp_three_attempts": 40.2,
-        "rebounds": 39.8,
-        "opp_rebounds": 43.8,
-        "off_rebounds": 8.8,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 13,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 33.3,
+        "opp_three_pct": 35.5,
+        "three_points": 33,
+        "opp_three_points": 42,
+        "three_attempts": 33,
+        "opp_three_attempts": 39.4,
+        "rebounds": 39.4,
+        "opp_rebounds": 44.8,
+        "off_rebounds": 8.1,
+        "opp_off_rebounds": 12.6,
+        "turnovers": 13.6,
         "opp_turnovers": 14.7
       },
       "home_advanced": {
-        "off": 113.72,
-        "defense": 116.74,
-        "net": -3.02,
-        "pace": 101.65,
-        "pace_n": 10,
+        "off": 110.78,
+        "defense": 115.08,
+        "net": -4.31,
+        "pace": 101.56,
+        "pace_n": 9,
         "n": 10,
-        "efg": 54.76,
-        "tov": 11.69,
-        "orb": 21.52,
-        "ts": 59.48,
-        "three": 35.26
+        "efg": 53.9,
+        "tov": 12.34,
+        "orb": 20.1,
+        "ts": 58.6,
+        "three": 33.33
       },
-      "home_record": "14 - 10",
+      "home_record": "14 - 11",
       "home_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -265883,7 +265904,7 @@
           }
         }
       ],
-      "summary": "Ball Arena · Últimos 10: Lakers 7-3, Nuggets 5-5. Descanso previsto: 0 y 1 días. Nuggets · +1.4 puntos en ataque por 100 posesiones. Lakers · 8.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Ball Arena · Últimos 10: Lakers 7-3, Nuggets 4-6. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Lakers · +1.5 puntos en ataque por 100 posesiones. Lakers · 6.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 3
@@ -265981,7 +266002,7 @@
             "pa": 119,
             "diff": -9.36
           },
-          "opposition": 0.4911,
+          "opposition": 0.4891,
           "trend": 6.6
         },
         {
@@ -270263,7 +270284,7 @@
           }
         }
       ],
-      "summary": "Barclays Center · Últimos 10: Wizards 3-7, Nets 6-4. Descanso previsto: 1 y 1 días. Nets · +5.1 puntos en ataque por 100 posesiones. Nets · 2.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Barclays Center · Últimos 10: Wizards 3-7, Nets 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Nets · +5.1 puntos en ataque por 100 posesiones. Nets · 2.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -270361,7 +270382,7 @@
             "pa": 107.08,
             "diff": 4.08
           },
-          "opposition": 0.5062,
+          "opposition": 0.5048,
           "trend": -5.8
         },
         {
@@ -270409,7 +270430,7 @@
             "pa": 114,
             "diff": 5.18
           },
-          "opposition": 0.4994,
+          "opposition": 0.497,
           "trend": -10.0
         }
       ],
@@ -274879,7 +274900,7 @@
           }
         }
       ],
-      "summary": "Scotiabank Arena · Últimos 10: Rockets 8-2, Raptors 4-6. Descanso previsto: 1 y 1 días. Rockets · +3.8 puntos en ataque por 100 posesiones. Rockets · 5.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Scotiabank Arena · Últimos 10: Rockets 8-2, Raptors 4-6. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Rockets · +3.8 puntos en ataque por 100 posesiones. Rockets · 5.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -275004,7 +275025,7 @@
             "pa": 111.14,
             "diff": 6.79
           },
-          "opposition": 0.454,
+          "opposition": 0.4542,
           "trend": 8.2
         },
         {
@@ -275052,7 +275073,7 @@
             "pa": 114,
             "diff": -2.36
           },
-          "opposition": 0.5017,
+          "opposition": 0.5008,
           "trend": 1.2
         }
       ],
@@ -279299,7 +279320,7 @@
           }
         }
       ],
-      "summary": "FedExForum · Últimos 10: Suns 3-7, Grizzlies 6-4. Descanso previsto: 1 y 1 días. Suns · +2.2 puntos en ataque por 100 posesiones. Grizzlies · 9.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "FedExForum · Últimos 10: Suns 3-7, Grizzlies 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Suns · +2.2 puntos en ataque por 100 posesiones. Grizzlies · 9.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -279397,7 +279418,7 @@
             "pa": 116.8,
             "diff": 0.07
           },
-          "opposition": 0.5305,
+          "opposition": 0.53,
           "trend": -3.2
         },
         {
@@ -279445,7 +279466,7 @@
             "pa": 115.77,
             "diff": -7.69
           },
-          "opposition": 0.5927,
+          "opposition": 0.5905,
           "trend": 0.2
         }
       ],
@@ -283261,7 +283282,7 @@
           }
         }
       ],
-      "summary": "Rocket Arena · Últimos 10: Jazz 4-6, Cavaliers 2-8. Descanso previsto: 1 y 1 días. Cavaliers · +0.6 puntos en ataque por 100 posesiones. Jazz · 5.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Rocket Arena · Últimos 10: Jazz 4-6, Cavaliers 2-8. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Cavaliers · +0.6 puntos en ataque por 100 posesiones. Jazz · 5.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -283359,7 +283380,7 @@
             "pa": 115.08,
             "diff": 8.15
           },
-          "opposition": 0.4848,
+          "opposition": 0.4843,
           "trend": 3.2
         },
         {
@@ -283407,7 +283428,7 @@
             "pa": 119.8,
             "diff": -14.0
           },
-          "opposition": 0.584,
+          "opposition": 0.5833,
           "trend": 2.4
         }
       ],
@@ -287812,7 +287833,7 @@
           }
         }
       ],
-      "summary": "Kaseya Center · Últimos 10: Kings 2-8, Heat 7-3. Descanso previsto: 1 y 1 días. Heat · +10.4 puntos en ataque por 100 posesiones. Heat · 3.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Kaseya Center · Últimos 10: Kings 2-8, Heat 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Heat · +10.4 puntos en ataque por 100 posesiones. Heat · 3.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -287897,38 +287918,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 2,
-              "pf": 110,
-              "pa": 114.8,
-              "diff": -4.8
+              "wins": 3,
+              "pf": 110.6,
+              "pa": 112.4,
+              "diff": -1.8
             },
             {
               "n": 10,
               "wins": 6,
-              "pf": 108.7,
-              "pa": 106.7,
-              "diff": 2.0
+              "pf": 109.8,
+              "pa": 108.5,
+              "diff": 1.3
             },
             {
               "n": 20,
               "wins": 13,
-              "pf": 112.6,
-              "pa": 111.4,
-              "diff": 1.2
+              "pf": 113,
+              "pa": 111.6,
+              "diff": 1.4
             }
           ],
           "ratings": {
-            "off": 109.57,
-            "defense": 107.55,
-            "net": 2.02,
-            "pace": 99.21,
-            "pace_n": 10,
+            "off": 109.47,
+            "defense": 108.17,
+            "net": 1.3,
+            "pace": 99.47,
+            "pace_n": 9,
             "n": 10,
-            "efg": 51.7,
-            "tov": 12.8,
-            "orb": 28.8,
-            "ts": 55.78,
-            "three": 32.09
+            "efg": 50.95,
+            "tov": 12.81,
+            "orb": 30.31,
+            "ts": 55.23,
+            "three": 31.25
           },
           "venue": {
             "n": 11,
@@ -287937,8 +287958,8 @@
             "pa": 115.27,
             "diff": -0.45
           },
-          "opposition": 0.5062,
-          "trend": -13.6
+          "opposition": 0.5081,
+          "trend": -6.2
         },
         {
           "team": "Oklahoma City Thunder",
@@ -287985,7 +288006,7 @@
             "pa": 112.93,
             "diff": -0.14
           },
-          "opposition": 0.4612,
+          "opposition": 0.4606,
           "trend": 9.2
         }
       ],
@@ -287993,48 +288014,48 @@
       "home_form": {
         "n": 10,
         "wins": 6,
-        "pf": 108.7,
-        "pa": 106.7,
-        "diff": 2.0,
+        "pf": 109.8,
+        "pa": 108.5,
+        "diff": 1.3,
         "rest": 0,
         "league_rest": 0,
         "back_to_back": true,
-        "bench_pts": 39.6,
-        "bench_n": 10
+        "bench_pts": 41.6,
+        "bench_n": 9
       },
       "home_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-14",
-        "paint_for": 47,
-        "paint_against": 44.4,
-        "three_pct": 32.1,
-        "opp_three_pct": 34.2,
-        "three_points": 38.7,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 31.2,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
         "opp_three_points": 39.9,
-        "three_attempts": 40.2,
-        "opp_three_attempts": 38.9,
-        "rebounds": 45.4,
-        "opp_rebounds": 42,
-        "off_rebounds": 12.5,
-        "opp_off_rebounds": 11.1,
-        "turnovers": 14.3,
-        "opp_turnovers": 14.6
+        "three_attempts": 41.6,
+        "opp_three_attempts": 38,
+        "rebounds": 46.8,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13.7,
+        "opp_off_rebounds": 9.9,
+        "turnovers": 14.6,
+        "opp_turnovers": 14.7
       },
       "home_advanced": {
-        "off": 109.57,
-        "defense": 107.55,
-        "net": 2.02,
-        "pace": 99.21,
-        "pace_n": 10,
+        "off": 109.47,
+        "defense": 108.17,
+        "net": 1.3,
+        "pace": 99.47,
+        "pace_n": 9,
         "n": 10,
-        "efg": 51.7,
-        "tov": 12.8,
-        "orb": 28.8,
-        "ts": 55.78,
-        "three": 32.09
+        "efg": 50.95,
+        "tov": 12.81,
+        "orb": 30.31,
+        "ts": 55.23,
+        "three": 31.25
       },
-      "home_record": "15 - 10",
+      "home_record": "16 - 10",
       "home_rotation": {
         "date": "2026-12-14",
         "players": [
@@ -292559,7 +292580,7 @@
           }
         }
       ],
-      "summary": "State Farm Arena · Últimos 10: Thunder 4-6, Hawks 6-4. Descanso previsto: 1 y 0 días. Thunder · +5.0 puntos en ataque por 100 posesiones. Hawks · 6.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "State Farm Arena · Últimos 10: Thunder 4-6, Hawks 6-4. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Thunder · +5.1 puntos en ataque por 100 posesiones. Hawks · 6.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -292684,7 +292705,7 @@
             "pa": 118.6,
             "diff": -3.87
           },
-          "opposition": 0.4815,
+          "opposition": 0.4795,
           "trend": 0.2
         },
         {
@@ -292732,7 +292753,7 @@
             "pa": 108.57,
             "diff": 10.29
           },
-          "opposition": 0.4375,
+          "opposition": 0.4361,
           "trend": 4.8
         }
       ],
@@ -296943,7 +296964,7 @@
           }
         }
       ],
-      "summary": "Smoothie King Center · Últimos 10: Spurs 8-2, Pelicans 3-7. Descanso previsto: 1 y 1 días. Spurs · +4.3 puntos en ataque por 100 posesiones. Spurs · 3.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Smoothie King Center · Últimos 10: Spurs 8-2, Pelicans 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Spurs · +4.3 puntos en ataque por 100 posesiones. Spurs · 3.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -297068,7 +297089,7 @@
             "pa": 104.64,
             "diff": 11.73
           },
-          "opposition": 0.4645,
+          "opposition": 0.4635,
           "trend": 10.2
         },
         {
@@ -297116,7 +297137,7 @@
             "pa": 106.69,
             "diff": 6.54
           },
-          "opposition": 0.5191,
+          "opposition": 0.5195,
           "trend": -14.4
         }
       ],
@@ -301109,7 +301130,7 @@
           }
         }
       ],
-      "summary": "TD Garden · Últimos 10: Pistons 5-5, Celtics 8-2. Descanso previsto: 1 y 1 días. Celtics · +5.8 puntos en ataque por 100 posesiones. Celtics · 1.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "TD Garden · Últimos 10: Pistons 5-5, Celtics 8-2. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Celtics · +5.8 puntos en ataque por 100 posesiones. Celtics · 1.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -301260,7 +301281,7 @@
             "pa": 119.5,
             "diff": -7.86
           },
-          "opposition": 0.5614,
+          "opposition": 0.562,
           "trend": -20.2
         },
         {
@@ -301308,7 +301329,7 @@
             "pa": 120.43,
             "diff": -11.57
           },
-          "opposition": 0.5174,
+          "opposition": 0.5147,
           "trend": 2.2
         }
       ],
@@ -305790,7 +305811,7 @@
           }
         }
       ],
-      "summary": "Fiserv Forum · Últimos 10: Warriors 6-4, Bucks 3-7. Descanso previsto: 1 y 1 días. Warriors · +3.2 puntos en ataque por 100 posesiones. Warriors · 6.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Fiserv Forum · Últimos 10: Warriors 6-4, Bucks 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Warriors · +3.2 puntos en ataque por 100 posesiones. Warriors · 6.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -305888,7 +305909,7 @@
             "pa": 115.36,
             "diff": -1.45
           },
-          "opposition": 0.5512,
+          "opposition": 0.5503,
           "trend": -4.4
         },
         {
@@ -305896,38 +305917,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 4,
-              "pf": 124.2,
-              "pa": 109.8,
-              "diff": 14.4
+              "wins": 3,
+              "pf": 118.8,
+              "pa": 107.6,
+              "diff": 11.2
             },
             {
               "n": 10,
               "wins": 6,
-              "pf": 117,
-              "pa": 110.8,
-              "diff": 6.2
+              "pf": 116.4,
+              "pa": 110.3,
+              "diff": 6.1
             },
             {
               "n": 20,
               "wins": 9,
-              "pf": 113.1,
-              "pa": 111.95,
+              "pf": 113.6,
+              "pa": 112.45,
               "diff": 1.15
             }
           ],
           "ratings": {
-            "off": 116.24,
-            "defense": 110.08,
-            "net": 6.16,
-            "pace": 100.65,
-            "pace_n": 10,
+            "off": 116.55,
+            "defense": 110.44,
+            "net": 6.11,
+            "pace": 100.21,
+            "pace_n": 9,
             "n": 10,
-            "efg": 55.25,
-            "tov": 11.53,
-            "orb": 26.61,
-            "ts": 59.11,
-            "three": 38.58
+            "efg": 55.59,
+            "tov": 11.58,
+            "orb": 27.36,
+            "ts": 59.07,
+            "three": 38.4
           },
           "venue": {
             "n": 13,
@@ -305936,8 +305957,8 @@
             "pa": 117.23,
             "diff": 0.23
           },
-          "opposition": 0.5206,
-          "trend": 16.4
+          "opposition": 0.5232,
+          "trend": 10.2
         }
       ],
       "home": "LA Clippers",
@@ -308286,48 +308307,48 @@
       "away_form": {
         "n": 10,
         "wins": 6,
-        "pf": 117,
-        "pa": 110.8,
-        "diff": 6.2,
+        "pf": 116.4,
+        "pa": 110.3,
+        "diff": 6.1,
         "rest": 2,
         "league_rest": 2,
         "back_to_back": false,
-        "bench_pts": 46.3,
-        "bench_n": 10
+        "bench_pts": 48,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-16",
-        "paint_for": 51.4,
-        "paint_against": 49,
-        "three_pct": 38.6,
-        "opp_three_pct": 33.6,
-        "three_points": 39,
-        "opp_three_points": 37.8,
-        "three_attempts": 33.7,
-        "opp_three_attempts": 37.5,
-        "rebounds": 44.3,
-        "opp_rebounds": 42.7,
-        "off_rebounds": 11.6,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 38.4,
+        "opp_three_pct": 33.7,
+        "three_points": 40.2,
+        "opp_three_points": 38.1,
+        "three_attempts": 34.9,
+        "opp_three_attempts": 37.7,
+        "rebounds": 43.6,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 11.9,
         "opp_off_rebounds": 10.7,
         "turnovers": 12.9,
-        "opp_turnovers": 14
+        "opp_turnovers": 14.2
       },
       "away_advanced": {
-        "off": 116.24,
-        "defense": 110.08,
-        "net": 6.16,
-        "pace": 100.65,
-        "pace_n": 10,
+        "off": 116.55,
+        "defense": 110.44,
+        "net": 6.11,
+        "pace": 100.21,
+        "pace_n": 9,
         "n": 10,
-        "efg": 55.25,
-        "tov": 11.53,
-        "orb": 26.61,
-        "ts": 59.11,
-        "three": 38.58
+        "efg": 55.59,
+        "tov": 11.58,
+        "orb": 27.36,
+        "ts": 59.07,
+        "three": 38.4
       },
-      "away_record": "11 - 15",
+      "away_record": "11 - 16",
       "away_rotation": {
         "date": "2026-12-16",
         "players": [
@@ -310438,7 +310459,7 @@
           }
         }
       ],
-      "summary": "Intuit Dome · Últimos 10: Pacers 6-4, Clippers 1-9. Descanso previsto: 2 y 1 días. Pacers · +11.4 puntos en ataque por 100 posesiones. Pacers · 1.6 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Intuit Dome · Últimos 10: Pacers 6-4, Clippers 1-9. Descanso previsto: 2 y 1 días. Resultados recientes incorporados desde memoria SI. Pacers · +11.7 puntos en ataque por 100 posesiones. Pacers · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -310536,7 +310557,7 @@
             "pa": 110.64,
             "diff": -5.36
           },
-          "opposition": 0.4767,
+          "opposition": 0.4784,
           "trend": 5.4
         },
         {
@@ -310545,37 +310566,37 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 102.2,
-              "pa": 114.2,
-              "diff": -12.0
+              "pf": 100.6,
+              "pa": 115.2,
+              "diff": -14.6
             },
             {
               "n": 10,
-              "wins": 4,
+              "wins": 5,
               "pf": 104,
-              "pa": 111.8,
-              "diff": -7.8
+              "pa": 109.8,
+              "diff": -5.8
             },
             {
               "n": 20,
               "wins": 12,
-              "pf": 112.15,
-              "pa": 114.9,
-              "diff": -2.75
+              "pf": 111.4,
+              "pa": 114.95,
+              "diff": -3.55
             }
           ],
           "ratings": {
-            "off": 107.09,
-            "defense": 115.12,
-            "net": -8.03,
-            "pace": 97.12,
-            "pace_n": 10,
+            "off": 107.51,
+            "defense": 113.51,
+            "net": -6.0,
+            "pace": 97.02,
+            "pace_n": 9,
             "n": 10,
-            "efg": 50.29,
-            "tov": 10.84,
-            "orb": 23.13,
-            "ts": 54.52,
-            "three": 30.94
+            "efg": 50.64,
+            "tov": 10.83,
+            "orb": 22.78,
+            "ts": 54.89,
+            "three": 32.09
           },
           "venue": {
             "n": 12,
@@ -310584,8 +310605,8 @@
             "pa": 113,
             "diff": -2.83
           },
-          "opposition": 0.4917,
-          "trend": -8.4
+          "opposition": 0.4934,
+          "trend": -17.6
         }
       ],
       "home": "Charlotte Hornets",
@@ -312883,49 +312904,49 @@
       "away": "Philadelphia 76ers",
       "away_form": {
         "n": 10,
-        "wins": 4,
+        "wins": 5,
         "pf": 104,
-        "pa": 111.8,
-        "diff": -7.8,
+        "pa": 109.8,
+        "diff": -5.8,
         "rest": 3,
         "league_rest": 3,
         "back_to_back": false,
-        "bench_pts": 27.6,
-        "bench_n": 10
+        "bench_pts": 28,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-14",
-        "paint_for": 48.2,
-        "paint_against": 51,
-        "three_pct": 30.9,
-        "opp_three_pct": 35.2,
-        "three_points": 29.7,
-        "opp_three_points": 39,
-        "three_attempts": 32,
-        "opp_three_attempts": 36.9,
-        "rebounds": 39.3,
-        "opp_rebounds": 45.6,
-        "off_rebounds": 10.2,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 11.6,
-        "opp_turnovers": 13.9
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.0,
+        "three_points": 30.9,
+        "opp_three_points": 36.6,
+        "three_attempts": 32.1,
+        "opp_three_attempts": 35.9,
+        "rebounds": 39.1,
+        "opp_rebounds": 46,
+        "off_rebounds": 10,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 11.5,
+        "opp_turnovers": 14.5
       },
       "away_advanced": {
-        "off": 107.09,
-        "defense": 115.12,
-        "net": -8.03,
-        "pace": 97.12,
-        "pace_n": 10,
+        "off": 107.51,
+        "defense": 113.51,
+        "net": -6.0,
+        "pace": 97.02,
+        "pace_n": 9,
         "n": 10,
-        "efg": 50.29,
-        "tov": 10.84,
-        "orb": 23.13,
-        "ts": 54.52,
-        "three": 30.94
+        "efg": 50.64,
+        "tov": 10.83,
+        "orb": 22.78,
+        "ts": 54.89,
+        "three": 32.09
       },
-      "away_record": "18 - 9",
+      "away_record": "19 - 9",
       "away_rotation": {
         "date": "2026-12-14",
         "players": [
@@ -315110,7 +315131,7 @@
           }
         }
       ],
-      "summary": "Spectrum Center · Últimos 10: 76ers 4-6, Hornets 4-6. Descanso previsto: 3 y 1 días. Hornets · +7.2 puntos en ataque por 100 posesiones. Hornets · 2.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Spectrum Center · Últimos 10: 76ers 5-5, Hornets 4-6. Descanso previsto: 3 y 1 días. Resultados recientes incorporados desde memoria SI. Hornets · +6.7 puntos en ataque por 100 posesiones. Hornets · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 1
@@ -315235,7 +315256,7 @@
             "pa": 116.8,
             "diff": 0.07
           },
-          "opposition": 0.5305,
+          "opposition": 0.53,
           "trend": -3.2
         },
         {
@@ -315283,7 +315304,7 @@
             "pa": 107.71,
             "diff": 1.29
           },
-          "opposition": 0.4749,
+          "opposition": 0.4758,
           "trend": 6.8
         }
       ],
@@ -319278,7 +319299,7 @@
           }
         }
       ],
-      "summary": "Rocket Arena · Últimos 10: Knicks 4-6, Cavaliers 2-8. Descanso previsto: 2 y 0 días. Knicks · +2.5 puntos en ataque por 100 posesiones. Knicks · 6.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Rocket Arena · Últimos 10: Knicks 4-6, Cavaliers 2-8. Descanso previsto: 2 y 0 días. Resultados recientes incorporados desde memoria SI. Knicks · +2.5 puntos en ataque por 100 posesiones. Knicks · 6.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -319455,7 +319476,7 @@
             "pa": 111.9,
             "diff": -5.5
           },
-          "opposition": 0.4773,
+          "opposition": 0.4784,
           "trend": 7.6
         },
         {
@@ -319503,7 +319524,7 @@
             "pa": 119.8,
             "diff": -14.0
           },
-          "opposition": 0.584,
+          "opposition": 0.5833,
           "trend": 2.4
         }
       ],
@@ -323859,7 +323880,7 @@
           }
         }
       ],
-      "summary": "Kia Center · Últimos 10: Kings 2-8, Magic 6-4. Descanso previsto: 0 y 1 días. Magic · +11.4 puntos en ataque por 100 posesiones. Magic · 3.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Kia Center · Últimos 10: Kings 2-8, Magic 6-4. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Magic · +11.4 puntos en ataque por 100 posesiones. Magic · 3.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -323984,7 +324005,7 @@
             "pa": 119,
             "diff": -9.36
           },
-          "opposition": 0.4911,
+          "opposition": 0.4891,
           "trend": 6.6
         },
         {
@@ -323993,47 +324014,47 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 105.2,
-              "pa": 116.2,
-              "diff": -11.0
+              "pf": 103.2,
+              "pa": 114.4,
+              "diff": -11.2
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 110.2,
-              "pa": 111.9,
-              "diff": -1.7
+              "pf": 108.2,
+              "pa": 110.8,
+              "diff": -2.6
             },
             {
               "n": 20,
               "wins": 10,
-              "pf": 111.95,
-              "pa": 111.4,
-              "diff": 0.55
+              "pf": 110.75,
+              "pa": 110.45,
+              "diff": 0.3
             }
           ],
           "ratings": {
-            "off": 108.55,
-            "defense": 110.22,
-            "net": -1.67,
-            "pace": 101.52,
-            "pace_n": 10,
+            "off": 106.71,
+            "defense": 109.27,
+            "net": -2.56,
+            "pace": 101.91,
+            "pace_n": 9,
             "n": 10,
-            "efg": 50.0,
-            "tov": 13.01,
-            "orb": 32.02,
-            "ts": 53.87,
-            "three": 32.16
+            "efg": 49.51,
+            "tov": 13.57,
+            "orb": 31.54,
+            "ts": 53.41,
+            "three": 31.29
           },
           "venue": {
-            "n": 13,
-            "wins": 8,
-            "pf": 116.15,
-            "pa": 112.46,
-            "diff": 3.69
+            "n": 14,
+            "wins": 9,
+            "pf": 115.57,
+            "pa": 111.57,
+            "diff": 4.0
           },
-          "opposition": 0.539,
-          "trend": -18.6
+          "opposition": 0.5325,
+          "trend": -17.2
         }
       ],
       "home": "Brooklyn Nets",
@@ -325986,48 +326007,48 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 110.2,
-        "pa": 111.9,
-        "diff": -1.7,
+        "pf": 108.2,
+        "pa": 110.8,
+        "diff": -2.6,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 33.1,
-        "bench_n": 10
+        "bench_pts": 30.8,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 44.2,
-        "paint_against": 43.8,
-        "three_pct": 32.2,
-        "opp_three_pct": 34.8,
-        "three_points": 43.8,
-        "opp_three_points": 34.5,
-        "three_attempts": 45.4,
-        "opp_three_attempts": 33,
-        "rebounds": 48.8,
-        "opp_rebounds": 44.7,
-        "off_rebounds": 15.5,
-        "opp_off_rebounds": 11.8,
-        "turnovers": 15.3,
-        "opp_turnovers": 12.4
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 31.3,
+        "opp_three_pct": 34.9,
+        "three_points": 42.9,
+        "opp_three_points": 34.8,
+        "three_attempts": 45.7,
+        "opp_three_attempts": 33.2,
+        "rebounds": 48.5,
+        "opp_rebounds": 44.9,
+        "off_rebounds": 15.2,
+        "opp_off_rebounds": 11.9,
+        "turnovers": 15.9,
+        "opp_turnovers": 12.7
       },
       "away_advanced": {
-        "off": 108.55,
-        "defense": 110.22,
-        "net": -1.67,
-        "pace": 101.52,
-        "pace_n": 10,
+        "off": 106.71,
+        "defense": 109.27,
+        "net": -2.56,
+        "pace": 101.91,
+        "pace_n": 9,
         "n": 10,
-        "efg": 50.0,
-        "tov": 13.01,
-        "orb": 32.02,
-        "ts": 53.87,
-        "three": 32.16
+        "efg": 49.51,
+        "tov": 13.57,
+        "orb": 31.54,
+        "ts": 53.41,
+        "three": 31.29
       },
-      "away_record": "15 - 11",
+      "away_record": "16 - 11",
       "away_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -328239,7 +328260,7 @@
           }
         }
       ],
-      "summary": "Barclays Center · Últimos 10: Blazers 5-5, Nets 6-4. Descanso previsto: 1 y 0 días. Nets · +6.0 puntos en ataque por 100 posesiones. Blazers · 4.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Barclays Center · Últimos 10: Blazers 5-5, Nets 6-4. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Nets · +7.9 puntos en ataque por 100 posesiones. Blazers · 5.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -328337,7 +328358,7 @@
             "pa": 115.08,
             "diff": 8.15
           },
-          "opposition": 0.4848,
+          "opposition": 0.4843,
           "trend": 3.2
         },
         {
@@ -332866,7 +332887,7 @@
           }
         }
       ],
-      "summary": "Kaseya Center · Últimos 10: Bulls 7-3, Heat 7-3. Descanso previsto: 1 y 0 días. Bulls · +0.5 puntos en ataque por 100 posesiones. Heat · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Kaseya Center · Últimos 10: Bulls 7-3, Heat 7-3. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Bulls · +0.5 puntos en ataque por 100 posesiones. Heat · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -332991,7 +333012,7 @@
             "pa": 105.33,
             "diff": 8.87
           },
-          "opposition": 0.4519,
+          "opposition": 0.4527,
           "trend": -4.0
         },
         {
@@ -333039,7 +333060,7 @@
             "pa": 114,
             "diff": -2.36
           },
-          "opposition": 0.5017,
+          "opposition": 0.5008,
           "trend": 1.2
         }
       ],
@@ -337039,7 +337060,7 @@
           }
         }
       ],
-      "summary": "Target Center · Últimos 10: Suns 3-7, Timberwolves 7-3. Descanso previsto: 0 y 2 días. Timberwolves · +1.2 puntos en ataque por 100 posesiones. Timberwolves · 6.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Target Center · Últimos 10: Suns 3-7, Timberwolves 7-3. Descanso previsto: 0 y 2 días. Resultados recientes incorporados desde memoria SI. Timberwolves · +1.2 puntos en ataque por 100 posesiones. Timberwolves · 6.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 3
@@ -337164,7 +337185,7 @@
             "pa": 118.6,
             "diff": -3.87
           },
-          "opposition": 0.4815,
+          "opposition": 0.4795,
           "trend": 0.2
         },
         {
@@ -337212,7 +337233,7 @@
             "pa": 106.71,
             "diff": 7.71
           },
-          "opposition": 0.454,
+          "opposition": 0.4542,
           "trend": 8.2
         }
       ],
@@ -341353,7 +341374,7 @@
           }
         }
       ],
-      "summary": "Smoothie King Center · Últimos 10: Grizzlies 6-4, Pelicans 3-7. Descanso previsto: 0 y 0 días. Grizzlies · +1.4 puntos en ataque por 100 posesiones. Grizzlies · 3.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Smoothie King Center · Últimos 10: Grizzlies 6-4, Pelicans 3-7. Descanso previsto: 0 y 0 días. Resultados recientes incorporados desde memoria SI. Grizzlies · +1.4 puntos en ataque por 100 posesiones. Grizzlies · 3.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -341504,7 +341525,7 @@
             "pa": 104.36,
             "diff": 10.36
           },
-          "opposition": 0.4375,
+          "opposition": 0.4361,
           "trend": 4.8
         },
         {
@@ -341552,7 +341573,7 @@
             "pa": 121.86,
             "diff": -13.43
           },
-          "opposition": 0.5614,
+          "opposition": 0.562,
           "trend": -20.2
         }
       ],
@@ -345929,7 +345950,7 @@
           }
         }
       ],
-      "summary": "Frost Bank Center · Últimos 10: Bucks 3-7, Spurs 8-2. Descanso previsto: 0 y 0 días. Spurs · +3.8 puntos en ataque por 100 posesiones. Spurs · 12.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Frost Bank Center · Últimos 10: Bucks 3-7, Spurs 8-2. Descanso previsto: 0 y 0 días. Resultados recientes incorporados desde memoria SI. Spurs · +3.8 puntos en ataque por 100 posesiones. Spurs · 12.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -346054,7 +346075,7 @@
             "pa": 113.5,
             "diff": 6.0
           },
-          "opposition": 0.4274,
+          "opposition": 0.4292,
           "trend": 0.6
         },
         {
@@ -346062,38 +346083,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 4,
-              "pf": 124.2,
-              "pa": 109.8,
-              "diff": 14.4
+              "wins": 3,
+              "pf": 118.8,
+              "pa": 107.6,
+              "diff": 11.2
             },
             {
               "n": 10,
               "wins": 6,
-              "pf": 117,
-              "pa": 110.8,
-              "diff": 6.2
+              "pf": 116.4,
+              "pa": 110.3,
+              "diff": 6.1
             },
             {
               "n": 20,
               "wins": 9,
-              "pf": 113.1,
-              "pa": 111.95,
+              "pf": 113.6,
+              "pa": 112.45,
               "diff": 1.15
             }
           ],
           "ratings": {
-            "off": 116.24,
-            "defense": 110.08,
-            "net": 6.16,
-            "pace": 100.65,
-            "pace_n": 10,
+            "off": 116.55,
+            "defense": 110.44,
+            "net": 6.11,
+            "pace": 100.21,
+            "pace_n": 9,
             "n": 10,
-            "efg": 55.25,
-            "tov": 11.53,
-            "orb": 26.61,
-            "ts": 59.11,
-            "three": 38.58
+            "efg": 55.59,
+            "tov": 11.58,
+            "orb": 27.36,
+            "ts": 59.07,
+            "three": 38.4
           },
           "venue": {
             "n": 13,
@@ -346102,8 +346123,8 @@
             "pa": 117.23,
             "diff": 0.23
           },
-          "opposition": 0.5206,
-          "trend": 16.4
+          "opposition": 0.5232,
+          "trend": 10.2
         }
       ],
       "home": "Los Angeles Lakers",
@@ -348421,48 +348442,48 @@
       "away_form": {
         "n": 10,
         "wins": 6,
-        "pf": 117,
-        "pa": 110.8,
-        "diff": 6.2,
+        "pf": 116.4,
+        "pa": 110.3,
+        "diff": 6.1,
         "rest": 0,
         "league_rest": 0,
         "back_to_back": true,
-        "bench_pts": 46.3,
-        "bench_n": 10
+        "bench_pts": 48,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-16",
-        "paint_for": 51.4,
-        "paint_against": 49,
-        "three_pct": 38.6,
-        "opp_three_pct": 33.6,
-        "three_points": 39,
-        "opp_three_points": 37.8,
-        "three_attempts": 33.7,
-        "opp_three_attempts": 37.5,
-        "rebounds": 44.3,
-        "opp_rebounds": 42.7,
-        "off_rebounds": 11.6,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 38.4,
+        "opp_three_pct": 33.7,
+        "three_points": 40.2,
+        "opp_three_points": 38.1,
+        "three_attempts": 34.9,
+        "opp_three_attempts": 37.7,
+        "rebounds": 43.6,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 11.9,
         "opp_off_rebounds": 10.7,
         "turnovers": 12.9,
-        "opp_turnovers": 14
+        "opp_turnovers": 14.2
       },
       "away_advanced": {
-        "off": 116.24,
-        "defense": 110.08,
-        "net": 6.16,
-        "pace": 100.65,
-        "pace_n": 10,
+        "off": 116.55,
+        "defense": 110.44,
+        "net": 6.11,
+        "pace": 100.21,
+        "pace_n": 9,
         "n": 10,
-        "efg": 55.25,
-        "tov": 11.53,
-        "orb": 26.61,
-        "ts": 59.11,
-        "three": 38.58
+        "efg": 55.59,
+        "tov": 11.58,
+        "orb": 27.36,
+        "ts": 59.07,
+        "three": 38.4
       },
-      "away_record": "11 - 15",
+      "away_record": "11 - 16",
       "away_rotation": {
         "date": "2026-12-16",
         "players": [
@@ -350573,7 +350594,7 @@
           }
         }
       ],
-      "summary": "Crypto.com Arena · Últimos 10: Pacers 6-4, Lakers 7-3. Descanso previsto: 0 y 1 días. Pacers · +4.0 puntos en ataque por 100 posesiones. Lakers · 1.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Crypto.com Arena · Últimos 10: Pacers 6-4, Lakers 7-3. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Pacers · +4.3 puntos en ataque por 100 posesiones. Lakers · 1.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -350671,7 +350692,7 @@
             "pa": 115.36,
             "diff": -1.45
           },
-          "opposition": 0.5512,
+          "opposition": 0.5503,
           "trend": -4.4
         },
         {
@@ -350680,37 +350701,37 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118.4,
-              "pa": 119.4,
-              "diff": -1.0
+              "pf": 120.8,
+              "pa": 120,
+              "diff": 0.8
             },
             {
               "n": 10,
-              "wins": 5,
-              "pf": 116.8,
-              "pa": 119.9,
-              "diff": -3.1
+              "wins": 4,
+              "pf": 113.2,
+              "pa": 117.6,
+              "diff": -4.4
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 116.45,
-              "pa": 116.3,
-              "diff": 0.15
+              "wins": 11,
+              "pf": 115.85,
+              "pa": 116.4,
+              "diff": -0.55
             }
           ],
           "ratings": {
-            "off": 113.72,
-            "defense": 116.74,
-            "net": -3.02,
-            "pace": 101.65,
-            "pace_n": 10,
+            "off": 110.78,
+            "defense": 115.08,
+            "net": -4.31,
+            "pace": 101.56,
+            "pace_n": 9,
             "n": 10,
-            "efg": 54.76,
-            "tov": 11.69,
-            "orb": 21.52,
-            "ts": 59.48,
-            "three": 35.26
+            "efg": 53.9,
+            "tov": 12.34,
+            "orb": 20.1,
+            "ts": 58.6,
+            "three": 33.33
           },
           "venue": {
             "n": 15,
@@ -350719,8 +350740,8 @@
             "pa": 114.8,
             "diff": -0.13
           },
-          "opposition": 0.4788,
-          "trend": 4.2
+          "opposition": 0.4845,
+          "trend": 10.4
         }
       ],
       "home": "LA Clippers",
@@ -353068,49 +353089,49 @@
       "away": "Denver Nuggets",
       "away_form": {
         "n": 10,
-        "wins": 5,
-        "pf": 116.8,
-        "pa": 119.9,
-        "diff": -3.1,
+        "wins": 4,
+        "pf": 113.2,
+        "pa": 117.6,
+        "diff": -4.4,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 34.6,
-        "bench_n": 10
+        "bench_pts": 36.9,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 51.6,
-        "paint_against": 49.8,
-        "three_pct": 35.3,
-        "opp_three_pct": 37.6,
-        "three_points": 34.8,
-        "opp_three_points": 45.3,
-        "three_attempts": 32.9,
-        "opp_three_attempts": 40.2,
-        "rebounds": 39.8,
-        "opp_rebounds": 43.8,
-        "off_rebounds": 8.8,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 13,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 33.3,
+        "opp_three_pct": 35.5,
+        "three_points": 33,
+        "opp_three_points": 42,
+        "three_attempts": 33,
+        "opp_three_attempts": 39.4,
+        "rebounds": 39.4,
+        "opp_rebounds": 44.8,
+        "off_rebounds": 8.1,
+        "opp_off_rebounds": 12.6,
+        "turnovers": 13.6,
         "opp_turnovers": 14.7
       },
       "away_advanced": {
-        "off": 113.72,
-        "defense": 116.74,
-        "net": -3.02,
-        "pace": 101.65,
-        "pace_n": 10,
+        "off": 110.78,
+        "defense": 115.08,
+        "net": -4.31,
+        "pace": 101.56,
+        "pace_n": 9,
         "n": 10,
-        "efg": 54.76,
-        "tov": 11.69,
-        "orb": 21.52,
-        "ts": 59.48,
-        "three": 35.26
+        "efg": 53.9,
+        "tov": 12.34,
+        "orb": 20.1,
+        "ts": 58.6,
+        "three": 33.33
       },
-      "away_record": "14 - 10",
+      "away_record": "14 - 11",
       "away_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -355344,7 +355365,7 @@
           }
         }
       ],
-      "summary": "Intuit Dome · Últimos 10: Nuggets 5-5, Clippers 1-9. Descanso previsto: 1 y 0 días. Nuggets · +8.8 puntos en ataque por 100 posesiones. Clippers · 5.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Intuit Dome · Últimos 10: Nuggets 4-6, Clippers 1-9. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Nuggets · +5.9 puntos en ataque por 100 posesiones. Clippers · 3.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -355490,7 +355511,7 @@
             "pa": 116.31,
             "diff": -3.62
           },
-          "opposition": 0.5062,
+          "opposition": 0.5048,
           "trend": -5.8
         }
       ],
@@ -359897,7 +359918,7 @@
           }
         }
       ],
-      "summary": "Capital One Arena · Últimos 10: Raptors 4-6, Wizards 3-7. Descanso previsto: 1 y 1 días. Raptors · +5.1 puntos en ataque por 100 posesiones. Raptors · 2.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Capital One Arena · Últimos 10: Raptors 4-6, Wizards 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Raptors · +5.1 puntos en ataque por 100 posesiones. Raptors · 2.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -360048,7 +360069,7 @@
             "pa": 107.33,
             "diff": 6.33
           },
-          "opposition": 0.4612,
+          "opposition": 0.4606,
           "trend": 9.2
         },
         {
@@ -360096,7 +360117,7 @@
             "pa": 106.69,
             "diff": 6.54
           },
-          "opposition": 0.5191,
+          "opposition": 0.5195,
           "trend": -14.4
         }
       ],
@@ -364368,7 +364389,7 @@
           }
         }
       ],
-      "summary": "Paycom Center · Últimos 10: Pistons 5-5, Thunder 4-6. Descanso previsto: 1 y 1 días. Thunder · +4.8 puntos en ataque por 100 posesiones. Pistons · 6.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Paycom Center · Últimos 10: Pistons 5-5, Thunder 4-6. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Thunder · +4.8 puntos en ataque por 100 posesiones. Pistons · 6.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -364466,7 +364487,7 @@
             "pa": 105.67,
             "diff": 12.5
           },
-          "opposition": 0.5174,
+          "opposition": 0.5147,
           "trend": 2.2
         },
         {
@@ -364475,47 +364496,47 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118,
-              "pa": 110,
-              "diff": 8
+              "pf": 120.4,
+              "pa": 111.4,
+              "diff": 9.0
             },
             {
               "n": 10,
-              "wins": 7,
-              "pf": 115,
-              "pa": 109.9,
-              "diff": 5.1
+              "wins": 6,
+              "pf": 114.8,
+              "pa": 111,
+              "diff": 3.8
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 113.25,
+              "wins": 11,
+              "pf": 112.85,
               "pa": 111.85,
-              "diff": 1.4
+              "diff": 1.0
             }
           ],
           "ratings": {
-            "off": 115.69,
-            "defense": 110.56,
-            "net": 5.13,
-            "pace": 99.41,
-            "pace_n": 10,
+            "off": 115.56,
+            "defense": 111.73,
+            "net": 3.83,
+            "pace": 99.92,
+            "pace_n": 9,
             "n": 10,
-            "efg": 53.97,
-            "tov": 11.19,
-            "orb": 28.57,
-            "ts": 58.44,
-            "three": 32.56
+            "efg": 54.36,
+            "tov": 11.99,
+            "orb": 29.44,
+            "ts": 58.8,
+            "three": 32.08
           },
           "venue": {
-            "n": 11,
+            "n": 12,
             "wins": 6,
-            "pf": 112.09,
-            "pa": 117,
-            "diff": -4.91
+            "pf": 111.75,
+            "pa": 116.5,
+            "diff": -4.75
           },
-          "opposition": 0.5154,
-          "trend": 5.8
+          "opposition": 0.5202,
+          "trend": 10.4
         }
       ],
       "home": "Golden State Warriors",
@@ -366815,49 +366836,49 @@
       "away": "Dallas Mavericks",
       "away_form": {
         "n": 10,
-        "wins": 7,
-        "pf": 115,
-        "pa": 109.9,
-        "diff": 5.1,
+        "wins": 6,
+        "pf": 114.8,
+        "pa": 111,
+        "diff": 3.8,
         "rest": 2,
         "league_rest": 2,
         "back_to_back": false,
-        "bench_pts": 39.5,
-        "bench_n": 10
+        "bench_pts": 39.2,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-16",
-        "paint_for": 54,
-        "paint_against": 40.2,
-        "three_pct": 32.6,
-        "opp_three_pct": 36.9,
-        "three_points": 33.9,
-        "opp_three_points": 45.9,
-        "three_attempts": 34.7,
-        "opp_three_attempts": 41.5,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 32.1,
+        "opp_three_pct": 37.4,
+        "three_points": 33.3,
+        "opp_three_points": 45.3,
+        "three_attempts": 34.6,
+        "opp_three_attempts": 40.4,
         "rebounds": 41.8,
-        "opp_rebounds": 43.7,
-        "off_rebounds": 12,
-        "opp_off_rebounds": 13.7,
-        "turnovers": 12.4,
-        "opp_turnovers": 17.8
+        "opp_rebounds": 41.5,
+        "off_rebounds": 12.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 13.3,
+        "opp_turnovers": 17
       },
       "away_advanced": {
-        "off": 115.69,
-        "defense": 110.56,
-        "net": 5.13,
-        "pace": 99.41,
-        "pace_n": 10,
+        "off": 115.56,
+        "defense": 111.73,
+        "net": 3.83,
+        "pace": 99.92,
+        "pace_n": 9,
         "n": 10,
-        "efg": 53.97,
-        "tov": 11.19,
-        "orb": 28.57,
-        "ts": 58.44,
-        "three": 32.56
+        "efg": 54.36,
+        "tov": 11.99,
+        "orb": 29.44,
+        "ts": 58.8,
+        "three": 32.08
       },
-      "away_record": "15 - 10",
+      "away_record": "15 - 11",
       "away_rotation": {
         "date": "2026-12-16",
         "players": [
@@ -369107,7 +369128,7 @@
           }
         }
       ],
-      "summary": "Chase Center · Últimos 10: Mavericks 7-3, Warriors 6-4. Descanso previsto: 2 y 1 días. Mavericks · +2.1 puntos en ataque por 100 posesiones. Mavericks · 2.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Chase Center · Últimos 10: Mavericks 6-4, Warriors 6-4. Descanso previsto: 2 y 1 días. Resultados recientes incorporados desde memoria SI. Mavericks · +2.0 puntos en ataque por 100 posesiones. Mavericks · 1.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -369192,38 +369213,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 2,
-              "pf": 110,
-              "pa": 114.8,
-              "diff": -4.8
+              "wins": 3,
+              "pf": 110.6,
+              "pa": 112.4,
+              "diff": -1.8
             },
             {
               "n": 10,
               "wins": 6,
-              "pf": 108.7,
-              "pa": 106.7,
-              "diff": 2.0
+              "pf": 109.8,
+              "pa": 108.5,
+              "diff": 1.3
             },
             {
               "n": 20,
               "wins": 13,
-              "pf": 112.6,
-              "pa": 111.4,
-              "diff": 1.2
+              "pf": 113,
+              "pa": 111.6,
+              "diff": 1.4
             }
           ],
           "ratings": {
-            "off": 109.57,
-            "defense": 107.55,
-            "net": 2.02,
-            "pace": 99.21,
-            "pace_n": 10,
+            "off": 109.47,
+            "defense": 108.17,
+            "net": 1.3,
+            "pace": 99.47,
+            "pace_n": 9,
             "n": 10,
-            "efg": 51.7,
-            "tov": 12.8,
-            "orb": 28.8,
-            "ts": 55.78,
-            "three": 32.09
+            "efg": 50.95,
+            "tov": 12.81,
+            "orb": 30.31,
+            "ts": 55.23,
+            "three": 31.25
           },
           "venue": {
             "n": 11,
@@ -369232,8 +369253,8 @@
             "pa": 115.27,
             "diff": -0.45
           },
-          "opposition": 0.5062,
-          "trend": -13.6
+          "opposition": 0.5081,
+          "trend": -6.2
         },
         {
           "team": "Detroit Pistons",
@@ -369280,7 +369301,7 @@
             "pa": 106.69,
             "diff": 6.54
           },
-          "opposition": 0.5191,
+          "opposition": 0.5195,
           "trend": -14.4
         }
       ],
@@ -369288,48 +369309,48 @@
       "home_form": {
         "n": 10,
         "wins": 6,
-        "pf": 108.7,
-        "pa": 106.7,
-        "diff": 2.0,
+        "pf": 109.8,
+        "pa": 108.5,
+        "diff": 1.3,
         "rest": 2,
         "league_rest": 2,
         "back_to_back": false,
-        "bench_pts": 39.6,
-        "bench_n": 10
+        "bench_pts": 41.6,
+        "bench_n": 9
       },
       "home_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-14",
-        "paint_for": 47,
-        "paint_against": 44.4,
-        "three_pct": 32.1,
-        "opp_three_pct": 34.2,
-        "three_points": 38.7,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 31.2,
+        "opp_three_pct": 35.0,
+        "three_points": 39,
         "opp_three_points": 39.9,
-        "three_attempts": 40.2,
-        "opp_three_attempts": 38.9,
-        "rebounds": 45.4,
-        "opp_rebounds": 42,
-        "off_rebounds": 12.5,
-        "opp_off_rebounds": 11.1,
-        "turnovers": 14.3,
-        "opp_turnovers": 14.6
+        "three_attempts": 41.6,
+        "opp_three_attempts": 38,
+        "rebounds": 46.8,
+        "opp_rebounds": 41.4,
+        "off_rebounds": 13.7,
+        "opp_off_rebounds": 9.9,
+        "turnovers": 14.6,
+        "opp_turnovers": 14.7
       },
       "home_advanced": {
-        "off": 109.57,
-        "defense": 107.55,
-        "net": 2.02,
-        "pace": 99.21,
-        "pace_n": 10,
+        "off": 109.47,
+        "defense": 108.17,
+        "net": 1.3,
+        "pace": 99.47,
+        "pace_n": 9,
         "n": 10,
-        "efg": 51.7,
-        "tov": 12.8,
-        "orb": 28.8,
-        "ts": 55.78,
-        "three": 32.09
+        "efg": 50.95,
+        "tov": 12.81,
+        "orb": 30.31,
+        "ts": 55.23,
+        "three": 31.25
       },
-      "home_record": "15 - 10",
+      "home_record": "16 - 10",
       "home_rotation": {
         "date": "2026-12-14",
         "players": [
@@ -373656,7 +373677,7 @@
           }
         }
       ],
-      "summary": "State Farm Arena · Últimos 10: Pistons 5-5, Hawks 6-4. Descanso previsto: 0 y 2 días. Pistons · +0.2 puntos en ataque por 100 posesiones. Pistons · 0.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "State Farm Arena · Últimos 10: Pistons 5-5, Hawks 6-4. Descanso previsto: 0 y 2 días. Resultados recientes incorporados desde memoria SI. Pistons · +0.2 puntos en ataque por 100 posesiones. Pistons · 0.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 3
@@ -373781,7 +373802,7 @@
             "pa": 111.9,
             "diff": -5.5
           },
-          "opposition": 0.4773,
+          "opposition": 0.4784,
           "trend": 7.6
         },
         {
@@ -373829,7 +373850,7 @@
             "pa": 105.82,
             "diff": -5.82
           },
-          "opposition": 0.4767,
+          "opposition": 0.4784,
           "trend": 5.4
         }
       ],
@@ -378419,7 +378440,7 @@
           }
         }
       ],
-      "summary": "Kia Center · Últimos 10: Hornets 4-6, Magic 6-4. Descanso previsto: 1 y 1 días. Magic · +0.5 puntos en ataque por 100 posesiones. Magic · 1.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Kia Center · Últimos 10: Hornets 4-6, Magic 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Magic · +0.5 puntos en ataque por 100 posesiones. Magic · 1.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -378565,7 +378586,7 @@
             "pa": 118.75,
             "diff": -5.25
           },
-          "opposition": 0.5305,
+          "opposition": 0.53,
           "trend": -3.2
         }
       ],
@@ -382805,7 +382826,7 @@
           }
         }
       ],
-      "summary": "Capital One Arena · Últimos 10: Cavaliers 2-8, Wizards 3-7. Descanso previsto: 1 y 0 días. Wizards · +0.0 puntos en ataque por 100 posesiones. Wizards · 2.6 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Capital One Arena · Últimos 10: Cavaliers 2-8, Wizards 3-7. Descanso previsto: 1 y 0 días. Resultados recientes incorporados desde memoria SI. Wizards · +0.0 puntos en ataque por 100 posesiones. Wizards · 2.6 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -382930,7 +382951,7 @@
             "pa": 104.64,
             "diff": 11.73
           },
-          "opposition": 0.4645,
+          "opposition": 0.4635,
           "trend": 10.2
         },
         {
@@ -382939,47 +382960,47 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 105.2,
-              "pa": 116.2,
-              "diff": -11.0
+              "pf": 103.2,
+              "pa": 114.4,
+              "diff": -11.2
             },
             {
               "n": 10,
               "wins": 5,
-              "pf": 110.2,
-              "pa": 111.9,
-              "diff": -1.7
+              "pf": 108.2,
+              "pa": 110.8,
+              "diff": -2.6
             },
             {
               "n": 20,
               "wins": 10,
-              "pf": 111.95,
-              "pa": 111.4,
-              "diff": 0.55
+              "pf": 110.75,
+              "pa": 110.45,
+              "diff": 0.3
             }
           ],
           "ratings": {
-            "off": 108.55,
-            "defense": 110.22,
-            "net": -1.67,
-            "pace": 101.52,
-            "pace_n": 10,
+            "off": 106.71,
+            "defense": 109.27,
+            "net": -2.56,
+            "pace": 101.91,
+            "pace_n": 9,
             "n": 10,
-            "efg": 50.0,
-            "tov": 13.01,
-            "orb": 32.02,
-            "ts": 53.87,
-            "three": 32.16
+            "efg": 49.51,
+            "tov": 13.57,
+            "orb": 31.54,
+            "ts": 53.41,
+            "three": 31.29
           },
           "venue": {
-            "n": 13,
-            "wins": 8,
-            "pf": 116.15,
-            "pa": 112.46,
-            "diff": 3.69
+            "n": 14,
+            "wins": 9,
+            "pf": 115.57,
+            "pa": 111.57,
+            "diff": 4.0
           },
-          "opposition": 0.539,
-          "trend": -18.6
+          "opposition": 0.5325,
+          "trend": -17.2
         }
       ],
       "home": "Boston Celtics",
@@ -384940,48 +384961,48 @@
       "away_form": {
         "n": 10,
         "wins": 5,
-        "pf": 110.2,
-        "pa": 111.9,
-        "diff": -1.7,
+        "pf": 108.2,
+        "pa": 110.8,
+        "diff": -2.6,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 33.1,
-        "bench_n": 10
+        "bench_pts": 30.8,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 44.2,
-        "paint_against": 43.8,
-        "three_pct": 32.2,
-        "opp_three_pct": 34.8,
-        "three_points": 43.8,
-        "opp_three_points": 34.5,
-        "three_attempts": 45.4,
-        "opp_three_attempts": 33,
-        "rebounds": 48.8,
-        "opp_rebounds": 44.7,
-        "off_rebounds": 15.5,
-        "opp_off_rebounds": 11.8,
-        "turnovers": 15.3,
-        "opp_turnovers": 12.4
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 31.3,
+        "opp_three_pct": 34.9,
+        "three_points": 42.9,
+        "opp_three_points": 34.8,
+        "three_attempts": 45.7,
+        "opp_three_attempts": 33.2,
+        "rebounds": 48.5,
+        "opp_rebounds": 44.9,
+        "off_rebounds": 15.2,
+        "opp_off_rebounds": 11.9,
+        "turnovers": 15.9,
+        "opp_turnovers": 12.7
       },
       "away_advanced": {
-        "off": 108.55,
-        "defense": 110.22,
-        "net": -1.67,
-        "pace": 101.52,
-        "pace_n": 10,
+        "off": 106.71,
+        "defense": 109.27,
+        "net": -2.56,
+        "pace": 101.91,
+        "pace_n": 9,
         "n": 10,
-        "efg": 50.0,
-        "tov": 13.01,
-        "orb": 32.02,
-        "ts": 53.87,
-        "three": 32.16
+        "efg": 49.51,
+        "tov": 13.57,
+        "orb": 31.54,
+        "ts": 53.41,
+        "three": 31.29
       },
-      "away_record": "15 - 11",
+      "away_record": "16 - 11",
       "away_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -387193,7 +387214,7 @@
           }
         }
       ],
-      "summary": "TD Garden · Últimos 10: Blazers 5-5, Celtics 8-2. Descanso previsto: 1 y 2 días. Celtics · +7.0 puntos en ataque por 100 posesiones. Celtics · 4.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "TD Garden · Últimos 10: Blazers 5-5, Celtics 8-2. Descanso previsto: 1 y 2 días. Resultados recientes incorporados desde memoria SI. Celtics · +8.8 puntos en ataque por 100 posesiones. Celtics · 3.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -387291,7 +387312,7 @@
             "pa": 119,
             "diff": -9.36
           },
-          "opposition": 0.4911,
+          "opposition": 0.4891,
           "trend": 6.6
         },
         {
@@ -387339,7 +387360,7 @@
             "pa": 108.57,
             "diff": 10.29
           },
-          "opposition": 0.4375,
+          "opposition": 0.4361,
           "trend": 4.8
         }
       ],
@@ -391478,7 +391499,7 @@
           }
         }
       ],
-      "summary": "Barclays Center · Últimos 10: Spurs 8-2, Nets 6-4. Descanso previsto: 1 y 1 días. Nets · +0.4 puntos en ataque por 100 posesiones. Spurs · 7.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Barclays Center · Últimos 10: Spurs 8-2, Nets 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Nets · +0.4 puntos en ataque por 100 posesiones. Spurs · 7.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -391576,7 +391597,7 @@
             "pa": 115.08,
             "diff": 8.15
           },
-          "opposition": 0.4848,
+          "opposition": 0.4843,
           "trend": 3.2
         },
         {
@@ -396105,7 +396126,7 @@
           }
         }
       ],
-      "summary": "Kaseya Center · Últimos 10: Bulls 7-3, Heat 7-3. Descanso previsto: 1 y 1 días. Bulls · +0.5 puntos en ataque por 100 posesiones. Heat · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Kaseya Center · Últimos 10: Bulls 7-3, Heat 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Bulls · +0.5 puntos en ataque por 100 posesiones. Heat · 1.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -396230,7 +396251,7 @@
             "pa": 105.23,
             "diff": 4.85
           },
-          "opposition": 0.4749,
+          "opposition": 0.4758,
           "trend": 6.8
         },
         {
@@ -396278,7 +396299,7 @@
             "pa": 115.77,
             "diff": -7.69
           },
-          "opposition": 0.5927,
+          "opposition": 0.5905,
           "trend": 0.2
         }
       ],
@@ -400181,7 +400202,7 @@
           }
         }
       ],
-      "summary": "Madison Square Garden · Últimos 10: Jazz 4-6, Knicks 4-6. Descanso previsto: 2 y 1 días. Knicks · +3.1 puntos en ataque por 100 posesiones. Knicks · 0.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Madison Square Garden · Últimos 10: Jazz 4-6, Knicks 4-6. Descanso previsto: 2 y 1 días. Resultados recientes incorporados desde memoria SI. Knicks · +3.1 puntos en ataque por 100 posesiones. Knicks · 0.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -400240,47 +400261,47 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 102.2,
-              "pa": 114.2,
-              "diff": -12.0
+              "pf": 100.6,
+              "pa": 115.2,
+              "diff": -14.6
             },
             {
               "n": 10,
-              "wins": 4,
+              "wins": 5,
               "pf": 104,
-              "pa": 111.8,
-              "diff": -7.8
+              "pa": 109.8,
+              "diff": -5.8
             },
             {
               "n": 20,
               "wins": 12,
-              "pf": 112.15,
-              "pa": 114.9,
-              "diff": -2.75
+              "pf": 111.4,
+              "pa": 114.95,
+              "diff": -3.55
             }
           ],
           "ratings": {
-            "off": 107.09,
-            "defense": 115.12,
-            "net": -8.03,
-            "pace": 97.12,
-            "pace_n": 10,
+            "off": 107.51,
+            "defense": 113.51,
+            "net": -6.0,
+            "pace": 97.02,
+            "pace_n": 9,
             "n": 10,
-            "efg": 50.29,
-            "tov": 10.84,
-            "orb": 23.13,
-            "ts": 54.52,
-            "three": 30.94
+            "efg": 50.64,
+            "tov": 10.83,
+            "orb": 22.78,
+            "ts": 54.89,
+            "three": 32.09
           },
           "venue": {
-            "n": 15,
-            "wins": 10,
-            "pf": 112.13,
-            "pa": 111.73,
-            "diff": 0.4
+            "n": 16,
+            "wins": 11,
+            "pf": 112.06,
+            "pa": 111.5,
+            "diff": 0.56
           },
-          "opposition": 0.4917,
-          "trend": -8.4
+          "opposition": 0.4934,
+          "trend": -17.6
         },
         {
           "team": "Houston Rockets",
@@ -400327,56 +400348,56 @@
             "pa": 114,
             "diff": 5.18
           },
-          "opposition": 0.4994,
+          "opposition": 0.497,
           "trend": -10.0
         }
       ],
       "home": "Philadelphia 76ers",
       "home_form": {
         "n": 10,
-        "wins": 4,
+        "wins": 5,
         "pf": 104,
-        "pa": 111.8,
-        "diff": -7.8,
+        "pa": 109.8,
+        "diff": -5.8,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 27.6,
-        "bench_n": 10
+        "bench_pts": 28,
+        "bench_n": 9
       },
       "home_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-14",
-        "paint_for": 48.2,
-        "paint_against": 51,
-        "three_pct": 30.9,
-        "opp_three_pct": 35.2,
-        "three_points": 29.7,
-        "opp_three_points": 39,
-        "three_attempts": 32,
-        "opp_three_attempts": 36.9,
-        "rebounds": 39.3,
-        "opp_rebounds": 45.6,
-        "off_rebounds": 10.2,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 11.6,
-        "opp_turnovers": 13.9
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.0,
+        "three_points": 30.9,
+        "opp_three_points": 36.6,
+        "three_attempts": 32.1,
+        "opp_three_attempts": 35.9,
+        "rebounds": 39.1,
+        "opp_rebounds": 46,
+        "off_rebounds": 10,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 11.5,
+        "opp_turnovers": 14.5
       },
       "home_advanced": {
-        "off": 107.09,
-        "defense": 115.12,
-        "net": -8.03,
-        "pace": 97.12,
-        "pace_n": 10,
+        "off": 107.51,
+        "defense": 113.51,
+        "net": -6.0,
+        "pace": 97.02,
+        "pace_n": 9,
         "n": 10,
-        "efg": 50.29,
-        "tov": 10.84,
-        "orb": 23.13,
-        "ts": 54.52,
-        "three": 30.94
+        "efg": 50.64,
+        "tov": 10.83,
+        "orb": 22.78,
+        "ts": 54.89,
+        "three": 32.09
       },
-      "home_record": "18 - 9",
+      "home_record": "19 - 9",
       "home_rotation": {
         "date": "2026-12-14",
         "players": [
@@ -404908,7 +404929,7 @@
           }
         }
       ],
-      "summary": "Xfinity Mobile Arena · Últimos 10: Rockets 8-2, 76ers 4-6. Descanso previsto: 2 y 1 días. Rockets · +11.2 puntos en ataque por 100 posesiones. Rockets · 6.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Xfinity Mobile Arena · Últimos 10: Rockets 8-2, 76ers 5-5. Descanso previsto: 2 y 1 días. Resultados recientes incorporados desde memoria SI. Rockets · +10.8 puntos en ataque por 100 posesiones. Rockets · 4.7 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -405033,7 +405054,7 @@
             "pa": 111.14,
             "diff": 6.79
           },
-          "opposition": 0.454,
+          "opposition": 0.4542,
           "trend": 8.2
         },
         {
@@ -405081,7 +405102,7 @@
             "pa": 116.31,
             "diff": -3.62
           },
-          "opposition": 0.5062,
+          "opposition": 0.5048,
           "trend": -5.8
         }
       ],
@@ -409323,7 +409344,7 @@
           }
         }
       ],
-      "summary": "FedExForum · Últimos 10: Raptors 4-6, Grizzlies 6-4. Descanso previsto: 0 y 1 días. Raptors · +3.3 puntos en ataque por 100 posesiones. Grizzlies · 7.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "FedExForum · Últimos 10: Raptors 4-6, Grizzlies 6-4. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Raptors · +3.3 puntos en ataque por 100 posesiones. Grizzlies · 7.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -409448,7 +409469,7 @@
             "pa": 119.5,
             "diff": -7.86
           },
-          "opposition": 0.5614,
+          "opposition": 0.562,
           "trend": -20.2
         },
         {
@@ -409496,7 +409517,7 @@
             "pa": 110.46,
             "diff": 7.69
           },
-          "opposition": 0.4519,
+          "opposition": 0.4527,
           "trend": -4.0
         }
       ],
@@ -413556,7 +413577,7 @@
           }
         }
       ],
-      "summary": "Fiserv Forum · Últimos 10: Timberwolves 7-3, Bucks 3-7. Descanso previsto: 1 y 1 días. Timberwolves · +4.3 puntos en ataque por 100 posesiones. Timberwolves · 9.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Fiserv Forum · Últimos 10: Timberwolves 7-3, Bucks 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Timberwolves · +4.3 puntos en ataque por 100 posesiones. Timberwolves · 9.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -413681,7 +413702,7 @@
             "pa": 118.6,
             "diff": -3.87
           },
-          "opposition": 0.4815,
+          "opposition": 0.4795,
           "trend": 0.2
         },
         {
@@ -413729,7 +413750,7 @@
             "pa": 112.93,
             "diff": -0.14
           },
-          "opposition": 0.4612,
+          "opposition": 0.4606,
           "trend": 9.2
         }
       ],
@@ -417984,7 +418005,7 @@
           }
         }
       ],
-      "summary": "Smoothie King Center · Últimos 10: Thunder 4-6, Pelicans 3-7. Descanso previsto: 0 y 1 días. Thunder · +4.7 puntos en ataque por 100 posesiones. Pelicans · 3.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Smoothie King Center · Últimos 10: Thunder 4-6, Pelicans 3-7. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Thunder · +4.7 puntos en ataque por 100 posesiones. Pelicans · 3.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -418109,7 +418130,7 @@
             "pa": 114.73,
             "diff": -0.87
           },
-          "opposition": 0.5017,
+          "opposition": 0.5008,
           "trend": 1.2
         },
         {
@@ -418117,38 +418138,38 @@
           "windows": [
             {
               "n": 5,
-              "wins": 4,
-              "pf": 124.2,
-              "pa": 109.8,
-              "diff": 14.4
+              "wins": 3,
+              "pf": 118.8,
+              "pa": 107.6,
+              "diff": 11.2
             },
             {
               "n": 10,
               "wins": 6,
-              "pf": 117,
-              "pa": 110.8,
-              "diff": 6.2
+              "pf": 116.4,
+              "pa": 110.3,
+              "diff": 6.1
             },
             {
               "n": 20,
               "wins": 9,
-              "pf": 113.1,
-              "pa": 111.95,
+              "pf": 113.6,
+              "pa": 112.45,
               "diff": 1.15
             }
           ],
           "ratings": {
-            "off": 116.24,
-            "defense": 110.08,
-            "net": 6.16,
-            "pace": 100.65,
-            "pace_n": 10,
+            "off": 116.55,
+            "defense": 110.44,
+            "net": 6.11,
+            "pace": 100.21,
+            "pace_n": 9,
             "n": 10,
-            "efg": 55.25,
-            "tov": 11.53,
-            "orb": 26.61,
-            "ts": 59.11,
-            "three": 38.58
+            "efg": 55.59,
+            "tov": 11.58,
+            "orb": 27.36,
+            "ts": 59.07,
+            "three": 38.4
           },
           "venue": {
             "n": 13,
@@ -418157,8 +418178,8 @@
             "pa": 117.23,
             "diff": 0.23
           },
-          "opposition": 0.5206,
-          "trend": 16.4
+          "opposition": 0.5232,
+          "trend": 10.2
         }
       ],
       "home": "Phoenix Suns",
@@ -420289,48 +420310,48 @@
       "away_form": {
         "n": 10,
         "wins": 6,
-        "pf": 117,
-        "pa": 110.8,
-        "diff": 6.2,
+        "pf": 116.4,
+        "pa": 110.3,
+        "diff": 6.1,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 46.3,
-        "bench_n": 10
+        "bench_pts": 48,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-16",
-        "paint_for": 51.4,
-        "paint_against": 49,
-        "three_pct": 38.6,
-        "opp_three_pct": 33.6,
-        "three_points": 39,
-        "opp_three_points": 37.8,
-        "three_attempts": 33.7,
-        "opp_three_attempts": 37.5,
-        "rebounds": 44.3,
-        "opp_rebounds": 42.7,
-        "off_rebounds": 11.6,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 38.4,
+        "opp_three_pct": 33.7,
+        "three_points": 40.2,
+        "opp_three_points": 38.1,
+        "three_attempts": 34.9,
+        "opp_three_attempts": 37.7,
+        "rebounds": 43.6,
+        "opp_rebounds": 42.3,
+        "off_rebounds": 11.9,
         "opp_off_rebounds": 10.7,
         "turnovers": 12.9,
-        "opp_turnovers": 14
+        "opp_turnovers": 14.2
       },
       "away_advanced": {
-        "off": 116.24,
-        "defense": 110.08,
-        "net": 6.16,
-        "pace": 100.65,
-        "pace_n": 10,
+        "off": 116.55,
+        "defense": 110.44,
+        "net": 6.11,
+        "pace": 100.21,
+        "pace_n": 9,
         "n": 10,
-        "efg": 55.25,
-        "tov": 11.53,
-        "orb": 26.61,
-        "ts": 59.11,
-        "three": 38.58
+        "efg": 55.59,
+        "tov": 11.58,
+        "orb": 27.36,
+        "ts": 59.07,
+        "three": 38.4
       },
-      "away_record": "11 - 15",
+      "away_record": "11 - 16",
       "away_rotation": {
         "date": "2026-12-16",
         "players": [
@@ -422441,7 +422462,7 @@
           }
         }
       ],
-      "summary": "Mortgage Matchup Center · Últimos 10: Pacers 6-4, Suns 3-7. Descanso previsto: 1 y 1 días. Pacers · +2.8 puntos en ataque por 100 posesiones. Pacers · 6.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Mortgage Matchup Center · Últimos 10: Pacers 6-4, Suns 3-7. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Pacers · +3.1 puntos en ataque por 100 posesiones. Pacers · 6.1 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -422539,7 +422560,7 @@
             "pa": 113.5,
             "diff": 6.0
           },
-          "opposition": 0.4274,
+          "opposition": 0.4292,
           "trend": 0.6
         },
         {
@@ -422548,37 +422569,37 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118.4,
-              "pa": 119.4,
-              "diff": -1.0
+              "pf": 120.8,
+              "pa": 120,
+              "diff": 0.8
             },
             {
               "n": 10,
-              "wins": 5,
-              "pf": 116.8,
-              "pa": 119.9,
-              "diff": -3.1
+              "wins": 4,
+              "pf": 113.2,
+              "pa": 117.6,
+              "diff": -4.4
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 116.45,
-              "pa": 116.3,
-              "diff": 0.15
+              "wins": 11,
+              "pf": 115.85,
+              "pa": 116.4,
+              "diff": -0.55
             }
           ],
           "ratings": {
-            "off": 113.72,
-            "defense": 116.74,
-            "net": -3.02,
-            "pace": 101.65,
-            "pace_n": 10,
+            "off": 110.78,
+            "defense": 115.08,
+            "net": -4.31,
+            "pace": 101.56,
+            "pace_n": 9,
             "n": 10,
-            "efg": 54.76,
-            "tov": 11.69,
-            "orb": 21.52,
-            "ts": 59.48,
-            "three": 35.26
+            "efg": 53.9,
+            "tov": 12.34,
+            "orb": 20.1,
+            "ts": 58.6,
+            "three": 33.33
           },
           "venue": {
             "n": 15,
@@ -422587,8 +422608,8 @@
             "pa": 114.8,
             "diff": -0.13
           },
-          "opposition": 0.4788,
-          "trend": 4.2
+          "opposition": 0.4845,
+          "trend": 10.4
         }
       ],
       "home": "Los Angeles Lakers",
@@ -424905,49 +424926,49 @@
       "away": "Denver Nuggets",
       "away_form": {
         "n": 10,
-        "wins": 5,
-        "pf": 116.8,
-        "pa": 119.9,
-        "diff": -3.1,
+        "wins": 4,
+        "pf": 113.2,
+        "pa": 117.6,
+        "diff": -4.4,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 34.6,
-        "bench_n": 10
+        "bench_pts": 36.9,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 51.6,
-        "paint_against": 49.8,
-        "three_pct": 35.3,
-        "opp_three_pct": 37.6,
-        "three_points": 34.8,
-        "opp_three_points": 45.3,
-        "three_attempts": 32.9,
-        "opp_three_attempts": 40.2,
-        "rebounds": 39.8,
-        "opp_rebounds": 43.8,
-        "off_rebounds": 8.8,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 13,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 33.3,
+        "opp_three_pct": 35.5,
+        "three_points": 33,
+        "opp_three_points": 42,
+        "three_attempts": 33,
+        "opp_three_attempts": 39.4,
+        "rebounds": 39.4,
+        "opp_rebounds": 44.8,
+        "off_rebounds": 8.1,
+        "opp_off_rebounds": 12.6,
+        "turnovers": 13.6,
         "opp_turnovers": 14.7
       },
       "away_advanced": {
-        "off": 113.72,
-        "defense": 116.74,
-        "net": -3.02,
-        "pace": 101.65,
-        "pace_n": 10,
+        "off": 110.78,
+        "defense": 115.08,
+        "net": -4.31,
+        "pace": 101.56,
+        "pace_n": 9,
         "n": 10,
-        "efg": 54.76,
-        "tov": 11.69,
-        "orb": 21.52,
-        "ts": 59.48,
-        "three": 35.26
+        "efg": 53.9,
+        "tov": 12.34,
+        "orb": 20.1,
+        "ts": 58.6,
+        "three": 33.33
       },
-      "away_record": "14 - 10",
+      "away_record": "14 - 11",
       "away_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -427181,7 +427202,7 @@
           }
         }
       ],
-      "summary": "Crypto.com Arena · Últimos 10: Nuggets 5-5, Lakers 7-3. Descanso previsto: 1 y 1 días. Nuggets · +1.4 puntos en ataque por 100 posesiones. Lakers · 8.2 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Crypto.com Arena · Últimos 10: Nuggets 4-6, Lakers 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Lakers · +1.5 puntos en ataque por 100 posesiones. Lakers · 6.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -427279,7 +427300,7 @@
             "pa": 117.4,
             "diff": -11.07
           },
-          "opposition": 0.584,
+          "opposition": 0.5833,
           "trend": 2.4
         },
         {
@@ -427288,47 +427309,47 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118,
-              "pa": 110,
-              "diff": 8
+              "pf": 120.4,
+              "pa": 111.4,
+              "diff": 9.0
             },
             {
               "n": 10,
-              "wins": 7,
-              "pf": 115,
-              "pa": 109.9,
-              "diff": 5.1
+              "wins": 6,
+              "pf": 114.8,
+              "pa": 111,
+              "diff": 3.8
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 113.25,
+              "wins": 11,
+              "pf": 112.85,
               "pa": 111.85,
-              "diff": 1.4
+              "diff": 1.0
             }
           ],
           "ratings": {
-            "off": 115.69,
-            "defense": 110.56,
-            "net": 5.13,
-            "pace": 99.41,
-            "pace_n": 10,
+            "off": 115.56,
+            "defense": 111.73,
+            "net": 3.83,
+            "pace": 99.92,
+            "pace_n": 9,
             "n": 10,
-            "efg": 53.97,
-            "tov": 11.19,
-            "orb": 28.57,
-            "ts": 58.44,
-            "three": 32.56
+            "efg": 54.36,
+            "tov": 11.99,
+            "orb": 29.44,
+            "ts": 58.8,
+            "three": 32.08
           },
           "venue": {
-            "n": 11,
+            "n": 12,
             "wins": 6,
-            "pf": 112.09,
-            "pa": 117,
-            "diff": -4.91
+            "pf": 111.75,
+            "pa": 116.5,
+            "diff": -4.75
           },
-          "opposition": 0.5154,
-          "trend": 5.8
+          "opposition": 0.5202,
+          "trend": 10.4
         }
       ],
       "home": "Sacramento Kings",
@@ -429392,49 +429413,49 @@
       "away": "Dallas Mavericks",
       "away_form": {
         "n": 10,
-        "wins": 7,
-        "pf": 115,
-        "pa": 109.9,
-        "diff": 5.1,
+        "wins": 6,
+        "pf": 114.8,
+        "pa": 111,
+        "diff": 3.8,
         "rest": 0,
         "league_rest": 0,
         "back_to_back": true,
-        "bench_pts": 39.5,
-        "bench_n": 10
+        "bench_pts": 39.2,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-16",
-        "paint_for": 54,
-        "paint_against": 40.2,
-        "three_pct": 32.6,
-        "opp_three_pct": 36.9,
-        "three_points": 33.9,
-        "opp_three_points": 45.9,
-        "three_attempts": 34.7,
-        "opp_three_attempts": 41.5,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 32.1,
+        "opp_three_pct": 37.4,
+        "three_points": 33.3,
+        "opp_three_points": 45.3,
+        "three_attempts": 34.6,
+        "opp_three_attempts": 40.4,
         "rebounds": 41.8,
-        "opp_rebounds": 43.7,
-        "off_rebounds": 12,
-        "opp_off_rebounds": 13.7,
-        "turnovers": 12.4,
-        "opp_turnovers": 17.8
+        "opp_rebounds": 41.5,
+        "off_rebounds": 12.1,
+        "opp_off_rebounds": 12.5,
+        "turnovers": 13.3,
+        "opp_turnovers": 17
       },
       "away_advanced": {
-        "off": 115.69,
-        "defense": 110.56,
-        "net": 5.13,
-        "pace": 99.41,
-        "pace_n": 10,
+        "off": 115.56,
+        "defense": 111.73,
+        "net": 3.83,
+        "pace": 99.92,
+        "pace_n": 9,
         "n": 10,
-        "efg": 53.97,
-        "tov": 11.19,
-        "orb": 28.57,
-        "ts": 58.44,
-        "three": 32.56
+        "efg": 54.36,
+        "tov": 11.99,
+        "orb": 29.44,
+        "ts": 58.8,
+        "three": 32.08
       },
-      "away_record": "15 - 10",
+      "away_record": "15 - 11",
       "away_rotation": {
         "date": "2026-12-16",
         "players": [
@@ -431684,7 +431705,7 @@
           }
         }
       ],
-      "summary": "Golden 1 Center · Últimos 10: Mavericks 7-3, Kings 2-8. Descanso previsto: 0 y 1 días. Mavericks · +12.3 puntos en ataque por 100 posesiones. Mavericks · 3.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Golden 1 Center · Últimos 10: Mavericks 6-4, Kings 2-8. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Mavericks · +12.2 puntos en ataque por 100 posesiones. Mavericks · 2.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -431809,7 +431830,7 @@
             "pa": 115.36,
             "diff": -1.45
           },
-          "opposition": 0.5512,
+          "opposition": 0.5503,
           "trend": -4.4
         },
         {
@@ -431857,7 +431878,7 @@
             "pa": 120.43,
             "diff": -11.57
           },
-          "opposition": 0.5174,
+          "opposition": 0.5147,
           "trend": 2.2
         }
       ],
@@ -436497,7 +436518,7 @@
           }
         }
       ],
-      "summary": "Intuit Dome · Últimos 10: Warriors 6-4, Clippers 1-9. Descanso previsto: 0 y 1 días. Warriors · +8.7 puntos en ataque por 100 posesiones. Clippers · 1.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Intuit Dome · Últimos 10: Warriors 6-4, Clippers 1-9. Descanso previsto: 0 y 1 días. Resultados recientes incorporados desde memoria SI. Warriors · +8.7 puntos en ataque por 100 posesiones. Clippers · 1.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 3
@@ -436648,7 +436669,7 @@
             "pa": 105.23,
             "diff": 4.85
           },
-          "opposition": 0.4749,
+          "opposition": 0.4758,
           "trend": 6.8
         },
         {
@@ -436696,7 +436717,7 @@
             "pa": 108.57,
             "diff": 10.29
           },
-          "opposition": 0.4375,
+          "opposition": 0.4361,
           "trend": 4.8
         }
       ],
@@ -440928,7 +440949,7 @@
           }
         }
       ],
-      "summary": "Madison Square Garden · Últimos 10: Spurs 8-2, Knicks 4-6. Descanso previsto: 1 y 1 días. Spurs · +2.2 puntos en ataque por 100 posesiones. Spurs · 6.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Madison Square Garden · Últimos 10: Spurs 8-2, Knicks 4-6. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Spurs · +2.2 puntos en ataque por 100 posesiones. Spurs · 6.3 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -441026,7 +441047,7 @@
             "pa": 104.64,
             "diff": 11.73
           },
-          "opposition": 0.4645,
+          "opposition": 0.4635,
           "trend": 10.2
         },
         {
@@ -441074,7 +441095,7 @@
             "pa": 117.62,
             "diff": -3.85
           },
-          "opposition": 0.4848,
+          "opposition": 0.4843,
           "trend": 3.2
         }
       ],
@@ -445375,7 +445396,7 @@
           }
         }
       ],
-      "summary": "TD Garden · Últimos 10: Heat 7-3, Celtics 8-2. Descanso previsto: 1 y 1 días. Celtics · +1.8 puntos en ataque por 100 posesiones. Celtics · 4.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "TD Garden · Últimos 10: Heat 7-3, Celtics 8-2. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Celtics · +1.8 puntos en ataque por 100 posesiones. Celtics · 4.4 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -445473,7 +445494,7 @@
             "pa": 113.5,
             "diff": 6.0
           },
-          "opposition": 0.4274,
+          "opposition": 0.4292,
           "trend": 0.6
         },
         {
@@ -445482,37 +445503,37 @@
             {
               "n": 5,
               "wins": 1,
-              "pf": 102.2,
-              "pa": 114.2,
-              "diff": -12.0
+              "pf": 100.6,
+              "pa": 115.2,
+              "diff": -14.6
             },
             {
               "n": 10,
-              "wins": 4,
+              "wins": 5,
               "pf": 104,
-              "pa": 111.8,
-              "diff": -7.8
+              "pa": 109.8,
+              "diff": -5.8
             },
             {
               "n": 20,
               "wins": 12,
-              "pf": 112.15,
-              "pa": 114.9,
-              "diff": -2.75
+              "pf": 111.4,
+              "pa": 114.95,
+              "diff": -3.55
             }
           ],
           "ratings": {
-            "off": 107.09,
-            "defense": 115.12,
-            "net": -8.03,
-            "pace": 97.12,
-            "pace_n": 10,
+            "off": 107.51,
+            "defense": 113.51,
+            "net": -6.0,
+            "pace": 97.02,
+            "pace_n": 9,
             "n": 10,
-            "efg": 50.29,
-            "tov": 10.84,
-            "orb": 23.13,
-            "ts": 54.52,
-            "three": 30.94
+            "efg": 50.64,
+            "tov": 10.83,
+            "orb": 22.78,
+            "ts": 54.89,
+            "three": 32.09
           },
           "venue": {
             "n": 12,
@@ -445521,8 +445542,8 @@
             "pa": 113,
             "diff": -2.83
           },
-          "opposition": 0.4917,
-          "trend": -8.4
+          "opposition": 0.4934,
+          "trend": -17.6
         }
       ],
       "home": "Los Angeles Lakers",
@@ -447839,49 +447860,49 @@
       "away": "Philadelphia 76ers",
       "away_form": {
         "n": 10,
-        "wins": 4,
+        "wins": 5,
         "pf": 104,
-        "pa": 111.8,
-        "diff": -7.8,
+        "pa": 109.8,
+        "diff": -5.8,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 27.6,
-        "bench_n": 10
+        "bench_pts": 28,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-14",
-        "paint_for": 48.2,
-        "paint_against": 51,
-        "three_pct": 30.9,
-        "opp_three_pct": 35.2,
-        "three_points": 29.7,
-        "opp_three_points": 39,
-        "three_attempts": 32,
-        "opp_three_attempts": 36.9,
-        "rebounds": 39.3,
-        "opp_rebounds": 45.6,
-        "off_rebounds": 10.2,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 11.6,
-        "opp_turnovers": 13.9
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 32.1,
+        "opp_three_pct": 34.0,
+        "three_points": 30.9,
+        "opp_three_points": 36.6,
+        "three_attempts": 32.1,
+        "opp_three_attempts": 35.9,
+        "rebounds": 39.1,
+        "opp_rebounds": 46,
+        "off_rebounds": 10,
+        "opp_off_rebounds": 12.1,
+        "turnovers": 11.5,
+        "opp_turnovers": 14.5
       },
       "away_advanced": {
-        "off": 107.09,
-        "defense": 115.12,
-        "net": -8.03,
-        "pace": 97.12,
-        "pace_n": 10,
+        "off": 107.51,
+        "defense": 113.51,
+        "net": -6.0,
+        "pace": 97.02,
+        "pace_n": 9,
         "n": 10,
-        "efg": 50.29,
-        "tov": 10.84,
-        "orb": 23.13,
-        "ts": 54.52,
-        "three": 30.94
+        "efg": 50.64,
+        "tov": 10.83,
+        "orb": 22.78,
+        "ts": 54.89,
+        "three": 32.09
       },
-      "away_record": "18 - 9",
+      "away_record": "19 - 9",
       "away_rotation": {
         "date": "2026-12-14",
         "players": [
@@ -450066,7 +450087,7 @@
           }
         }
       ],
-      "summary": "Crypto.com Arena · Últimos 10: 76ers 4-6, Lakers 7-3. Descanso previsto: 1 y 1 días. Lakers · +5.2 puntos en ataque por 100 posesiones. Lakers · 6.6 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Crypto.com Arena · Últimos 10: 76ers 5-5, Lakers 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Lakers · +4.8 puntos en ataque por 100 posesiones. Lakers · 5.0 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 2
@@ -450164,7 +450185,7 @@
             "pa": 105.33,
             "diff": 8.87
           },
-          "opposition": 0.4519,
+          "opposition": 0.4527,
           "trend": -4.0
         },
         {
@@ -450212,7 +450233,7 @@
             "pa": 112.93,
             "diff": -0.14
           },
-          "opposition": 0.4612,
+          "opposition": 0.4606,
           "trend": 9.2
         }
       ],
@@ -454321,7 +454342,7 @@
           }
         }
       ],
-      "summary": "Target Center · Últimos 10: Thunder 4-6, Timberwolves 7-3. Descanso previsto: 1 y 1 días. Timberwolves · +0.0 puntos en ataque por 100 posesiones. Timberwolves · 3.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Target Center · Últimos 10: Thunder 4-6, Timberwolves 7-3. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Timberwolves · +0.0 puntos en ataque por 100 posesiones. Timberwolves · 3.9 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 2,
         "away": 3
@@ -454446,7 +454467,7 @@
             "pa": 105.67,
             "diff": 12.5
           },
-          "opposition": 0.5174,
+          "opposition": 0.5147,
           "trend": 2.2
         },
         {
@@ -454455,37 +454476,37 @@
             {
               "n": 5,
               "wins": 3,
-              "pf": 118.4,
-              "pa": 119.4,
-              "diff": -1.0
+              "pf": 120.8,
+              "pa": 120,
+              "diff": 0.8
             },
             {
               "n": 10,
-              "wins": 5,
-              "pf": 116.8,
-              "pa": 119.9,
-              "diff": -3.1
+              "wins": 4,
+              "pf": 113.2,
+              "pa": 117.6,
+              "diff": -4.4
             },
             {
               "n": 20,
-              "wins": 12,
-              "pf": 116.45,
-              "pa": 116.3,
-              "diff": 0.15
+              "wins": 11,
+              "pf": 115.85,
+              "pa": 116.4,
+              "diff": -0.55
             }
           ],
           "ratings": {
-            "off": 113.72,
-            "defense": 116.74,
-            "net": -3.02,
-            "pace": 101.65,
-            "pace_n": 10,
+            "off": 110.78,
+            "defense": 115.08,
+            "net": -4.31,
+            "pace": 101.56,
+            "pace_n": 9,
             "n": 10,
-            "efg": 54.76,
-            "tov": 11.69,
-            "orb": 21.52,
-            "ts": 59.48,
-            "three": 35.26
+            "efg": 53.9,
+            "tov": 12.34,
+            "orb": 20.1,
+            "ts": 58.6,
+            "three": 33.33
           },
           "venue": {
             "n": 15,
@@ -454494,8 +454515,8 @@
             "pa": 114.8,
             "diff": -0.13
           },
-          "opposition": 0.4788,
-          "trend": 4.2
+          "opposition": 0.4845,
+          "trend": 10.4
         }
       ],
       "home": "Golden State Warriors",
@@ -456795,49 +456816,49 @@
       "away": "Denver Nuggets",
       "away_form": {
         "n": 10,
-        "wins": 5,
-        "pf": 116.8,
-        "pa": 119.9,
-        "diff": -3.1,
+        "wins": 4,
+        "pf": 113.2,
+        "pa": 117.6,
+        "diff": -4.4,
         "rest": 1,
         "league_rest": 1,
         "back_to_back": false,
-        "bench_pts": 34.6,
-        "bench_n": 10
+        "bench_pts": 36.9,
+        "bench_n": 9
       },
       "away_tactical": {
         "n": 10,
         "window": 10,
-        "through": "2026-12-15",
-        "paint_for": 51.6,
-        "paint_against": 49.8,
-        "three_pct": 35.3,
-        "opp_three_pct": 37.6,
-        "three_points": 34.8,
-        "opp_three_points": 45.3,
-        "three_attempts": 32.9,
-        "opp_three_attempts": 40.2,
-        "rebounds": 39.8,
-        "opp_rebounds": 43.8,
-        "off_rebounds": 8.8,
-        "opp_off_rebounds": 11.7,
-        "turnovers": 13,
+        "through": "2026-12-17",
+        "paint_for": null,
+        "paint_against": null,
+        "three_pct": 33.3,
+        "opp_three_pct": 35.5,
+        "three_points": 33,
+        "opp_three_points": 42,
+        "three_attempts": 33,
+        "opp_three_attempts": 39.4,
+        "rebounds": 39.4,
+        "opp_rebounds": 44.8,
+        "off_rebounds": 8.1,
+        "opp_off_rebounds": 12.6,
+        "turnovers": 13.6,
         "opp_turnovers": 14.7
       },
       "away_advanced": {
-        "off": 113.72,
-        "defense": 116.74,
-        "net": -3.02,
-        "pace": 101.65,
-        "pace_n": 10,
+        "off": 110.78,
+        "defense": 115.08,
+        "net": -4.31,
+        "pace": 101.56,
+        "pace_n": 9,
         "n": 10,
-        "efg": 54.76,
-        "tov": 11.69,
-        "orb": 21.52,
-        "ts": 59.48,
-        "three": 35.26
+        "efg": 53.9,
+        "tov": 12.34,
+        "orb": 20.1,
+        "ts": 58.6,
+        "three": 33.33
       },
-      "away_record": "14 - 10",
+      "away_record": "14 - 11",
       "away_rotation": {
         "date": "2026-12-15",
         "players": [
@@ -459071,7 +459092,7 @@
           }
         }
       ],
-      "summary": "Chase Center · Últimos 10: Nuggets 5-5, Warriors 6-4. Descanso previsto: 1 y 1 días. Nuggets · +0.2 puntos en ataque por 100 posesiones. Warriors · 3.5 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
+      "summary": "Chase Center · Últimos 10: Nuggets 4-6, Warriors 6-4. Descanso previsto: 1 y 1 días. Resultados recientes incorporados desde memoria SI. Warriors · +2.8 puntos en ataque por 100 posesiones. Warriors · 1.8 puntos menos permitidos por 100 posesiones. Proyección pendiente de resultados previos.",
       "load": {
         "home": 3,
         "away": 2
@@ -459133,8 +459154,119 @@
     }
   ],
   "audit": {
-    "n": 32,
+    "n": 35,
     "history": [
+      {
+        "id": "22600383",
+        "tip": "2026-12-17T21:00:00-05:00",
+        "observed": "2026-12-16T19:43:12.104114+00:00",
+        "versions": 7,
+        "teams": [
+          "Atlanta Hawks",
+          "Denver Nuggets"
+        ],
+        "projected": [
+          114.9,
+          112.2
+        ],
+        "actual": [
+          122,
+          115
+        ],
+        "markets": {
+          "totals": {
+            "point": 232.5,
+            "actual": "first",
+            "hit": false
+          },
+          "spreads": {
+            "point": -6.5,
+            "actual": "second",
+            "hit": true
+          }
+        },
+        "agreement": 4,
+        "hit": true,
+        "favorite_probability": 58.1,
+        "favorite_hit": true,
+        "total": 9.900000000000006,
+        "margin": 4.3,
+        "brier": 0.175561
+      },
+      {
+        "id": "22600381",
+        "tip": "2026-12-17T19:00:00-05:00",
+        "observed": "2026-12-17T03:16:04.060302+00:00",
+        "versions": 5,
+        "teams": [
+          "Portland Trail Blazers",
+          "Indiana Pacers"
+        ],
+        "projected": [
+          110.1,
+          115.5
+        ],
+        "actual": [
+          108,
+          100
+        ],
+        "markets": {
+          "totals": {
+            "point": 226.0,
+            "actual": "second",
+            "hit": true
+          },
+          "spreads": {
+            "point": 1.5,
+            "actual": "second",
+            "hit": false
+          }
+        },
+        "agreement": 3,
+        "hit": false,
+        "favorite_probability": 63.7,
+        "favorite_hit": false,
+        "total": 17.599999999999994,
+        "margin": 13.4,
+        "brier": 0.405769
+      },
+      {
+        "id": "22600382",
+        "tip": "2026-12-17T19:00:00-05:00",
+        "observed": "2026-12-17T03:16:04.060302+00:00",
+        "versions": 5,
+        "teams": [
+          "Dallas Mavericks",
+          "Philadelphia 76ers"
+        ],
+        "projected": [
+          111.1,
+          107.0
+        ],
+        "actual": [
+          108,
+          111
+        ],
+        "markets": {
+          "totals": {
+            "point": 224.5,
+            "actual": "second",
+            "hit": true
+          },
+          "spreads": {
+            "point": -8.0,
+            "actual": "second",
+            "hit": true
+          }
+        },
+        "agreement": 3,
+        "hit": false,
+        "favorite_probability": 61.5,
+        "favorite_hit": false,
+        "total": 0.9000000000000057,
+        "margin": 7.1,
+        "brier": 0.378225
+      },
       {
         "id": "22600380",
         "tip": "2026-12-16T21:30:00-05:00",
@@ -460254,29 +460386,29 @@
         "brier": 0.08008900000000002
       }
     ],
-    "winner_accuracy": 59.4,
-    "total_mae": 11.41,
-    "margin_mae": 10.91,
-    "brier": 0.221,
+    "winner_accuracy": 57.1,
+    "total_mae": 11.25,
+    "margin_mae": 10.68,
+    "brier": 0.2295,
     "live_calibration": [
       {
         "low": 50,
-        "n": 12,
-        "expected": 54.7,
-        "actual": 33.3,
+        "n": 13,
+        "expected": 55.0,
+        "actual": 38.5,
         "interval": [
-          13.8,
-          60.9
+          17.7,
+          64.5
         ]
       },
       {
         "low": 60,
-        "n": 11,
-        "expected": 62.3,
-        "actual": 72.7,
+        "n": 13,
+        "expected": 62.4,
+        "actual": 61.5,
         "interval": [
-          43.4,
-          90.3
+          35.5,
+          82.3
         ]
       },
       {
@@ -460301,15 +460433,15 @@
       }
     ],
     "prospective_calibration": {
-      "n": 32,
+      "n": 35,
       "selection": "first paired pre-tip forecast",
       "raw": {
-        "brier": 0.22101,
-        "log_loss": 0.63281
+        "brier": 0.22948,
+        "log_loss": 0.65031
       },
       "joint": {
-        "brier": 0.21766,
-        "log_loss": 0.62038
+        "brier": 0.22046,
+        "log_loss": 0.62669
       },
       "promotion": "shadow_only",
       "minimum_future_holdout": 200
@@ -460341,7 +460473,7 @@
           "mae": 0.84
         }
       },
-      "missing_appearances": 26,
+      "missing_appearances": 74,
       "shadow": {
         "n": 0,
         "base_mae": null,
@@ -460381,18 +460513,18 @@
       }
     },
     "validation": {
-      "n": 238,
+      "n": 241,
       "training": 1075,
       "bins": [
         {
           "low": 50,
-          "n": 86,
-          "wins": 46,
+          "n": 87,
+          "wins": 47,
           "expected": 54.9
         },
         {
           "low": 60,
-          "n": 93,
+          "n": 95,
           "wins": 59,
           "expected": 64.2
         },
@@ -460410,16 +460542,16 @@
         }
       ],
       "raw": {
-        "brier": 0.2262,
-        "loss": 0.644
+        "brier": 0.2273,
+        "loss": 0.6464
       },
       "scale": {
-        "brier": 0.2264,
-        "loss": 0.6447
+        "brier": 0.2277,
+        "loss": 0.6475
       },
       "joint": {
-        "brier": 0.2261,
-        "loss": 0.643
+        "brier": 0.2264,
+        "loss": 0.6436
       }
     },
     "residual_n": 1075,
@@ -460518,20 +460650,20 @@
       "diff": 9.33
     },
     {
+      "name": "Philadelphia 76ers",
+      "n": 28,
+      "wins": 19,
+      "pf": 111.25,
+      "pa": 112.14,
+      "diff": -0.89
+    },
+    {
       "name": "Memphis Grizzlies",
       "n": 28,
       "wins": 19,
       "pf": 116.18,
       "pa": 108.93,
       "diff": 7.25
-    },
-    {
-      "name": "Philadelphia 76ers",
-      "n": 27,
-      "wins": 18,
-      "pf": 111.26,
-      "pa": 112.3,
-      "diff": -1.04
     },
     {
       "name": "Miami Heat",
@@ -460543,35 +460675,27 @@
     },
     {
       "name": "Atlanta Hawks",
-      "n": 25,
-      "wins": 15,
-      "pf": 114.12,
-      "pa": 112.16,
-      "diff": 1.96
-    },
-    {
-      "name": "Dallas Mavericks",
-      "n": 25,
-      "wins": 15,
-      "pf": 113.4,
-      "pa": 111.88,
-      "diff": 1.52
-    },
-    {
-      "name": "Denver Nuggets",
-      "n": 24,
-      "wins": 14,
-      "pf": 115.5,
-      "pa": 115.92,
-      "diff": -0.42
+      "n": 26,
+      "wins": 16,
+      "pf": 114.42,
+      "pa": 112.27,
+      "diff": 2.15
     },
     {
       "name": "Portland Trail Blazers",
+      "n": 27,
+      "wins": 16,
+      "pf": 113.63,
+      "pa": 110.52,
+      "diff": 3.11
+    },
+    {
+      "name": "Dallas Mavericks",
       "n": 26,
       "wins": 15,
-      "pf": 113.85,
-      "pa": 110.92,
-      "diff": 2.92
+      "pf": 113.19,
+      "pa": 111.85,
+      "diff": 1.35
     },
     {
       "name": "Detroit Pistons",
@@ -460580,6 +460704,14 @@
       "pf": 110.62,
       "pa": 106.81,
       "diff": 3.81
+    },
+    {
+      "name": "Denver Nuggets",
+      "n": 25,
+      "wins": 14,
+      "pf": 115.48,
+      "pa": 116.16,
+      "diff": -0.68
     },
     {
       "name": "New York Knicks",
@@ -460630,20 +460762,20 @@
       "diff": -3.85
     },
     {
-      "name": "Indiana Pacers",
-      "n": 26,
-      "wins": 11,
-      "pf": 113.92,
-      "pa": 113.77,
-      "diff": 0.15
-    },
-    {
       "name": "Cleveland Cavaliers",
       "n": 27,
       "wins": 11,
       "pf": 115.37,
       "pa": 117.67,
       "diff": -2.3
+    },
+    {
+      "name": "Indiana Pacers",
+      "n": 27,
+      "wins": 11,
+      "pf": 113.41,
+      "pa": 113.56,
+      "diff": -0.15
     },
     {
       "name": "Toronto Raptors",
@@ -460720,7 +460852,7 @@
   ],
   "sources": {
     "Calendario y estadísticas": "Kaggle · Eoin A. Moore · CC0 · versión 580. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
-    "Actualización": "Fuente: 2026-12-17T05:46:24.197Z. Corte base: 2026-12-16. 395 finales y 3 inicios previos sin resultado. Memoria SI: 0 finales adicionales incorporados al cálculo.",
+    "Actualización": "Fuente: 2026-12-17T05:46:24.197Z. Corte base: 2026-12-16. 398 finales y 0 inicios previos sin resultado. Memoria SI: 3 finales adicionales incorporados al cálculo.",
     "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
     "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
     "Mercado": "Contexto: sin consultas externas nuevas."
@@ -792624,11 +792756,11 @@
       },
       {
         "name": "Philadelphia 76ers",
-        "n": 27,
-        "wins": 18,
-        "pf": 111.26,
-        "pa": 112.3,
-        "diff": -1.04,
+        "n": 28,
+        "wins": 19,
+        "pf": 111.25,
+        "pa": 112.14,
+        "diff": -0.89,
         "ratings": {
           "off": 111.68,
           "defense": 112.72,
@@ -792764,11 +792896,11 @@
       },
       {
         "name": "Portland Trail Blazers",
-        "n": 26,
-        "wins": 15,
-        "pf": 113.85,
-        "pa": 110.92,
-        "diff": 2.92,
+        "n": 27,
+        "wins": 16,
+        "pf": 113.63,
+        "pa": 110.52,
+        "diff": 3.11,
         "ratings": {
           "off": 112.06,
           "defense": 109.19,
@@ -792824,11 +792956,11 @@
       },
       {
         "name": "Dallas Mavericks",
-        "n": 25,
+        "n": 26,
         "wins": 15,
-        "pf": 113.4,
-        "pa": 111.88,
-        "diff": 1.52,
+        "pf": 113.19,
+        "pa": 111.85,
+        "diff": 1.35,
         "ratings": {
           "off": 112.79,
           "defense": 111.28,
@@ -792904,11 +793036,11 @@
       },
       {
         "name": "Indiana Pacers",
-        "n": 26,
+        "n": 27,
         "wins": 11,
-        "pf": 113.92,
-        "pa": 113.77,
-        "diff": 0.15,
+        "pf": 113.41,
+        "pa": 113.56,
+        "diff": -0.15,
         "ratings": {
           "off": 112.25,
           "defense": 112.1,
@@ -793064,11 +793196,11 @@
       },
       {
         "name": "Atlanta Hawks",
-        "n": 25,
-        "wins": 15,
-        "pf": 114.12,
-        "pa": 112.16,
-        "diff": 1.96,
+        "n": 26,
+        "wins": 16,
+        "pf": 114.42,
+        "pa": 112.27,
+        "diff": 2.15,
         "ratings": {
           "off": 110.58,
           "defense": 108.68,
@@ -793124,11 +793256,11 @@
       },
       {
         "name": "Denver Nuggets",
-        "n": 24,
+        "n": 25,
         "wins": 14,
-        "pf": 115.5,
-        "pa": 115.92,
-        "diff": -0.42,
+        "pf": 115.48,
+        "pa": 116.16,
+        "diff": -0.68,
         "ratings": {
           "off": 114.41,
           "defense": 114.82,
@@ -793164,7 +793296,11 @@
       }
     ]
   },
-  "memory_added": [],
+  "memory_added": [
+    "22600381",
+    "22600382",
+    "22600383"
+  ],
   "external_references": {
     "sources": [
       {
@@ -793194,7 +793330,7 @@
           "venue",
           "recent_form"
         ],
-        "status": "pending"
+        "status": "win"
       },
       {
         "source": "arthurs_dc",
@@ -793210,7 +793346,7 @@
           "recent_form",
           "rest"
         ],
-        "status": "pending"
+        "status": "win"
       },
       {
         "source": "arthurs_dc",
@@ -793226,28 +793362,28 @@
           "venue",
           "turnovers"
         ],
-        "status": "pending"
+        "status": "win"
       }
     ],
     "summary": {
       "arthurs_dc": {
         "winner": {
-          "win": 0,
+          "win": 1,
           "loss": 0,
           "push": 0,
-          "pending": 1,
+          "pending": 0,
           "unverified": 0,
-          "decided": 0,
-          "accuracy": null
+          "decided": 1,
+          "accuracy": 100.0
         },
         "spread": {
-          "win": 0,
+          "win": 2,
           "loss": 0,
           "push": 0,
-          "pending": 2,
+          "pending": 0,
           "unverified": 0,
-          "decided": 0,
-          "accuracy": null
+          "decided": 2,
+          "accuracy": 100.0
         }
       }
     },

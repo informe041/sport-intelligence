@@ -7,6 +7,7 @@ from statistics import mean
 from .feed import ROOT, read, store
 from .history import walk, simulate
 from .market import empirical
+from . import opponents
 
 PARAMS = Path("state/challengers.json")
 
@@ -74,6 +75,7 @@ def monitor(season, model, config):
     if str(games[0]["date"]) <= config["through"]:
         raise ValueError("Solapamiento de temporadas")
     rows = []
+    paired = {}
     for s in walk(games)[0]:
         g = s["game"]
         h, a = [
@@ -90,6 +92,7 @@ def monitor(season, model, config):
         if old["tie"] == 1:
             continue
         legacy = round(100 * old["home_win"] / (1 - old["tie"]), 1) / 100
+        paired[g["id"]] = legacy
         rows.append(
             (
                 int(g["h"] > g["a"]),
@@ -126,6 +129,7 @@ def monitor(season, model, config):
     return dict(
         n=len(rows),
         training=config["n"],
+        opponent_test=opponents.replay(games, paired, model),
         bins=bins,
         **{k: scores(k) for k in ("raw", "scale", "joint", "empirical")},
     )

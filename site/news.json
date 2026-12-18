@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "checked": "2026-12-18T00:40:48.470961+00:00",
-  "updated": "2026-12-18T00:40:48.470961+00:00",
-  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 6'}",
+  "checked": "2026-12-18T02:07:15.904449+00:00",
+  "updated": "2026-12-18T02:07:15.904449+00:00",
+  "status": "Referencias de titulares, no hechos confirmados. {'GDELT': 'error: HTTPError', 'CBS RSS': 'ok: 5'}",
   "health": {
     "GDELT": "error: HTTPError",
-    "CBS RSS": "ok: 6"
+    "CBS RSS": "ok: 5"
   },
   "items": [
     {
@@ -29,11 +29,6 @@
       "seen": "2026-12-17T15:59:41+00:00",
       "observed": "2026-12-17T16:52:05.556200+00:00",
       "matches": [
-        {
-          "id": "22600383",
-          "team": "Denver Nuggets",
-          "mention": "Aaron Gordon"
-        },
         {
           "id": "22600386",
           "team": "Washington Wizards",
@@ -119,16 +114,6 @@
       "seen": "2026-12-17T05:25:31+00:00",
       "observed": "2026-12-17T14:41:44.993402+00:00",
       "matches": [
-        {
-          "id": "22600383",
-          "team": "Denver Nuggets",
-          "mention": "Nuggets"
-        },
-        {
-          "id": "22600383",
-          "team": "Denver Nuggets",
-          "mention": "Aaron Gordon"
-        },
         {
           "id": "22600385",
           "team": "LA Clippers",

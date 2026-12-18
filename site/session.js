@@ -16,6 +16,10 @@
   window.siAccountId=u.id;
   window.siPrivate=auth;
   document.getElementById("si-account").textContent=u.state==="admin"?"Administrar":"Mi acceso";
+  if(u.state==="admin"){
+   const adminLink=document.getElementById("si-account");
+   adminLink.href="./#admin";adminLink.setAttribute("aria-label","Administración de usuarios");
+  }
   const verify=async()=>{try{if(localStorage.getItem("si-device")!==token||!["admin","approved"].includes((await me()).state))exit();}catch{exit();}};
   addEventListener("storage",e=>{if(e.key==="si-device")exit();});
   addEventListener("pageshow",e=>{if(e.persisted)verify();});

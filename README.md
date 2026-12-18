@@ -187,3 +187,13 @@ Corte del 13 al 17 de diciembre. La base acertó 18 de 33, con error absoluto me
 ### Resultado de la validación de temporada
 
 El 18/12/2026 la ejecución 50251138583 comparó 241 encuentros. El ganador empírico obtuvo Brier 0,2276 y pérdida logarítmica 0,6470 frente a 0,2273 y 0,6464 del modelo v05. Se conserva v05 en producción. El candidato con Elo y descanso obtuvo 0,2264 y 0,6436. Ambos candidatos continúan en paralelo. El campo prospective_winner de postgame.json compara los tres sobre la primera observación válida que los incluye simultáneamente por partido. No reescribe observaciones anteriores.
+
+## SI 62 · Registro y administración
+
+La portada pública muestra horarios y resultados. El registro solicita nombre y apellido, correo, WhatsApp internacional y contraseña. La aprobación es manual. Correo y teléfono son declarados, sin verificación automática. El administrador debe comprobar la identidad por un canal independiente. No hay recuperación automática por correo.
+
+La contraseña se procesa con PBKDF2-SHA256 en el navegador (600 000 iteraciones, contexto y correo normalizado). El derivado se transmite por HTTPS y se guarda en D1 como verificador con sal aleatoria. El derivado también es secreto. No debe registrarse en logs. El navegador conserva un token de sesión por 30 días. Cerrar sesión lo revoca. Las suspensiones y rechazos invalidan las sesiones de la cuenta. Al entrar por la portada, los aprobados pasan directamente a la aplicación. Mi acceso y Administrar abren el panel de cuenta. Las claves antiguas se admiten hasta vincular la cuenta y se invalidan con la vinculación. El ID se mantiene. Mi Parlay continúa siendo local.
+
+Activación inicial del propietario únicamente desde la cuenta GitHub propietaria, en Actions → SI · Activar propietario → Run workflow, rama main, con el ID de solicitud de 16 caracteres. No introducir la contraseña ni la clave privada. La administración de los demás usuarios se realiza desde la app.
+
+Pruebas de roles y sesiones con node --test tests/*.test.mjs y de navegador con python tests/access_browser.py después de generar el paquete público en el flujo de Pages.

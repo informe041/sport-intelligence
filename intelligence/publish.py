@@ -65,6 +65,18 @@ def leaders(events, team, season_games):
     )
 
 
+def margin_effects(vector, weights):
+    """Home margin minus margin with just one pair set to its shared mean."""
+    home, away = weights
+    if len(home) != 8 or len(away) != 8:
+        return {}
+    slopes = [h - a for h, a in zip(home, away)]
+    return {
+        key: round((vector[i] - vector[j]) * (slopes[i] - slopes[j]) / 2, 2)
+        for key, i, j in (("pf", 4, 6), ("pa", 5, 7), ("league_rest", 2, 3))
+    }
+
+
 def projection(gid, model, home, away, rest, elo):
     h, a = home["10"], away["10"]
     vector = [1, 1, *rest, h["pf"], h["pa"], a["pf"], a["pa"]]
@@ -84,6 +96,7 @@ def projection(gid, model, home, away, rest, elo):
     prob = round(100 * incumbent["home_win"] / (1 - incumbent["tie"]), 1)
     eff = None if any("10" in t.get("memory_stale_ratings", []) for t in (home,away)) else efficiency(home["ratings"]["10"], away["ratings"]["10"])
     return dict(
+        model_effects=margin_effects(vector, model["weights"]),
         hist=sim["hist"],
         home_points=hp,
         away_points=ap,

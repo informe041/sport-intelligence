@@ -52,6 +52,15 @@ def run():
                 const assert=(ok,message)=>{if(!ok)throw Error(message);};
                 const basic={...g,market:{},away_points:110,home_points:115,total:225};
                 const fixtureCard=(game,valid=true)=>siCompactCard({g:game,index:0,p:{valid},state:"next",score:["—","—"]});
+                const example={...basic,home_form:{n:10,pf:116,pa:110},away_form:{n:10,pf:109,pa:105},model_effects:{pf:2.8,pa:-3}};
+                const previewOf=x=>siPreview(x,siEditorial(x,now));
+                const why=x=>siModelWhy(x,previewOf(x));
+                assert(fixtureCard(example).includes("Pacers promedió 116")&&why(example).includes("2,8 pts"),"Home offense explanation");
+                const visitor={...example,margin:-4,distribution:{home_win:43}};
+                assert(why(visitor).includes("Blazers permitió 105")&&why(visitor).includes("57 %"),"Away defense explanation");
+                assert(!why({...example,model_effects:{}}).includes("promedió"),"Unverified effect");
+                assert(!why({...example,contextConflict:true})&&!why({...example,tip:stamp}),"Inactive explanation");
+                assert(why({...example,distribution:{home_win:50}}).includes("misma frecuencia"),"Tie explanation");
                 const html=fixtureCard(basic);
                 assert(html.includes("Modelo provisional · Indiana Pacers")&&html.includes("63,7%")&&html.includes("36,3%")&&html.includes("Total 225"),"Missing model percentages or score");
                 assert(!siEditorial(basic).officialSide&&!fixtureCard(basic,false).includes("%"),"Unavailable projections must not be promoted");
@@ -155,6 +164,8 @@ def run():
                 estimate=panel.locator("[data-ai-estimate]")
                 expect(estimate).to_be_visible()
                 chart_required=page.evaluate("""() => {const g=overlayContext(data.games[selected],contextData); const d=siEditorial(g); return Date.now()<Date.parse(g.tip)&&(d.estimate.value!==null||(!d.side&&Number.isFinite(g.distribution?.home_win)));}""")
+                if page.evaluate("""() => {const g=overlayContext(data.games[selected],contextData);return Date.now()<Date.parse(g.tip)&&!g.contextConflict&&siPreview(g,siEditorial(g)).model;}"""):
+                    expect(panel.locator("[data-ai-verdict-title] + [data-model-why]")).to_be_visible()
                 if chart_required:
                     expect(estimate.locator(".si-ai-bar")).to_be_visible()
                 if estimate.locator(".si-ai-bar").count():

@@ -375,6 +375,32 @@ function siPreview(g,d){
  const title=label+(lead?" · "+lead:"");
  return {home,away,model,title,show:home!==null&&!d.estimate.conflict&&(!d.side||side===d.side)};
 }
+// Explanations follow the displayed direction. Effects are points of margin, never probability points.
+function siModelWhy(g,preview,compact=false){
+ if(!preview?.show||!preview.model||g.contextConflict||Date.now()>=Date.parse(g.tip))return "";
+ const h=preview.home;
+ if(h===50)return "En las simulaciones sin empate, ambos equipos ganan con la misma frecuencia.";
+ const home=h>50,dir=home?1:-1,team=short(home?g.home:g.away),other=short(home?g.away:g.home);
+ const a=(home?g.home_form:g.away_form)||{},b=(home?g.away_form:g.home_form)||{};
+ const num=numberES,margin=dir*g.margin,rate=home?h:preview.away;
+ const signal=["pf","pa","league_rest"].filter(k=>{
+  if(![a[k],b[k],g.model_effects?.[k]].every(Number.isFinite)||dir*g.model_effects[k]<0.1)return false;
+  if(k==="league_rest")return a.rest===a[k]&&b.rest===b[k]&&a[k]>b[k]&&b[k]>=0;
+  return a.n===10&&b.n===10&&(k==="pf"?a[k]>b[k]:a[k]<b[k])&&num(a[k])!==num(b[k]);
+ }).sort((x,y)=>dir*(g.model_effects[y]-g.model_effects[x]))[0];
+ let fact="";
+ if(signal){
+  const v=num(a[signal]),w=num(b[signal]);
+  fact=signal==="league_rest"?team+" llega con "+v+(a[signal]===1?" día":" días")+" de descanso frente a "+w+" de "+other+".":
+   "En los últimos 10 partidos, "+(signal==="pf"?"el ataque de ":"la defensa de ")+team+(signal==="pf"?" promedió ":" permitió ")+v+" puntos por juego frente a "+w+" de "+other+".";
+  if(!compact)fact+=" Si ambos "+(signal==="pf"?"anotaran lo mismo":signal==="pa"?"permitieran los mismos puntos":"tuvieran el mismo descanso")+", el margen de "+team+" bajaría "+num(Math.abs(g.model_effects[signal]))+" pts.";
+ }
+ const edge=Number.isFinite(margin)&&margin>0?"El modelo proyecta "+num(margin)+" pts de ventaja para "+team+".":
+  Number.isFinite(margin)&&margin<0?"El marcador medio favorece a "+other+", pero "+team+" gana más simulaciones.":"";
+ const draws=g.distribution.draws;
+ const simulation=(Number.isInteger(draws)&&draws>0?"Tras "+draws.toLocaleString("es-VE")+" simulaciones con errores históricos, ":"")+team+" gana el "+num(rate)+" % de los escenarios sin empate.";
+ return compact?(fact||edge||simulation):[fact,fact&&margin>0?"":edge,simulation].filter(Boolean).join(" ");
+}
 function siProjectedScore(g){
  return [g.away_points,g.home_points,g.total].every(Number.isFinite)?
   "Proyección · "+code(g.away)+" "+numberES(g.away_points)+" – "+code(g.home)+" "+numberES(g.home_points)+" · Total "+numberES(g.total):"";
@@ -514,11 +540,12 @@ function siPostgamePanel(){
 function siAiVerdict(g,row,valid,warning,entry,ready,decision){
  const d=decision,archived=Date.now()>=Date.parse(g.tip);
  const preview=siPreview(g,d),score=archived?"":siProjectedScore(g);
+ const why=siModelWhy(g,preview);
  let {title,reason,caution,confidence}=d;
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siStoredSummary(row,entry.data,g):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(preview.model&&(!d.row||d.fusion?.winner?.score===null)){title=preview.title;if(!d.row)reason="El modelo calcula los porcentajes con el historial deportivo. Falta el informe individual de OpenAI para contrastar el resultado. "+siFormContext(g,"");}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3>'+(why?'<p class="si-model-why" data-model-why>'+esc(why)+'</p>':"")+'<span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);

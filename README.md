@@ -4,6 +4,10 @@
 
 Análisis experimental NBA en español. La interfaz aprobada está en `site/`. Los prototipos de la raíz y el ZIP son históricos. No se usan para Pages. La tarjeta muestra primero al visitante y expresa la ventaja a favor del equipo proyectado. El marcador se redondea a enteros y los cálculos conservan decimales. Partidos muestra las próximas siete jornadas disponibles en hora del Este de EE. UU. Los juegos conservan su ficha original tras el inicio y pueden consultarse por fecha durante 30 días. La previa compara los datos disponibles y la proyección se calcula a menos de 36 horas si no quedan partidos anteriores pendientes. El corte de resultados figura en Fuentes. En Fuentes se muestran versión, publicación, hora de proceso y antigüedad.
 
+## Cómo se explica el favorito matemático
+
+La jornada y la ficha muestran una explicación antes del inicio. Para comparar ataque, defensa y descanso, se iguala una variable de ambos equipos a su media y se calcula el cambio del margen lineal sin redondear. Se enseña la mayor contribución favorable coherente con los promedios de diez juegos o el descanso verificado. Los efectos están en puntos del marcador y describen sensibilidad del modelo. No son efectos causales ni cambios porcentuales. Si faltan datos se explica el margen o la simulación sin atribuir ventajas. La probabilidad procede de 2.000 simulaciones de errores históricos, excluyendo empates del denominador. El texto no modifica selecciones ni genera consultas de IA.
+
 ## Reproducir con Python 3.12 y Node
 
 ```sh

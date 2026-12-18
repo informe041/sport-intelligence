@@ -20,6 +20,20 @@ class PrecisionTests(unittest.TestCase):
         self.assertEqual(a["hist"]["margin"], [(-1,1), (1,2)])
         self.assertIsNone(empirical(110, 109, [(-1,0)]))
 
+    def test_margin_effects_match_rescoring(self):
+        from intelligence.publish import margin_effects
+        v = [1, 1, 1, 3, 114, 108, 110, 111]
+        w = [[10, 2, .4, .1, .6, .1, .2, .3], [8, 0, .1, .3, .2, .4, .5, .1]]
+        def margin(x):
+            return sum(n*(a-b) for n,a,b in zip(x,*w))
+        effects = margin_effects(v, w)
+        for key, i, j in (("pf",4,6), ("pa",5,7), ("league_rest",2,3)):
+            neutral = v.copy()
+            neutral[i] = neutral[j] = (v[i]+v[j])/2
+            self.assertAlmostEqual(effects[key], margin(v)-margin(neutral))
+        self.assertLess(effects["league_rest"], 0)
+        self.assertEqual(margin_effects(v, [[1],[2]]), {})
+
     def test_quote_median_unique_books(self):
         quotes = [dict(kind="h2h", book=b, point=None, fair=p, published=f"2026-12-17T1{i}:00Z")
                   for i,(b,p) in enumerate([("A",20),("B",80),("C",40),(" a ",60)])]

@@ -540,6 +540,33 @@ function siSelectionPanel(g,d){
  };
  return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(close?" · Sin preferencia clara entre las dos primeras opciones.":"")+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","Ganador")+card("total","Total de puntos")+card("spread","Hándicap")+'</div><small>Los porcentajes son estimaciones experimentales sin nulos. Un hándicap positivo puede cumplirse aunque el equipo pierda.</small></section>';
 }
+function siLabPanel(lab){
+ if(!lab?.held?.n)return "";
+ const names={A:"Ritmo del video",B:"Por posesión",C:"Promedio simple",D:"SI actual",E:"Mixto táctico"};
+ const number=x=>Number.isFinite(x)?x.toLocaleString("es-ES",{maximumFractionDigits:2}):"—";
+ const group=(key,label)=>{
+  const sample=lab[key];
+  if(!sample?.n)return '<p>Las primeras proyecciones guardadas antes del juego se evaluarán al recibir los marcadores finales.</p>';
+  const rows=Object.entries(names).map(([id,name])=>{
+   const r=sample.models[id];
+   const line=(market,title)=>{
+    const x=r.lines?.[market];
+    return x?'<span>'+title+' · '+x.win+' aciertos de '+(x.win+x.loss)+' · '+x.push+' nulos · '+x.pass+' sin selección</span>':"";
+   };
+   const rates=[["accuracy","Ganador"],["total","Total"],["margin","Margen"],["team","Por equipo"]].map(([field,title])=>{
+    const value=r[field],error=field!=="accuracy";
+    const best=error&&value===Math.min(...Object.values(sample.models).map(m=>m[field]));
+    return '<div'+(best?' class="si-lab-min"':'')+'><span>'+title+'</span><b>'+number(value)+(!error&&Number.isFinite(value)?'%':'')+'</b></div>';
+   }).join("");
+   return '<article><strong>'+id+' · '+name+'</strong><div class="si-lab-values">'+rates+'</div><small>Ganador · '+r.wins+' de '+r.decisions+' decisiones</small>'+line("total","Alta / baja")+line("spread","Hándicap")+'</article>';
+  }).join("");
+  return '<details data-keep="lab-'+key+'"><summary>'+label+' · '+sample.n+' partidos</summary><div class="si-lab-grid">'+rows+'</div></details>';
+ };
+ return '<section class="panel si-lab" data-model-lab><h2>Comparación de modelos NBA</h2><p>El ganador se estima por el marcador proyectado. Las otras tres cifras son errores absolutos medios en puntos. El menor error de cada columna aparece en verde.</p>'+
+  group("held","Histórico 2025–26")+group("season","Temporada 2026–27")+group("live","Guardados antes del inicio")+
+  '<small>Prueba independiente de la recomendación. Se usan los diez juegos anteriores de cada equipo. El modelo mixto combina eficiencia, promedio, SI y una regresión táctica entrenada en 2024–25. Solo se evalúan líneas vigentes guardadas antes del inicio.</small></section>';
+}
+
 function siAccuracyPanel(a){
  const start="2026-12-17",base="2026-12-13",hist=a.history||[];
  const toRows=rs=>rs.flatMap(r=>{
@@ -760,7 +787,7 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? siAccuracyPanel(a) + siPostgamePanel() + calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
+        ? siAccuracyPanel(a) + siLabPanel(a.model_lab) + siPostgamePanel() + calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
         : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )

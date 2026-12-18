@@ -28,7 +28,7 @@ def transfer(path,token,body=None):
                 raw=r.read()
                 return gzip.decompress(raw) if raw.startswith(b"\x1f\x8b") else raw
         except urllib.error.HTTPError as e:
-            print(path,"HTTP",e.code,flush=True)
+            print(path,"HTTP",e.code,e.read(140) if e.code==403 else "",flush=True)
             if e.code<500 or attempt==2: raise
         except OSError:
             if attempt==2: raise
@@ -37,6 +37,9 @@ def transfer(path,token,body=None):
 
 def run(mode):
     token=identity()
+    import base64
+    claims=json.loads(base64.urlsafe_b64decode(token.split(".")[1]+"==="))
+    print({k:claims.get(k) for k in ("iss","aud","repository","repository_id","ref","workflow_ref","event_name","nbf","iat","exp")},flush=True)
     if mode=="owner":
         import re
         account=os.environ["SI_ACCOUNT"]

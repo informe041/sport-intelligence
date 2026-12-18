@@ -11,7 +11,8 @@ const un64=s=>Uint8Array.from(atob(s.replaceAll("-","+").replaceAll("_","/")),c=
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes(s))),b=>b.toString(16).padStart(2,"0")).join("");
 const assets=["data.json","context.json","memory.json","pick-history.json","postgame.json","news.json","ledger.json","odds-usage.json"];
 const internal=new Set(["ledger.json","odds-usage.json"]);
-export async function publisher(token,admin=false){
+export async function publisher(token,admin=false,trace={}){
+ trace.stage='claims';
  try{
   const parts=token.split(".");
   if(parts.length!==3)return false;
@@ -23,10 +24,14 @@ export async function publisher(token,admin=false){
     v.workflow_ref!==repo+"/.github/workflows/"+workflow+".yml@refs/heads/main"||
     !["push","schedule","workflow_dispatch"].includes(v.event_name)||
     (admin&&(v.event_name!=="workflow_dispatch"||String(v.actor_id)!==String(v.repository_owner_id))))return false;
-  const keys=await (await fetch(issuer+"/.well-known/jwks",{cf:{cacheTtl:180}})).json();
+  trace.stage="keys";
+  const keys=await (await fetch(issuer+"/.well-known/jwks",{headers:{"User-Agent":"SportIntelligence/1"},cf:{cacheTtl:180}})).json();
+  trace.stage="key";
   const key=keys.keys.find(k=>k.kid===head.kid&&k.kty==="RSA");
   if(!key)return false;
+  trace.stage="import";
   const pub=await crypto.subtle.importKey("jwk",key,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+  trace.stage="signature";
   return crypto.subtle.verify("RSASSA-PKCS1-v1_5",pub,un64(s),bytes(h+"."+p));
  }catch{return false;}
 }
@@ -59,7 +64,8 @@ export async function memberRoute(request,env){
   return r.meta.changes===1?reply({ok:true}):deny();
  }
  const ci=path.startsWith("/publish/")||path==="/report"&&token.includes(".");
- if(ci&&!await publisher(token))return deny();
+ const trace={};
+ if(ci&&!await publisher(token,false,trace))return reply({error:"access_denied",stage:trace.stage},403);
  if(path.startsWith("/publish/")){
   if(!assets.includes(name))return deny();
   if(method==="GET")return await privateAsset(db,name)||reply({missing:true},404);

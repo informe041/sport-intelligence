@@ -67,6 +67,16 @@ def run(mode):
             if mode=="verify" and body!=raw:raise ValueError("Copia incompleta")
             if mode=="restore":file.write_bytes(body)
         print(mode,file,flush=True)
+    if mode=="verify":
+        # Only the signed publisher may request a missing edition. No browser-triggered inference.
+        try:
+            req=urllib.request.Request(ROOT+"/publish/analysis",data=b"{}",
+                headers={"Authorization":"Bearer "+identity(),"Content-Type":"application/json"})
+            with urllib.request.urlopen(req,timeout=230) as response:
+                status=json.load(response)
+                print("SI_READING", {k:status.get(k) for k in ("slot","status","latest","updated","readings","full","assessed","explanations")})
+        except (OSError,ValueError) as exc:
+            print("SI_READING pending",type(exc).__name__,getattr(exc,"code",None))
 
 
 if __name__=="__main__":run(sys.argv[1])

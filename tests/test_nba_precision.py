@@ -1,0 +1,64 @@
+import unittest
+from copy import deepcopy
+from datetime import datetime
+from intelligence.market import empirical, cached_reference, representative
+from intelligence.publish import projection
+from intelligence.postgame import fusion_audit, score_probabilities
+
+
+class PrecisionTests(unittest.TestCase):
+    def test_same_inputs_same_probability(self):
+        form = {"10": {"pf": 110, "pa": 109, "diff": 1}, "memory_stale_ratings": ["10"]}
+        model = dict(weights=[[110], [109]], errors=[[0,0], [-2,0], [-1,0], [0,0]])
+        a, b = [projection(i, model, form, form, [1,1], 0) for i in ("a", "b")]
+        self.assertEqual(a, b)
+        self.assertEqual(a["distribution"]["home_win"], 66.7)
+        self.assertEqual(a["distribution"]["draws"], 3)
+        self.assertEqual(a["hist"]["margin"], [(-1,1), (1,2)])
+        self.assertIsNone(empirical(110, 109, [(-1,0)]))
+
+    def test_quote_median_unique_books(self):
+        quotes = [dict(kind="h2h", book=b, point=None, fair=p, published=f"2026-12-17T1{i}:00Z")
+                  for i,(b,p) in enumerate([("A",20),("B",80),("C",40),(" a ",60)])]
+        opts = representative(quotes, "h2h")
+        self.assertEqual([q["fair"] for q in opts], [40,60,80])
+
+    def test_cached_prices_new_simulation_without_rewriting_history(self):
+        card = dict(home="H", away="A", tip="2026-12-18T01:00Z",
+                    hist=dict(total=[(201,2)], margin=[(-2,2)]))
+        q = dict(published="2026-12-17T20:00Z", observed="2026-12-17T20:01Z",
+                 simulation=[0,0,100])
+        old = dict(card, market=dict(totals=dict(q,point=200), spreads=dict(q,point=2)))
+        saved = deepcopy(old)
+        now = datetime.fromisoformat("2026-12-17T21:00Z")
+        result = cached_reference(card, old, now)
+        self.assertEqual(result["totals"]["simulation"], [100,0,0])
+        self.assertEqual(result["spreads"]["simulation"], [0,100,0])
+        self.assertEqual(old, saved)
+        self.assertFalse(cached_reference(card, old, now.replace(hour=23)))
+        self.assertFalse(cached_reference(card, old, now.replace(hour=19)))
+        self.assertFalse(cached_reference(card, dict(old,away="B"), now))
+
+    def test_validated_only_same_line_and_cutoff(self):
+        g = dict(home="H", away="A", tip="2026-12-18T01:00Z", date="2026-12-17")
+        s = dict(g, id="1", revision=10, observed="2026-12-17T21:10Z", sourceUpdated="2026-12-17T21:00Z",
+                 selections=dict(spread=dict(side="away", line=3, book="B", published="2026-12-17T20:55Z")),
+                 fusion=dict(spread=dict(model=52,market=46,baseline=49,score=45,validated=True,side="away",line=-3)))
+        g["result"] = dict(status="final",source="NBA",verified_at="2026-12-18T04:00Z",home=102,away=100)
+        def check():
+            return fusion_audit({"games":{"1":g}}, {"snapshots":{"1":s}})["spread"]
+        self.assertEqual(check()["score"]["brier"], .2025)
+        self.assertEqual(check()["model"]["hits"], 0)
+        self.assertEqual(check()["adjusted"], 1)
+        g["result"]["home"] = 103
+        self.assertEqual(check()["pushes"], 1)
+        g["result"]["home"] = 104
+        s["selections"]["spread"]["line"] = -3
+        self.assertEqual(check()["score"]["n"], 0)
+        s["selections"]["spread"]["line"] = 3
+        s["observed"] = g["tip"]
+        self.assertEqual(check()["score"]["n"], 0)
+
+    def test_no_pick_is_not_a_loss(self):
+        self.assertEqual(score_probabilities([(50,True),(90,True)]),
+                         dict(n=2,decided=1,hits=1,brier=.13))

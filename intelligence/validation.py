@@ -5,7 +5,8 @@ from datetime import date
 from pathlib import Path
 from statistics import mean
 from .feed import ROOT, read, store
-from .history import walk, simulate
+from .history import walk
+from .market import empirical
 
 PARAMS = Path("state/challengers.json")
 
@@ -81,8 +82,10 @@ def monitor(season, model, config):
         ]
         if h == a:
             continue
-        sim = simulate((h, a), model["errors"], g["id"])
-        raw = round(100 * sim["home_win"] / (1 - sim["tie"]), 1) / 100
+        sim = empirical(h, a, model["errors"])
+        if not sim:
+            continue
+        raw = sim["home_win"] / 100
         rows.append(
             (
                 int(g["h"] > g["a"]),

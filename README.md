@@ -166,3 +166,19 @@ Se solicitan ambos campos documentados de resultados y fuentes, además de anota
 ### Cierre 17/12 y disponibilidad del informe
 - Se incorpora un respaldo explícito y limitado de tres marcadores finales verificados en NBA.com y las ocho tendencias que constaban en el informe original revisión 9 (cinco aciertos, tres fallos y un ganador sin selección); los archivos `state/verified-finals-2026-12-17.json` y `state/report-recovery-2026-12-17.json` reúnen sus fuentes, sello de verificación y líneas originales. La ingestión exige identidad del ledger, concilia con el proveedor automático y suspende resultados en conflicto. Las observaciones parciales de pospartido se guardan con referencia, sin simular planillas completas. Ninguna selección recuperada se reclasifica como validada.
 - En jornadas numerosas se compacta exclusivamente el expediente de investigación si supera su límite de tamaño; no se omiten partidos de la jornada. El cálculo y relato numérico conservan los datos originales. La prueba de Chromium usa un informe sintético **solo dentro del navegador de pruebas** si todavía no existe el informe diario; la interfaz publicada continúa mostrando el estado real y los datos verificados.
+
+## NBA · Auditoría de precisión del 18 de diciembre de 2026
+
+El candidato ridge-24-25-v06-empirical usa todos los residuos emparejados válidos una vez. Ganador, intervalos, totales y hándicap comparten los mismos marcadores redondeados, positivos y sin empate. Se elimina la variación por ID y se conserva el registro de las versiones anteriores. Al reutilizar cuotas durante un refresco de contexto, se exige identidad de equipos y hora, vigencia de dos horas y se recalcula la simulación sobre la proyección actual en una copia. Cada casa cuenta una vez. Para ganador se elige la cotización real mediana por probabilidad sin margen, la inferior si hay dos centrales.
+
+Pruebas reproducibles desde la raíz con Python 3.12
+
+```sh
+python -m unittest discover -s tests -v
+python -m intelligence.precision_replay
+python -m intelligence.postgame
+```
+
+La segunda orden compara paneles completos del último pronóstico prepartido válido. La tercera regenera site/postgame.json localmente. summary.paired compara ganador sobre los mismos encuentros y validated_fusion compara modelo, mercado, promedio previo al ajuste y puntuación final sobre la primera captura validada por partido, con la misma línea. Solo incluye selecciones emitidas. Los nulos de línea se separan y el 50 % entra en Brier sin contar como decisión. Menor Brier indica menor error probabilístico. Las selecciones provisionales quedan fuera.
+
+Corte del 13 al 17 de diciembre. La base acertó 18 de 33, con error absoluto medio de 11,64 puntos de total y 10,32 de margen. En 27 juegos emparejados la base acertó 15 (Brier 0,239491), la referencia archivada 16 (0,206787) y la cotización mediana 16 (0,207603). Cambiaron 19 probabilidades. No se demostró una ganancia predictiva. No había capturas validadas para medir el ajuste de IA. El histórico congelado carece de los residuos necesarios para reconstruir toda la versión nueva. Falta repetir la validación con la caché de temporada, comprobar el flujo completo y evaluar al menos 200 casos futuros independientes antes de promover ajustes. No se modifican los pesos ni se añaden llamadas de pago.

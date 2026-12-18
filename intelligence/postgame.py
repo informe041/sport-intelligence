@@ -39,17 +39,18 @@ def injury_flags(g,cutoff):
     for r in g.get("injury_history",[]):
         rep,obs=instant(r.get("report")),instant(r.get("observed"))
         if rep and obs and rep<=obs<=cutoff:h.append((obs,r))
-    if not h:return {"known":False,"out":[],"questionable":[]}
+    if not h:return {"known":False,"out":[],"questionable":[],"statuses":[]}
     _,r=max(h,key=lambda x:x[0]); clubs=r.get("clubs",{})
     known=all(clubs.get(s,{}).get("status") in ("listed","nothing_reported") for s in SIDES)
-    out=[];questionable=[]
+    out=[];questionable=[];statuses=[]
     for s in SIDES:
         for p in clubs.get(s,{}).get("players",[]):
             state=str(p.get("status","")).lower()
             q={"side":s,"name":p.get("name"),"status":p.get("status")}
+            statuses.append(q)
             if state=="out":out.append(q)
             elif state in ("questionable","doubtful"):questionable.append(q)
-    return {"known":known,"report":r.get("report"),"out":out,"questionable":questionable,"url":r.get("url")}
+    return {"known":known,"report":r.get("report"),"out":out,"questionable":questionable,"statuses":statuses,"url":r.get("url")}
 
 def market_prob(p,obs):
     market=p.get("market",{}).get("h2h",{}); pub=instant(market.get("published")); seen=instant(market.get("observed"))
@@ -72,8 +73,8 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
         rest={s:p.get(s+"_form",{}).get("rest") for s in SIDES}
         injury=injury_flags(g,observed)
         late=injury_flags(g,instant(g["tip"]))
-        old_states={(x["side"],x["name"],x["status"]) for x in injury["out"]+injury["questionable"]}
-        later_changes=[x for x in late["out"]+late["questionable"] if (x["side"],x["name"],x["status"]) not in old_states]
+        old_states={(x["side"],x["name"]):x["status"] for x in injury["statuses"]}
+        later_changes=[x for x in late["statuses"] if (x["side"],x["name"]) in old_states and old_states[(x["side"],x["name"] )]!=x["status"] or (x["side"],x["name"]) not in old_states and str(x["status"]).lower() in ("out","questionable","doubtful")]
         segments=[]
         if home_win is not None and market is not None and (home_win-50)*(market-50)<0:segments.append("model_market_disagreement")
         if any(number(x) and x==0 for x in rest.values()) or any(p.get(s+"_form",{}).get("back_to_back") is True for s in SIDES):segments.append("back_to_back")
@@ -103,7 +104,7 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
             "model_hit":(home_win>50)==(real_margin>0) if home_win not in (None,50) else None,
             "market_hit":(market>50)==(real_margin>0) if market not in (None,50) else None,
             "rest":rest,"injuries":injury,"lateAvailability":later_changes,"segments":segments,"box":stats,"box_source":g.get("box",{}).get("source") if stats else None,
-            "tactical_deltas":deltas,"players":players,"periods":g.get("details",{}).get("periods",[]),"newsReferences":list(news_refs.values())[:10],"picks":picks_by_type,"source":r.get("source"),"url":r.get("url")})
+            "tactical_deltas":deltas,"observations":g.get("observations",[]),"players":players,"periods":g.get("details",{}).get("periods",[]),"newsReferences":list(news_refs.values())[:10],"picks":picks_by_type,"source":r.get("source"),"url":r.get("url")})
     rows.sort(key=lambda r:(r["observed"],r["id"]))
     # Candidate only: use verified prior results known BEFORE the forecast, shrink mean signed residuals.
     # No postgame evidence is ever used in a historical prediction, and no production weights change.

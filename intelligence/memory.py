@@ -53,7 +53,10 @@ def nba_boxes(payload, card, result, now):
 def ingest(memory, context, now):
     games=memory.setdefault("games",{})
     for gid, entry in context.get("games",{}).items():
-        if entry.get("date","")<START or entry.get("resultConflict"):
+        if entry.get("date","")<START:
+            continue
+        if entry.get("resultConflict"):
+            if gid in games:games[gid]["conflict"]=True
             continue
         r=entry.get("result") or {}
         tip, observed=instant(entry.get("tip")),instant(r.get("verified_at"))
@@ -172,7 +175,26 @@ def alternative_boxes(payload,record,now):
 
 def refresh(now=None,get=get_bytes,path=MEMORY,context_path=Path("site/context.json"),season_path=Path(".intelligence/cache/season.json")):
     now=now or datetime.now(UTC)
-    memory=ingest(read(path,{"schema":1,"start":START,"games":{}}),read(context_path,{}),now)
+    memory=read(path,{"schema":1,"start":START,"games":{}})
+    # Explicit, source-linked recovery for the 17 Dec verified finals; only match
+    # immutable pre-tip ledger identity. Conflicting automatic results remain quarantined.
+    manual=read(Path("state/verified-finals-2026-12-17.json"),{})
+    ledger=read(Path("state/ledger.json"),{})
+    seed={}
+    context=read(context_path,{})
+    for gid,e in manual.get("games",{}).items():
+        if any(all(v.get("prediction",{}).get(k)==e.get(k) for k in ("tip","home","away")) for v in ledger.get(gid,[])):
+            c=context.get("games",{}).get(gid,{})
+            seed[gid]=dict(e)
+            if all(c.get(k)==e.get(k) for k in ("tip","home","away")):
+                seed[gid]["injury_history"]=c.get("injury_history",[])
+                if c.get("resultConflict"):seed[gid]["resultConflict"]=True
+    memory=ingest(memory,{"games":seed},now)
+    memory=ingest(memory,context,now)
+    for gid,e in seed.items():
+        r=memory.get("games",{}).get(gid)
+        if r and not r.get("conflict"):
+            r["observations"]=e.get("observations",[])
     season=read(season_path,{})
     queries=0
     for r in sorted(memory["games"].values(),key=lambda g:g["tip"],reverse=True):

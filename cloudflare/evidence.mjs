@@ -31,5 +31,16 @@ export function buildEvidence(data,context,news,memory,date,now,limit=26000){
   return {id:g.id,away:g.away,home:g.home,tip:g.tip,margin:g.margin,total:g.total,distribution:g.distribution,other_margins:g.other_margins,challengers:g.challengers,teams,market,injuries:injury?{report:injury.report,observed:injury.observed,url:injury.url,fresh:fresh(injury.report,3),clubs:injury.clubs,key_players:injury.key_players,changes:changes.slice(-(tier===2?8:3))}:null,headToHead:(g.head_to_head||[]).filter(h=>!h.date||h.date<g.date).slice(0,tier===2?5:2),news:references,coverage:{officialReport:!!injury,bothClubs:!!injury&&["away","home"].every(s=>injury.clubs?.[s]?.status==="listed"),marketFresh:!!market.h2h?.fresh,headToHead:!!g.head_to_head?.length,newsReferences:references.length}};
  }
  for(const tier of [2,1,0]){const rows=games.map(g=>row(g,tier));const evidence=JSON.stringify({...header,detailTier:tier,games:rows});if(evidence.length<=limit)return {games:rows,evidence,tier};}
+ // Large NBA slates must not abort entirely. Compact only the input to the AI;
+ // deterministic fusion and the published figures still use the full timestamp-checked rows.
+ const rows=games.map(g=>row(g,0));
+ const compact=rows.map(g=>({id:g.id,away:g.away,home:g.home,tip:g.tip,margin:g.margin,total:g.total,
+  distribution:select(g.distribution,["home_win","away_win"]),
+  teams:Object.fromEntries(["home","away"].map(side=>{const t=g.teams[side];return [side,{form:select(t.form,["n","wins","pf","pa","rest","back_to_back"]),tactical:select(t.tactical,["n","three_pct","turnovers","paint_for","paint_against"])}]})),
+  market:Object.fromEntries(["h2h","spreads","totals"].filter(k=>g.market[k]).map(k=>[k,select(g.market[k],["point","fair","fresh","books","simulation"])])),
+  injuries:g.injuries?{fresh:g.injuries.fresh,report:g.injuries.report,clubs:Object.fromEntries(["home","away"].map(side=>[side,{status:g.injuries.clubs?.[side]?.status}])),key_players:(g.injuries.key_players||[]).slice(0,3).map(x=>select(x,["name","side","status","minutes"]))}:null,
+  news:g.news.slice(0,1).map(n=>({url:n.url,seen:n.seen})),coverage:g.coverage}));
+ const evidence=JSON.stringify({...header,detailTier:-1,games:compact});
+ if(evidence.length<=limit)return {games:rows,evidence,tier:-1};
  throw Error("input_too_large");
 }

@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-17",
+  "updated": "2026-12-17T21:15:14.720Z",
+  "sourceUpdated": "2026-12-17T21:11:32.340275+00:00",
+  "gameIds": [
+    "22600381",
+    "22600382",
+    "22600383"
+  ],
+  "researchRevision": 9,
+  "recommendationSchema": 2,
+  "researchMode": "openai_web",
+  "researchStatus": "packet_analysis",
+  "openai": {
+    "status": "ok",
+    "webVerified": false,
+    "webCalls": 0
+  },
+  "pickSnapshots": {},
+  "consolidated": [
+    {
+      "id": "22600381",
+      "coverage": "limited",
+      "provisionalSelections": {
+        "winner": {
+          "side": "home",
+          "validated": false,
+          "score": 54.72
+        },
+        "total": {
+          "side": "under",
+          "validated": false,
+          "score": 53.46,
+          "line": 227.5,
+          "book": "BetMGM",
+          "published": "2026-12-17T21:04:59+00:00"
+        },
+        "spread": {
+          "side": "home",
+          "validated": false,
+          "score": 59.81,
+          "line": 2,
+          "book": "BetUS",
+          "published": "2026-12-17T21:04:43+00:00"
+        }
+      }
+    },
+    {
+      "id": "22600382",
+      "coverage": "limited",
+      "provisionalSelections": {
+        "winner": {
+          "side": "home",
+          "validated": false,
+          "score": 55.91
+        },
+        "total": {
+          "side": "under",
+          "validated": false,
+          "score": 57.08,
+          "line": 224.5,
+          "book": "BetRivers",
+          "published": "2026-12-17T21:04:52+00:00"
+        },
+        "spread": {
+          "side": "away",
+          "validated": false,
+          "score": 65.12,
+          "line": 8.5,
+          "book": "DraftKings",
+          "published": "2026-12-17T21:04:51+00:00"
+        }
+      }
+    },
+    {
+      "id": "22600383",
+      "coverage": "limited",
+      "provisionalSelections": {
+        "winner": null,
+        "total": {
+          "side": "under",
+          "validated": false,
+          "score": 58.55,
+          "line": 234.5,
+          "book": "DraftKings",
+          "published": "2026-12-17T21:04:51+00:00"
+        },
+        "spread": {
+          "side": "away",
+          "validated": false,
+          "score": 59.71,
+          "line": 4.5,
+          "book": "Bovada",
+          "published": "2026-12-17T21:04:36+00:00"
+        }
+      }
+    }
+  ],
+  "source_url": "https://sport-intelligence-api.informe041.workers.dev/report?date=2026-12-17",
+  "recovery_note": "Extracción de las selecciones provisionales existentes en el informe original consultado antes de desplegar revisión 10; no se regeneran ni se reclasifican como validadas."
+}

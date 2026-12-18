@@ -124,7 +124,7 @@ def main():
         if context.get("games",{}).get(key,{}).get("resultConflict"): games[key]["conflict"]=True
     previous=read(HISTORY,{})
     report=read(Path("site/ai-report.json"),{})
-    reports=[report]
+    reports=[read(Path("state/report-recovery-2026-12-17.json"),{}),report]
     if "--recover" in __import__("sys").argv:
         today=datetime.now(ZoneInfo("America/New_York")).date()
         for shift in (2,1,0):

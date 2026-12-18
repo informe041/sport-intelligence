@@ -165,3 +165,17 @@ test('canonical reason uses local and away sides and rejects inverted AI prose',
  assert.equal(fuseEvidence(row,{...g,market:{...g.market,h2h:{...g.market.h2h,fresh:false}}},{allowProvisional:true}).winner.side,null);
  assert.ok(code.includes('tool_choice:"required"'));
 });
+
+test('large slate compacts research without omitting games or changing fusion inputs',()=>{
+ const now=Date.parse("2026-12-18T21:00:00Z"),date="2026-12-18",tip="2026-12-19T02:00:00Z";
+ const many=Array.from({length:12},(_,i)=>({id:String(i),date,tip,home:"Home "+i,away:"Away "+i,margin:3,total:221,distribution:{home_win:55},
+  home_form:{pf:110,pa:107,rest:0},away_form:{pf:108,pa:111,rest:1},
+  home_tactical:{n:10,three_pct:36,turnovers:14,paint_for:51,paint_against:47},
+  away_tactical:{n:10,three_pct:34,turnovers:15},
+  details:[{team:"Home "+i,windows:{huge:"x".repeat(1500)}},{team:"Away "+i,windows:{huge:"y".repeat(1500)}}],
+  market:{h2h:{fair:52,published:"2026-12-18T20:45:00Z",observed:"2026-12-18T20:46:00Z",books:7}}}));
+ const result=buildEvidence({games:many},null,null,null,date,now);
+ assert.equal(result.tier,-1);assert.equal(result.games.length,12);assert.equal(JSON.parse(result.evidence).games.length,12);
+ assert.equal(result.games[0].market.h2h.published,"2026-12-18T20:45:00Z");
+ assert.ok(result.evidence.length<=26000);
+});

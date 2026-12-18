@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "games": {
+    "22600381": {
+      "id": "22600381",
+      "date": "2026-12-17",
+      "home": "Indiana Pacers",
+      "away": "Portland Trail Blazers",
+      "tip": "2026-12-17T19:00:00-05:00",
+      "result": {
+        "status": "final",
+        "home": 100,
+        "away": 108,
+        "source": "NBA.com · verificación manual de marcador oficial",
+        "url": "https://www.nba.com/blazers/game/0022600381-blazers-vs-pacers-indianapolis-in-12-17-2026/event-details",
+        "verified_at": "2026-12-18T07:29:09.344932+00:00"
+      },
+      "details": {
+        "observed": "2026-12-18T07:29:09.344932+00:00",
+        "source": "NBA.com · marcador por períodos",
+        "url": "https://www.nba.com/blazers/game/0022600381-blazers-vs-pacers-indianapolis-in-12-17-2026/event-details",
+        "periods": [
+          {
+            "period": 1,
+            "home": 16,
+            "away": 27
+          },
+          {
+            "period": 2,
+            "home": 31,
+            "away": 35
+          },
+          {
+            "period": 3,
+            "home": 25,
+            "away": 21
+          },
+          {
+            "period": 4,
+            "home": 28,
+            "away": 25
+          }
+        ]
+      },
+      "observations": [
+        {
+          "fact": "Indiana: Haliburton ausente; segundo partido en noches consecutivas. Indiana convirtió 10 de 35 triples; Portland terminó con ventaja de 11 rebotes.",
+          "url": "https://www.cbssports.com/nba/news/trail-blazers-snap-4-game-skid-with-108-100-win-over-pacers/",
+          "observed": "2026-12-18T07:29:09.344932+00:00"
+        }
+      ]
+    },
+    "22600382": {
+      "id": "22600382",
+      "date": "2026-12-17",
+      "home": "Philadelphia 76ers",
+      "away": "Dallas Mavericks",
+      "tip": "2026-12-17T19:00:00-05:00",
+      "result": {
+        "status": "final",
+        "home": 111,
+        "away": 108,
+        "source": "NBA.com · verificación manual de marcador oficial",
+        "url": "https://www.nba.com/game/0022600382-mavericks-vs-sixers-philadelphia-pa-12-17-2026?watch=",
+        "verified_at": "2026-12-18T07:29:09.344932+00:00"
+      },
+      "details": {
+        "observed": "2026-12-18T07:29:09.344932+00:00",
+        "source": "NBA.com · marcador por períodos",
+        "url": "https://www.nba.com/game/0022600382-mavericks-vs-sixers-philadelphia-pa-12-17-2026?watch=",
+        "periods": [
+          {
+            "period": 1,
+            "home": 25,
+            "away": 27
+          },
+          {
+            "period": 2,
+            "home": 34,
+            "away": 28
+          },
+          {
+            "period": 3,
+            "home": 29,
+            "away": 30
+          },
+          {
+            "period": 4,
+            "home": 23,
+            "away": 23
+          }
+        ]
+      },
+      "observations": [
+        {
+          "fact": "Pérdidas de balón: Dallas 18, Philadelphia 8.",
+          "url": "https://www.nba.com/game/0022600382-mavericks-vs-sixers-philadelphia-pa-12-17-2026?watch=",
+          "observed": "2026-12-18T07:29:09.344932+00:00"
+        }
+      ]
+    },
+    "22600383": {
+      "id": "22600383",
+      "date": "2026-12-17",
+      "home": "Denver Nuggets",
+      "away": "Atlanta Hawks",
+      "tip": "2026-12-17T21:00:00-05:00",
+      "result": {
+        "status": "final",
+        "home": 115,
+        "away": 122,
+        "source": "NBA.com · verificación manual de marcador oficial",
+        "url": "https://www.nba.com/game/0022600383?cp1=Facebook&cp2=Post&cp3=%7Bcp_3%7D&ko_click_id=ko_qxu6jafmv43etdli6&partnerRef=%7BpartnerRef%7D",
+        "verified_at": "2026-12-18T07:29:09.344932+00:00"
+      },
+      "details": {
+        "observed": "2026-12-18T07:29:09.344932+00:00",
+        "source": "NBA.com · marcador por períodos",
+        "url": "https://www.nba.com/game/0022600383?cp1=Facebook&cp2=Post&cp3=%7Bcp_3%7D&ko_click_id=ko_qxu6jafmv43etdli6&partnerRef=%7BpartnerRef%7D",
+        "periods": [
+          {
+            "period": 1,
+            "home": 36,
+            "away": 22
+          },
+          {
+            "period": 2,
+            "home": 30,
+            "away": 34
+          },
+          {
+            "period": 3,
+            "home": 25,
+            "away": 35
+          },
+          {
+            "period": 4,
+            "home": 24,
+            "away": 31
+          }
+        ]
+      },
+      "observations": [
+        {
+          "fact": "Atlanta remontó una desventaja de 17 puntos; Nickeil Alexander-Walker sumó 32. Denver había traspasado a Aaron Gordon; Nikola Jokic cometió 10 pérdidas.",
+          "url": "https://www.reuters.com/sports/nba-roundup-hawks-erase-17-point-2nd-half-deficit-dump-nuggets--flm-2026-12-18/",
+          "observed": "2026-12-18T07:29:09.344932+00:00"
+        }
+      ]
+    }
+  }
+}

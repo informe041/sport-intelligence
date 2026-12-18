@@ -1884,7 +1884,18 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 .si-row-team b{overflow-wrap:anywhere}
 .si-kick{grid-column:2;grid-row:1/3;border-left:1px solid #dbe4f0;padding:15px 0 15px 9px;font-size:14px;font-weight:750}
 .si-review-note{display:grid;gap:4px;padding:11px 13px;border-left:3px solid #4361e8;border-radius:10px;background:linear-gradient(105deg,#edf8ff,#f4f2ff);font-size:13px;line-height:1.45;color:#334155;text-align:left;overflow-wrap:anywhere}
-.si-review-note strong{font-size:14px;color:#253e9f}
+.si-review-note strong{font-size:14px;color:#253e9f;text-wrap:balance}
+.si-review-time{display:block;font-size:13px;font-weight:650;line-height:1.5;color:#234b91;text-wrap:balance}
+.si-review-time time{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+.app .si-model-why,.app .si-review-note>span,.app .si-ai-match [data-ai-estimate-note],
+.app .si-match-caution p,.app .si-ai-summary,.app .si-ai-match .si-foundation-text p{
+ text-align:justify;text-align-last:start;text-justify:inter-word;word-break:normal;
+ overflow-wrap:normal;-webkit-hyphens:none;hyphens:none;text-wrap:pretty
+}
+.app [data-ai-verdict-title],.app .si-match-card-title{text-wrap:balance}
+@media(max-width:600px){
+ .app .si-title-divider{display:block;font-size:0;line-height:0;margin-top:3px}
+}
 .si-compact-slate .si-review-note,.si-gen .si-review-note{margin:0 0 10px}
 .si-trend .si-model-why{display:block;margin:4px 0;color:#344766;font-weight:400;line-height:1.4}
 .app .si-ai-verdict-header .si-model-why{font-size:15px;line-height:1.5;max-width:72ch;font-weight:450;margin:0;position:relative;z-index:1;text-wrap:pretty}

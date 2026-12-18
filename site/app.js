@@ -581,6 +581,22 @@ function siSelectionPanel(g,d){
  };
  return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(close?" · Sin preferencia clara entre las dos primeras opciones.":"")+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","Ganador")+card("total","Total de puntos")+card("spread","Hándicap")+'</div><small>Los porcentajes son estimaciones experimentales sin nulos. Un hándicap positivo puede cumplirse aunque el equipo pierda.</small></section>';
 }
+function siOpponentTrial(a){
+ const replay=a.validation?.opponent_test,live=a.opponent_live;
+ if(!replay?.n&&!live?.n)return "";
+ const group=(sample,label)=>{
+  if(!sample?.n)return "<p>Esperando los primeros resultados registrados antes del inicio.</p>";
+  const rows=[["base","SI actual"],["season","SI + temporada"],["adjusted","SI + temporada ajustada por rival"]].map(([k,name])=>{
+   const s=sample[k];
+   if(!s||!Number.isFinite(s.brier))return "";
+   const hits=s.decisions?numberES(100*s.wins/s.decisions)+" % · "+s.wins+" de "+s.decisions:"Sin decisión";
+   return '<article><strong>'+name+'</strong><small>'+esc(hits)+' · Brier '+esc(s.brier.toFixed(4).replace(".",","))+'</small></article>';
+  }).join("");
+  return '<h3>'+label+' · '+sample.n+' partidos</h3><div class="si-lab-grid">'+rows+'</div>';
+ };
+ return '<section class="panel si-lab"><details data-keep="opponent-trial"><summary>¿Influye la fuerza del rival?</summary><p>Comparamos la probabilidad de victoria de SI con dos variantes que incorporan el margen de la temporada y la localía. Solo la última ajusta por la dificultad del calendario. Un Brier menor indica menos error en las probabilidades.</p>'+group(replay,"Temporada reconstruida")+group(live,"Seguimiento prepartido")+'<small>Prueba independiente. No modifica las recomendaciones. Los pronósticos al 50 % cuentan para Brier y se excluyen del porcentaje de aciertos.</small></details></section>';
+}
+
 function siLabPanel(lab){
  if(!lab?.held?.n)return "";
  const names={A:"Ritmo del video",B:"Por posesión",C:"Promedio simple",D:"SI actual",E:"Mixto táctico"};
@@ -846,7 +862,7 @@ function draw() {
     let a = data.audit || {};
     $("other").innerHTML =
       page === "audit"
-        ? siAccuracyPanel(a) + siLabPanel(a.model_lab) + siPostgamePanel() + calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
+        ? siAccuracyPanel(a) + siLabPanel(a.model_lab) + siOpponentTrial(a) + siPostgamePanel() + calibrationPanel(a) + memoryOverview(memoryData) + manualSlatePanel(manualStatus,date) + contextAudit(data.games, contextData, data.updated) + performance(a)
         : contextSources(contextData) + `<section class="panel"><h2>Fuentes y calidad de datos</h2><p>Procesado: ${esc(data.updated)} · Antigüedad de la fuente: ${data.origin ? Math.max(0, Math.floor((Date.now() - Date.parse(data.origin.published)) / 3600000)) : "—"} h.</p><a class="source" href="https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores">Kaggle · Eoin A. Moore</a>${Object.entries(
             data.sources || {},
           )

@@ -332,10 +332,10 @@ function siLiveStrip(data,context,now,offline){
  const rows=siSlateRows(data,context,nbaDateLabel(now),now,offline);
  const order={live:0,next:1,pending:2,final:3};
  rows.sort((a,b)=>order[a.state]-order[b.state]||Date.parse(a.g.tip)-Date.parse(b.g.tip));
- if(!rows.some(x=>x.state==="live"))return "";
+ if(!rows.length)return '<div class="si-live-heading"><b>SI LIVE · NBA</b><small>Sin partidos disponibles hoy</small></div>';
  const stamps=rows.filter(x=>x.state==="live").map(x=>Date.parse(x.g.context.live.source_updated)).filter(Number.isFinite);
  const updated=stamps.length?new Date(Math.max(...stamps)).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"America/New_York"})+" ET":"";
- return '<div class="si-live-heading"><b>SI LIVE · NBA</b><small>'+esc(updated?"Actualizado "+updated:"Marcadores de hoy · ET")+'</small></div><div class="si-live-scroll">'+rows.map(x=>siCompactCard(x,true)).join("")+'</div><small class="si-live-note">Fuente: Ball Exclusives · actualización sujeta a disponibilidad</small>';
+ return '<div class="si-live-heading"><b>SI LIVE · NBA</b><small>'+esc(updated?"Actualizado "+updated:rows.some(x=>x.state==="live")?"Marcadores de hoy · ET":"Sin marcadores en vivo verificados · ET")+'</small></div><div class="si-live-scroll">'+rows.map(x=>siCompactCard(x,true)).join("")+'</div><small class="si-live-note">Fuente: Ball Exclusives · actualización sujeta a disponibilidad</small>';
 }
 function siHighlights(data,context,day,now,offline){
  if(offline||!data.origin)return '<div class="si-highlights-empty">Proyecciones destacadas · Sin datos recientes verificables</div>';

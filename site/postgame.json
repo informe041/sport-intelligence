@@ -6324,6 +6324,20 @@
     "total_mae": 11.64,
     "margin_mae": 10.32,
     "paired_n": 27,
+    "paired": {
+      "base_home": {
+        "n": 27,
+        "decided": 27,
+        "hits": 15,
+        "brier": 0.239491
+      },
+      "market_home": {
+        "n": 27,
+        "decided": 27,
+        "hits": 16,
+        "brier": 0.206787
+      }
+    },
     "base_brier": 0.24,
     "market_brier": 0.21
   },
@@ -6343,6 +6357,20 @@
       "total_mae": 13.13,
       "margin_mae": 10.22,
       "paired_n": 17,
+      "paired": {
+        "base_home": {
+          "n": 17,
+          "decided": 17,
+          "hits": 9,
+          "brier": 0.240177
+        },
+        "market_home": {
+          "n": 17,
+          "decided": 17,
+          "hits": 11,
+          "brier": 0.197283
+        }
+      },
       "base_brier": 0.24,
       "market_brier": 0.2
     },
@@ -6361,6 +6389,20 @@
       "total_mae": 13.54,
       "margin_mae": 12.34,
       "paired_n": 10,
+      "paired": {
+        "base_home": {
+          "n": 10,
+          "decided": 10,
+          "hits": 3,
+          "brier": 0.315502
+        },
+        "market_home": {
+          "n": 10,
+          "decided": 10,
+          "hits": 5,
+          "brier": 0.232607
+        }
+      },
       "base_brier": 0.32,
       "market_brier": 0.23
     },
@@ -6379,6 +6421,20 @@
       "total_mae": 8.55,
       "margin_mae": 9.35,
       "paired_n": 6,
+      "paired": {
+        "base_home": {
+          "n": 6,
+          "decided": 6,
+          "hits": 3,
+          "brier": 0.249217
+        },
+        "market_home": {
+          "n": 6,
+          "decided": 6,
+          "hits": 3,
+          "brier": 0.231642
+        }
+      },
       "base_brier": 0.25,
       "market_brier": 0.23
     },
@@ -6397,6 +6453,20 @@
       "total_mae": 9.93,
       "margin_mae": 10.11,
       "paired_n": 17,
+      "paired": {
+        "base_home": {
+          "n": 17,
+          "decided": 17,
+          "hits": 10,
+          "brier": 0.236967
+        },
+        "market_home": {
+          "n": 17,
+          "decided": 17,
+          "hits": 9,
+          "brier": 0.215192
+        }
+      },
       "base_brier": 0.24,
       "market_brier": 0.22
     },
@@ -6415,6 +6485,20 @@
       "total_mae": 13.29,
       "margin_mae": 10.53,
       "paired_n": 9,
+      "paired": {
+        "base_home": {
+          "n": 9,
+          "decided": 9,
+          "hits": 4,
+          "brier": 0.268992
+        },
+        "market_home": {
+          "n": 9,
+          "decided": 9,
+          "hits": 5,
+          "brier": 0.224268
+        }
+      },
       "base_brier": 0.27,
       "market_brier": 0.22
     },
@@ -6433,6 +6517,20 @@
       "total_mae": 13.2,
       "margin_mae": 11.2,
       "paired_n": 25,
+      "paired": {
+        "base_home": {
+          "n": 25,
+          "decided": 25,
+          "hits": 14,
+          "brier": 0.237786
+        },
+        "market_home": {
+          "n": 25,
+          "decided": 25,
+          "hits": 15,
+          "brier": 0.198383
+        }
+      },
       "base_brier": 0.24,
       "market_brier": 0.2
     }
@@ -6447,5 +6545,114 @@
     "minimum_holdout": 200
   },
   "notes": "Última proyección válida anterior al inicio. Contexto descriptivo, no atribución causal. Sin cambio automático del modelo.",
-  "updated": "2026-12-18T07:31:19.256656+00:00"
+  "market_replay": {
+    "changed": 19,
+    "scores": {
+      "base": {
+        "n": 27,
+        "decided": 27,
+        "hits": 15,
+        "brier": 0.239491
+      },
+      "archived_market": {
+        "n": 27,
+        "decided": 27,
+        "hits": 16,
+        "brier": 0.206787
+      },
+      "median_book": {
+        "n": 27,
+        "decided": 27,
+        "hits": 16,
+        "brier": 0.207603
+      }
+    }
+  },
+  "validated_fusion": {
+    "winner": {
+      "model": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "market": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "baseline": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "score": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "pushes": 0,
+      "adjusted": 0
+    },
+    "total": {
+      "model": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "market": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "baseline": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "score": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "pushes": 0,
+      "adjusted": 0
+    },
+    "spread": {
+      "model": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "market": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "baseline": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "score": {
+        "n": 0,
+        "decided": 0,
+        "hits": 0,
+        "brier": null
+      },
+      "pushes": 0,
+      "adjusted": 0
+    }
+  },
+  "updated": "2026-12-18T07:48:47.855871+00:00"
 }

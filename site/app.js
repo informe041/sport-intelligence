@@ -348,7 +348,7 @@ function siEditorial(g,now=Date.now()){
  const officialSelections=pending?{}:{winner:selectedWinner?row.selections.winner:null,total:eligibleLine("total",["over","under"]),spread:eligibleLine("spread",["home","away"])};
  const officialSide=officialSelections.winner?.side||null;
  const packetValid=[9,10].includes(report?.researchRevision)&&!!row&&Date.parse(report.updated)<=now&&Date.parse(report.updated)<Date.parse(g.tip)&&now<Date.parse(g.tip)&&!winnerMismatch;
- const provisionalSelections=packetValid?Object.fromEntries(["winner","total","spread"].map(k=>{const p=row.provisionalSelections?.[k];return [k,p?.side===fusion?.[k]?.side&&Number.isFinite(p.score)&&(!changed)&&(report.researchRevision<10||marketFresh)?p:null]})):{};
+ const provisionalSelections=packetValid?Object.fromEntries(["winner","total","spread"].map(k=>{const p=row.provisionalSelections?.[k];return [k,p?.side&&p.side===fusion?.[k]?.side&&Number.isFinite(p.score)&&(!changed)&&(report.researchRevision<10||marketFresh)?p:null]})):{};
  const displaySelections={...provisionalSelections,...Object.fromEntries(Object.entries(officialSelections).filter(([,p])=>p))};
  const summaryPicks=fusedReport?["winner","total","spread"].map(k=>{const x=fusion?.[k],p=displaySelections[k];if(!x)return "";const label=k==="winner"?"Ganador":k==="total"?"Total":"Hándicap";const pick=!p?"Sin selección vigente":k==="winner"?g[p.side]:k==="total"?(p.side==="over"?"Alta de ":"Baja de ")+numberES(p.line)+" puntos":g[p.side]+" "+(p.line>0?"+":"")+numberES(p.line);return label+": "+pick+(p&&Number.isFinite(p.score)?" (estimación experimental "+numberES(p.score)+"%)":"")+". "+(report?.researchRevision===9?"Referencia numérica archivada antes del control de coherencia.":siAiClean(x.reason));}).filter(Boolean).join(" "):"";
  const unifiedTitle=officialSide?"Ganador: "+g[officialSide]:displaySelections.winner?"Tendencia provisional: "+g[displaySelections.winner.side]:pending?(side?"Tendencia provisional: "+g[side]:"Sin ganador confirmado · análisis provisional"):"Sin ganador confirmado";
@@ -441,7 +441,7 @@ function siPickBlockers(g,d,kind,now=Date.now()){
  if(!q)reason.push("No hay línea de mercado registrada.");
  else if(!fresh)reason.push("Mercado desactualizado.");
  else if((q.books||0)<3)reason.push("Faltan referencias de mercado suficientes.");
- if(d.fusion?.[kind]?.score==null&&[8,9,10].includes(d.report?.researchRevision))reason.push("La fusión no dispone de evidencia suficiente para este indicador.");
+ if(d.fusion?.[kind]?.score==null&&[8,9,10].includes(d.report?.researchRevision))reason.push(fresh&&Date.parse(q.observed)>Date.parse(d.report.updated)?"Las cuotas llegaron después del informe. Falta contrastarlas en el próximo análisis.":"El informe no cuenta con evidencia suficiente para este indicador.");
  return reason.length?'<small data-si-pick-blocker>'+esc(reason.join(" "))+'</small>':"";
 }
 function siSelectionPanel(g,d){

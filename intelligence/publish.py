@@ -4,7 +4,6 @@ from datetime import datetime, timedelta
 from statistics import mean
 
 from .feed import ROOT, UTC, read, store
-from .history import simulate
 from . import market, validation
 from .bridge import augment
 from .tactical import matchup
@@ -21,7 +20,7 @@ from pathlib import Path
 
 PUBLIC = Path("site/data.json")
 LEDGER = Path("state/ledger.json")
-MODEL = "ridge-24-25-v05"
+MODEL = "ridge-24-25-v06-empirical"
 
 
 def leaders(events, team, season_games):
@@ -74,10 +73,13 @@ def projection(gid, model, home, away, rest, elo):
     ]
     if min(hp, ap) <= 0 or hp == ap:
         return {}
-    sim = simulate((hp, ap), model["errors"], gid)
-    prob = round(100 * sim["home_win"] / (1 - sim["tie"]), 1)
+    sim = market.empirical(hp, ap, model["errors"])
+    if not sim:
+        return {}
+    prob = sim["home_win"]
     eff = None if any("10" in t.get("memory_stale_ratings", []) for t in (home,away)) else efficiency(home["ratings"]["10"], away["ratings"]["10"])
     return dict(
+        hist=sim["hist"],
         home_points=hp,
         away_points=ap,
         total=round(hp + ap, 1),
@@ -88,7 +90,7 @@ def projection(gid, model, home, away, rest, elo):
             total_range80=sim["total80"],
             margin_range80=sim["margin80"],
             calibrated=False,
-            draws=2000,
+            draws=sim["n"],
             n=len(model["errors"]),
         ),
         other_margins=dict(
@@ -380,7 +382,6 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         shadow=shadow_absence(c,context,now)
         if shadow:
             c["absence_shadow"]=shadow
-        c["hist"] = market.histogram(c, model["errors"])
         other = c["other_margins"]
         rest = [c[k + "_form"]["league_rest"] for k in ("home", "away")]
         c["challengers"] = {
@@ -400,7 +401,7 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         if context_only and not quote:
             prior = ledger.get(c["id"], [])
             if prior and prior[-1]["prediction"]["tip"]==c["tip"]:
-                quote = prior[-1]["prediction"].get("market", {})
+                quote = market.cached_reference(c, prior[-1]["prediction"], now)
         if quote:
             for kind in ("totals", "spreads", "h2h"):
                 if kind not in quote:
@@ -467,7 +468,7 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         sources={
             "Calendario y estadísticas": f"Kaggle · Eoin A. Moore · CC0 · versión {source['version']}. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
             "Actualización": f"Fuente: {source['published']}. Corte base: {season['through']}. {season['finals']} finales y {pending} inicios previos sin resultado. Memoria SI: {len(season.get('memory_added', []))} finales adicionales incorporados al cálculo.",
-            "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
+            "Modelo": "Regresión 2024–25. Distribución empírica de residuos emparejados de 2025–26. Se excluyen empates y marcadores no positivos. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
             "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
             "Mercado": market_status,
         },
@@ -550,6 +551,7 @@ def main():
     data["league_center"] = league_center(season, now, memory)
     data["memory_added"] = season.get("memory_added", [])
     data["external_references"] = evaluate_external(read(Path("state/external-references.json"), {}), data["games"])
+    print("Validación de temporada:", data["audit"]["validation"])
     store(LEDGER, ledger)
     store(PUBLIC, data)
     print(

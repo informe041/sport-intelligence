@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import mean
 from .feed import ROOT, read, store
 from .history import walk, simulate
+from .market import empirical
 
 PARAMS = Path("state/challengers.json")
 
@@ -81,12 +82,18 @@ def monitor(season, model, config):
         ]
         if h == a:
             continue
-        sim = simulate((h, a), model["errors"], g["id"])
-        raw = round(100 * sim["home_win"] / (1 - sim["tie"]), 1) / 100
+        sim = empirical(h, a, model["errors"])
+        if not sim:
+            continue
+        raw = sim["home_win"] / 100
+        old = simulate((h, a), model["errors"], g["id"])
+        if old["tie"] == 1:
+            continue
+        legacy = round(100 * old["home_win"] / (1 - old["tie"]), 1) / 100
         rows.append(
             (
                 int(g["h"] > g["a"]),
-                dict(raw=raw, **compare(config, h - a, s["elo"], s["rest"])),
+                dict(raw=raw, legacy=legacy, **compare(config, h - a, s["elo"], s["rest"])),
             )
         )
 
@@ -120,7 +127,7 @@ def monitor(season, model, config):
         n=len(rows),
         training=config["n"],
         bins=bins,
-        **{k: scores(k) for k in ("raw", "scale", "joint")},
+        **{k: scores(k) for k in ("raw", "scale", "joint", "legacy")},
     )
 
 

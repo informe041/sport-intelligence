@@ -1,6 +1,7 @@
 """Optional reference prices; never expose provider URLs with credentials."""
 
 from collections import Counter
+from copy import deepcopy
 from datetime import datetime, timedelta
 from math import isfinite
 from pathlib import Path
@@ -80,6 +81,62 @@ def settle(hist, point):
     ]
 
 
+def empirical(h, a, errors):
+    """Use every valid paired score once, identically for all three markets."""
+    hist = histogram(dict(home_points=h, away_points=a), errors)
+    n = sum(c for _, c in hist["margin"])
+    if not n:
+        return None
+
+    def interval(key):
+        # Order statistics at the inner edges of the central 80%.
+        values = [v for v, count in hist[key] for _ in range(count)]
+        return [values[n // 10], values[-1 - n // 10]]
+
+    wins = sum(c for margin, c in hist["margin"] if margin > 0)
+    return dict(hist=hist, n=n, home_win=round(100 * wins / n, 1),
+                total80=interval("total"), margin80=interval("margin"))
+
+
+def representative(quotes, kind):
+    latest = {}
+    for q in quotes:
+        if q["kind"] != kind or not isinstance(q["book"], str) or not q["book"].strip():
+            continue
+        key = q["book"].strip().casefold()
+        if key not in latest or datetime.fromisoformat(q["published"]) > datetime.fromisoformat(latest[key]["published"]):
+            latest[key] = q
+    # Select a real quote. With even counts use the lower median.
+    return sorted(latest.values(), key=lambda q: (q["point"] or 0, q["fair"], q["book"]))
+
+
+def cached_reference(card, prior, now):
+    """Keep source timestamps. Never modify a prediction already archived."""
+    if any(prior.get(k) != card[k] for k in ("tip", "home", "away")):
+        return {}
+    result = {}
+    for kind in ("h2h", "totals", "spreads"):
+        q = deepcopy(prior.get("market", {}).get(kind))
+        if not q:
+            continue
+        try:
+            pub, seen = (datetime.fromisoformat(q[k]) for k in ("published", "observed"))
+            if not pub <= seen <= now or now - pub > timedelta(hours=2):
+                continue
+            if kind != "h2h":
+                total = kind == "totals"
+                point = q["point"]
+                if not isfinite(point):
+                    continue
+                q["simulation"] = settle(card["hist"]["total" if total else "margin"],
+                                         point if total else -point)
+                result["total" if total else "home_spread"] = point
+            result[kind] = q
+        except (KeyError, ValueError, TypeError):
+            continue
+    return result
+
+
 def reference(card, events, now):
     def norm(team):
         return team.replace("Los Angeles Clippers", "LA Clippers").casefold()
@@ -142,14 +199,16 @@ def reference(card, events, now):
             continue
     result = {}
     for kind in ("totals", "spreads", "h2h"):
-        options = sorted(
-            [q for q in quotes if q["kind"] == kind],
-            key=lambda q: (q["point"] or 0, q["book"]),
-        )
+        options = representative(quotes, kind)
         if not options:
             continue
         # Pick an actual quoted line, never interpolate prices between books.
-        choice = options[(len(options) - 1) // 2]
+        middle = (len(options) - 1) // 2
+        candidate = options[middle]
+        # Preserve the historical benchmark until a prospective comparison supports a switch.
+        choice = sorted(options, key=lambda q: (q["point"] or 0, q["book"]))[middle]
+        if kind == "h2h":
+            choice["shadow_median"] = {k: candidate[k] for k in ("book", "fair", "published", "observed")}
         choice["books"] = len(options)
         # Keep a bounded, alphabetical sample of contemporaneous public references.
         choice["comparables"] = [

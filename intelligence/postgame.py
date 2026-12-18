@@ -59,6 +59,53 @@ def market_prob(p,obs):
         return v
     return None
 
+def score_probabilities(samples):
+    """Score the positive event. Equal probabilities count for Brier only."""
+    decisions = [(p > 50) == y for p, y in samples if p != 50]
+    return {"n": len(samples), "decided": len(decisions), "hits": sum(decisions),
+            "brier": round(mean((p/100-y)**2 for p, y in samples), 6) if samples else None}
+
+
+def fusion_audit(memory, picks):
+    """Compare the same validated snapshot and line before and after the AI adjustment."""
+    from .pick_history import capture
+    output = {}
+    for kind in ("winner", "total", "spread"):
+        samples = {field: [] for field in ("model", "market", "baseline", "score")}
+        pushes = changes = 0
+        for key, raw in picks.get("snapshots", {}).items():
+            g = memory.get("games", {}).get(key)
+            if not g or not is_final(g) or not isinstance(raw, dict):
+                continue
+            s = capture(raw, g, key, False)
+            if not s or not isinstance(s["fusion"], dict):
+                continue
+            f = s["fusion"].get(kind)
+            q = s["selections"].get(kind)
+            if not q or not isinstance(f, dict) or f.get("validated") is not True or f.get("side") != q["side"]:
+                continue
+            if not all(number(f.get(k)) and 0 <= f[k] <= 100 for k in samples):
+                continue
+            r = g["result"]
+            diff = r["home"] - r["away"]
+            if kind != "winner":
+                if not number(f.get("line")):
+                    continue
+                sign = -1 if kind == "spread" and q["side"] == "away" else 1
+                if q["line"] != sign*f["line"]:
+                    continue
+                diff = r["home"] + r["away"] - f["line"] if kind == "total" else diff + f["line"]
+            if diff == 0:
+                pushes += 1
+                continue
+            changes += f["baseline"] != f["score"]
+            for k in samples:
+                samples[k].append((f[k], diff > 0))
+        output[kind] = {k: score_probabilities(v) for k, v in samples.items()}
+        output[kind].update(pushes=pushes, adjusted=changes)
+    return output
+
+
 def evaluate(memory,ledger,picks,news=None,previous=None):
     rows=[]
     old={str(r["id"]):r for r in (previous or {}).get("games",[])}
@@ -124,7 +171,9 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
         paired=[r for r in rs if r["market_home"] is not None and r["base_home"] is not None]
         return {"n":len(rs),"base":accuracy("model_hit"),"market":accuracy("market_hit"),
             "total_mae":avg([abs(r["total_error"]) for r in rs]),"margin_mae":avg([abs(r["margin_error_home"]) for r in rs]),
-            "paired_n":len(paired),"base_brier":avg([(r["base_home"]/100-r["winner_home"])**2 for r in paired]),
+            "paired_n":len(paired),
+            "paired":{k:score_probabilities([(r[k],r["winner_home"]) for r in paired]) for k in ("base_home","market_home")},
+            "base_brier":avg([(r["base_home"]/100-r["winner_home"])**2 for r in paired]),
             "market_brier":avg([(r["market_home"]/100-r["winner_home"])**2 for r in paired])}
     groups={k:aggregate([r for r in rows if k in r["segments"]]) for k in sorted({s for r in rows for s in r["segments"]})}
     shadow=[r for r in rows if "shadow" in r]
@@ -132,6 +181,9 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
         "shadow":{"n":len(shadow),"base_total_mae":avg([abs(r["total_error"]) for r in shadow]),"candidate_total_mae":avg([abs(r["shadow"]["total_error"]) for r in shadow]),
             "base_margin_mae":avg([abs(r["margin_error_home"]) for r in shadow]),"candidate_margin_mae":avg([abs(r["shadow"]["margin_error_home"]) for r in shadow]),"status":"shadow_only","minimum_holdout":200},
         "notes":"Última proyección válida anterior al inicio. Contexto descriptivo, no atribución causal. Sin cambio automático del modelo."}
+    from .precision_replay import replay
+    result["market_replay"] = replay(memory, ledger)
+    result["validated_fusion"] = fusion_audit(memory, picks)
     return result
 
 def main():

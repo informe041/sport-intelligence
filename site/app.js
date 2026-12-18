@@ -468,6 +468,18 @@ function siPostgamePanel(){
  const rows=siPostgame.games||[],sum=siPostgame.summary||{},shadow=siPostgame.shadow||{};
  const val=x=>Number.isFinite(x)?numberES(x):"—";
  const signed=x=>Number.isFinite(x)?(x>0?"+":"")+numberES(x):"—";
+ const paired=sum.paired;
+ const brier=x=>Number.isFinite(x)?x.toFixed(4).replace(".",","):"—";
+ const record=x=>val(x.hits)+"/"+val(x.decided)+" aciertos · Brier "+brier(x.brier);
+ const comparison=paired?.base_home?.n&&paired.market_home?
+  '<h3>Ganador en los mismos '+val(paired.base_home.n)+' partidos</h3><p>Modelo · '+record(paired.base_home)+'</p><p>Mercado · '+record(paired.market_home)+'</p><small>Un Brier menor indica menor error de probabilidad. El 50 % cuenta para Brier y se excluye del recuento de aciertos.</small>':"";
+ const fusion=siPostgame.validated_fusion;
+ const impact=Object.entries({winner:"Ganador",total:"Total",spread:"Hándicap"}).map(([key,label])=>{
+  const x=fusion?.[key];
+  if(!x?.score?.n)return "";
+  return '<p><b>'+label+'</b> · '+val(x.score.n)+' decisiones, '+val(x.adjusted)+' ajustes. Brier antes de IA '+brier(x.baseline.brier)+' y después '+brier(x.score.brier)+'. Nulos aparte · '+val(x.pushes)+'</p>';
+ }).join("");
+ const ai=fusion?'<h3>Aporte de la IA</h3>'+(impact||'<p>Aún no hay selecciones validadas con resultado y datos comparables. Las tendencias provisionales se evalúan aparte.</p>'):"";
  const labels={model_market_disagreement:"Modelo y mercado discrepan",back_to_back:"Partido consecutivo",reported_out:"Bajas reportadas",availability_uncertain:"Disponibilidad incierta",injury_report_incomplete:"Reporte incompleto",late_availability_change:"Cambios de disponibilidad posteriores al corte"};
  const segment=Object.entries(siPostgame.segments||{}).map(([key,x])=>'<p><b>'+esc(labels[key]||key)+'</b> · '+x.n+' partidos · error total '+val(x.total_mae)+' pts · margen '+val(x.margin_mae)+' pts</p>').join("");
  const game=r=>{
@@ -477,7 +489,7 @@ function siPostgamePanel(){
   const injury=(r.injuries?.out||[]).map(x=>esc(r.teams[x.side]+": "+x.name)).join(" · ");
   return '<details class="si-section"><summary><b>'+esc(r.date+" · "+r.teams.away+" / "+r.teams.home)+'</b> · '+r.actual.away+'–'+r.actual.home+' · error total '+signed(r.total_error)+'</summary><p>Margen local: error '+signed(r.margin_error_home)+' pts · corte original '+esc(r.observed)+'</p>'+team("away")+team("home")+'<p>Modelo (local) '+val(r.base_home)+'% · mercado '+val(r.market_home)+'%.</p><p>Descanso visitante/local: '+val(r.rest.away)+' / '+val(r.rest.home)+' días. '+(injury?'Ausencias en el corte: '+injury:"Sin bajas verificadas en ese corte.")+'</p><small>'+esc((r.segments||[]).map(x=>labels[x]||x).join(" · "))+'</small>'+observations+news+'<small>Estos factores describen el partido; no demuestran causalidad.</small></details>';
  };
- return '<section class="panel" data-si-postgame><h2>Retroalimentación pospartido</h2><small>Desde 13/12 · últimas proyecciones previas al inicio y finales verificados.</small><div class="tiles">'+tile("Partidos",sum.n||0)+tile("Error total",val(sum.total_mae)+" pts")+tile("Error margen",val(sum.margin_mae)+" pts")+'</div>'+(rows.length?'<h3>Factores y diferencias</h3>'+segment+'<h3>Partidos recientes</h3>'+rows.slice(0,40).map(game).join("")+'<h3>Calibración experimental</h3><p>'+val(shadow.n)+' partidos comparables · corrección solo en evaluación paralela. No se modifican probabilidades de producción sin validación independiente.</p>':'<p>Esperando el primer corte verificado.</p>')+'</section>';
+ return '<section class="panel" data-si-postgame><h2>Retroalimentación pospartido</h2><small>Desde 13/12 · últimas proyecciones previas al inicio y finales verificados.</small><div class="tiles">'+tile("Partidos",sum.n||0)+tile("Error total",val(sum.total_mae)+" pts")+tile("Error margen",val(sum.margin_mae)+" pts")+'</div>'+(rows.length?comparison+ai+'<h3>Factores y diferencias</h3>'+segment+'<h3>Partidos recientes</h3>'+rows.slice(0,40).map(game).join("")+'<h3>Calibración experimental</h3><p>'+val(shadow.n)+' partidos comparables · corrección solo en evaluación paralela. No se modifican probabilidades de producción sin validación independiente.</p>':'<p>Esperando el primer corte verificado.</p>')+'</section>';
 }
 
 function siAiVerdict(g,row,valid,warning,entry,ready,decision,combined){

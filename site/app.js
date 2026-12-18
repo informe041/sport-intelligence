@@ -994,7 +994,7 @@ function siParlayFields(form){
  form.querySelector("[data-parlay-line]").hidden=!points;target.disabled=!points;target.required=points;
 }
 document.addEventListener("change",e=>{
- if(e.target.id==="si-parlay-date"){siSuggest.n=0;siSuggest.notice="";siParlayDay=e.target.value;draw();return;}
+ if(e.target.id==="si-parlay-date"){siParlayDay=e.target.value;draw();return;}
  const f=e.target.closest("#si-parlay-form");
  if(!f)return;
  if(e.target.name==="game"){f.elements.side.value="";siParlayFields(f);}

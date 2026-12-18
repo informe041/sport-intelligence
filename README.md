@@ -205,3 +205,6 @@ La contraseña se procesa con PBKDF2-SHA256 en el navegador (600 000 iteraciones
 Activación inicial del propietario únicamente desde la cuenta GitHub propietaria, en Actions → SI · Activar propietario → Run workflow, rama main, con el ID de solicitud de 16 caracteres. No introducir la contraseña ni la clave privada. La administración de los demás usuarios se realiza desde la app.
 
 Pruebas de roles y sesiones con node --test tests/*.test.mjs y de navegador con python tests/access_browser.py después de generar el paquete público en el flujo de Pages.
+
+### Mi Parlay · ranking manual
+La lista se ordena por confianza estimada y solo se añade una selección al tocarla. Se excluyen los partidos iniciados y las jornadas sin fecha de publicación válida o con más de 48 horas. Las líneas validadas requieren mercado vigente. Si solo hay una lectura inicial compatible, el ganador aparece como modelo provisional. Puede no haber opciones. La lista se prueba con datos sintéticos en Chromium y no implica garantía de acierto.

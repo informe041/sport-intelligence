@@ -618,21 +618,20 @@ function siParlayCard(data,context,day,now,offline,standalone=false){
  const datePicker=standalone?'<label class="si-parlay-date" for="si-parlay-date">Fecha de jornada (ET)<select id="si-parlay-date" '+(!dates.length?'disabled':'')+'>'+ (dates.length?dates.map(d=>'<option value="'+esc(d)+'" '+(d===day?"selected":"")+'>'+esc(d.split("-").reverse().join("/"))+'</option>').join(""):'<option>Sin jornadas disponibles</option>')+'</select></label>':"";
  return '<section class="si-rail-card si-parlay-card'+(standalone?' si-parlay-page':'')+'"><h3>◎ Mi Parlay <button type="button" data-parlay-collapse="1" aria-label="Mostrar u ocultar formulario" aria-expanded="'+(!siParlayCollapsed)+'">'+(siParlayCollapsed?"+":"−")+'</button></h3><div class="si-rail-content">'+datePicker+siParlayPanel(data,context,day,now,offline)+'</div></section>';
 }
-let siSuggest={day:null,n:0,size:0,skip:new Set(),notice:""};
-function siTopLegs(data,context,day,now,offline,n,early,excluded=new Set()){
- const used=new Set(siParlay.map(l=>l.game)),rows=[];
+function siRankRows(data,context,day,now,offline){
+ const rows=[],used=new Set();
  const age=now-Date.parse(data.origin?.published);
- if(!n||offline||data.demo||!(age>=0&&age<=48*3600000))return [];
+ if(offline||data.demo||!(age>=0&&age<=48*3600000))return rows;
  for(const raw of data.games){
-  if(raw.date!==day||!raw.id||excluded.has(String(raw.id))||used.has(String(raw.id)))continue;
+  if(raw.date!==day||!raw.id||used.has(String(raw.id)))continue;
   const g=overlayContext(raw,context);
-  if(!(now<Date.parse(g.tip))||g.contextConflict||g.result?.status==="final"||
-     ["live","final","postponed","cancelled","canceled","suspended"].includes(g.context?.live?.status)||
-     /live|final|postpon|cancel|suspend/i.test(g.status||""))continue;
+  if(!(now<Date.parse(g.tip))||g.contextConflict||
+     [g.status,g.result?.status,g.context?.live?.status].some(v=>/live|final|postpon|cancel|suspend/i.test(v||"")))continue;
+  used.add(String(g.id));
   const d=siEditorial(g,now);
   const options=["winner","spread","total"].map(kind=>({kind,p:siCurrentPick(g,d,kind,now)}))
    .filter(x=>x.p).sort((a,b)=>b.p.score-a.p.score);
-  if(!options.length&&early&&d.provisional&&d.entry?.status==="ready"&&!d.report?.latestAttempt){
+  if(!options.length&&d.provisional&&d.entry?.status==="ready"&&!d.report?.latestAttempt){
    const r=siInitialReading(g,d,now),h=g.distribution?.home_win;
    const side=h>50?"home":"away",injury=g.context?.injuries?.report;
    const newer=injury&&!(Date.parse(injury)<=Date.parse(d.report?.injuryReports?.[String(g.id)]));
@@ -640,31 +639,8 @@ function siTopLegs(data,context,day,now,offline,n,early,excluded=new Set()){
       now-Date.parse(d.report.updated)<=86400000&&Number.isFinite(h)&&h>0&&h<100&&Math.abs(h-50)>=2)
     options.push({kind:"winner",p:{side,score:side==="home"?h:100-h},early:true});
   }
-  if(!options.length)continue;
-  const {kind,p,early:temp}=options[0],leg=siPickLeg(g,kind,p);
-  used.add(leg.game);
-  rows.push({leg,score:p.score,early:!!temp,tip:g.tip,match:short(g.away)+" · "+short(g.home),
-   title:({winner:"Ganador",spread:"Hándicap",total:"Total"})[kind]+" · "+siPickLabel(g,kind,p)});
- }
- return rows.sort((a,b)=>b.score-a.score||a.tip.localeCompare(b.tip)||a.leg.game.localeCompare(b.leg.game)).slice(0,Math.min(n,6,Math.max(0,60-siParlay.length)));
-}
-function siDraftOptions(data,context,day,now,offline){
- const s=siSuggest;
- const all=siTopLegs(data,context,day,now,offline,s.n,true,s.skip);
- return {rows:all.slice(0,s.size),next:all[s.size]};
-}
-function siRankRows(data,context,day,now,offline){
- const rows=[];
- if(offline||data.demo)return rows;
- for(const raw of data.games){
-  if(raw.date!==day||!raw.id)continue;
-  const g=overlayContext(raw,context);
-  if(!(now<Date.parse(g.tip))||g.contextConflict||g.result?.status==="final"||/live|final|postpon|cancel|suspend/i.test(g.context?.live?.status||g.status||""))continue;
-  const d=siEditorial(g,now);
-  for(const kind of ["winner","spread","total"]){
-   const p=siCurrentPick(g,d,kind,now);
-   if(!p)continue;
-   rows.push({leg:siPickLeg(g,kind,p),score:p.score,match:g.away+" vs. "+g.home,away:g.away,home:g.home,title:({winner:"Ganador",spread:"Hándicap",total:"Total"})[kind]+" · "+siPickLabel(g,kind,p)});
+  for(const {kind,p,early=false} of options){
+   rows.push({leg:siPickLeg(g,kind,p),early,score:p.score,match:g.away+" vs. "+g.home,away:g.away,home:g.home,title:({winner:"Ganador",spread:"Hándicap",total:"Total"})[kind]+" · "+siPickLabel(g,kind,p)});
   }
  }
  return rows.sort((a,b)=>b.score-a.score||a.match.localeCompare(b.match));
@@ -673,11 +649,11 @@ function siRankKey(l){return JSON.stringify([l.game,l.kind,l.side,l.target]);}
 function siSuggestions(data,context,day,now,offline){
  if(siParlayCollapsed||siParlayFinalized)return "";
  const rows=siRankRows(data,context,day,now,offline);
- return '<div class="si-suggest" style="min-width:0"><b>Ranking de recomendaciones</b><small>Mayor a menor confianza estimada · selección manual</small><div style="max-height:340px;overflow:auto;display:grid;gap:4px">'+rows.map((x,i)=>{
+ return '<div class="si-suggest" style="min-width:0"><b>Ranking de recomendaciones</b><small>Mayor a menor confianza estimada · selección manual</small><div style="max-height:min(32vh,280px);overflow:auto;display:grid;gap:4px">'+rows.map((x,i)=>{
  const checked=siParlay.some(l=>siRankKey(l)===siRankKey(x.leg));
- const color=x.score>=75?"#07996d":x.score>=65?"#a66b00":"#da365c";
- return '<button type="button" data-rank-key="'+esc(siRankKey(x.leg))+'" aria-pressed="'+checked+'" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;text-align:left;padding:6px;width:100%;white-space:normal"><small>'+ (i+1)+'</small><span style="min-width:0;font-size:11px;overflow-wrap:anywhere"><span style="display:flex;gap:4px;align-items:center">'+logo(x.away)+logo(x.home)+'</span><b>'+esc(x.match)+'</b><span style="display:block">'+esc(x.title)+'</span></span><span style="color:'+color+';font-weight:700">'+esc(numberES(x.score))+'% '+(checked?"☑":"☐")+'</span></button>';
- }).join("")+'</div>'+(!rows.length?'<small>Sin pronósticos validados vigentes. Actualiza las métricas.</small>':'')+'<small>Las estimaciones no garantizan resultados.</small></div>';
+ const color=checked?"white":"#1645a6";
+ return '<button type="button" data-rank-key="'+esc(siRankKey(x.leg))+'" aria-pressed="'+checked+'" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;text-align:left;padding:6px;width:100%;white-space:normal"><small>'+ (i+1)+'</small><span style="min-width:0;font-size:12px;overflow-wrap:anywhere"><span style="display:flex;gap:4px;align-items:center">'+logo(x.away)+logo(x.home)+'</span><b>'+esc(x.match)+'</b><span style="display:block">'+esc(x.title)+(x.early?' · Modelo provisional':'')+'</span></span><span style="color:'+color+';font-weight:700">'+esc(numberES(x.score))+'% '+(checked?"☑":"☐")+'</span></button>';
+ }).join("")+'</div>'+(!rows.length?'<small>Sin pronósticos vigentes. Actualiza las métricas.</small>':'')+'<small>Las estimaciones no garantizan resultados.</small></div>';
 }
 function siSuggestClick(b,day){
  if(siParlayFinalized||siParlayCollapsed||!b.dataset.rankKey)return;
@@ -687,7 +663,7 @@ function siSuggestClick(b,day){
  else{
   const row=siRankRows(data,contextData,day,Date.now(),stale).find(x=>siRankKey(x.leg)===key);
   if(!row||siParlay.length>=60){draw();return;}
-  siParlay.push({...row.leg,suggestion:{score:row.score,early:false}});
+  siParlay.push({...row.leg,suggestion:{score:row.score,early:row.early}});
  }
  siParlaySave();draw();
 }

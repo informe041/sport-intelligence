@@ -1,5 +1,6 @@
 """Score dated external observations against verified finals, not against SI forecasts."""
 from datetime import datetime
+from math import isfinite
 from collections import defaultdict
 
 def evaluate_external(registry, games):
@@ -12,16 +13,24 @@ def evaluate_external(registry, games):
             prior = g and datetime.fromisoformat(obs["observed_at"].replace("Z","+00:00")) < datetime.fromisoformat(g["tip"])
         except (KeyError, ValueError, TypeError):
             prior = False
-        if not prior or obs.get("side") not in ("home","away") or obs.get("market") not in ("winner","spread"):
+        market, side = obs.get("market"), obs.get("side")
+        line = 0 if market == "winner" else obs.get("line")
+        valid_line = type(line) in (int, float) and isfinite(line)
+        valid_pick = (
+            (market in ("winner", "spread") and side in ("home", "away"))
+            or (market == "total" and side in ("over", "under") and valid_line and line > 0)
+        )
+        if not prior or not valid_pick or not valid_line:
             status = "unverified"
-        elif g.get("result",{}).get("status")=="final" and not g.get("contextConflict"):
+        elif g.get("result", {}).get("status") == "final" and not g.get("contextConflict"):
             result = g["result"]
-            side = obs["side"]
-            other = "away" if side=="home" else "home"
-            line = 0 if obs["market"]=="winner" else obs.get("line")
-            if all(type(v) in (int,float) for v in (result.get(side),result.get(other),line)) and result.get("source"):
-                diff = result[side]-result[other]+line
-                status = "win" if diff>0 else "loss" if diff<0 else "push"
+            home, away = result.get("home"), result.get("away")
+            if result.get("source") and all(type(v) in (int, float) and isfinite(v) for v in (home, away)):
+                if market == "total":
+                    diff = (home + away - line) * (1 if side == "over" else -1)
+                else:
+                    diff = (home - away if side == "home" else away - home) + line
+                status = "win" if diff > 0 else "loss" if diff < 0 else "push"
         counts[obs["source"]][obs["market"]][status] += 1
         out.append(dict(obs,status=status))
     summary={}

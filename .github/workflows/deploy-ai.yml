@@ -36,38 +36,8 @@ jobs:
           done
           exit 1
 
-      - name: Verificar informe existente sin consultas adicionales
+      - name: Verificar privacidad del informe y tacticalCoverage sin generar análisis
         run: |
-          set -euo pipefail
-          URL=https://sport-intelligence-api.informe041.workers.dev
-          STATUS="$(curl --max-time 20 -sS -o /tmp/si-report.json -w '%{http_code}' "$URL/report")"
-          if [ "$STATUS" = 404 ]; then
-            echo "::warning::No hay informe para hoy; la ejecución programada lo generará si hay partidos y presupuesto."
-            echo "Informe IA: pendiente; sin consultas adicionales." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          test "$STATUS" = 200
-          python - <<'PY'
-          import json, os
-          with open("/tmp/si-report.json") as file:
-              x=json.load(file)
-          o=x.get("openai",{})
-          rows=x.get("consolidated",[])
-          ids=x.get("gameIds",[])
-          valid=(x.get("researchRevision")==10 and x.get("researchMode")=="openai_web"
-                 and x.get("gemini",{}).get("status")=="paused" and o.get("status")=="ok"
-                 and 1<=o.get("webCalls",0)<=4 and bool(o.get("sources"))
-                 and len(rows)==len(ids)>0 and len(set(ids))==len(ids)
-                 and {str(r.get("id")) for r in rows}=={str(i) for i in ids}
-                 and x.get("recommendationSchema")==2
-                 and all(r.get("sources") and r.get("verdict") and r.get("fusion") for r in rows))
-          print({"revision":x.get("researchRevision"),"date":x.get("date"),"sourceUpdated":x.get("sourceUpdated"),"status":o.get("status"),"webCalls":o.get("webCalls"),"coverage":[{"id":r.get("id"),"coverage":r.get("coverage"),"sources":len(r.get("sources",[]))} for r in rows],"tacticalCoverage":x.get("tacticalCoverage"),"latestAttempt":x.get("latestAttempt")})
-          full=valid and x.get("researchStatus")=="web_evidence_available" and not x.get("latestAttempt") and all(r.get("coverage")=="supported" for r in rows)
-          tactical=x.get("tacticalCoverage") or {}
-          recorded=full and all(str(i) in tactical for i in ids)
-          state="revision 10 confirmada; cobertura táctica registrada" if recorded else "revision 10 confirmada; cobertura táctica no registrada" if full else "informe pendiente de validación integral"
-          if not recorded:
-              print("::warning::"+state+"; no se realizará una consulta de pago durante el despliegue.")
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
-              f.write("Informe IA: "+state+". Sin consultas adicionales.\n")
-          PY
+          for path in report private/data.json members/admin; do
+            test "$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "https://sport-intelligence-api.informe041.workers.dev/$path")" = 403
+          done

@@ -3,7 +3,7 @@ import {memberRoute,privateAsset} from "./members.mjs";
 import {buildEvidence} from './evidence.mjs';
 import {fuseEvidence,selectionsFromFusion} from './fusion.mjs';
 import {canonicalNarrative} from './narrative.mjs';
-const BASE="https://raw.githubusercontent.com/informe041/sport-intelligence/main/site/";
+
 const GEMINI="gemini-3.5-flash-lite", OPENAI="gpt-5.4-mini";
 const ORIGIN="https://informe041.github.io";
 const day=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -12,7 +12,7 @@ async function init(db){
  await db.prepare("CREATE TABLE IF NOT EXISTS si_reports (day TEXT PRIMARY KEY, updated TEXT NOT NULL, payload TEXT NOT NULL)").run();
  await db.prepare("CREATE TABLE IF NOT EXISTS si_attempts (id TEXT PRIMARY KEY, month TEXT NOT NULL, provider TEXT NOT NULL)").run();
 }
-async function get(path){const r=await fetch(BASE+path,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error("source_"+r.status);return r.json();}
+async function fromArchive(db,path){const r=await privateAsset(db,path);if(!r)throw Error("missing_source");return r.json();}
 async function reserve(db,id,provider,limit){
  const r=await db.prepare("INSERT OR IGNORE INTO si_attempts (id,month,provider) SELECT ?,?,? WHERE (SELECT COUNT(*) FROM si_attempts WHERE month=? AND provider=?) < ?").bind(id,id.slice(0,7),provider,id.slice(0,7),provider,limit).run();
  return r.meta.changes===1;
@@ -114,6 +114,7 @@ async function researchOpenAI(key,evidence,ids,web=true){
 async function run(env){
  await init(env.DB);
  const date=day(), now=Date.now(), stamp=new Date(now).toISOString();
+ const get=path=>fromArchive(env.DB,path);
  const [data,context,news,memory]=await Promise.all([get("data.json"),get("context.json").catch(()=>null),get("news.json").catch(()=>null),get("memory.json").catch(()=>null)]);
  if(data.demo!==false||!Array.isArray(data.games)||!Number.isFinite(Date.parse(data.origin?.published))||now-Date.parse(data.origin.published)>48*3600000)throw Error("stale_source");
  const {games,evidence,tier}=buildEvidence(data,context,news,memory,date,now);
@@ -176,7 +177,7 @@ async function run(env){
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
-  if(url.pathname!=="/report"||request.headers.has("authorization")||request.method==="OPTIONS"){try{const response=await memberRoute(request,env);if(response)return response;}catch{return json({error:"service_unavailable"},503);}}
+  {try{const response=await memberRoute(request,env);if(response)return response;}catch{return json({error:"service_unavailable"},503);}}
   if(request.method==="POST"&&url.pathname==="/internal/run"){
    if(!env.SI_RUN_TOKEN||request.headers.get("authorization")!=="Bearer "+env.SI_RUN_TOKEN)return json({error:"unauthorized"},401);
    try{await run(env);return json({status:"completed",date:day()});}catch(e){return json({error:"generation_failed",reason:String(e.message).slice(0,80)},503);}
@@ -186,13 +187,6 @@ export default {
    if(url.pathname==="/"||url.pathname==="/health"){
     const db=await env.DB.prepare("SELECT 1 AS ok").first();
     return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,mode:"scheduled_read_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:RESEARCH_REVISION});
-   }
-   if(url.pathname==="/report"){
-    const date=url.searchParams.get("date")||day();
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return json({error:"invalid_date"},400);
-    await init(env.DB);
-    const row=await env.DB.prepare("SELECT payload FROM si_reports WHERE day=?").bind(date).first();
-    return row?json(JSON.parse(row.payload)):json({date,status:"pending"},404);
    }
    return json({error:"not_found"},404);
   }catch{return json({error:"service_unavailable"},503);}

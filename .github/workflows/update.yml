@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Recuperar datos privados de SI
+        run: python -m intelligence.private_store restore
       - run: python -m unittest discover -s tests -v
       - run: node --check site/research.js && node --check site/pregame.js && node --check site/quality.js && node --check site/app.js && node --check site/sw.js
       - run: node tests/reference.js
@@ -54,16 +56,6 @@ jobs:
           path: .intelligence/cache
           key: nba-v04-1-${{ github.run_id }}-${{ github.run_attempt }}
       - run: python -m unittest discover -s tests -v
-      - name: Conservar versiones anteriores al inicio
-        if: steps.ingest.outcome == 'success'
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -- site/data.json state/ledger.json state/odds-usage.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Actualizar corte NBA e historial prepartido"
-            git push origin HEAD:main
-          fi
       - name: Actualizar contexto oficial y resultados
         run: |
           if ! command -v pdftotext >/dev/null; then
@@ -101,15 +93,6 @@ jobs:
       - name: Actualizar referencias periodísticas
         run: python -m intelligence.news
       - run: python -m unittest discover -s tests -v
-      - name: Conservar observaciones de contexto
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -- site/context.json site/memory.json site/data.json site/news.json state/ledger.json state/odds-usage.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Actualizar contexto NBA y resultados verificados"
-            git push origin HEAD:main
-          fi
       - name: Verificar fuente BALLDONTLIE gratuita
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
@@ -134,23 +117,12 @@ jobs:
           Path("site/source-health.json").write_text(json.dumps(status, ensure_ascii=False))
           print("BALLDONTLIE:", status)
           PY
-      - name: Conservar copia de lectura del informe IA para Pages
+      - name: Conservar y evaluar recomendaciones privadas
         run: |
-          curl -fsS --retry 2 --max-time 20 "https://sport-intelligence-api.informe041.workers.dev/report" -o site/ai-report.json || printf '{}' > site/ai-report.json
-          python -c 'import json; from pathlib import Path; p=Path("site/ai-report.json"); x=json.loads(p.read_text()); print("IA snapshot:", x.get("date"),len(x.get("consolidated",[])))'
-      - name: Conservar y evaluar recomendaciones prepartido de IA
-        run: |
+          python -m intelligence.private_store report
           python -m intelligence.pick_history --recover
           python -m intelligence.postgame
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/pick-history.json site/postgame.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Conservar recomendaciones IA y resultados"
-            git push origin HEAD:main
-          fi
-      - name: Comprobar copia privada antes de la migración
-        run: python -m intelligence.private_store verify
+          python -m intelligence.private_store verify
       - name: Navegar fichas IA en Chromium móvil y escritorio
         run: |
           python -m pip install playwright
@@ -159,10 +131,26 @@ jobs:
           python tests/match_ai_browser.py
       - name: Generar nombres de recursos únicos por contenido
         run: python tests/version_assets.py
+      - name: Limitar Pages a la jornada pública y comprobar permisos
+        run: |
+          python -m intelligence.public_site
+          python tests/access_browser.py
+          for path in report private/data.json private/ledger.json members/admin; do
+            test "$(curl --max-time 20 -sS -o /dev/null -w '%{http_code}' "https://sport-intelligence-api.informe041.workers.dev/$path")" = 403
+          done
+      - name: Retirar copias de la rama pública tras comprobar la migración
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git rm --cached --ignore-unmatch -- site/{data,context,news,memory,pick-history,postgame,ai-report}.json state/{ledger,odds-usage}.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Mantener los registros actualizados exclusivamente en D1"
+            git push origin HEAD:main
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .si-pages
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -114,6 +114,38 @@ def run():
             expect(form).to_be_visible()
             legs.last.locator('[data-parlay-remove]').click()
             expect(legs).to_have_count(2)
+            # Synthetic initial readings. Keep both existing manual selections.
+            page.evaluate("""() => {
+              const date="2026-12-17";
+              siParlayDay=date;stale=false;
+              const games=Array.from({length:7},(_,i)=>({date,id:"auto-"+i,
+               tip:"2026-12-17T20:00:00Z",home:"Home "+i,away:"Away "+i,distribution:{home_win:60+i}}));
+              data.games.push(...games);
+              siAiReports.set(date,{status:"ready",checked:Date.now(),data:{date,updated:new Date().toISOString(),
+                openai:{status:"ok"},researchMode:"openai_web",consolidated:games.map(g=>({id:g.id,
+                 reading:{...g,side:"home",comparison:{count:5,homeLeads:5,total:220}}}))}});
+              draw();
+            }""")
+            page.set_viewport_size(dict(width=320,height=700))
+            page.locator('[data-suggest-n="6"]').click()
+            picks=page.locator('[data-suggest-game]')
+            expect(picks).to_have_count(0)
+            page.locator('[data-suggest-early]').click()
+            expect(picks).to_have_count(6)
+            expect(picks.first).to_have_attribute("data-suggest-game","auto-6")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.evaluate("data.games.find(x=>x.id==='auto-6').result={status:'final'}")
+            page.locator('[data-suggest-add]').click()
+            expect(legs).to_have_count(2)
+            expect(picks.first).to_have_attribute("data-suggest-game","auto-5")
+            picks.last.click()
+            expect(page.locator('[data-suggest-add]')).to_contain_text("Añadir 5")
+            page.locator('[data-suggest-add]').click()
+            expect(legs).to_have_count(7)
+            expect(legs.last).to_contain_text("Modelo provisional")
+            page.locator('[data-parlay-finish]').click()
+            expect(page.locator('.si-suggest')).to_have_count(0)
+            print("Parlay suggestions ranking, freshness, selection and confirmation OK",flush=True)
             assert not errors,errors
             print("Personal ticket navigation, editing, persistence, results and desktop OK",flush=True)
             browser.close()

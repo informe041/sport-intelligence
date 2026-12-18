@@ -302,7 +302,7 @@ function siFetchAi(date,force=false){
  read(SI_AI_URL+encodeURIComponent(date)).then(x=>({status:"ready",data:x})).catch(async err=>{
   try{if(window.siPrivate)throw Error("private");const r=await fetch("ai-report.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(r.ok){const x=await r.json();if(validate(x))return {status:"snapshot",data:x};}}catch{}
   return {status:err.message==="404"?"pending":"error",data:old?.data};
- }).then(result=>{if(siAiReports.get(date)===ticket)siAiReports.set(date,{...result,checked:Date.now()});}).finally(()=>{clearTimeout(timer);if(["generator","assistant","dashboard","alerts"].includes(page))draw();notifyNew();});
+ }).then(result=>{if(siAiReports.get(date)===ticket)siAiReports.set(date,{...result,checked:Date.now()});}).finally(()=>{clearTimeout(timer);if(["generator","assistant","dashboard","alerts","parlay"].includes(page))draw();notifyNew();});
 }
 function siStoredSummary(r,report,g){
  if(report?.researchRevision!==9)return siAiClean(r?.summary||r?.verdict?.reason);
@@ -850,6 +850,7 @@ function draw() {
     }
     if(page==="parlay"){
       if(!data.games.some(g=>g.date===siParlayDay))siParlayDay=date||null;
+      siFetchAi(siParlayDay);
       $("other").innerHTML=siParlayCard(data,contextData,siParlayDay,now,stale||expired,true);
       siRestoreParlayDraft($("other"));
       return;
@@ -993,7 +994,7 @@ function siParlayFields(form){
  form.querySelector("[data-parlay-line]").hidden=!points;target.disabled=!points;target.required=points;
 }
 document.addEventListener("change",e=>{
- if(e.target.id==="si-parlay-date"){siParlayDay=e.target.value;draw();return;}
+ if(e.target.id==="si-parlay-date"){siSuggest.n=0;siSuggest.notice="";siParlayDay=e.target.value;draw();return;}
  const f=e.target.closest("#si-parlay-form");
  if(!f)return;
  if(e.target.name==="game"){f.elements.side.value="";siParlayFields(f);}
@@ -1013,6 +1014,7 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if(b.closest(".si-suggest")){siSuggestClick(b,page==="parlay"?siParlayDay:data.games[selected]?.date);return;}
   if(b.dataset.addPick){
     const g=overlayContext(data.games[selected],contextData),kind=b.dataset.addPick;
     const p=siCurrentPick(g,siEditorial(g),kind);

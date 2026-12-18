@@ -1986,3 +1986,16 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 .si-lab-values b{font-size:13px;font-variant-numeric:tabular-nums}
 .si-lab-values .si-lab-min{background:#def8ee;color:#075e47}
 @media(max-width:395px){.si-lab-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.si-parlay .si-suggest{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);padding:12px;border:1px solid #d3defe;border-radius:16px;background:linear-gradient(125deg,#eff9ff,#f6f1ff);color:#2142a6;container-type:inline-size}
+.si-suggest .si-amount{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+@container (max-width:290px){.si-suggest .si-amount{grid-template-columns:repeat(3,1fr)}}
+.si-parlay .si-suggest button{cursor:pointer;min-height:44px;min-width:0;border:1px solid #c8d7fc;border-radius:11px;background:white;color:#234398;padding:6px;font-size:13px;line-height:1.4;font-family:inherit;white-space:normal;overflow-wrap:anywhere}
+.si-suggest .si-amount button{font-size:16px;font-weight:750}
+.si-parlay .si-suggest button[aria-pressed=true],.si-parlay .si-suggest button[data-suggest-add]{background:linear-gradient(110deg,#075acb,#6332cf);color:white;font-weight:700}
+.si-parlay .si-suggest button[data-suggest-game]{text-align:left;display:grid;gap:3px;position:relative;padding:10px 35px 10px 10px;color:#1b315d;background:white;font-size:14px}
+.si-suggest button[data-suggest-game] span{font-size:12px;color:#455a79;font-weight:500}
+.si-suggest button[data-suggest-game]:after{position:absolute;top:10px;right:9px;content:"";width:20px;height:20px;text-align:center;line-height:20px;border:1px solid #b2c1dc;border-radius:50%}
+.si-parlay .si-suggest button[data-suggest-game][aria-pressed=true]{background:#fff;border-color:#5386ff;color:#14358a}
+.si-suggest button[data-suggest-game][aria-pressed=true]:after{content:"✓";background:#08785b;border-color:#08785b;color:white}
+.si-parlay .si-suggest button:disabled{opacity:.55;cursor:default}

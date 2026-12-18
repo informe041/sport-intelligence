@@ -1,7 +1,7 @@
 {
   "schema": 4,
   "demo": false,
-  "updated": "2026-12-18T07:48:40.174778+00:00",
+  "updated": "2026-12-18T07:51:19.953023+00:00",
   "through": "2026-12-16",
   "origin": {
     "provider": "Kaggle / Eoin A. Moore",
@@ -1153,7 +1153,7 @@
         "away": 115,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       },
       "head_to_head": [
         {
@@ -2320,7 +2320,7 @@
         "away": 110,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       },
       "head_to_head": []
     },
@@ -3442,7 +3442,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       },
       "head_to_head": []
     },
@@ -4580,7 +4580,7 @@
         "away": 107,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       },
       "head_to_head": []
     },
@@ -5713,7 +5713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       },
       "head_to_head": [
         {
@@ -6866,7 +6866,7 @@
         "away": 122,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       },
       "head_to_head": [
         {
@@ -12584,7 +12584,7 @@
         "away": 99,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -18453,7 +18453,7 @@
         "away": 108,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -24404,7 +24404,7 @@
         "away": 101,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -30502,7 +30502,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -36459,7 +36459,7 @@
         "away": 125,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -42462,7 +42462,7 @@
         "away": 104,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -48497,7 +48497,7 @@
         "away": 129,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -54375,7 +54375,7 @@
         "away": 113,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -60166,7 +60166,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -65829,7 +65829,7 @@
         "away": 119,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -71437,7 +71437,7 @@
         "away": 103,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -76800,7 +76800,7 @@
         "away": 117,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -82862,7 +82862,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -89018,7 +89018,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -95177,7 +95177,7 @@
         "away": 86,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -101105,7 +101105,7 @@
         "away": 120,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -106968,7 +106968,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -112820,7 +112820,7 @@
         "away": 130,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -118822,7 +118822,7 @@
         "away": 124,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -124713,7 +124713,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -130332,7 +130332,7 @@
         "away": 96,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -136238,7 +136238,7 @@
         "away": 106,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -141791,7 +141791,7 @@
         "away": 114,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -147303,7 +147303,7 @@
         "away": 102,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -153407,7 +153407,7 @@
         "away": 111,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -159380,7 +159380,7 @@
         "away": 121,
         "status": "final",
         "source": "Kaggle / Eoin A. Moore",
-        "verified_at": "2026-12-18T07:48:40.174778+00:00"
+        "verified_at": "2026-12-18T07:51:19.953023+00:00"
       }
     },
     {
@@ -183108,18 +183108,22 @@
       "total": 219.0,
       "margin": 2.0,
       "distribution": {
-        "home_win": 56.3,
-        "away_win": 43.7,
+        "home_win": 56.4,
+        "away_win": 43.6,
         "total_range80": [
-          194,
-          245
+          194.14,
+          244.77
         ],
         "margin_range80": [
-          -17,
-          21
+          -16.78,
+          21.3
         ],
         "calibrated": false,
-        "draws": 1046,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 56.3,
+          "valid": 1046
+        },
         "n": 1075
       },
       "other_margins": {
@@ -188575,18 +188579,22 @@
       "total": 221.0,
       "margin": -2.4,
       "distribution": {
-        "home_win": 43.1,
-        "away_win": 56.9,
+        "home_win": 42.1,
+        "away_win": 57.9,
         "total_range80": [
-          196,
-          246
+          196.33,
+          247.45
         ],
         "margin_range80": [
-          -22,
-          17
+          -21.56,
+          16.11
         ],
         "calibrated": false,
-        "draws": 1041,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 43.1,
+          "valid": 1041
+        },
         "n": 1075
       },
       "other_margins": {
@@ -194155,18 +194163,22 @@
       "total": 226.0,
       "margin": 1.4,
       "distribution": {
-        "home_win": 54.5,
-        "away_win": 45.5,
+        "home_win": 55.2,
+        "away_win": 44.8,
         "total_range80": [
-          201,
-          252
+          202.09,
+          250.74
         ],
         "margin_range80": [
-          -18,
-          20
+          -17.68,
+          20.03
         ],
         "calibrated": false,
-        "draws": 1051,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 54.5,
+          "valid": 1051
+        },
         "n": 1075
       },
       "other_margins": {
@@ -199109,18 +199121,22 @@
       "total": 225.0,
       "margin": 10.2,
       "distribution": {
-        "home_win": 75.9,
-        "away_win": 24.1,
+        "home_win": 76.1,
+        "away_win": 23.9,
         "total_range80": [
-          200,
-          250
+          199.19,
+          250.24
         ],
         "margin_range80": [
-          -9,
-          29
+          -8.96,
+          29.04
         ],
         "calibrated": false,
-        "draws": 1058,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 75.9,
+          "valid": 1058
+        },
         "n": 1075
       },
       "other_margins": {
@@ -204465,18 +204481,22 @@
       "total": 217.8,
       "margin": -0.8,
       "distribution": {
-        "home_win": 48.3,
-        "away_win": 51.7,
+        "home_win": 48.2,
+        "away_win": 51.8,
         "total_range80": [
-          193,
-          243
+          192.6,
+          242.84
         ],
         "margin_range80": [
-          -20,
-          18
+          -20.09,
+          17.57
         ],
         "calibrated": false,
-        "draws": 1048,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 48.3,
+          "valid": 1048
+        },
         "n": 1075
       },
       "other_margins": {
@@ -209599,18 +209619,22 @@
       "total": 217.3,
       "margin": 7.9,
       "distribution": {
-        "home_win": 71.7,
-        "away_win": 28.3,
+        "home_win": 72.2,
+        "away_win": 27.8,
         "total_range80": [
-          192,
-          243
+          190.6,
+          243.8
         ],
         "margin_range80": [
-          -11,
-          27
+          -10.36,
+          26.73
         ],
         "calibrated": false,
-        "draws": 1042,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 71.7,
+          "valid": 1042
+        },
         "n": 1075
       },
       "other_margins": {
@@ -215400,18 +215424,22 @@
       "total": 219.7,
       "margin": 7.7,
       "distribution": {
-        "home_win": 71.3,
-        "away_win": 28.7,
+        "home_win": 70.3,
+        "away_win": 29.7,
         "total_range80": [
-          194,
-          245
+          193.61,
+          247.04
         ],
         "margin_range80": [
-          -12,
-          27
+          -12.08,
+          27.34
         ],
         "calibrated": false,
-        "draws": 1047,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 71.3,
+          "valid": 1047
+        },
         "n": 1075
       },
       "other_margins": {
@@ -221045,18 +221073,22 @@
       "total": 219.9,
       "margin": -1.7,
       "distribution": {
-        "home_win": 45.6,
-        "away_win": 54.4,
+        "home_win": 45.8,
+        "away_win": 54.2,
         "total_range80": [
-          195,
-          246
+          195.04,
+          244.65
         ],
         "margin_range80": [
-          -21,
-          17
+          -20.49,
+          17.13
         ],
         "calibrated": false,
-        "draws": 1041,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 45.6,
+          "valid": 1041
+        },
         "n": 1075
       },
       "other_margins": {
@@ -226489,18 +226521,22 @@
       "total": 226.1,
       "margin": -2.5,
       "distribution": {
-        "home_win": 43.4,
-        "away_win": 56.6,
+        "home_win": 41.7,
+        "away_win": 58.3,
         "total_range80": [
-          201,
-          252
+          201.24,
+          251.54
         ],
         "margin_range80": [
-          -22,
-          17
+          -21.94,
+          16.01
         ],
         "calibrated": false,
-        "draws": 1040,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 43.4,
+          "valid": 1040
+        },
         "n": 1075
       },
       "other_margins": {
@@ -231812,18 +231848,22 @@
       "total": 223.6,
       "margin": 2.2,
       "distribution": {
-        "home_win": 56.7,
-        "away_win": 43.3,
+        "home_win": 56.5,
+        "away_win": 43.5,
         "total_range80": [
-          199,
-          250
+          198.87,
+          250.08
         ],
         "margin_range80": [
-          -17,
-          21
+          -16.58,
+          20.18
         ],
         "calibrated": false,
-        "draws": 1053,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 56.7,
+          "valid": 1053
+        },
         "n": 1075
       },
       "other_margins": {
@@ -237035,18 +237075,22 @@
       "total": 222.4,
       "margin": 7.4,
       "distribution": {
-        "home_win": 70.6,
-        "away_win": 29.4,
+        "home_win": 69.1,
+        "away_win": 30.9,
         "total_range80": [
-          197,
-          248
+          197.2,
+          245.85
         ],
         "margin_range80": [
-          -12,
-          26
+          -12.04,
+          26.03
         ],
         "calibrated": false,
-        "draws": 1042,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 70.6,
+          "valid": 1042
+        },
         "n": 1075
       },
       "other_margins": {
@@ -242561,18 +242605,22 @@
       "total": 223.7,
       "margin": 4.3,
       "distribution": {
-        "home_win": 63.0,
-        "away_win": 37.0,
+        "home_win": 61.4,
+        "away_win": 38.6,
         "total_range80": [
-          199,
-          249
+          199.03,
+          247.98
         ],
         "margin_range80": [
-          -15,
-          23
+          -15.14,
+          22.65
         ],
         "calibrated": false,
-        "draws": 1053,
+        "draws": 2000,
+        "empirical_shadow": {
+          "home_win": 63.0,
+          "valid": 1053
+        },
         "n": 1075
       },
       "other_margins": {
@@ -456239,38 +456287,32 @@
       "bins": [
         {
           "low": 50,
-          "n": 89,
-          "wins": 46,
-          "expected": 55.0
+          "n": 87,
+          "wins": 47,
+          "expected": 54.9
         },
         {
           "low": 60,
-          "n": 94,
-          "wins": 58,
-          "expected": 64.6
+          "n": 95,
+          "wins": 59,
+          "expected": 64.2
         },
         {
           "low": 70,
-          "n": 44,
+          "n": 43,
           "wins": 33,
-          "expected": 75.0
+          "expected": 74.5
         },
         {
           "low": 80,
-          "n": 12,
+          "n": 13,
           "wins": 10,
-          "expected": 82.8
-        },
-        {
-          "low": 90,
-          "n": 1,
-          "wins": 1,
-          "expected": 90.6
+          "expected": 82.9
         }
       ],
       "raw": {
-        "brier": 0.2276,
-        "loss": 0.647
+        "brier": 0.2273,
+        "loss": 0.6464
       },
       "scale": {
         "brier": 0.2277,
@@ -456280,9 +456322,9 @@
         "brier": 0.2264,
         "loss": 0.6436
       },
-      "legacy": {
-        "brier": 0.2273,
-        "loss": 0.6464
+      "empirical": {
+        "brier": 0.2276,
+        "loss": 0.647
       }
     },
     "residual_n": 1075,
@@ -456584,7 +456626,7 @@
   "sources": {
     "Calendario y estadísticas": "Kaggle · Eoin A. Moore · CC0 · versión 580. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
     "Actualización": "Fuente: 2026-12-17T05:46:24.197Z. Corte base: 2026-12-16. 398 finales y 0 inicios previos sin resultado. Memoria SI: 3 finales adicionales incorporados al cálculo.",
-    "Modelo": "Regresión 2024–25. Distribución empírica de residuos emparejados de 2025–26. Se excluyen empates y marcadores no positivos. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
+    "Modelo": "Regresión 2024–25. Ganador por simulación de 2.000 pares de residuos de 2025–26. Distribución empírica en evaluación paralela. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
     "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
     "Mercado": "Contexto: sin consultas externas nuevas."
   },

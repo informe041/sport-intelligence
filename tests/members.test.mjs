@@ -77,3 +77,25 @@ test("Repeated sign-in attempts are limited",async()=>{
  for(let i=0;i<12;i++)assert.equal((await login()).status,401);
  assert.equal((await login()).status,429);
 });
+
+import {deliver,endpoint} from "../cloudflare/notices.mjs";
+test("push opt-in: approved sessions, controlled origins, no duplicates or revoked devices",async()=>{
+ for(const url of ["https://localhost/internals","https://web.push.apple.com.bad.test/abcdef123456789","https://fcm.googleapis.com/not-push","http://web.push.apple.com/aaaaaaaaaaaa"])assert.equal(endpoint(url),null);
+ const b=await register(profile("Test Notices","notices@example.org"));
+ assert.equal((await call("members/notices",b.session)).status,403);
+ db.prepare("UPDATE si_members SET state='approved' WHERE id=?").run(b.id);
+ const {key}=await (await call("members/notices",b.session)).json();
+ assert.ok(key);
+ assert.equal((await call("members/notices",b.session,{endpoint:"https://example.org",key})).status,400);
+ const url="https://web.push.apple.com/test_subscription_fixture";
+ assert.equal((await call("members/notices",b.session,{endpoint:url,key})).status,200);
+ const now=Date.now()+5000;
+ let count=0;
+ const send=async(u,q)=>{assert.equal(u,url);assert.equal(q.body.length,0);assert.match(q.headers.Authorization,/^vapid t=/);count++;return new Response(null,{status:201});};
+ await deliver(DB,now,send,now);
+ await deliver(DB,now,send,now);
+ assert.equal(count,1);
+ await call("members/logout",b.session,{});
+ await deliver(DB,now+1,send,now+1);
+ assert.equal(count,1);
+});

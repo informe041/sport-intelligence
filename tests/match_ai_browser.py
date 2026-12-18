@@ -96,6 +96,17 @@ def run():
                 const panel=document.createElement("div");
                 panel.innerHTML=siAiVerdict(basic,null,false,false,{},false,fallback);
                 assert(panel.querySelector("[data-ai-estimate]").textContent.includes("63,7%")&&panel.querySelector("[data-projected-score]").textContent.includes("Total 225"),"Missing detail");
+                const early={...row,verdict:{winnerSide:null},selections:{},coverage:"limited",fusion:{winner:{score:null}},reading:{
+                    home:g.home,away:g.away,tip:g.tip,side:"home",split:true,explanation:"El descanso favorece al equipo local.",
+                    comparison:{homeLeads:4,awayLeads:1,count:5,total:224.3}}};
+                siAiReports.get(date).data.consolidated=[early];
+                const edition=siEditorial(basic,now);
+                panel.innerHTML=siAiVerdict(basic,early,true,false,{},false,edition);
+                assert(panel.textContent.includes("ANÁLISIS OPENAI")&&panel.textContent.includes("4 de 5")&&panel.textContent.includes("224,3"),"Morning read without live odds");
+                assert(!panel.querySelector("[data-add-pick]")&&!edition.officialSide,"Unverified early selection");
+                assert(fixtureCard(basic).includes("5 de 5 modelos"),"Missing daily edition");
+                assert(!siInitialReading({...basic,home:"Other"},edition,now),"Mismatched reading");
+                assert(!siInitialReading(basic,edition,Date.parse(g.tip)),"Late reading");
                 const limited={...row,verdict:{winnerSide:null},selections:{},coverage:"limited",fusion:{winner:{score:null}}};
                 siAiReports.get(date).data.consolidated=[limited];
                 assert(fixtureCard(basic).includes("Modelo provisional · Indiana Pacers")&&!siEditorial(basic).officialSide,"Missing market hides numeric projection");

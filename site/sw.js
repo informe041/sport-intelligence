@@ -42,3 +42,13 @@ self.addEventListener("fetch", (e) => {
     ),
   );
 });
+self.addEventListener("push",e=>{
+ e.waitUntil(self.registration.showNotification("Sport Intelligence · NBA",{
+  body:"Hay novedades de disponibilidad o de análisis. Abre la campana para consultarlas.",
+  tag:"si-nba-update",icon:new URL("./assets/icon-192.png",self.registration.scope).href
+ }));
+});
+self.addEventListener("notificationclick",e=>{
+ e.notification.close();
+ e.waitUntil(self.clients.openWindow(new URL("./app.html#alerts",self.registration.scope).href));
+});

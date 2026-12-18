@@ -1,0 +1,21 @@
+name: SI · Activar propietario
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: ID de solicitud de tu dispositivo (16 caracteres, nunca la clave privada)
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  owner:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vincular al propietario verificado por GitHub
+        env:
+          SI_ACCOUNT: ${{ inputs.account }}
+        run: python3 -m intelligence.private_store owner

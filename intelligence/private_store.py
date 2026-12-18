@@ -21,7 +21,7 @@ def identity():
 
 
 def transfer(path,token,body=None):
-    req=urllib.request.Request(ROOT+path,data=body,headers={"Authorization":"Bearer "+token,"Content-Type":"application/octet-stream"})
+    req=urllib.request.Request(ROOT+path,data=body,headers={"User-Agent":"SportIntelligence-Actions/1.0","Authorization":"Bearer "+token,"Content-Type":"application/octet-stream"})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req,timeout=45) as r:

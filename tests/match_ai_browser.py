@@ -159,6 +159,22 @@ def run():
                             assert(card.textContent.includes("Pronóstico provisional")===!official,"Incorrect validation status "+kind);
                         }
                     }
+                    const q={published:stamp,observed:stamp,books:3,fair:50};
+                    const testGame={...g,market:{h2h:q,totals:{...q,point:227},spreads:{...q,point:-2.5}}};
+                    const spread={...picks.spread,validated:true,score:61};
+                    const testDecision={provisional:false,officialSelections:{spread},fusion:{spread:{validated:true,market:50,line:-2.5,side:"away",score:39,reason:"Prueba de presentación"}}};
+                    el.className="app";
+                    el.style.cssText="position:fixed;visibility:hidden;top:0;left:0;display:block;padding:0;min-width:0";
+                    el.innerHTML=siSelectionPanel(testGame,testDecision);
+                    document.body.appendChild(el);
+                    assert(el.querySelectorAll(".si-best-tag").length===1,"One recommendation");
+                    const btn=el.querySelector(".si-ticket-primary");
+                    assert(btn.dataset.addPick==="spread"&&JSON.parse(btn.dataset.leg).target===2.5,"Wrong parlay line");
+                    for(const width of [320,375,393,430]){
+                        el.style.width=(width-32)+"px";
+                        assert(el.scrollWidth<=el.clientWidth+1&&btn.offsetHeight>=44,"Mobile recommendation overflow");
+                    }
+                    el.remove();
                     assert(g.distribution.home_win===63.7&&g.market.h2h.fair===44.73&&g.market.totals.point===227&&g.market.spreads.point===2.5,"Raw input altered");
                 }""")
                 expect(panel.locator("[data-ai-verdict-title]")).not_to_have_text("Preparando el análisis",timeout=35000)

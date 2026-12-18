@@ -163,3 +163,17 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Confirmar que Pages solo publica la jornada básica
+        run: |
+          set -eu
+          base="https://informe041.github.io/sport-intelligence"
+          for i in $(seq 1 8); do
+            if curl -fsS --max-time 15 "$base/?check=$GITHUB_RUN_ID-$i" | grep -q 'id="register"'; then break; fi
+            sleep 5
+          done
+          curl -fsS --max-time 15 "$base/jornada.json?check=$GITHUB_RUN_ID" | python -c 'import sys,json; x=json.load(sys.stdin); assert x["games"] and all(set(g)<={"date","tip","home","away","home_abbr","away_abbr","result"} for g in x["games"]); print("Partidos públicos",len(x["games"]))'
+          for file in data.json postgame.json memory.json context.json news.json pick-history.json ai-report.json; do
+            code=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$base/$file?check=$GITHUB_RUN_ID")
+            echo "$file $code"
+            test "$code" = 404
+          done

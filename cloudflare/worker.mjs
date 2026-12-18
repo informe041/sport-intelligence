@@ -186,7 +186,7 @@ export default {
   try{
    if(url.pathname==="/"||url.pathname==="/health"){
     const db=await env.DB.prepare("SELECT 1 AS ok").first();
-    return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,mode:"scheduled_read_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:RESEARCH_REVISION});
+    return json({service:"sport-intelligence-api",version:"1.0.0",database:db?.ok===1,geminiConfigured:!!env.GEMINI_API_KEY,openaiConfigured:!!env.OPENAI_API_KEY,accessSchema:1,mode:"members_only",evidenceSchema:3,aiProvider:"openai",geminiActive:false,monthlyAttempts:MONTHLY_ATTEMPTS,maxWebCalls:MAX_WEB_CALLS,researchRevision:RESEARCH_REVISION});
    }
    return json({error:"not_found"},404);
   }catch{return json({error:"service_unavailable"},503);}

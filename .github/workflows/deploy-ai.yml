@@ -29,7 +29,7 @@ jobs:
       - name: Verify database and configured credentials without spending
         run: |
           for i in $(seq 1 12); do
-            if curl --max-time 10 -fsS "https://sport-intelligence-api.informe041.workers.dev/health?check=$i" | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False and x.get("researchRevision")==10, x; print(x)'; then
+            if curl --max-time 10 -fsS "https://sport-intelligence-api.informe041.workers.dev/health?check=$i" | python -c 'import sys,json; x=json.load(sys.stdin); assert x.get("version")=="1.0.0" and all(x.get(k) for k in ("database","openaiConfigured")) and x.get("aiProvider")=="openai" and x.get("geminiActive") is False and x.get("accessSchema")==1 and x.get("researchRevision")==10, x; print(x)'; then
               exit 0
             fi
             sleep 5
@@ -39,5 +39,11 @@ jobs:
       - name: Verificar privacidad del informe y tacticalCoverage sin generar análisis
         run: |
           for path in report private/data.json members/admin; do
-            test "$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "https://sport-intelligence-api.informe041.workers.dev/$path")" = 403
+            for i in $(seq 1 6); do
+              code=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "https://sport-intelligence-api.informe041.workers.dev/$path?check=$i")
+              echo "$path anonymous status $code"
+              if [ "$code" = 403 ]; then break; fi
+              sleep 4
+            done
+            test "$code" = 403
           done

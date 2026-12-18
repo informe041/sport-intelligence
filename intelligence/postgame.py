@@ -108,6 +108,7 @@ def fusion_audit(memory, picks):
 
 def evaluate(memory,ledger,picks,news=None,previous=None):
     rows=[]
+    prospective=[]
     old={str(r["id"]):r for r in (previous or {}).get("games",[])}
     for key,g in memory.get("games",{}).items():
         if g.get("date","")<START or not is_final(g):continue
@@ -116,6 +117,13 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
         observed,p=choices[-1]; r=g["result"]; real_margin=r["home"]-r["away"]; real_total=r["home"]+r["away"]
         home_win=p.get("distribution",{}).get("home_win")
         if not number(home_win) or not 0<=home_win<=100:home_win=None
+        for _, candidate in choices:
+            d = candidate.get("distribution", {})
+            values = (d.get("home_win"), (d.get("empirical_shadow") or {}).get("home_win"),
+                      (candidate.get("challengers") or {}).get("joint"))
+            if all(number(v) and 0 <= v <= 100 for v in values):
+                prospective.append((values, real_margin > 0))
+                break
         market=market_prob(p,observed)
         rest={s:p.get(s+"_form",{}).get("rest") for s in SIDES}
         injury=injury_flags(g,observed)
@@ -183,6 +191,10 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
         "notes":"Última proyección válida anterior al inicio. Contexto descriptivo, no atribución causal. Sin cambio automático del modelo."}
     from .precision_replay import replay
     result["market_replay"] = replay(memory, ledger)
+    result["prospective_winner"] = {
+        name: score_probabilities([(values[i], y) for values,y in prospective])
+        for i,name in enumerate(("incumbent", "empirical", "joint"))
+    }
     result["validated_fusion"] = fusion_audit(memory, picks)
     return result
 

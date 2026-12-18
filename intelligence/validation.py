@@ -93,7 +93,7 @@ def monitor(season, model, config):
         rows.append(
             (
                 int(g["h"] > g["a"]),
-                dict(raw=raw, legacy=legacy, **compare(config, h - a, s["elo"], s["rest"])),
+                dict(raw=legacy, empirical=raw, **compare(config, h - a, s["elo"], s["rest"])),
             )
         )
 
@@ -127,7 +127,7 @@ def monitor(season, model, config):
         n=len(rows),
         training=config["n"],
         bins=bins,
-        **{k: scores(k) for k in ("raw", "scale", "joint", "legacy")},
+        **{k: scores(k) for k in ("raw", "scale", "joint", "empirical")},
     )
 
 

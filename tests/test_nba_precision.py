@@ -11,9 +11,12 @@ class PrecisionTests(unittest.TestCase):
         form = {"10": {"pf": 110, "pa": 109, "diff": 1}, "memory_stale_ratings": ["10"]}
         model = dict(weights=[[110], [109]], errors=[[0,0], [-2,0], [-1,0], [0,0]])
         a, b = [projection(i, model, form, form, [1,1], 0) for i in ("a", "b")]
-        self.assertEqual(a, b)
-        self.assertEqual(a["distribution"]["home_win"], 66.7)
-        self.assertEqual(a["distribution"]["draws"], 3)
+        self.assertEqual(a["distribution"]["empirical_shadow"], b["distribution"]["empirical_shadow"])
+        from intelligence.history import simulate
+        old = simulate((110,109),model["errors"],"a")
+        self.assertEqual(a["distribution"]["home_win"], round(100*old["home_win"]/(1-old["tie"]),1))
+        self.assertEqual(a["distribution"]["empirical_shadow"]["home_win"], 66.7)
+        self.assertEqual(a["distribution"]["empirical_shadow"]["valid"], 3)
         self.assertEqual(a["hist"]["margin"], [(-1,1), (1,2)])
         self.assertIsNone(empirical(110, 109, [(-1,0)]))
 
@@ -71,8 +74,8 @@ class PrecisionTests(unittest.TestCase):
         model = dict(weights=[[101], [100]], errors=[[0,0], [-2,0]])
         result = monitor(season, model, config)
         self.assertEqual(result["n"], 3)
-        self.assertEqual(result["raw"]["brier"], .25)
-        self.assertIn("legacy", result)
+        self.assertEqual(result["empirical"]["brier"], .25)
+        self.assertIn("raw", result)
         config["through"] = "2026-12-01"
         with self.assertRaises(ValueError):
             monitor(season, model, config)
@@ -90,3 +93,18 @@ class PrecisionTests(unittest.TestCase):
         self.assertEqual(q["books"],3)
         self.assertEqual(q["book"],"B")
         self.assertEqual(q["shadow_median"]["book"],"A")
+
+    def test_first_paired_forecast_only(self):
+        from intelligence.postgame import evaluate
+        g = dict(home="H", away="A", tip="2026-12-18T01:00Z", date="2026-12-17")
+        p = dict(g, published="2026-12-17T10:00Z", home_points=110, away_points=100,
+                 total=210, margin=10, challengers=dict(joint=60))
+        g["result"] = dict(status="final",source="NBA",verified_at="2026-12-18T04:00Z",home=102,away=100)
+        ledger = {"1":[dict(observed=f"2026-12-17T{hour}:00Z",prediction=dict(p,
+                  distribution=dict(home_win=70,empirical_shadow=dict(home_win=v))))
+                  for hour,v in [(12,None),(14,40),(15,80)]]}
+        scores = evaluate({"games":{"1":g}},ledger,{})["prospective_winner"]
+        self.assertEqual(scores["empirical"]["n"],1)
+        self.assertEqual(scores["empirical"]["hits"],0)
+        self.assertEqual(scores["incumbent"]["hits"],1)
+        self.assertEqual(scores["joint"]["brier"],.16)

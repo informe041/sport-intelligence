@@ -197,20 +197,58 @@ function upcoming(now) {
     rollover = setTimeout(draw, Math.min(next - now + 50, 2147483647));
 }
 
+let siPushActive=false,siNoticeStatus="";
 function noticeSettings(){
-  const supported="Notification" in window && "serviceWorker" in navigator;
-  return '<section class="panel"><h2>Avisos en el dispositivo</h2><p>'+(!supported?'Este navegador no admite avisos locales.':localNotices?'Avisos locales activados.':'Avisos locales desactivados.')+'</p>'+(supported?'<button class="alert-read" data-notices="1">'+(localNotices?"Desactivar avisos":"Activar avisos")+'</button>':'')+'<small>Requiere tu permiso. Solo emite novedades verificadas mientras la aplicación está abierta; no es push en segundo plano.</small></section>';
+ const supported="Notification" in window&&"serviceWorker" in navigator;
+ const background=supported&&"PushManager" in window&&!!window.siPrivate;
+ const caption=siPushActive?"Avisos en segundo plano activados.":localNotices?"Avisos activados con la aplicación abierta.":"Avisos del dispositivo desactivados.";
+ return '<section class="panel"><h2>Avisos en el dispositivo</h2><p>'+esc(caption)+'</p>'+
+  (supported?'<button class="alert-read" data-notices="1">'+(localNotices||siPushActive?"Desactivar avisos":"Activar avisos")+'</button>':"")+
+  (background&&!siPushActive&&localNotices?'<button class="alert-read" data-enable-push="1">Activar en segundo plano</button>':"")+
+  '<p role="status">'+esc(siNoticeStatus)+'</p><small>Recibe cambios de disponibilidad y de análisis. En iPhone, añade la app a la pantalla de inicio y activa los avisos desde allí. El historial está en la campana.</small></section>';
 }
-async function toggleNotices(){
-  if(localNotices){localNotices=false;}
-  else if("Notification" in window && "serviceWorker" in navigator){
-    try {
-      localNotices=(await Notification.requestPermission())==="granted";
-      if(localNotices)localNoticeIds=activeAlerts(contextData,data.games).map(r=>r.id);
-    }catch(e){localNotices=false;}
+async function siNoticeApi(payload){
+ const r=await window.siPrivate("/members/notices",payload?{method:"POST",body:JSON.stringify(payload)}:{});
+ if(!r.ok)throw Error("notices");
+ return r.json();
+}
+async function siRestoreNotices(){
+ if(!window.siPrivate||!("PushManager" in window)||!("Notification" in window)||Notification.permission!=="granted")return;
+ try{
+  const reg=await navigator.serviceWorker.ready;
+  if(await reg.pushManager.getSubscription()){
+   siPushActive=(await siNoticeApi()).active===true;
+   if(page==="alerts")draw();
   }
-  try {localStorage.setItem("si-local-notices",localNotices?"yes":"no");localStorage.setItem("si-notified",JSON.stringify(localNoticeIds));}catch(e){}
-  draw();
+ }catch{}
+}
+async function toggleNotices(upgrade=false){
+ siNoticeStatus="";
+ try{
+  if((localNotices||siPushActive)&&!upgrade){
+   if(siPushActive){
+    await siNoticeApi({disable:true});
+    const reg=await navigator.serviceWorker.ready;
+    await (await reg.pushManager.getSubscription())?.unsubscribe();
+   }
+   siPushActive=localNotices=false;
+  }else{
+   localNotices=(await Notification.requestPermission())==="granted";
+   if(!localNotices)siNoticeStatus="Revisa el permiso de notificaciones del dispositivo.";
+   else{
+    localNoticeIds=activeAlerts(contextData,data.games).map(r=>r.id);
+    if(window.siPrivate&&"PushManager" in window){
+     const reg=await navigator.serviceWorker.ready;
+     const {key}=await siNoticeApi();
+     const bytes=Uint8Array.from(atob(key.replaceAll("-","+").replaceAll("_","/")),x=>x.charCodeAt(0));
+     const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
+     siPushActive=(await siNoticeApi({endpoint:sub.endpoint,key})).active===true;
+    }
+   }
+  }
+ }catch{siNoticeStatus="No se pudo cambiar el aviso en segundo plano. Comprueba el permiso y vuelve a intentarlo.";}
+ try{localStorage.setItem("si-local-notices",localNotices?"yes":"no");localStorage.setItem("si-notified",JSON.stringify(localNoticeIds));}catch{}
+ draw();
 }
 async function notifyNew(){
   if(!localNotices||!("Notification" in window)||Notification.permission!=="granted"||!("serviceWorker" in navigator))return;
@@ -218,7 +256,7 @@ async function notifyNew(){
     const reg=await navigator.serviceWorker.getRegistration();
     if(!reg)return;
     const rows=activeAlerts(contextData,data.games);
-    const fresh=rows.filter(r=>!localNoticeIds.includes(r.id)&&Date.now()-r.stamp<=60*60000);
+    const fresh=rows.filter(r=>(!siPushActive||r.type==="final")&&!localNoticeIds.includes(r.id)&&Date.now()-r.stamp<=60*60000);
     if(fresh.length)await reg.showNotification("Sport Intelligence · "+fresh.length+" novedad"+(fresh.length===1?"":"es"),{body:fresh.length===1?fresh[0].title+" · "+fresh[0].message:"Consulta los cambios de análisis, disponibilidad y resultados en la campana.",tag:"si-sports-update"});
     localNoticeIds=[...new Set([...localNoticeIds,...rows.map(r=>r.id)])].slice(-500);
     localStorage.setItem("si-notified",JSON.stringify(localNoticeIds));
@@ -643,10 +681,10 @@ function siInitialReading(g,d,now=Date.now()){
     !(t<=now&&now<Date.parse(g.tip))||g.contextConflict||g.result?.status==="final"||g.context?.live?.status==="live")return null;
  const side=d.officialSide||d.displaySelections?.winner?.side||r.side;
  const stamp=new Date(t).toLocaleTimeString("es-VE",{timeZone:"America/Caracas",hour:"2-digit",minute:"2-digit",hour12:false});
- const title=side?"Tendencia · "+g[side]:"Partido equilibrado";
+ const title=side?"Tendencia · "+g[side]:"Sin favorito claro";
  const count=side?c[side+"Leads"]:0;
  const agreement=side&&count>0?count+" de "+c.count+" "+(c.count===1?"modelo proyecta":"modelos proyectan")+" una victoria de "+g[side]+".":c.count+" de 5 modelos disponibles.";
- const explanation=[agreement,"La mediana del total es de "+numberES(c.total)+" puntos.",r.split?"Los modelos discrepan sobre el ganador.":"",r.explanation||""].filter(Boolean).join(" ");
+ const explanation=[agreement,(c.count===1?"El total proyectado es de ":"La mediana del total es de ")+numberES(c.total)+" puntos.",r.split?"Los modelos discrepan sobre el ganador.":"",r.explanation||""].filter(Boolean).join(" ");
  return {title,explanation,stamp,count:c.count,side};
 }
 function siReadingAlerts(g){
@@ -664,7 +702,7 @@ function siAiVerdict(g,row,valid,warning,entry,ready,decision){
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siStoredSummary(row,entry.data,g):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(preview.model&&(!d.row||d.fusion?.winner?.score===null)){title=preview.title;if(!d.row)reason="El modelo calcula los porcentajes con el historial deportivo. Falta el informe individual de OpenAI para contrastar el resultado. "+siFormContext(g,"");}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(best?"MEJOR RECOMENDACIÓN":reading?"ANÁLISIS OPENAI · "+reading.stamp+" VET":preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+(best?.label||reading?.title||title).split(" · ").map(esc).join('<span class="si-title-divider"> · </span> ')+'</h3>'+(best&&!reading?'<p class="si-model-why">'+esc(siAiClean(d.fusion[best.kind].reason)||best.why)+'</p>':why?'<p class="si-model-why" data-model-why>'+esc(why.replace(/(\d) (?=%|pts\b|puntos\b|partidos\b|simulaciones\b)/g,"$1\u00a0"))+'</p>':"")+'<span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siAnalysisNotice(g,d)+(archived?"":siReadingAlerts(g))+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(best?"MEJOR RECOMENDACIÓN":reading?"ANÁLISIS OPENAI · "+reading.stamp+" VET":preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+(best?.label||reading?.title||title).split(" · ").map(esc).join('<span class="si-title-divider"> · </span> ')+'</h3>'+(best?'<p class="si-model-why" data-model-why>'+esc(siAiClean(d.fusion[best.kind].reason)||best.why)+'</p>':why?'<p class="si-model-why" data-model-why>'+esc(why.replace(/(\d) (?=%|pts\b|puntos\b|partidos\b|simulaciones\b)/g,"$1\u00a0"))+'</p>':"")+'<span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siAnalysisNotice(g,d)+(archived?"":siReadingAlerts(g))+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);
@@ -1014,7 +1052,7 @@ document.addEventListener("click", (e) => {
     try{localStorage.setItem("si-deleted-alerts",JSON.stringify(deletedAlerts));}catch(e){alert("No se pudo conservar el borrado en este navegador.");}
     draw();return;
   }
-  if(b.dataset.notices) { toggleNotices(); } else if(b.dataset.readAlert || b.dataset.readAll) {
+  if(b.dataset.notices||b.dataset.enablePush) { toggleNotices(!!b.dataset.enablePush); } else if(b.dataset.readAlert || b.dataset.readAll) {
     const ids=b.dataset.readAll?activeAlerts(contextData,data.games).map(x=>x.id):[b.dataset.readAlert];
     readAlerts=[...new Set([...readAlerts,...ids])].slice(-500);
     try {localStorage.setItem("si-read-alerts",JSON.stringify(readAlerts));} catch(e) {}
@@ -1186,6 +1224,8 @@ async function load(manual=false) {
 $("refresh").onclick = () => {siFetchAi(data.games[selected]?.date,true);load(true);};
 draw();
 window.siBooted = true;
+if(location.hash==="#alerts")page="alerts";
+siRestoreNotices();
 load();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !document.activeElement?.matches("input,select"))

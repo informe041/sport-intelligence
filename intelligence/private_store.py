@@ -71,10 +71,16 @@ def run(mode):
         # Only the signed publisher may request a missing edition. No browser-triggered inference.
         try:
             req=urllib.request.Request(ROOT+"/publish/analysis",data=b"{}",
-                headers={"Authorization":"Bearer "+identity(),"Content-Type":"application/json"})
+                headers={"User-Agent":"SportIntelligence-Actions/1.0","Authorization":"Bearer "+token,"Content-Type":"application/octet-stream"})
             with urllib.request.urlopen(req,timeout=230) as response:
                 status=json.load(response)
                 print("SI_READING", {k:status.get(k) for k in ("slot","status","latest","updated","readings","full","assessed","explanations")})
+        except urllib.error.HTTPError as e:
+            try:
+                error=json.loads(e.read(512))
+                print("SI_READING pending",e.code,error.get("stage"),error.get("reason"))
+            except (ValueError,AttributeError):
+                print("SI_READING pending",e.code,"non-json")
         except (OSError,ValueError) as exc:
             print("SI_READING pending",type(exc).__name__,getattr(exc,"code",None))
 

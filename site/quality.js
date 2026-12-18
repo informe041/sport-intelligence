@@ -317,7 +317,8 @@ function siCompactCard({g,index,p,state,score,audit},ticker=false){
   const verdict=state==="next"&&p.valid?siEditorial(g):null;
   const preview=verdict?siPreview(g,verdict):null;
   const why=siModelWhy(g,preview,true);
-  const upcoming=!preview?"Proyección pendiente de actualización":(preview.show?esc(preview.title):esc(verdict.title))+(why?'<span class="si-model-why" data-model-why>'+esc(why)+'</span>':"<br>")+esc(siProjectedScore(g));
+  const best=verdict&&siPreferred(g,verdict);
+  const upcoming=best?esc("✓ "+best.label):!preview?"Proyección pendiente de actualización":(preview.show?esc(preview.title):esc(verdict.title))+(why?'<span class="si-model-why" data-model-why>'+esc(why)+'</span>':"<br>")+esc(siProjectedScore(g));
   const caption=state==="live"?esc(l.detail||"En juego")+" · "+siLiveTracking(g,p):state==="final"?(audit.valid?"✓ "+audit.hit+" · ✗ "+audit.miss:"Resultado final"):state==="next"?upcoming:"Esperando marcador";
   const club=(s,i)=>'<span class="si-row-team">'+logo(g[s])+'<b>'+esc(g[s])+'</b><strong>'+(preview?.show?numberES(preview[s])+"%":score[i]==="—"?"":esc(score[i]))+'</strong></span>';
   return '<button class="si-fixture '+state+'" data-open-match="'+index+'">'+club("away",0)+club("home",1)+'<span class="si-kick">'+esc(when)+' ›</span><span class="si-trend">'+caption+'</span></button>';

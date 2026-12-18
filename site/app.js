@@ -470,6 +470,47 @@ function siPickBlockers(g,d,kind,now=Date.now()){
  if(d.fusion?.[kind]?.score==null&&[8,9,10].includes(d.report?.researchRevision))reason.push(fresh&&Date.parse(q.observed)>Date.parse(d.report.updated)?"Las cuotas llegaron después del informe. Falta contrastarlas en el próximo análisis.":"El informe no cuenta con evidencia suficiente para este indicador.");
  return reason.length?'<small data-si-pick-blocker>'+esc(reason.join(" "))+'</small>':"";
 }
+function siPickLabel(g,kind,p){
+ if(!p)return "Sin selección confirmada";
+ if(kind==="total")return (p.side==="over"?"Alta de ":"Baja de ")+numberES(p.line)+" pts";
+ return g[p.side]+(kind==="spread"?" "+(p.line>0?"+":"")+numberES(p.line):"");
+}
+function siPickLeg(g,kind,p){
+ return {game:String(g.id),kind:kind==="total"?(p.side==="over"?"totalOver":"totalUnder"):kind,side:kind==="total"?"home":p.side,target:kind==="winner"?null:p.line};
+}
+function siCurrentPick(g,d,kind,now=Date.now()){
+ const p=d.officialSelections?.[kind],x=d.fusion?.[kind];
+ if(!p||!p.validated||!x?.validated||x.side!==p.side||d.provisional||stale||g.contextConflict||
+    !(now<Date.parse(g.tip))||g.result?.status==="final"||g.context?.live?.status==="live")return null;
+ const q=g.market?.[{winner:"h2h",spread:"spreads",total:"totals"}[kind]];
+ const recent=t=>Date.parse(t)<=now&&now-Date.parse(t)<=7200000;
+ if(!(q?.books>=3)||!recent(q.published)||!recent(q.observed)||x.market!==q.fair)return null;
+ const total=kind==="total";
+ if(!(total?["over","under"]:["home","away"]).includes(p.side))return null;
+ if(kind!=="winner"&&(!recent(p.published)||!Number.isFinite(q.point)||x.line!==q.point||
+    p.line!==(kind==="spread"&&p.side==="away"?-q.point:q.point)))return null;
+ const score=p.side==="home"||p.side==="over"?x.score:100-x.score;
+ return Number.isFinite(x.score)&&Number.isFinite(p.score)&&p.score>=52&&p.score<=100&&Math.abs(score-p.score)<0.01?p:null;
+}
+// Display policy only. Compare validated estimates conditional on a decision, without reweighting.
+function siPreferred(g,d){
+ const ranked=["winner","total","spread"].map(kind=>({kind,p:siCurrentPick(g,d,kind)}))
+  .filter(r=>r.p).sort((a,b)=>b.p.score-a.p.score);
+ if(!ranked.length||ranked[1]&&Math.round(100*(ranked[0].p.score-ranked[1].p.score))<200)return null;
+ const {kind,p}=ranked[0];
+ return {kind,label:({winner:"Ganador",total:"Total",spread:"Hándicap"})[kind]+" · "+siPickLabel(g,kind,p),
+  why:ranked.length===1?"Única selección validada y vigente.":"Mayor estimación entre las selecciones vigentes."};
+}
+function siProfileCheck(g,kind,p){
+ if(!p||g.contextConflict)return "";
+ const matches=(data.external_references?.observations||[]).filter(o=>o.date===g.date&&o.home===g.home&&o.away===g.away&&
+  o.market===kind&&o.status==="pending"&&Date.parse(o.observed_at)<=Date.now()&&Date.parse(o.observed_at)<Date.parse(g.tip));
+ return matches.map(o=>{
+  const same=o.side===p.side;
+  const comparable=kind==="winner"||o.line===(kind==="spread"&&!same?-p.line:p.line);
+  return '<span>'+esc("@"+o.source+" · "+(!comparable?"Línea distinta, sin comparación":same?"Coincide con SI":"Difiere de SI"))+'</span>';
+ }).join("");
+}
 function siSelectionPanel(g,d){
  const archived=Date.now()>=Date.parse(g.tip),report=d.report,row=d.row;
  const confirmed=siPickHistory.snapshots?.[String(g.id)]||report?.pickSnapshots?.[String(g.id)];
@@ -479,18 +520,25 @@ function siSelectionPanel(g,d){
  const source=stored?(provisionalArchive?"IA archivada · estimación provisional, no validada":"IA archivada · primera selección validada"):archived?"Sin selección IA prepartido registrada":d.provisional?"Análisis provisional · selecciones sin confirmar":"IA · veredicto unificado";
  const picks=stored?snapshot.selections||{}:archived?{}:d.displaySelections||d.officialSelections||{};
  const fusion=stored?snapshot.fusion:d.fusion;
- const label=(kind,p)=>!p?"Sin selección confirmada":kind==="winner"?g[p.side]:kind==="total"?(p.side==="over"?"Alta de ":"Baja de ")+numberES(p.line)+" pts":g[p.side]+" "+(p.line>0?"+":"")+numberES(p.line);
+ const best=siPreferred(g,d);
+ const close=!best&&["winner","total","spread"].filter(k=>siCurrentPick(g,d,k)).length>1;
+ const label=(kind,p)=>siPickLabel(g,kind,p);
  const card=(kind,title)=>{
   const p=picks[kind],lineDate=Date.parse(p?.published),now=Date.now();
   const old=kind!=="winner"&&p&&(!Number.isFinite(lineDate)||now-lineDate>7200000||lineDate>now);
   const detail=!p?(kind==="winner"&&!archived&&d.provisional&&d.side?"Tendencia provisional: "+g[d.side]+" · no es selección oficial":"Pendiente de consolidación IA."):kind==="winner"?"Ganador directo":(old?"Línea archivada":"Línea registrada")+" · "+(p.book||"mercado");
   const status=stored?(provisionalArchive?siPickHistory.provisionalRows:siPickHistory.rows)?.find(x=>String(x.id)===String(g.id)&&x.kind===kind)?.status:null;
   const mark=status==="win"?"✓ Acertado":status==="loss"?"✗ Fallado":status==="push"?"Nulo":null;
-  const add=p&&!archived&&!old&&!siParlayFinalized&&d.officialSelections?.[kind]?'<button class="si-add-pick" data-add-pick="'+kind+'" aria-label="Añadir a Mi Parlay · '+esc(label(kind,p))+'">+</button>':"";
+  const top=best?.kind===kind,active=siCurrentPick(g,d,kind);
+  const leg=active&&siPickLeg(g,kind,active);
+  const added=leg&&siParlay.some(x=>x.game===leg.game&&x.kind===leg.kind&&x.side===leg.side&&x.target===leg.target);
+  const add=!active||siParlayFinalized?"":added?'<button class="si-ticket-link" data-si-parlay-jump="1">✓ En Mi Parlay · Ver</button>':
+   '<button class="'+(top?"si-ticket-primary":"si-add-pick")+'" data-add-pick="'+kind+'" data-leg="'+esc(JSON.stringify(leg))+'" aria-label="Añadir a Mi Parlay · '+esc(label(kind,p))+'">'+(top?"+ Añadir a Mi Parlay":"+")+'</button>';
+  const detailExtra=active?siProfileCheck(g,kind,p):"";
   const rate=p&&Number.isFinite(p.score)?'<b class="si-pick-rate">'+numberES(p.score)+'%</b>':"";
-  return '<article class="si-pick-item" data-si-pick="'+kind+'"><small>'+esc(title)+'</small><strong>'+esc(label(kind,p))+'</strong>'+rate+add+'<details data-keep="pick-'+esc(g.id)+'-'+kind+'"><summary>Ver detalle</summary><span>'+esc(detail)+'</span>'+(p&&!stored&&!d.officialSelections?.[kind]?'<small>Pronóstico provisional · no validado</small>':"")+(p&&Number.isFinite(p.score)?'<span>Estimación experimental'+(kind==="winner"?"":" · sin nulos")+': '+numberES(p.score)+'%</span>':"")+(fusion?.[kind]?.reason&&snapshot?.revision!==9&&report?.researchRevision!==9?'<span>'+esc(siAiClean(fusion[kind].reason))+'</span>':"")+(!archived&&!p?siPickBlockers(g,d,kind):"")+'</details>'+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
+  return '<article class="si-pick-item'+(top?' si-best':'')+'" data-si-pick="'+kind+'"><small>'+esc(title)+(top?'<span class="si-best-tag">✓ Mejor recomendación</span>':'')+'</small><strong>'+esc(label(kind,p))+'</strong>'+rate+(top?'<span class="si-best-why">'+esc(best.why)+'</span>':"")+add+'<details data-keep="pick-'+esc(g.id)+'-'+kind+'"><summary>Ver detalle</summary><span>'+esc(detail)+'</span>'+detailExtra+(detailExtra?'<span>Comparación informativa, sin ajuste de porcentaje.</span>':"")+(p&&!stored&&!d.officialSelections?.[kind]?'<small>Pronóstico provisional · no validado</small>':"")+(p&&Number.isFinite(p.score)?'<span>Estimación experimental'+(kind==="winner"?"":" · sin nulos")+': '+numberES(p.score)+'%</span>':"")+(fusion?.[kind]?.reason&&snapshot?.revision!==9&&report?.researchRevision!==9?'<span>'+esc(siAiClean(fusion[kind].reason))+'</span>':"")+(!archived&&!p?siPickBlockers(g,d,kind):"")+'</details>'+(mark?'<b class="si-pick-'+status+'">'+esc(mark)+'</b>':"")+'</article>';
  };
- return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","Ganador")+card("total","Total de puntos")+card("spread","Hándicap")+'</div><small>Las selecciones vigentes provienen del mismo veredicto IA. Un equipo puede cubrir un hándicap positivo sin ganar el partido. La auditoría conserva la primera selección prepartido.</small></section>';
+ return '<section class="si-match-card si-picks" data-si-picks><h3 class="si-match-card-title"><span aria-hidden="true">◎</span> Recomendaciones generales</h3><small>'+esc(source)+(close?" · Sin preferencia clara entre las dos primeras opciones.":"")+(archived?" · No vigente":"")+'</small><div class="si-pick-grid">'+card("winner","Ganador")+card("total","Total de puntos")+card("spread","Hándicap")+'</div><small>Los porcentajes son estimaciones experimentales sin nulos. Un hándicap positivo puede cumplirse aunque el equipo pierda.</small></section>';
 }
 function siAccuracyPanel(a){
  const start="2026-12-17",base="2026-12-13",hist=a.history||[];
@@ -563,11 +611,12 @@ function siAiVerdict(g,row,valid,warning,entry,ready,decision){
  const d=decision,archived=Date.now()>=Date.parse(g.tip);
  const preview=siPreview(g,d),score=archived?"":siProjectedScore(g);
  const why=siModelWhy(g,preview);
+ const best=siPreferred(g,d);
  let {title,reason,caution,confidence}=d;
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siStoredSummary(row,entry.data,g):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
  else if(preview.model&&(!d.row||d.fusion?.winner?.score===null)){title=preview.title;if(!d.row)reason="El modelo calcula los porcentajes con el historial deportivo. Falta el informe individual de OpenAI para contrastar el resultado. "+siFormContext(g,"");}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+title.split(" · ").map(esc).join('<span class="si-title-divider"> · </span> ')+'</h3>'+(why?'<p class="si-model-why" data-model-why>'+esc(why.replace(/(\d) (?=%|pts\b|puntos\b|partidos\b|simulaciones\b)/g,"$1\u00a0"))+'</p>':"")+'<span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siAnalysisNotice(g,d)+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(best?"MEJOR RECOMENDACIÓN":preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+(best?.label||title).split(" · ").map(esc).join('<span class="si-title-divider"> · </span> ')+'</h3>'+(best?'<p class="si-model-why">'+esc(siAiClean(d.fusion[best.kind].reason)||best.why)+'</p>':why?'<p class="si-model-why" data-model-why>'+esc(why.replace(/(\d) (?=%|pts\b|puntos\b|partidos\b|simulaciones\b)/g,"$1\u00a0"))+'</p>':"")+'<span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siAnalysisNotice(g,d)+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);
@@ -864,12 +913,14 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   if(b.dataset.addPick){
     const g=overlayContext(data.games[selected],contextData),kind=b.dataset.addPick;
-    const p=siEditorial(g).officialSelections?.[kind];
+    const p=siCurrentPick(g,siEditorial(g),kind);
     if(!p||siParlayFinalized||stale||Date.now()>=Date.parse(g.tip)){draw();return;}
-    const leg={game:String(g.id),kind:kind==="total"?(p.side==="over"?"totalOver":"totalUnder"):kind,side:kind==="total"?"home":p.side,target:kind==="winner"?null:p.line};
-    if(siParlay.length>=60||siParlay.some(x=>x.game===leg.game&&x.kind===leg.kind&&x.side===leg.side&&x.target===leg.target)){b.textContent="✓";b.disabled=true;return;}
+    const leg=siPickLeg(g,kind,p);
+    if(b.dataset.leg!==JSON.stringify(leg)){draw();return;}
+    if(siParlay.length>=60){alert("Mi Parlay admite hasta 60 selecciones.");return;}
+    if(siParlay.some(x=>x.game===leg.game&&x.kind===leg.kind&&x.side===leg.side&&x.target===leg.target)){draw();return;}
     siParlay.push(leg);siParlaySave();draw();
-    const added=document.querySelector('[data-add-pick="'+kind+'"]');if(added){added.textContent="✓";added.disabled=true;}
+
     return;
   }
   if(b.dataset.siParlayJump){

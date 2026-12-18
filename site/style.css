@@ -1975,3 +1975,14 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 .app .si-best .si-pick-rate{grid-column:2/-1;color:#046348}
 .app .si-pick-item>strong{text-wrap:balance}
 .app .si-pick-item details span{text-align:justify;text-wrap:pretty}
+
+.app .si-lab{display:grid;gap:10px;min-width:0;color:#233856}
+.si-lab p,.si-lab small,.si-lab article>span{margin:0;color:#455975;font-size:13px;line-height:1.5;text-wrap:pretty}
+.si-lab summary{cursor:pointer;min-height:44px;padding:12px;border-radius:12px;background:linear-gradient(110deg,#ecf6ff,#f2efff);color:#2543a2;font-weight:750;font-size:14px}
+.si-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;margin-top:8px}
+.si-lab article{display:grid;gap:6px;padding:10px;border:1px solid #d3dff3;border-radius:14px;background:white}
+.si-lab-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.si-lab-values>div{display:grid;align-content:space-between;text-align:center;padding:6px 0;gap:4px;border-radius:8px;background:#f2f6fc;font-size:11px}
+.si-lab-values b{font-size:13px;font-variant-numeric:tabular-nums}
+.si-lab-values .si-lab-min{background:#def8ee;color:#075e47}
+@media(max-width:395px){.si-lab-values{grid-template-columns:repeat(2,minmax(0,1fr))}}

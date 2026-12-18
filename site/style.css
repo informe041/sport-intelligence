@@ -1965,3 +1965,13 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 }
 #si-account{font-size:13px;font-weight:700;color:#0755c9;display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
 @media(max-width:550px){.app header .brand{font-size:12px;gap:2px;max-width:46%}.app .brand img{width:36px}.app .head-actions{gap:2px}.app .head-actions .icon-btn{width:40px}#si-account{font-size:11px;max-width:65px}}
+
+/* Una única selección destacada, sin alterar el orden de los mercados. */
+.app .si-pick-item.si-best{background:linear-gradient(110deg,#effdf8,#f2f8ff);border:1px solid #16a77b;box-shadow:inset 3px 0 #07956e;row-gap:6px}
+.app .si-best-tag{display:block;color:#026047;font-size:12px;font-weight:800;line-height:1.35;text-wrap:balance}
+.app .si-pick-item .si-best-why{grid-column:1/-1;color:#31556a;font-size:12px}
+.app .si-ticket-primary,.app .si-ticket-link{grid-column:1/-1;min-height:44px;border:0;border-radius:11px;background:linear-gradient(104deg,#0754c3,#5632c6);color:white;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.app .si-ticket-link{background:#dcf7eb;color:#075942}
+.app .si-best .si-pick-rate{grid-column:2/-1;color:#046348}
+.app .si-pick-item>strong{text-wrap:balance}
+.app .si-pick-item details span{text-align:justify;text-wrap:pretty}

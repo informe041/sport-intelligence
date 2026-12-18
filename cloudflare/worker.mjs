@@ -1,3 +1,4 @@
+import {memberRoute,privateAsset} from "./members.mjs";
 // SI AI gateway: only scheduled jobs can spend provider credits.
 import {buildEvidence} from './evidence.mjs';
 import {fuseEvidence,selectionsFromFusion} from './fusion.mjs';
@@ -175,6 +176,7 @@ async function run(env){
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
+  if(url.pathname!=="/report"||request.headers.has("authorization")||request.method==="OPTIONS"){try{const response=await memberRoute(request,env);if(response)return response;}catch{return json({error:"service_unavailable"},503);}}
   if(request.method==="POST"&&url.pathname==="/internal/run"){
    if(!env.SI_RUN_TOKEN||request.headers.get("authorization")!=="Bearer "+env.SI_RUN_TOKEN)return json({error:"unauthorized"},401);
    try{await run(env);return json({status:"completed",date:day()});}catch(e){return json({error:"generation_failed",reason:String(e.message).slice(0,80)},503);}

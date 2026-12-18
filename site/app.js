@@ -362,6 +362,23 @@ function siFoundationParagraphs(reason){
  const mid=sentences.length>=2?Math.ceil(sentences.length/2):sentences.length;
  return [sentences.slice(0,mid).join(" "),sentences.slice(mid).join(" ")].filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join("");
 }
+// Display a mathematical projection independently from any official picks.
+function siPreview(g,d){
+ const base=siAiPercent(g.distribution?.home_win);
+ const model=base!==null&&!d.side&&(d.combined===null||d.estimate.kind==="model");
+ const value=model?base:siAiPercent(d.combined);
+ const home=value===null?null:Math.round(value*10)/10;
+ const away=home===null?null:Math.round((100-home)*10)/10;
+ const side=home===null||home===50?null:home>50?"home":"away";
+ const label=model?"Modelo provisional":d.officialSide?"Ganador":d.estimate.kind==="market"?"Mercado":d.provisional?"Estimación provisional":"Estimación SI";
+ const lead=side&&(side===d.side||model&&(!d.row||d.fusion?.winner?.score===null))?g[side]:home===50?"Equilibrado":"";
+ const title=label+(lead?" · "+lead:"");
+ return {home,away,model,title,show:home!==null&&!d.estimate.conflict&&(!d.side||side===d.side)};
+}
+function siProjectedScore(g){
+ return [g.away_points,g.home_points,g.total].every(Number.isFinite)?
+  "Proyección · "+code(g.away)+" "+numberES(g.away_points)+" – "+code(g.home)+" "+numberES(g.home_points)+" · Total "+numberES(g.total):"";
+}
 function siMatchEstimate(g,d,combined){
  const ref=d.estimate||{kind:"none"};
  const label=ref.kind==="fusion"?"Estimación consolidada Sport Intelligence":ref.kind==="market"?"Referencia de victoria · mercado":ref.kind==="model"?"Referencia de victoria · modelo": "Posibilidades estimadas de victoria";
@@ -494,12 +511,14 @@ function siPostgamePanel(){
  return '<section class="panel" data-si-postgame><h2>Retroalimentación pospartido</h2><small>Desde 13/12 · últimas proyecciones previas al inicio y finales verificados.</small><div class="tiles">'+tile("Partidos",sum.n||0)+tile("Error total",val(sum.total_mae)+" pts")+tile("Error margen",val(sum.margin_mae)+" pts")+'</div>'+(rows.length?comparison+ai+'<h3>Factores y diferencias</h3>'+segment+'<h3>Partidos recientes</h3>'+rows.slice(0,40).map(game).join("")+'<h3>Calibración experimental</h3><p>'+val(shadow.n)+' partidos comparables · corrección solo en evaluación paralela. No se modifican probabilidades de producción sin validación independiente.</p>':'<p>Esperando el primer corte verificado.</p>')+'</section>';
 }
 
-function siAiVerdict(g,row,valid,warning,entry,ready,decision,combined){
- const d=siEditorial(g),archived=Date.now()>=Date.parse(g.tip);
+function siAiVerdict(g,row,valid,warning,entry,ready,decision){
+ const d=decision,archived=Date.now()>=Date.parse(g.tip);
+ const preview=siPreview(g,d),score=archived?"":siProjectedScore(g);
  let {title,reason,caution,confidence}=d;
  if(archived){title="Análisis prepartido archivado";reason=valid?siAiClean(row.verdict?.title)+" · "+siStoredSummary(row,entry.data,g):"Consulta el resultado y la proyección original.";caution="El partido ya comenzó o finalizó; no es una recomendación vigente.";}
+ else if(preview.model&&(!d.row||d.fusion?.winner?.score===null)){title=preview.title;if(!d.row)reason="El modelo calcula los porcentajes con el historial deportivo. Falta el informe individual de OpenAI para contrastar el resultado. "+siFormContext(g,"");}
  else if(!d.row&&!d.side&&d.combined===null&&entry.status==="loading"){title="Preparando el análisis";}
- return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ RECOMENDACIÓN SPORT INTELLIGENCE</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siMatchEstimate(g,decision,combined)+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
+ return '<div class="si-ai-verdict" data-ai-verdict><div class="si-ai-verdict-header"><div class="si-ai-verdict-top"><span>✦ '+(preview.model&&!archived?"PROYECCIÓN MATEMÁTICA":"RECOMENDACIÓN SPORT INTELLIGENCE")+'</span></div><h3 data-ai-verdict-title>'+esc(title)+'</h3><span class="si-ai-verdict-confidence">'+esc(archived?"Archivo prepartido":d.provisional?"Análisis provisional · Confianza "+confidence.toLowerCase():"Confianza "+confidence.toLowerCase())+'</span></div>'+siMatchEstimate(g,preview.model?{...d,estimate:{kind:"model"}}:d,preview.home)+(score?'<div class="si-match-card" data-projected-score><strong>'+esc(score)+'</strong></div>':"")+siSelectionPanel(g,d)+'<details class="si-ai-verdict-body si-match-card" data-keep="basis-'+esc(g.id)+'"><summary>Fundamento del análisis</summary><div class="si-foundation-text" data-ai-verdict-reason>'+siFoundationParagraphs(reason)+'</div></details>'+siTacticalCourt(g)+siMatchVisual(g)+siMatchSpotlights(g)+'<div class="si-match-caution"><span aria-hidden="true">↻</span><p><b>Actualización del análisis:</b> '+esc(caution)+'</p></div></div>';
 }
 function siMatchAi(g){
  siFetchAi(g.date);
@@ -513,20 +532,20 @@ function siMatchAi(g){
  const stamp=s=>s&&Number.isFinite(Date.parse(s))?new Date(s).toLocaleString("es-ES",{timeZone:"America/New_York",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" ET":"sin fecha";
  const base=siAiPercent(g.distribution?.home_win)??siAiPercent(ref?.baseHome);
  const market=siAiPercent(q?.fair)??siAiPercent(ref?.marketHome);
- const decision=siEditorial(g),combined=decision.combined;
+ const decision=siEditorial(g);
  const warning=valid&&(newerContext||entry.status==="snapshot"||entry.status==="error"||entry.status==="pending"||report.latestAttempt||Date.now()>=Date.parse(g.tip));
  const ready=valid&&!warning&&row.coverage==="supported";
- const status=valid?(warning?"Informe anterior · requiere revisión":decision.provisional?"Análisis provisional":"Informe disponible"):({loading:"Consultando informe…",pending:"Informe aún no disponible",error:"No se pudo consultar el informe"}[entry.status]||"Informe pendiente");
+ const status=valid&&report.researchStatus==="packet_analysis"&&!warning?"IA · sin verificación web":valid?(warning?"Informe anterior · requiere revisión":decision.provisional?"Análisis provisional":"Informe disponible"):({loading:"Consultando informe…",pending:"Informe aún no disponible",error:"No se pudo consultar el informe"}[entry.status]||"Informe pendiente");
  const links=valid?(row.sources||[]).filter(u=>typeof u==="string"&&u.startsWith("https://")).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(" · "):"";
  const total=Number.isFinite(g.total)?numberES(g.total):"—",line=Number.isFinite(t?.point)?numberES(t.point):"—";
- return '<section class="panel si-ai-match" data-ai-match="'+esc(id)+'"><div class="si-ai-heading"><h2>✦ Inteligencia IA · conclusión</h2><span class="si-ai-state '+(!decision.provisional&&ready?"si-ai-ready":"si-ai-limited")+'" data-ai-state>'+esc(status)+'</span></div>'+siAiVerdict(g,row,valid,warning,entry,ready,decision,combined)+'<div class="si-ai-totals"><div><small>Total proyectado</small><strong>'+total+'</strong></div><div><small>Línea '+(recent(t)?"reciente":"archivada")+'</small><strong>'+line+'</strong></div></div><details class="si-ai-detail" data-keep="ai-detail-'+esc(id)+'"><summary>Ver análisis completo, métricas originales y fuentes</summary>'+siAiBar("Proyección matemática original",base,g.away,g.home,"Modelo estadístico sin calibrar")+siAiBar("Referencia del mercado",market,g.away,g.home,(recent(q)?"Corte reciente: ":"Corte archivado: ")+stamp(q?.published))+(warning?'<p class="si-ai-warning">El análisis se conserva para consulta. '+(newerContext?"Existe un reporte de lesiones posterior. ":"")+'No representa una conclusión actualizada.</p>':"")+(valid?'<p class="si-ai-summary" data-ai-summary>'+esc(siStoredSummary(row,report,g))+'</p><small>OpenAI · '+esc(stamp(report.updated))+' · '+esc(row.coverage==="supported"?"Fuentes contrastadas":"Evidencia limitada")+'</small>'+(links?'<p class="si-ai-links">'+links+'</p>':""):'<p data-ai-empty>'+esc(entry.status==="loading"?"Cargando el análisis individual…":status+". Se conserva la proyección matemática por separado.")+'</p>')+'</details><button class="si-ai-reload" data-ai-reload="'+esc(g.date)+'">↻ Consultar informe actualizado</button><small>Estimaciones deportivas, no garantías.</small></section>';
+ return '<section class="panel si-ai-match" data-ai-match="'+esc(id)+'"><div class="si-ai-heading"><h2>✦ Inteligencia IA · conclusión</h2><span class="si-ai-state '+(!decision.provisional&&ready?"si-ai-ready":"si-ai-limited")+'" data-ai-state>'+esc(status)+'</span></div>'+siAiVerdict(g,row,valid,warning,entry,ready,decision)+'<div class="si-ai-totals"><div><small>Total proyectado</small><strong>'+total+'</strong></div><div><small>Línea '+(recent(t)?"reciente":"archivada")+'</small><strong>'+line+'</strong></div></div><details class="si-ai-detail" data-keep="ai-detail-'+esc(id)+'"><summary>Ver análisis completo, métricas originales y fuentes</summary>'+siAiBar("Proyección matemática original",base,g.away,g.home,"Modelo estadístico sin calibrar")+siAiBar("Referencia del mercado",market,g.away,g.home,(recent(q)?"Corte reciente: ":"Corte archivado: ")+stamp(q?.published))+(warning?'<p class="si-ai-warning">El análisis se conserva para consulta. '+(newerContext?"Existe un reporte de lesiones posterior. ":"")+'No representa una conclusión actualizada.</p>':"")+(valid?'<p class="si-ai-summary" data-ai-summary>'+esc(siStoredSummary(row,report,g))+'</p><small>OpenAI · '+esc(stamp(report.updated))+' · '+esc(row.coverage==="supported"?"Fuentes contrastadas":"Evidencia limitada")+'</small>'+(links?'<p class="si-ai-links">'+links+'</p>':""):'<p data-ai-empty>'+esc(entry.status==="loading"?"Cargando el análisis individual…":status+". Se conserva la proyección matemática por separado.")+'</p>')+'</details><button class="si-ai-reload" data-ai-reload="'+esc(g.date)+'">↻ Consultar informe actualizado</button><small>Estimaciones deportivas, no garantías.</small></section>';
 }
 function siDailySummary(date,now,expired){
  const games=data.games.filter(g=>g.date===date);
  return '<section class="panel si-gen"><h2>Escenarios de la jornada</h2><small>Conclusión disponible y datos originales del motor por separado. Datos: '+esc(data.updated||"—")+'</small>'+games.map(base=>{
  const g=overlayContext(base,contextData),p=slateProjection(g,now,expired);
  const valid=p.valid&&!stale&&!expired;
- return '<article class="si-section si-gen-card"><h3>'+esc(g.away+' · '+g.home)+'</h3><strong>'+esc(!p.archived?siEditorial(g,now).title:valid&&p.favorite?p.favorite+' · proyección original':'Proyección no disponible o vencida')+'</strong><p>'+esc(valid&&Number.isFinite(g.total)?'Marcador estimado: '+numberES(g.away_points)+' – '+numberES(g.home_points)+' · Total: '+numberES(g.total):'Consultar ficha del encuentro para el estado y resultados.')+'</p><p>'+esc(valid?(g.summary||'Sin fundamentos disponibles'):'')+'</p><small>'+esc(valid?'Estimación experimental sin calibrar; las lesiones no están incorporadas al modelo.':'No se presenta como pronóstico vigente.')+'</small></article>';
+ return '<article class="si-section si-gen-card"><h3>'+esc(g.away+' · '+g.home)+'</h3><strong>'+esc(valid&&!p.archived?siPreview(g,siEditorial(g,now)).title:valid&&p.favorite?p.favorite+' · proyección original':'Proyección no disponible o vencida')+'</strong><p>'+esc(valid&&Number.isFinite(g.total)?'Marcador estimado: '+numberES(g.away_points)+' – '+numberES(g.home_points)+' · Total: '+numberES(g.total):'Consultar ficha del encuentro para el estado y resultados.')+'</p><p>'+esc(valid?(g.summary||'Sin fundamentos disponibles'):'')+'</p><small>'+esc(valid?'Estimación experimental sin calibrar; las lesiones no están incorporadas al modelo.':'No se presenta como pronóstico vigente.')+'</small></article>';
  }).join("")+(games.length?'':'<p>Sin encuentros registrados para esta fecha.</p>')+'</section>';
 }
 function siGenerator(now,expired){

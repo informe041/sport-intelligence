@@ -50,6 +50,22 @@ def run():
                 const report={openai:{status:"ok"},researchMode:"openai_web",researchRevision:7,recommendationSchema:1,
                     updated:stamp,injuryReports:{[id]:stamp},consolidated:[row]};
                 const assert=(ok,message)=>{if(!ok)throw Error(message);};
+                const basic={...g,market:{},away_points:110,home_points:115,total:225};
+                const fixtureCard=(game,valid=true)=>siCompactCard({g:game,index:0,p:{valid},state:"next",score:["—","—"]});
+                const html=fixtureCard(basic);
+                assert(html.includes("Modelo provisional · Indiana Pacers")&&html.includes("63,7%")&&html.includes("36,3%")&&html.includes("Total 225"),"Missing model percentages or score");
+                assert(!siEditorial(basic).officialSide&&!fixtureCard(basic,false).includes("%"),"Unavailable projections must not be promoted");
+                assert(!fixtureCard({...basic,distribution:null}).includes("%"),"Missing data is not a probability");
+                assert(fixtureCard({...basic,distribution:{home_win:50}}).includes("Equilibrado"),"Tie presented as favorite");
+                siAiReports.set(date,{status:"ready",data:{...report,researchRevision:10,recommendationSchema:2,consolidated:[]}});
+                const fallback=siEditorial(basic);
+                assert(fixtureCard(basic).includes("63,7%")&&!fallback.officialSide,"Missing row hides model");
+                const panel=document.createElement("div");
+                panel.innerHTML=siAiVerdict(basic,null,false,false,{},false,fallback);
+                assert(panel.querySelector("[data-ai-estimate]").textContent.includes("63,7%")&&panel.querySelector("[data-projected-score]").textContent.includes("Total 225"),"Missing detail");
+                const limited={...row,verdict:{winnerSide:null},selections:{},coverage:"limited",fusion:{winner:{score:null}}};
+                siAiReports.get(date).data.consolidated=[limited];
+                assert(fixtureCard(basic).includes("Modelo provisional · Indiana Pacers")&&!siEditorial(basic).officialSide,"Missing market hides numeric projection");
                 const check=(status,expected,description)=>{
                     siAiReports.set(date,{status,data:report});
                     const d=siEditorial(g,now),el=document.createElement("div");

@@ -203,7 +203,12 @@ def reference(card, events, now):
         if not options:
             continue
         # Pick an actual quoted line, never interpolate prices between books.
-        choice = options[(len(options) - 1) // 2]
+        middle = (len(options) - 1) // 2
+        candidate = options[middle]
+        # Preserve the historical benchmark until a prospective comparison supports a switch.
+        choice = sorted(options, key=lambda q: (q["point"] or 0, q["book"]))[middle]
+        if kind == "h2h":
+            choice["shadow_median"] = {k: candidate[k] for k in ("book", "fair", "published", "observed")}
         choice["books"] = len(options)
         # Keep a bounded, alphabetical sample of contemporaneous public references.
         choice["comparables"] = [

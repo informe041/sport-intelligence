@@ -181,6 +181,8 @@ def evaluate(memory,ledger,picks,news=None,previous=None):
         "shadow":{"n":len(shadow),"base_total_mae":avg([abs(r["total_error"]) for r in shadow]),"candidate_total_mae":avg([abs(r["shadow"]["total_error"]) for r in shadow]),
             "base_margin_mae":avg([abs(r["margin_error_home"]) for r in shadow]),"candidate_margin_mae":avg([abs(r["shadow"]["margin_error_home"]) for r in shadow]),"status":"shadow_only","minimum_holdout":200},
         "notes":"Última proyección válida anterior al inicio. Contexto descriptivo, no atribución causal. Sin cambio automático del modelo."}
+    from .precision_replay import replay
+    result["market_replay"] = replay(memory, ledger)
     result["validated_fusion"] = fusion_audit(memory, picks)
     return result
 

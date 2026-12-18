@@ -3,10 +3,10 @@ from pathlib import Path
 from .feed import read
 from .market import representative
 from .pick_history import instant, is_final, number
-from .postgame import START, valid_forecasts, market_prob, score_probabilities
 
 
 def replay(memory, ledger):
+    from .postgame import START, valid_forecasts, market_prob, score_probabilities
     samples = {k: [] for k in ("base", "archived_market", "median_book")}
     changed = 0
     for key, g in memory.get("games", {}).items():

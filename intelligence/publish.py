@@ -468,7 +468,7 @@ def export(season, model, ledger, now, context_only=False, refresh_market=False)
         sources={
             "Calendario y estadísticas": f"Kaggle · Eoin A. Moore · CC0 · versión {source['version']}. Origen NBA.com. Datos contrastados entre archivos del mismo proveedor.",
             "Actualización": f"Fuente: {source['published']}. Corte base: {season['through']}. {season['finals']} finales y {pending} inicios previos sin resultado. Memoria SI: {len(season.get('memory_added', []))} finales adicionales incorporados al cálculo.",
-            "Modelo": "Regresión 2024–25. Simulación de 2.000 pares de residuos de 2025–26. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
+            "Modelo": "Regresión 2024–25. Distribución empírica de residuos emparejados de 2025–26. Se excluyen empates y marcadores no positivos. Sin calibrar. Sin ajuste de lesiones. Solo temporada regular.",
             "Disponibilidad": "Lesiones, rotaciones futuras y titulares sin verificar. Los perfiles son históricos.",
             "Mercado": market_status,
         },
@@ -551,6 +551,7 @@ def main():
     data["league_center"] = league_center(season, now, memory)
     data["memory_added"] = season.get("memory_added", [])
     data["external_references"] = evaluate_external(read(Path("state/external-references.json"), {}), data["games"])
+    print("Validación de temporada:", data["audit"]["validation"])
     store(LEDGER, ledger)
     store(PUBLIC, data)
     print(

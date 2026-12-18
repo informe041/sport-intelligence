@@ -62,3 +62,31 @@ class PrecisionTests(unittest.TestCase):
     def test_no_pick_is_not_a_loss(self):
         self.assertEqual(score_probabilities([(50,True),(90,True)]),
                          dict(n=2,decided=1,hits=1,brier=.13))
+
+    def test_season_comparison_uses_identical_games(self):
+        from intelligence.validation import monitor
+        season = {"calendar": {str(i):dict(status="final", date=f"2026-12-{i:02}", home="H", away="A",
+                                         h=101, a=100) for i in range(1,14)}}
+        config = dict(through="2026-04-12", n=10, scale=[0,1], joint=[0,1,0,0])
+        model = dict(weights=[[101], [100]], errors=[[0,0], [-2,0]])
+        result = monitor(season, model, config)
+        self.assertEqual(result["n"], 3)
+        self.assertEqual(result["raw"]["brier"], .25)
+        self.assertIn("legacy", result)
+        config["through"] = "2026-12-01"
+        with self.assertRaises(ValueError):
+            monitor(season, model, config)
+
+    def test_reference_keeps_candidate_separate(self):
+        from intelligence.market import reference
+        now = datetime.fromisoformat("2026-12-17T21:00Z")
+        card = dict(home="H", away="A", tip="2026-12-18T01:00Z")
+        books = [dict(title=b, last_update=now.isoformat(), markets=[
+            dict(key="h2h", outcomes=[dict(name="H",price=p),dict(name="A",price=2)])])
+            for b,p in [("A",2), ("B",4), ("C",1.5)]]
+        event = dict(sport_key="basketball_nba", home_team="H", away_team="A",
+                     commence_time=card["tip"], bookmakers=books)
+        q = reference(card, [event,event], now)["h2h"]
+        self.assertEqual(q["books"],3)
+        self.assertEqual(q["book"],"B")
+        self.assertEqual(q["shadow_median"]["book"],"A")

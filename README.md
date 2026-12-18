@@ -169,7 +169,7 @@ Se solicitan ambos campos documentados de resultados y fuentes, además de anota
 
 ## NBA · Auditoría de precisión del 18 de diciembre de 2026
 
-El candidato ridge-24-25-v06-empirical usa todos los residuos emparejados válidos una vez. Ganador, intervalos, totales y hándicap comparten los mismos marcadores redondeados, positivos y sin empate. Se elimina la variación por ID y se conserva el registro de las versiones anteriores. Al reutilizar cuotas durante un refresco de contexto, se exige identidad de equipos y hora, vigencia de dos horas y se recalcula la simulación sobre la proyección actual en una copia. Cada casa cuenta una vez. Para ganador se elige la cotización real mediana por probabilidad sin margen, la inferior si hay dos centrales.
+El candidato ridge-24-25-v06-empirical usa todos los residuos emparejados válidos una vez. Ganador, intervalos, totales y hándicap comparten los mismos marcadores redondeados, positivos y sin empate. Se elimina la variación por ID y se conserva el registro de las versiones anteriores. Al reutilizar cuotas durante un refresco de contexto, se exige identidad de equipos y hora, vigencia de dos horas y se recalcula la simulación sobre la proyección actual en una copia. Cada casa cuenta una vez. Para ganador se registra en paralelo la cotización real mediana por probabilidad sin margen, la inferior si hay dos centrales. Se mantiene la referencia histórica en producción por el resultado de la comparación. market_replay solo usa paneles completos. audit.validation compara el cálculo empírico (raw) y el anterior (legacy) sobre la temporada en curso.
 
 Pruebas reproducibles desde la raíz con Python 3.12
 

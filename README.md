@@ -8,6 +8,10 @@ Análisis experimental NBA en español. La interfaz aprobada está en `site/`. L
 
 La jornada y la ficha muestran una explicación antes del inicio. Para comparar ataque, defensa y descanso, se iguala una variable de ambos equipos a su media y se calcula el cambio del margen lineal sin redondear. Se enseña la mayor contribución favorable coherente con los promedios de diez juegos o el descanso verificado. Los efectos están en puntos del marcador y describen sensibilidad del modelo. No son efectos causales ni cambios porcentuales. Si faltan datos se explica el margen o la simulación sin atribuir ventajas. La probabilidad procede de 2.000 simulaciones de errores históricos, excluyendo empates del denominador. El texto no modifica selecciones ni genera consultas de IA.
 
+## Aviso de actualización en Venezuela
+
+La jornada anuncia las 6:00 p. m. de Caracas para los encuentros posteriores a esa hora. La ficha distingue la revisión de la tarde, un informe parcial y las tres selecciones verificadas. El horario es una previsión y no activa llamadas ni valida pronósticos. Para partidos tempranos se recomienda consultar antes del inicio. El aviso se retira al comenzar el juego.
+
 ## Reproducir con Python 3.12 y Node
 
 ```sh

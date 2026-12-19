@@ -5,8 +5,9 @@
  const exit=()=>location.replace("./#account");
  if(!token)return exit();
  const auth=async(path,options={})=>{
-  const r=await fetch(base+path,{...options,headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error"});
-  if(r.status===403||r.status===401)exit();
+  const {allowUnavailable,...requestOptions}=options;
+  const r=await fetch(base+path,{...requestOptions,headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error"});
+  if(!allowUnavailable&&(r.status===403||r.status===401))exit();
   return r;
  };
  try{

@@ -1170,36 +1170,136 @@ async function siLoadJson(path, timeout=25000) {
     return await response.json();
   } finally {clearTimeout(timer);}
 }
-let siLastResultsAt=0,siLiveBusy=false;
+let siLastResultsAt=0,siLiveBusy=false,siResultsFlight=null;
+const SI_LIVE_INTERVAL=30000;
+const liveDateShift=(day,n)=>new Date(Date.parse(day+"T12:00:00Z")+n*86400000).toISOString().slice(0,10);
+function siLiveDates(now=Date.now()){
+ const today=nbaDay.format(now),yesterday=liveDateShift(today,-1);
+ const unresolved=g=>!siFinalAudit(overlayContext(g,contextData));
+ const candidates=data.games.filter(g=>unresolved(g)&&Number.isFinite(Date.parse(g.tip)));
+ // Include the whole current jornada, delayed games, overnight games and ticket
+ // legs independently of the open tab or selected fixture.
+ const recent=candidates.filter(g=>(g.date===today||g.date===yesterday)&&Date.parse(g.tip)<=now+20*60000);
+ const tickets=candidates.filter(g=>siParlay.some(x=>x.game===String(g.id))&&Date.parse(g.tip)<=now+20*60000);
+ const active=[...new Set([...recent,...tickets].map(g=>g.date))];
+ // Prioritize today, then yesterday and oldest unresolved ticket dates. Limit
+ // requests for historical tickets; they are also reconciled by published data.
+ const priority=[today,yesterday,...active.filter(d=>d!==today&&d!==yesterday).sort().reverse()];
+ return priority.filter(d=>active.includes(d)).slice(0,3);
+}
+async function siPublicScoreJson(url,timeout=6500){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const response=await fetch(url,{cache:"no-store",signal:controller.signal,credentials:"omit",headers:{Accept:"application/json"}});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  const age=Number(response.headers.get("age")||0);
+  if(!Number.isFinite(age)||age>120)throw Error("Fuente en caché antigua");
+  const payload=await response.json();
+  return {payload,observed:Date.now()-Math.max(0,age)*1000};
+ }finally{clearTimeout(timer);}
+}
+async function siDayResults(day){
+ const cards=data.games.filter(g=>g.date===day),errors=[];
+ const evaluate=records=>Object.values(records).filter(r=>r.result||r.live?.status==="live").length;
+ // A successful response with only scheduled games must not suppress the
+ // fallback when the scheduled tip has passed.
+ const due=cards.filter(g=>Date.parse(g.tip)<=Date.now()&&!siFinalAudit(overlayContext(g,contextData)));
+ let records={},source="";
+ try{
+  const {payload}=await siPublicScoreJson(slateUrl(day));
+  records=slateRecords(payload,cards,day,Date.now());source="Ball Exclusives";
+ }catch(e){errors.push("Ball Exclusives");}
+ if(due.some(g=>!records[g.id]?.result&&records[g.id]?.live?.status!=="live")||!Object.keys(records).length){
+  let backup;
+  if(window.siPrivate){
+   try{
+    const r=await window.siPrivate("/private/live?date="+encodeURIComponent(day),{signal:AbortSignal.timeout(8500),allowUnavailable:true});
+    // 404/403 from older deployed Worker must not sign the user out. The
+    // session is checked independently by session.js.
+    if(!r.ok)throw Error("HTTP "+r.status);
+    const x=await r.json();
+    backup=espnSlateRecords(x.payload,cards,day,x.observed,Date.now());
+   }catch{errors.push("respaldo servidor");}
+  }
+  if(!backup)try{
+   const x=await siPublicScoreJson(espnScoreUrl(day));
+   backup=espnSlateRecords(x.payload,cards,day,x.observed,Date.now());
+  }catch{errors.push("ESPN");}
+  if(backup&&Object.keys(backup).length){
+   if(!Object.keys(records).length)records=backup;
+   else{
+    // Preserve conflicting finals for review; keep primary live score when
+    // both have one. Complement games missing from the primary provider.
+    for(const [id,r] of Object.entries(backup)){
+     const prior=records[id];
+     if(!prior||r.result||!prior.result&&prior.live?.status!=="live")
+      records[id]=mergeSlate({games:{[id]:prior||r}},{games:{[id]:r}}).games[id];
+    }
+   }
+   source=source?source+" / ESPN":"ESPN";
+  }
+ }
+ return {records,source,errors,covered:evaluate(records)};
+}
 async function siRefreshResults(days,now=Date.now()){
  const unique=[...new Set(days.filter(Boolean))].slice(0,3);
- let received=0,failed=0;
- await Promise.all(unique.map(async day=>{
-  try{
-   const payload=await siLoadJson(slateUrl(day),12000);
-   const records=slateRecords(payload,data.games,day);
-   for(const [id,record] of Object.entries(records)){
-    const prior=manualContext.games[id];
-    if(prior?.result&&!record.result)continue;
-    manualContext.games[id]=mergeSlate({games:{[id]:prior||record}},{games:{[id]:record}}).games[id];
-   }
-   received+=Object.keys(records).length;
-  }catch(e){failed++;}
- }));
- contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
- siLastResultsAt=now;
- manualStatus={day:unique.join(", "),at:now,message:received+" registros recibidos · "+failed+" consultas fallidas. Los finales requieren marcador verificable."};
+ if(!unique.length)return;
+ if(siResultsFlight)return siResultsFlight;
+ siResultsFlight=(async()=>{
+  let received=0,failed=0,covered=0;const sources=new Set();
+  await Promise.all(unique.map(async day=>{
+   try{
+    const {records,source,covered:count}=await siDayResults(day);
+    if(!source||!Object.keys(records).length)failed++;
+    if(source)sources.add(source);
+    for(const [id,record] of Object.entries(records)){
+     const prior=manualContext.games[id];
+     if(prior?.result&&!record.result&&!record.resultConflict)continue;
+     manualContext.games[id]=mergeSlate({games:{[id]:prior||record}},{games:{[id]:record}}).games[id];
+    }
+    received+=Object.keys(records).length;covered+=count;
+   }catch{failed++;}
+  }));
+  contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
+  siLastResultsAt=Date.now();
+  const status=covered?covered+" marcadores recibidos":received?"Sin marcadores nuevos":"Sin respuesta de las fuentes";
+  manualStatus={day:unique.join(", "),at:siLastResultsAt,message:"Consulta "+siCaracas(siLastResultsAt)+" VET · "+status+(failed?" · "+failed+" jornada(s) sin datos":"")+(sources.size?" · "+[...sources].join(" / "):"")};
+ })();
+ try{return await siResultsFlight;}finally{siResultsFlight=null;}
+}
+function siPaintLive(){
+ if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();return;}
+ // Do not destroy an input in use. Update scoreboard and ticket status
+ // independently of the ranking and the manual form.
+ const el=$("si-live-strip"),now=Date.now();
+ if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=page==="dashboard"&&sport==="NBA"?siLiveStrip(data,contextData,now,stale):"";el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}
+ const day=page==="parlay"?siParlayDay:data.games[selected]?.date;
+ if(page==="dashboard"){
+  const rows=siSlateRows(data,contextData,day,now,stale);
+  for(const node of document.querySelectorAll(".si-fixture[data-open-match]")){
+   const row=rows.find(x=>String(x.index)===node.dataset.openMatch);
+   if(row){const t=document.createElement("template");t.innerHTML=siCompactCard(row);const selected=node.getAttribute("aria-current");if(selected)t.content.firstElementChild.setAttribute("aria-current",selected);node.replaceWith(t.content.firstElementChild);}
+  }
+  const header=document.querySelector(".si-match-header"),game=data.games[selected];
+  if(header&&game){const t=document.createElement("template");t.innerHTML=siMatchHeader(overlayContext(game,contextData),now);header.replaceWith(t.content.firstElementChild);}
+ }
+ for(const panel of document.querySelectorAll(".si-parlay")){
+  const fresh=document.createElement("template");fresh.innerHTML=siParlayPanel(data,contextData,day,now,stale);
+  for(const selector of [".si-parlay-live-note",".si-parlay-dash",".si-parlay-summary",".si-parlay-leg"]){
+   const old=panel.querySelectorAll(selector),next=fresh.content.querySelectorAll(selector);
+   if(old.length===next.length)old.forEach((node,i)=>node.replaceWith(next[i].cloneNode(true)));
+  }
+ }
 }
 async function siLiveTick(){
- if(siLiveBusy||document.hidden||sport!=="NBA"||$("refresh").disabled)return;
- const now=Date.now(),today=nbaDay.format(now);
- const days=data.games.filter(g=>Date.parse(g.tip)<=now&&now-Date.parse(g.tip)<6*3600000&&overlayContext(g,contextData).result?.status!=="final").map(g=>g.date);
+ if(siLiveBusy||document.hidden||sport!=="NBA"||!data.games.length)return;
+ const days=siLiveDates();
  if(!days.length)return;
  siLiveBusy=true;
- try{await siRefreshResults(days);if(!document.activeElement?.matches("input,select")&&!document.querySelector("[data-alert-check]:checked")){draw();notifyNew();}else{const el=$("si-live-strip");if(el){const pos=el.querySelector(".si-live-scroll")?.scrollLeft||0;el.innerHTML=page==="dashboard"&&sport==="NBA"?siLiveStrip(data,contextData,Date.now(),stale):"";el.hidden=!el.innerHTML;if(el.querySelector(".si-live-scroll"))el.querySelector(".si-live-scroll").scrollLeft=pos;}}}finally{siLiveBusy=false;}
+ try{await siRefreshResults(days);siPaintLive();}finally{siLiveBusy=false;}
 }
 async function load(manual=false) {
-  if ($("refresh").disabled || siLiveBusy) return;
+  if ($("refresh").disabled) return;
   $("refresh").disabled = true;
   const requestedDay = page==="parlay"?siParlayDay:data.games[selected]?.date;
   if (manual) $("status").textContent = "Consultando contexto y resultados…";
@@ -1235,6 +1335,8 @@ async function load(manual=false) {
     stale = false;
     selected = Math.min(selected, Math.max(0, data.games.length - 1));
     draw();
+    // Do not wait for large private reports to start pulling scores.
+    if(Date.now()-siLastResultsAt>=SI_LIVE_INTERVAL)void siLiveTick();
     await Promise.allSettled([cr,mr,nr,pr,pg]);
     contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
   } catch (e) {
@@ -1243,14 +1345,13 @@ async function load(manual=false) {
     if (sport==="NBA"&&data.games.length&&(manual||Date.now()-siLastResultsAt>=5*60000)) {
       const day=requestedDay||data.games[selected]?.date, today=nbaDay.format(Date.now());
       const yesterday=new Date(Date.parse(today+"T12:00:00Z")-86400000).toISOString().slice(0,10);
-      const dates=[day,today,yesterday].filter(d=>data.games.some(g=>g.date===d));
+      const dates=[...new Set([today,...siLiveDates(),day,yesterday])].filter(d=>data.games.some(g=>g.date===d)).slice(0,3);
       const future=data.games.filter(g=>g.date===day&&Date.parse(g.tip)>Date.now());
       await Promise.allSettled([siRefreshResults(dates),manual&&future.length?refreshPregame(future,day):Promise.resolve()]);
       contextData=mergeSlate(mergeSlate(serverContext,siMemoryContext(memoryData)),manualContext);
     }
     $("refresh").disabled = false;
-    draw();
-    notifyNew();
+    siPaintLive();
   }
 }
 $("refresh").onclick = () => {siFetchAi(data.games[selected]?.date,true);load(true);};
@@ -1260,14 +1361,14 @@ if(location.hash==="#alerts")page="alerts";
 siRestoreNotices();
 load();
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && !document.activeElement?.matches("input,select"))
-    load();
+  if(!document.hidden){void siLiveTick();if(!document.activeElement?.matches("input,select"))load();}
 });
 setInterval(() => {
   if (!document.hidden && !document.activeElement?.matches("input,select"))
     load();
 }, 5 * 60000);
-setInterval(siLiveTick,60000);
+setInterval(siLiveTick,SI_LIVE_INTERVAL);
+window.addEventListener("online",()=>{void siLiveTick();load();});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 

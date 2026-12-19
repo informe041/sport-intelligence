@@ -1,3 +1,4 @@
+import {liveDay,liveScoreboard} from "./live.mjs";
 import {subscribe} from "./notices.mjs";
 // Opaque, randomly generated device credentials. Only their digest is retained.
 const origin="https://informe041.github.io";
@@ -180,6 +181,11 @@ export async function memberRoute(request,env){
   }
  }
  if(method!=="GET")return deny();
+ if(path==="/private/live"){
+  const day=liveDay(url.searchParams.get("date"),now);
+  if(!day)return reply({error:"invalid_date"},400);
+  try{return reply(await liveScoreboard(day));}catch{return reply({error:"scoreboard_unavailable"},503);}
+ }
  if(path==="/report"){
   const day=url.searchParams.get("date")||new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return deny();

@@ -391,9 +391,43 @@ function slateUrl(day) {
 }
 function canonicalTeam(value) {
   const raw=String(value||"").toUpperCase();
-  return ({SA:"SAS",NO:"NOP",GS:"GSW",NY:"NYK",UT:"UTA",WSH:"WAS",BRK:"BKN"})[raw]||raw;
+  return ({SA:"SAS",NO:"NOP",GS:"GSW",NY:"NYK",UT:"UTA",UTAH:"UTA",PHO:"PHX",WSH:"WAS",BRK:"BKN"})[raw]||raw;
 }
-function slateRecords(payload, cards, day, now=Date.now()) {
+const ESPN_SCORE_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
+function espnScoreUrl(day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error("Fecha inválida");
+  return ESPN_SCORE_BASE+"?dates="+day.replaceAll("-","");
+}
+// ESPN JSON scoreboard (public, unofficial API). Its data has no guaranteed
+// per-game publication time; the timestamp is explicitly the observation time.
+function espnSlateRecords(payload,cards,day,observed,now=Date.now()){
+  if(!Array.isArray(payload?.events)||!Number.isFinite(observed)||observed>now+60000||now-observed>180000)throw Error("Consulta ESPN no verificable");
+  const date=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+  const games=payload.events.flatMap(e=>{
+    const c=e.competitions?.length===1?e.competitions[0]:null, status=c?.status||e.status, type=status?.type;
+    const tip=Date.parse(c?.date||e.date);
+    if(!c||!Number.isFinite(tip)||date.format(tip)!==day||c.competitors?.length!==2||!type)return [];
+    const team=side=>{
+      const x=c.competitors.find(t=>t.homeAway===side);
+      const score=x?.score;
+      if(!x?.team?.abbreviation||!/^\d+$/.test(String(score??"")))return null;
+      return {abbr:x.team.abbreviation,score:Number(score)};
+    };
+    const home=team("home"),away=team("away");
+    if(!home||!away)return [];
+    let state,detail;
+    if(type.state==="post"&&type.completed===true&&/^STATUS_FINAL(?:_|$)/.test(type.name||"")){
+      state="post";detail="Final";
+    }else if(type.state==="in"&&type.completed!==true&&/^STATUS_(IN_PROGRESS|HALFTIME|END_PERIOD)$/.test(type.name||"")){
+      state="in";detail=type.name==="STATUS_HALFTIME"?"Halftime":type.name==="STATUS_END_PERIOD"&&status.period>=1&&status.period<=4?"End Q"+status.period:
+         Number.isInteger(status.period)&&status.period>=1&&status.period<=4?"Q"+status.period+" "+String(status.displayClock||""):status.period>4?"OT "+String(status.displayClock||""):String(type.shortDetail||"En juego");
+    }else if(type.state==="pre"&&type.name==="STATUS_SCHEDULED"){state="pre";detail="Programado";}
+    else return [];
+    return [{home,away,start:new Date(tip).toISOString(),state,detail}];
+  });
+  return slateRecords({league:"nba",date:day.replaceAll("-",""),generated_at:new Date(observed).toISOString(),stale:false,games},cards,day,now,"ESPN · consulta de marcador",espnScoreUrl(day));
+}
+function slateRecords(payload, cards, day, now=Date.now(),source=SLATE_SOURCE,url=slateUrl(day)) {
   const stamp=Date.parse(payload.generated_at);
   if(payload.league!=="nba" || String(payload.date)!==day.replaceAll("-","") ||
       payload.stale!==false || !Number.isFinite(stamp) || stamp>now+60000 ||
@@ -407,11 +441,11 @@ function slateRecords(payload, cards, day, now=Date.now()) {
     if(matched.length!==1) continue;
     const r=matched[0],h=r.home.score,a=r.away.score;
     const record={date:day,tip:g.tip,home:g.home,away:g.away};
-    const observed={source:SLATE_SOURCE,url:slateUrl(day),verified_at:new Date(now).toISOString(),source_updated:payload.generated_at};
+    const observed={source,url,verified_at:new Date(now).toISOString(),source_updated:payload.generated_at,...(source===SLATE_SOURCE?{}:{timestamp_kind:"observed"})};
     if(r.state==="post" && /^final\b/i.test(String(r.detail||"")) && tip<now && stamp>=tip &&
       Number.isInteger(h)&&Number.isInteger(a)&&h>0&&a>0&&h!==a) {
       record.result={...observed,status:"final",home:h,away:a};
-    } else if(r.state==="in" && tip<=now && stamp>=tip && now-stamp<=15*60000 &&
+    } else if(r.state==="in" && tip<=now && stamp>=tip && now-stamp<=180000 &&
       Number.isInteger(h)&&Number.isInteger(a)&&h>=0&&a>=0) {
       record.live={...observed,status:"live",home:h,away:a,detail:String(r.detail||"En juego").slice(0,100)};
     } else if(r.state==="pre" && tip>now) {
@@ -429,11 +463,16 @@ function mergeSlate(server, manual) {
     const record={...c,...m};
     if(c?.injuries && (!m.injuries || Date.parse(c.injuries.report)>=Date.parse(m.injuries.report))) {record.injuries=c.injuries;record.changes=c.changes||[];}
     else if(m.injuries) {record.changes=[...(c?.changes||[]),...(m.changes||[])].filter((v,i,a)=>a.findIndex(x=>x.name===v.name&&x.side===v.side&&x.before===v.before&&x.after===v.after&&x.observed===v.observed)===i).slice(-40);}
+    // Never replace a fresher partial score with an older or scheduled snapshot.
+    if(c?.live && (!m.live || Date.parse(c.live.source_updated)>Date.parse(m.live.source_updated)||
+       c.live.status==="live"&&m.live.status!=="live"))record.live=c.live;
     if(c?.result?.status==="final") {
       if(m.result?.status==="final" && (c.result.home!==m.result.home || c.result.away!==m.result.away)) {
         record.result=null;record.resultConflict=true;
       } else record.result=c.result;
     }
+    // Once a conflict is detected, do not silently clear it on another refresh.
+    if(c?.resultConflict||m.resultConflict){record.result=null;record.resultConflict=true;}
     games[id]=record;
   }
   return {...server,games};

@@ -148,6 +148,7 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           python tests/parlay_browser.py
+          python tests/live_browser.py
           python tests/match_ai_browser.py
       - name: Generar nombres de recursos únicos por contenido
         run: python tests/version_assets.py

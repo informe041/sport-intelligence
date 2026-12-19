@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check cloudflare/worker.mjs && node --test tests/ai-gateway.test.mjs tests/members.test.mjs
+      - run: node --check cloudflare/worker.mjs && node --test tests/ai-gateway.test.mjs tests/members.test.mjs tests/live.test.mjs
       - name: Deploy only Sport Intelligence Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -38,7 +38,7 @@ jobs:
 
       - name: Verificar privacidad del informe y tacticalCoverage sin generar análisis
         run: |
-          for path in report private/data.json members/admin; do
+          for path in report private/data.json members/admin private/live; do
             for i in $(seq 1 6); do
               code=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "https://sport-intelligence-api.informe041.workers.dev/$path?check=$i")
               echo "$path anonymous status $code"

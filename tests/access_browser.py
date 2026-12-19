@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright,expect
-import json
+import json,time
 
 root=Path(".si-pages")
 public=json.loads((root/"jornada.json").read_text())
@@ -35,6 +35,9 @@ try:
                 return route.fulfill(json=dict(user,session="f"*64),headers=headers)
             if path=="members/logout":return route.fulfill(json={"ok":True},headers=headers)
             if path.startswith("members/admin") and user["state"]=="admin":return route.fulfill(json={"users":[dict(user,id="123456789abcdef0",state="pending")]},headers=headers)
+            if path.startswith("private/live?date=") and user["state"] in ("approved","admin"):
+                assert route.request.headers["authorization"].startswith("Bearer ")
+                return route.fulfill(json={"payload":{"events":[]},"observed":int(time.time()*1000)},headers=headers)
             if path.startswith("private/") and user["state"] in ("approved","admin"):
                 assert route.request.headers["authorization"].startswith("Bearer ")
                 return route.fulfill(path="site/"+path.split("/")[1],headers=headers)
@@ -54,7 +57,7 @@ try:
         assert not any(k.startswith("private/") for k in requests)
         user["state"]="approved"
         page.goto(url)
-        page.wait_for_function("window.siBooted && data.games.length && !document.body.hidden")
+        page.wait_for_function("window.siBooted && data.games.length && !document.body.hidden && !siLiveBusy && !$('refresh').disabled")
         assert "private/data.json" in requests
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         user["state"]="suspended"

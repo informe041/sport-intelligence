@@ -194,3 +194,27 @@ assert.doesNotMatch(parlayHtml,/si-parlay-page|si-parlay-date/);
 const finalParlayData={games:[{...parlayGame,result:{status:"final",home:115,away:100}}]};
 assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"winner",side:"home"},finalParlayData,{games:{}},Date.now(),false).status,"Cumplido");
 assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"totalUnder",side:"home",target:210.5},finalParlayData,{games:{}},Date.now(),false).status,"No cumplido");
+
+// Live source regressions: actual provider clock format, aliases, stale/conflicting
+// feeds and the secondary scoreboard's explicit game status.
+assert.equal(ctx.canonicalTeam("UTAH"),"UTA");
+assert.equal(ctx.siLiveElapsed("0.0 - 1st"),12);
+assert.ok(Math.abs(ctx.siLiveElapsed("44.3 - 1st")-(12-44.3/60))<0.00001);
+assert.equal(ctx.siLiveElapsed("5:30 - 3rd"),30.5);
+assert.equal(ctx.siLiveElapsed("OT 2:30"),null);
+const espnEvent={date:card.tip,competitions:[{date:card.tip,
+ status:{type:{state:"in",name:"STATUS_IN_PROGRESS",completed:false},period:3,displayClock:"5:30"},
+ competitors:[{homeAway:"away",score:"72",team:{abbreviation:"DET"}},{homeAway:"home",score:"75",team:{abbreviation:"IND"}}]}]};
+const espn=ctx.espnSlateRecords({events:[espnEvent]},[card],card.date,checked-1000,checked);
+assert.equal(espn[card.id].live.home,75);
+assert.equal(espn[card.id].live.detail,"Q3 5:30");
+assert.equal(espn[card.id].live.timestamp_kind,"observed");
+assert.throws(()=>ctx.espnSlateRecords({events:[espnEvent]},[card],card.date,checked-181000,checked));
+const late={...espn[card.id],live:{...espn[card.id].live,home:80,source_updated:new Date(checked).toISOString()}};
+assert.equal(ctx.mergeSlate({games:{[card.id]:late}},{games:espn}).games[card.id].live.home,80);
+espnEvent.competitions[0].status={type:{state:"post",name:"STATUS_FINAL",completed:true}};
+const ended=ctx.espnSlateRecords({events:[espnEvent]},[card],card.date,checked,checked);
+assert.equal(ended[card.id].result.status,"final");
+espnEvent.competitions[0].status.type.name="STATUS_CANCELED";
+assert.equal(Object.keys(ctx.espnSlateRecords({events:[espnEvent]},[card],card.date,checked,checked)).length,0);
+assert.equal(ctx.siLiveScore({...card,context:espn[card.id]},checked+181000),null);

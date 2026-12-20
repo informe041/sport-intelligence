@@ -194,6 +194,9 @@ assert.doesNotMatch(parlayHtml,/si-parlay-page|si-parlay-date/);
 const finalParlayData={games:[{...parlayGame,result:{status:"final",home:115,away:100}}]};
 assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"winner",side:"home"},finalParlayData,{games:{}},Date.now(),false).status,"Cumplido");
 assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"totalUnder",side:"home",target:210.5},finalParlayData,{games:{}},Date.now(),false).status,"No cumplido");
+assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"spread",side:"away",target:15},finalParlayData,{games:{}},Date.now(),false).status,"Empate");
+assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"spread",side:"home",target:-15.5},finalParlayData,{games:{}},Date.now(),false).status,"No cumplido");
+assert.equal(ctx.siParlayLeg({game:"parlay-a",kind:"spread",side:"away",target:null},finalParlayData,{games:{}},Date.now(),false).status,"Línea inválida");
 
 // Live source regressions: actual provider clock format, aliases, stale/conflicting
 // feeds and the secondary scoreboard's explicit game status.

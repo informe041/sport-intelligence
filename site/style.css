@@ -2017,7 +2017,7 @@ body{background:#f3f7fd;color:#101d39;font-family:Inter,-apple-system,BlinkMacSy
 
 /* The ticket uses the available card width, including in a narrow sidebar. */
 .si-rank-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
-.si-parlay-page .si-rank-list{max-height:min(32vh,280px);overflow:auto}
+.si-parlay .si-rank-list{max-height:min(32vh,280px);overflow:auto;overscroll-behavior:contain}
 .app .si-parlay-dash{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}
 .app .si-parlay-ring{width:96px;height:96px}
 .app .si-parlay-ring>span{width:76px;height:76px}

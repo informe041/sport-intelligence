@@ -302,7 +302,7 @@ function siFetchAi(date,force=false){
  read(SI_AI_URL+encodeURIComponent(date)).then(x=>({status:"ready",data:x})).catch(async err=>{
   try{if(window.siPrivate)throw Error("private");const r=await fetch("ai-report.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(r.ok){const x=await r.json();if(validate(x))return {status:"snapshot",data:x};}}catch{}
   return {status:err.message==="404"?"pending":"error",data:old?.data};
- }).then(result=>{if(siAiReports.get(date)===ticket)siAiReports.set(date,{...result,checked:Date.now()});}).finally(()=>{clearTimeout(timer);if(["generator","assistant","dashboard","alerts","parlay"].includes(page))draw();notifyNew();});
+ }).then(result=>{if(siAiReports.get(date)===ticket)siAiReports.set(date,{...result,checked:Date.now()});}).finally(()=>{clearTimeout(timer);if(["generator","assistant","dashboard","alerts","parlay"].includes(page)){if(document.activeElement?.closest("#si-parlay-form"))siPaintLive();else draw();}notifyNew();});
 }
 function siStoredSummary(r,report,g){
  if(report?.researchRevision!==9)return siAiClean(r?.summary||r?.verdict?.reason);
@@ -522,7 +522,7 @@ function siPickLeg(g,kind,p){
 function siCurrentPick(g,d,kind,now=Date.now()){
  const p=d.officialSelections?.[kind],x=d.fusion?.[kind];
  if(!p||!p.validated||!x?.validated||x.side!==p.side||d.provisional||stale||g.contextConflict||
-    !(now<Date.parse(g.tip))||g.result?.status==="final"||g.context?.live?.status==="live")return null;
+    !(now<Date.parse(g.tip))||[g.status,g.result?.status,g.context?.live?.status].some(v=>/live|final|postpon|cancel|suspend/i.test(v||"")))return null;
  const q=g.market?.[{winner:"h2h",spread:"spreads",total:"totals"}[kind]];
  const recent=t=>Date.parse(t)<=now&&now-Date.parse(t)<=7200000;
  if(!(q?.books>=3)||!recent(q.published)||!recent(q.observed)||x.market!==q.fair)return null;
@@ -624,10 +624,25 @@ function siLabPanel(lab){
   '<small>Prueba independiente de la recomendación. Se usan los diez juegos anteriores de cada equipo. El modelo mixto combina eficiencia, promedio, SI y una regresión táctica entrenada en 2024–25. Solo se evalúan líneas vigentes guardadas antes del inicio.</small></section>';
 }
 
+// The verified postgame series uses the latest eligible pre-tip forecast, not the
+// mixed-market first-observation series below. Keep denominators explicit.
+function siVerifiedWinnerPanel(report){
+ const x=report?.summary?.base, n=x?.n,hits=x?.hits;
+ const valid=Number.isInteger(n)&&n>=0&&Number.isInteger(hits)&&hits>=0&&hits<=n;
+ const decisions=valid?n:0,win=valid?hits:0,loss=decisions-win;
+ const rate=decisions?100*win/decisions:null;
+ const format=x=>x.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const value=rate===null?"Sin decisiones":format(rate)+"%";
+ const updated=Date.parse(report?.updated);
+ const stamp=Number.isFinite(updated)?" · corte "+new Date(updated).toLocaleString("es-VE",{timeZone:"America/Caracas"}):"";
+ return '<article class="si-performance-stage" data-si-verified-winner><h3>Ganadores · histórico verificado desde 13/12</h3><div class="si-performance-kpi"><strong>'+esc(value)+'</strong><span>'+win+' aciertos · '+loss+' fallos<br>'+decisions+' decisiones evaluadas</span></div>'+
+ (decisions?'<div class="si-performance-track" role="img" aria-label="'+esc(format(rate)+'% aciertos; '+format(100-rate)+'% fallos')+'"><i style="width:'+rate+'%"></i><i style="width:'+(100-rate)+'%"></i></div><small>Fallos: '+esc(format(100-rate))+'%</small>':'<small>Sin marcadores y proyecciones comparables en este corte.</small>')+
+ '<small>Última proyección anterior al inicio y final verificado'+esc(stamp)+'. No incluye altas, bajas ni hándicaps.</small></article>';
+}
 function siAccuracyPanel(a){
- const start="2026-12-17",base="2026-12-13",hist=a.history||[];
+ const start="2026-12-17",base="2026-12-13",hist=(a.history||[]).filter(r=>typeof r?.tip==="string"&&Number.isFinite(Date.parse(r.tip)));
  const toRows=rs=>rs.flatMap(r=>{
-  const date=r.tip.slice(0,10),winner={date,kind:"winner",status:r.hit===true?"win":r.hit===false?"loss":"missing"};
+  const date=nbaDay.format(Date.parse(r.tip)),noSignal=Array.isArray(r.projected)&&r.projected.length===2&&r.projected[0]===r.projected[1],winner={date,kind:"winner",status:noSignal?"missing":r.hit===true?"win":r.hit===false?"loss":"missing"};
   return [winner,...[["totals","total"],["spreads","spread"]].map(([k,kind])=>({date,kind,status:r.markets?.[k]?.actual==="push"?"push":r.markets?.[k]?.hit===true?"win":r.markets?.[k]?.hit===false?"loss":"missing"}))];
  });
  const count=rs=>{const w=rs.filter(x=>x.status==="win").length,l=rs.filter(x=>x.status==="loss").length,n=w+l;return {w,l,n,p:n?100*w/n:null,push:rs.filter(x=>x.status==="push").length,missing:rs.filter(x=>x.status==="missing").length,pending:rs.filter(x=>x.status==="pending").length};};
@@ -636,9 +651,9 @@ function siAccuracyPanel(a){
   const val=x=>x.p===null?"—":numberES(x.p)+"%";
   return '<article class="si-performance-stage"><h3>'+esc(title)+'</h3><div class="si-performance-kpi"><strong>'+esc(val(c))+'</strong><span>'+c.w+' aciertos · '+c.l+' fallos<br>'+c.n+' evaluables</span></div>'+meter(c)+[["winner","Ganador"],["total","Alta / baja"],["spread","Hándicap"]].map(([k,t])=>{const x=count(rs.filter(r=>r.kind===k));return '<div class="si-performance-metric"><div><b>'+t+'</b><b>'+esc(val(x))+'</b></div>'+meter(x)+'<small>'+x.w+'/'+x.n+' aciertos</small></div>';}).join("")+'<small>'+c.push+' nulos · '+c.missing+' sin registro · '+c.pending+' pendientes. '+esc(note)+'</small></article>';
  };
- const before=toRows(hist.filter(r=>r.tip.slice(0,10)>=base&&r.tip.slice(0,10)<start)),after=toRows(hist.filter(r=>r.tip.slice(0,10)>=start)),ai=siPickHistory.rows||[],provisional=siPickHistory.provisionalRows||[];
+ const before=toRows(hist.filter(r=>nbaDay.format(Date.parse(r.tip))>=base&&nbaDay.format(Date.parse(r.tip))<start)),after=toRows(hist.filter(r=>nbaDay.format(Date.parse(r.tip))>=start)),ai=siPickHistory.rows||[],provisional=siPickHistory.provisionalRows||[];
  const daily=[...new Set([...before,...after,...ai,...provisional].map(r=>r.date))].sort().reverse().slice(0,30);
- return '<section class="panel si-performance" data-si-performance><h2>📊 Efectividad de Sport Intelligence</h2><p>Comparación desde la incorporación de inteligencia táctica · 17 de diciembre de 2026.</p><div class="si-performance-grid">'+block("13–16 dic. · Modelo anterior",before,"Primera proyección y primera línea válida.")+block("Desde 17 dic. · Modelo base",after,"Misma metodología de auditoría para comparar.")+block("Desde 17 dic. · IA validada",ai,"Solo selecciones con cobertura validada.")+block("Desde 17 dic. · IA mostrada",provisional,"Primera tendencia prepartido recuperable, incluye validadas; no sumar ambas series.")+'</div><h3>Evolución diaria</h3><div class="si-performance-days">'+daily.map(date=>{const model=count([...before,...after].filter(x=>x.date===date)),v=count(ai.filter(x=>x.date===date)),p=count(provisional.filter(x=>x.date===date));return '<div><b>'+esc(date.slice(5))+'</b><span>Modelo '+model.w+'/'+model.n+' · '+(model.p===null?"—":numberES(model.p)+"%")+'</span><span>IA '+v.w+'/'+v.n+' · '+(v.p===null?"—":numberES(v.p)+"%")+'</span><span>Provisional '+p.w+'/'+p.n+' · '+(p.p===null?"—":numberES(p.p)+"%")+'</span></div>';}).join("")+'</div><small>Las ausencias y nulos no se cuentan como errores ni aciertos. No es rentabilidad y no demuestra una mejora hasta contar con una muestra suficiente.</small></section>';
+ return '<section class="panel si-performance" data-si-performance><h2>📊 Efectividad de Sport Intelligence</h2><p>Comparación desde la incorporación de inteligencia táctica · 17 de diciembre de 2026.</p><div class="si-performance-grid">'+siVerifiedWinnerPanel(siPostgame)+block("13–16 dic. · Modelo anterior",before,"Primera proyección y primera línea válida.")+block("Desde 17 dic. · Modelo base",after,"Misma metodología de auditoría para comparar.")+block("Desde 17 dic. · IA validada",ai,"Solo selecciones con cobertura validada.")+block("Desde 17 dic. · IA mostrada",provisional,"Primera tendencia prepartido recuperable, incluye validadas; no sumar ambas series.")+'</div><h3>Evolución diaria</h3><div class="si-performance-days">'+daily.map(date=>{const model=count([...before,...after].filter(x=>x.date===date)),v=count(ai.filter(x=>x.date===date)),p=count(provisional.filter(x=>x.date===date));return '<div><b>'+esc(date.slice(5))+'</b><span>Modelo '+model.w+'/'+model.n+' · '+(model.p===null?"—":numberES(model.p)+"%")+'</span><span>IA '+v.w+'/'+v.n+' · '+(v.p===null?"—":numberES(v.p)+"%")+'</span><span>Provisional '+p.w+'/'+p.n+' · '+(p.p===null?"—":numberES(p.p)+"%")+'</span></div>';}).join("")+'</div><small>Las ausencias y nulos no se cuentan como errores ni aciertos. No es rentabilidad y no demuestra una mejora hasta contar con una muestra suficiente.</small></section>';
 }
 
 function siPostgamePanel(){
@@ -1001,7 +1016,10 @@ function siParlayFields(form){
  const option=(value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;side.append(o);};
  if(game){option("","Seleccionar equipo");option("away",game.away);option("home",game.home);if(old==="away"||old==="home")side.value=old;}
  else option("","Primero selecciona el partido");
- const total=kind.startsWith("total"),points=kind!=="winner";
+ const total=kind.startsWith("total"),points=kind!=="winner",spread=kind==="spread";
+ target.min=spread?"-500":"0";
+ target.placeholder=spread?"Ej. -3,5 o +3,5":"Ej. 110,5";
+ form.querySelector("[data-parlay-line-label]").textContent=spread?"Hándicap (con signo)":"Línea de puntos";
  form.querySelector("[data-parlay-team]").hidden=total;
  side.disabled=total||!game;side.required=!total;
  form.querySelector("[data-parlay-line]").hidden=!points;target.disabled=!points;target.required=points;
@@ -1017,8 +1035,8 @@ document.addEventListener("submit",e=>{
  const f=e.target;if(f.id!=="si-parlay-form")return;e.preventDefault();
  const v=new FormData(f),game=String(v.get("game")||""),kind=String(v.get("kind")||""),side=String(v.get("side")||(kind.startsWith("total")?"home":"")),raw=String(v.get("target")||""),target=Number(raw);
  const error=m=>{const el=f.querySelector("#si-parlay-error");if(el)el.textContent=m;};
- if(!data.games.some(g=>String(g.id)===game)||!["winner","teamOver","teamUnder","totalOver","totalUnder"].includes(kind)||(!kind.startsWith("total")&&!["away","home"].includes(side)))return error("Selecciona un partido y mercado válidos.");
- if(kind!=="winner"&&(!raw||!Number.isFinite(target)||target<0||target>500))return error("Indica una línea de puntos válida.");
+ if(!data.games.some(g=>String(g.id)===game)||!["winner","spread","teamOver","teamUnder","totalOver","totalUnder"].includes(kind)||(!kind.startsWith("total")&&!["away","home"].includes(side)))return error("Selecciona un partido y mercado válidos.");
+ if(kind!=="winner"&&(!raw.trim()||!Number.isFinite(target)||target<(kind==="spread"?-500:0)||target>500||!Number.isInteger(target*2)))return error("Indica una línea válida, en puntos enteros o medios puntos.");
  const leg={game,kind,side:kind.startsWith("total")?"home":side,target:kind==="winner"?null:target};
  if(siParlay.some(x=>x.game===leg.game&&x.kind===leg.kind&&x.side===leg.side&&x.target===leg.target))return error("Esta selección ya existe.");
  if(siParlay.length>=60)return error("Máximo 60 selecciones.");
@@ -1221,9 +1239,10 @@ async function siDayResults(day){
     backup=espnSlateRecords(x.payload,cards,day,x.observed,Date.now());
    }catch{errors.push("respaldo servidor");}
   }
-  if(!backup)try{
+  if(!backup||!Object.keys(backup).length||due.some(g=>!records[g.id]?.result&&records[g.id]?.live?.status!=="live"&&!backup[g.id]?.result&&backup[g.id]?.live?.status!=="live"))try{
    const x=await siPublicScoreJson(espnScoreUrl(day));
-   backup=espnSlateRecords(x.payload,cards,day,x.observed,Date.now());
+   const direct=espnSlateRecords(x.payload,cards,day,x.observed,Date.now());
+   backup=mergeSlate({games:backup||{}},{games:direct}).games;
   }catch{errors.push("ESPN");}
   if(backup&&Object.keys(backup).length){
    if(!Object.keys(records).length)records=backup;
@@ -1354,7 +1373,7 @@ async function load(manual=false) {
     siPaintLive();
   }
 }
-$("refresh").onclick = () => {siFetchAi(data.games[selected]?.date,true);load(true);};
+$("refresh").onclick = () => {siFetchAi(page==="parlay"?siParlayDay:data.games[selected]?.date,true);load(true);};
 draw();
 window.siBooted = true;
 if(location.hash==="#alerts")page="alerts";

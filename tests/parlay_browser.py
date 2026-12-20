@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+import os
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -23,7 +24,7 @@ def run():
     url = f"http://127.0.0.1:{server.server_port}/"
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = p.chromium.launch(**({"executable_path":os.environ["SI_CHROMIUM"]} if "SI_CHROMIUM" in os.environ else {}))
             page = browser.new_page(viewport={"width":393,"height":852}, is_mobile=True,
                                     has_touch=True, service_workers="block")
             errors = []
@@ -186,6 +187,17 @@ def run():
             picks.last.click()
             expect(legs).to_have_count(3)
             expect(legs.last).to_contain_text("Modelo provisional")
+            # Exact manual negative and positive handicaps are editable and persist.
+            form.locator('[name="game"]').select_option("auto-5")
+            form.locator('[name="kind"]').select_option("spread")
+            form.locator('[name="side"]').select_option("away")
+            expect(form.locator('[name="target"]')).to_have_attribute("min","-500")
+            form.locator('[name="target"]').fill("-3.5")
+            form.locator('button[type="submit"]').click()
+            expect(legs).to_have_count(4)
+            expect(legs.last).to_contain_text("Away 5 -3,5")
+            legs.last.locator('[data-parlay-remove]').click()
+            expect(legs).to_have_count(3)
             page.locator('[data-parlay-finish]').click()
             expect(page.locator('.si-suggest')).to_have_count(0)
             print("Parlay suggestions ranking, freshness, selection and confirmation OK",flush=True)

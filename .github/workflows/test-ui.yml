@@ -1,0 +1,32 @@
+name: SI · Pruebas antes de publicar
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: si-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar sintaxis y unidades JavaScript
+        run: |
+          for file in site/*.js; do node --check "$file"; done
+          node --test tests/*.test.mjs
+          node tests/reference.js
+      - name: Comprobar navegador sin datos privados ni servicios externos
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python tests/parlay_browser.py
+          python tests/live_browser.py
